@@ -1,0 +1,161 @@
+# Team 1 (manual): Saga + FFX — repo owner's main universal team
+# Base: community "Full Saga" template (general-saga-full-template, u/BrickSuccessful4703).
+# Dec 2026 changes: Yuna replaces Molrusso EX (front), Auron replaces Tiziano EX (back).
+# Theorycraft from kit text; untested.
+
+schema_version: "1.0"
+
+id: manual-saga-ffx
+name: "Saga + FFX (manual, owner's Team 1)"
+boss_id: null
+applies_to: [adversary_log, arena, npc_battle, tower, superboss]
+
+strategy_type: burst
+investment_level: high
+
+target_ex_rank: ex3
+survival_strategy: cover_tank
+minimum_hp_recommended: 3500
+
+buff_category_coverage:
+  active_atk_up: 30
+  active_def_down: 30
+  ultimate_potency: 100
+
+front_line:
+  - position: 1
+    character_id: final-empress
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "3★ AoE Wind 3x65, exploits Fire, all allies Fire Technique (77 SP)"
+      - "4★ 6-hit Fire/Wind/Light single target, 9 hits at max boost (56 SP)"
+      - "2★ front row +15% P.Def/E.Def, all allies Wind Technique, self +20% elemental damage (64 SP)"
+    substitute_notes: "EX needs 2+ Techniques (3 for 1.2x potency and 3 hits). Her 1★ regen skill grants Light Technique if needed."
+
+  - position: 2
+    character_id: final-emperor
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "3★ self +30% Atk, +30% Sword/Axe/Staff damage at 1+ BP (72 SP)"
+      - "2★ 3x Sword, 10% P.Def down; glimmers at 5 BP (71 SP)"
+      - "5★ 3x Staff, 15% P.Atk down; glimmers at 5 BP (105 SP)"
+    substitute_notes: "Glimmer two skills (5 BP each) for the TP passive's front-row auto-revive, if his TP is unlocked."
+
+  - position: 3
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Initial +30% P.Atk and physical damage (80 SP); needed for Salamander Claw's x2"
+      - "Salamander Claw (1-hit Dagger, +500k Damage Limit, 45 SP)"
+      - "1★ provoke all foes, block physical, counter (75 SP)"
+    substitute_notes: "Provoke only helps vs bosses that aren't provoke-immune; on EX bosses Auron's cover carries survival."
+
+  - position: 4
+    character_id: yuna
+    role_in_team: secondary_dps
+    is_required: false
+    substitutes: ["molrusso-ex"]
+    substitute_notes: |
+      Replaces Molrusso EX. Her Fire/Wind/Light elemental hits feed Final Empress's Technique engine (front-row
+      allies dealing those elements gain the Technique and trigger Empress follow-ups). Any active summon gives the
+      front row +100k Damage Limit and elemental crits (Moon's Blessing). Her 4★ front-row +30% P.Atk/E.Atk is
+      stronger than Molrusso's +15% Final Frolic. With Molrusso EX out, Team 2 keeps him and Kilns is no longer needed.
+    key_skills_used:
+      - "1★ Valefor summon: AoE 3x Wind, extra shield damage; summon effect (follow-ups, Moon's Blessing)"
+      - "4★ front row regen + P.Atk/E.Atk +30% + HP barrier (Max Boost: all allies, +50% ult gauge)"
+      - "3★ single 4x Light, 30% E.Def down with 50% cap"
+      - "Ultimate Sending (kit: cast from the back row): party +20% elemental damage, +100k Damage Limit, BP +2"
+
+back_line:
+  - position: 5
+    character_id: rocbouquet
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "2★ 3x Dark; with Rancor, 15% P.Def/E.Def down (60 SP)"
+      - "4★ priority heal plus cleanse; reaches all allies with Rancor (84 SP)"
+      - "5★ AoE Lightning plus Shock; with Rancor, 15% Def down (118 SP)"
+      - "Ultimate Passion Perfume (Rancor 4T, +100% potency, up to +100k Damage Limit)"
+
+  - position: 6
+    character_id: levina-ex2
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "2★ fill front row's ultimate gauge by 25-200% (90 SP)"
+      - "5★ front row +15% P.Atk, Dagger damage and Crit damage (58 SP)"
+      - "2★ 10% P.Def/E.Def down plus Dagger Fragility (40 SP)"
+
+  - position: 7
+    character_id: aviete
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Advent of Simurgh (front row auto-revive, 2 uses, 120 SP)"
+      - "Medica III (heal plus regen, 55 SP)"
+      - "Advent of Lutiya (AoE Ice, front row +15% Def, 93 SP)"
+      - "Ultimate turn 1 (passive fills her gauge at battle start)"
+
+  - position: 8
+    character_id: auron
+    role_in_team: tank
+    is_required: false
+    substitutes: ["tiziano-ex"]
+    substitute_notes: |
+      Replaces Tiziano EX, whose +20% P.Atk passive and passive cover only work in the front row, so they did
+      little from this back-row slot. On GL, Auron's Cover and Sentinel keep covering the front row after he
+      swaps back. Covering is what keeps this team alive vs provoke-immune EX bosses, where Noel's provoke does nothing.
+    key_skills_used:
+      - "Sentinel (priority; 2 turns: self +30% P.Def/E.Def, 50% of P.Atk added to defenses, covers front row even from back row)"
+      - "Cover (priority; Undying 1 turn, covers front row even from back row; 4 uses, blocks his healing)"
+      - "Subjugation (AoE; Max Boost: 20% P.Atk/P.Def/E.Atk/E.Def down)"
+
+turn_plan:
+  - turn_range: "1"
+    phase: setup
+    actions:
+      - "Aviete: ultimate (+50% potency) from the battle-start gauge"
+      - "Swap Auron in for Yuna: Sentinel (priority) so the cover lasts into turn 2 after he swaps back"
+      - "Final Empress: Technique-granting skill; Final Emperor: self Atk buff"
+      - "Levina EX2: fill the front row's ultimate gauges"
+    notes: "Auron and Yuna share a column: one is always front. Swap Yuna back in once Sentinel is up."
+  - turn_range: "2-3"
+    phase: break_push
+    actions:
+      - "Yuna: Valefor summon (shield damage, summon effect for +100k front-row cap)"
+      - "Roc and Levina: Def down; Auron refreshes cover with Cover/Sentinel when it runs out"
+      - "Yuna: Sending when gauge is ready (does not conflict with potency ults)"
+  - turn_range: "3+"
+    phase: burst
+    actions:
+      - "Rocbouquet: Passion Perfume on the break turn (not the same turn as Aviete's ult)"
+      - "Noel: Salamander Claw under P.Atk Up; Emperor glimmered skills; Empress EX at 3 Techniques"
+
+why_it_works: |
+  The Saga core (Empress + Emperor + Noel damage, Rocbouquet's Rancor buffs, Levina EX2's gauge fill,
+  Aviete's turn-1 ult and revives) is kept. Yuna takes Molrusso EX's front support slot and adds damage,
+  a stronger front-row Atk buff, elemental hits that feed Empress's Technique engine, and +100k cap from
+  summons and Sending. Auron takes Tiziano EX's back slot and gives the team its first cover that
+  keeps working from the back row, which matters on provoke-immune EX bosses.
+
+key_synergies:
+  - "Yuna's Fire/Wind/Light hits + Empress passive: Techniques and Empress follow-ups"
+  - "Rocbouquet Rancor: front row +20% P.Atk/E.Atk, elemental damage and crits; Yuna adds +100k cap"
+  - "Auron Sentinel/Cover from the back row: front-row DPS keep acting while covered"
+  - "Potency ults: Aviete T1, Roc T3+; Sending and Moon's Blessing stack on top (cap and elemental damage, not potency)"
+
+risks_and_recovery:
+  - "Risk: Cover blocks healing on Auron (Undying keeps him at 1 HP); time heals around it"
+  - "Risk: Yuna and Auron share a column, so only one is front at a time"
+  - "Risk: Noel's dagger buffs lose Tiziano EX's Polearm/Dagger support"
+  - "Recovery: Tiziano EX back in for Auron on bosses that aren't provoke-immune (Noel provokes)"
+
+verified: false
+
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1wzw562/how_squads_are_gonna_be_looking_when_we_get_saga/"
+data_confidence: theoretical
+last_updated: "2026-12-06"

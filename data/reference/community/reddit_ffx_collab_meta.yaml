@@ -1,0 +1,117 @@
+# Community Intake — Final Fantasy X collab (GL Part 1 launch December 2026)
+# NOT verified in-game data. data_confidence: community_unverified
+# Opinions are JP-foresight: JP ran Part 1 on 2026-06-18 and Part 2 on 2026-07-16.
+
+schema_version: "1.0"
+data_confidence: community_unverified
+last_updated: "2026-12-04"
+
+banners:
+  part1_gl:
+    units: [tidus, yuna, auron]
+    window: "2026-12-03 (after maintenance) to 2026-12-31 07:00 UTC"
+    structure: |
+      Three paid-ruby step-ups (one per unit): steps cost 100/200/300/300/300 paid rubies;
+      step 5 guarantees a 5★+ traveler with 50% chance of the featured 6★.
+      Shared free-ruby banner with rate-up for all three; 1 Dreamscape Fragment per pull.
+      Each step-up step gives 10 Dreamscape Fragments. 150 Dreamscape Fragments = one 6★
+      Grand Sacred Seal of the unit of your choice (spark).
+      Featured units do not appear in Chance Encounters, Guided Travelers or Sacred Guidance.
+    source: https://seasia.octopathsp.com/news/update/20261203/39957_1321984.html
+  part2:
+    units: [rikku, jecht]
+    jp_release: "2026-07-16 (4 weeks after JP Part 1)"
+    gl_release: "Not announced as of 2026-12-04"
+  free_unit:
+    jp: "Web Ruby Shop seal box granted one random unit of Tidus / Yuna / Auron (2026-06-18 to 07-16)"
+    gl: "Expected by players (u/Oaky_Red, u/cockoissant); not confirmed in the GL banner notice"
+    source: https://na.finalfantasy.com/en/ffx25th_news/6051/
+
+consensus_ranking:
+  summary: "Rikku > Auron = Yuna > Tidus. Jecht rarely discussed."
+  part1_pick: |
+    Auron or Yuna. Auron if you need survival and physical damage, Yuna if you run
+    elemental/rainbow or value damage-cap support. Tidus only for physical dagger teams
+    or speedclear shield shaving.
+  save_for_part2: "Several planners keep their main budget for Rikku (u/Oaky_Red, u/cockoissant)."
+  sources:
+    - url: https://www.reddit.com/r/OctopathCotC/comments/1wvwniq/on_the_upcoming_ff_x_collab/
+      date: 2026-10-02
+      author: u/Opticity
+      excerpt: |
+        Rikku is the absolute best of the bunch. Unconditional 500k cap up, decent personal damage
+        contribution (especially if you count her 2 hit 1m cap) and absurd utility from her ult.
+        Auron and Yuna are tied second best. Auron is a crazy DPS who can do stupid things like
+        soloing an entire cascade, on top of being a truly unkillable tank. Yuna provides 200k cap
+        plus offensive buffs for elemental teams while doing insane damage herself, upwards of 35m
+        to 40m damage (~10m of which is from her FUA). Tidus is next. [...] decent damage isn't
+        great damage, and all of his damage is single target.
+    - url: https://www.reddit.com/r/OctopathCotC/comments/1wvwniq/on_the_upcoming_ff_x_collab/
+      date: 2026-10-02
+      author: u/DebateThick5641
+      excerpt: |
+        [Yuna] is the second most useful on first banner outside Auron. she gave everyone damage cap
+        bonus if she is in front [...] tidus is truly a boring dps here. his main gimmick is he can
+        quickly shave shield on his own.
+    - url: https://www.reddit.com/r/OctopathCotC/comments/1xjpa7g/future_character_discussion/
+      date: 2026-10-30
+      author: u/unrealistic-ordinary
+      excerpt: "Rikku > Auron = Yuna > Mydia EX > ViolaEX2 > Tidus > SoTB > Temenos EX"
+    - url: https://www.reddit.com/r/OctopathCotC/comments/1xjpa7g/future_character_discussion/
+      date: 2026-10-30
+      author: u/cockoissant
+      excerpt: |
+        Yuna: My personal priority for Part 1 (Auron is absolutely broken, but I always prioritize
+        damage cap buffs). Auron: Basically makes some bosses look like a joke: He tanks, doesn't
+        die, and hits back HARD. Rikku: Considered the Rocbouquet of FFX [...] Part 2 is where my
+        money should go.
+    - url: https://www.reddit.com/r/OctopathCotC/comments/1xi2bwi/check_out_my_tier_list/
+      date: 2026-10-28
+      note: "JP-meta tier list thread; commenters argue Yuna belongs in S for AoE versatility (Dream Arena)."
+
+units:
+  tidus:
+    verdict: "Weakest of Part 1. Physical dagger breaker/DPS, single target only."
+    strengths:
+      - "EX Dagger Fragility (8 stacks) rushes first break regardless of weakness"
+      - "Party P.Atk/Dagger damage/BP regen under Haste + break (Ace Striker)"
+    pull_if: "Physical dagger team or speedclear shield shaving"
+  yuna:
+    verdict: "Top-tier elemental DPS + damage cap support."
+    strengths:
+      - "Exploits all six elements after 3+ BP or vs broken enemy"
+      - "+100k front-row cap from summons, +100k party cap from Sending"
+      - "AoE damage; twice-per-battle full heal + auto-revive"
+    pull_if: "Elemental/rainbow team, AoE content, need cap support for magic DPS"
+  auron:
+    verdict: "Top-tier tank + physical DPS in one slot."
+    strengths:
+      - "Cover + Undying (4x/battle), counters every hit with 3+ front-row allies"
+      - "Final Damage up to +99% at low HP; most attacks ignore defense buffs"
+    pull_if: "Need a cover tank, physical DPS, or a universal survival option"
+    note: "u/Worried-Main-1115 (2026-10-18): Noel still top-5 a year later in JP, alongside Auron."
+  rikku:
+    verdict: "Best unit of the collab; universal damage-cap support (Part 2)."
+    strengths:
+      - "Quartet 99: front-row Damage Limit 999,999 for 2 attacks (Rikku 4), 2x/battle"
+      - "Starts with 9 Compounding Points: +100k front-row cap, 60% Atk buff cap"
+      - "Pineapple Counter Light AoE follow-up while broken"
+    caveat: "Quartet 99 is used up per attack, so many-hit rainbow attackers burn it fast (u/DebateThick5641)."
+  jecht:
+    verdict: "Physical axe DPS with very high cap; low community priority."
+    note: "u/cockoissant: 'Signa EX wanna-be'."
+
+related_threads:
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1u88ifv/jp_ffx_collab_units_tidus_yuna_auron/
+    topic: "JP kit translations (u/Opticity, 2026-06-17)"
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1xj8kzy/roadmap_novdec/
+    topic: "GL roadmap Nov-Dec: FFX moved up to early December"
+  - url: https://note.com/yukitukihana/n/nd874fce0ed80
+    topic: "JP blog analysis of Tidus/Yuna/Auron"
+
+kit_reference:
+  - https://meowdb.com/db/octopath-traveler-cotc/characters/tidus
+  - https://meowdb.com/db/octopath-traveler-cotc/characters/yuna
+  - https://meowdb.com/db/octopath-traveler-cotc/characters/auron
+  - https://meowdb.com/db/octopath-traveler-cotc/characters/rikku
+  - https://meowdb.com/db/octopath-traveler-cotc/characters/jecht

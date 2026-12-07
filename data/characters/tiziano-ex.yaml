@@ -59,16 +59,53 @@ crit_120: 376
 sp_120: 442
 
 # Progression availability (in GL)
-has_blessing_of_lantern: false
+# TP skill Rari Affondi is selectable on GL (repo owner Change Skills screenshot, 2026-12-05)
+has_blessing_of_lantern: true
 has_limit_break: false
 awakening_stage: 4  # Assume max for team comp purposes
 
 # Tier ratings (from community)
 jp_tier: "S | 9.8"
 
+# In-game GL names/SP from the repo owner's Change Skills screenshots (2026-12-05).
+# GL in-game name is "Tiziano" (Merchant). GL Cover text: reduce damage taken by 20% until end of
+# turn and Cover the paired allies' row from single-target and area attacks while in the front row.
+skill_overrides:
+  - match: "Deal Phys. Polearm damage to Single Foe 2 time(s) (potency: 2x90)"
+    name: "Forare"
+    sp_cost: 32
+  - match: "reduce some damage taken by 20%-50%"
+    name: "Cover"
+    sp_cost: 18
+  - match: "Deal Phys. Polearm damage to All Foes 3 time(s) (potency: 3x55)"
+    name: "Distorsione"
+    sp_cost: 72
+  - match: "Lower Phys. Atk. and Elem. Atk. of All Foes by 15%"
+    name: "Mass Anti-Attack"
+    sp_cost: 22
+  - match: "Deal Phys. Polearm damage to Single Foe 3 time(s) (potency: 3x65)"
+    name: "Tripla Scoppiare"
+    sp_cost: 46
+  - match: "Raise Phys. Atk. of Entire Front Row by 20% and their Polearm and Dagger damage by 20%"
+    name: "Burla Inappropriata"
+    sp_cost: 118
+  - match: "Deal Phys. Polearm damage to Single Foe 5 time(s)"
+    name: "Presto Forare"
+    sp_cost: 58
+  - match: "Deal Phys. Polearm damage to All Foes 2 time(s) (potency: 2x80)"
+    name: "Lancia Fretta"
+    sp_cost: 122
+  - match: "Deal Phys. Polearm damage to Single Foe (potency: 110)"
+    name: "Lancia Tempesta"
+    sp_cost: 58
+  - match: "Deal Phys. Polearm damage to All Foes 4 time(s) (potency: 4x35)"
+    name: "Rari Affondi"
+    sp_cost: 110
+
 # Skills - parsed from markdown
 skills:
 - skill_category: active
+  name: Forare
   unlock_tier: Initial
   sp_cost: 32
   skill_type: utility
@@ -81,6 +118,7 @@ skills:
   - 'Deal Phys. Polearm damage to Single Foe 2 time(s) (potency: 2x90).'
   - Exploits Dagger and Wind weaknesses (damage calculation based on Phys. Polearm attack).
 - skill_category: active
+  name: Distorsione
   unlock_tier: Initial
   sp_cost: 72
   skill_type: debuff
@@ -94,6 +132,7 @@ skills:
   - Exploits Dagger and Wind weaknesses (damage calculation based on Phys. Polearm attack).
   - 'Also lower Polearm and Dagger Res. by 10% (turns: 2).'
 - skill_category: active
+  name: Cover
   unlock_tier: 1★
   sp_cost: 18
   skill_type: buff
@@ -103,6 +142,7 @@ skills:
   - 'Act faster during turn and reduce some damage taken by 20%-50% (based on Boost Lv.) and take damage in place of Single Ally (excluding Self/including Group Attacks) (turns: 1/Activates only when in front row).'
   - '*If target switches rows, the Paired Ally becomes the target.'
 - skill_category: active
+  name: Mass Anti-Attack
   unlock_tier: 2★
   sp_cost: 22
   skill_type: debuff
@@ -110,6 +150,7 @@ skills:
   effects:
   - 'Lower Phys. Atk. and Elem. Atk. of All Foes by 15% (turns: 2-5 based on Boost Lv.).'
 - skill_category: active
+  name: Tripla Scoppiare
   unlock_tier: 2★
   sp_cost: 46
   skill_type: debuff
@@ -122,6 +163,7 @@ skills:
   - 'Deal Phys. Polearm damage to Single Foe 3 time(s) (potency: 3x65).'
   - Lower Shield Points even when not striking weak points.
 - skill_category: active
+  name: Burla Inappropriata
   unlock_tier: 3★
   sp_cost: 148
   skill_type: buff
@@ -131,7 +173,9 @@ skills:
   - 'Also raise the limit of Phys. Atk. augments and Polearm and Dagger damage augments from battle skills to 50% (turns: 2-5 based on Boost Lv.).'
   upgrades:
   - 'Lv.88: SP Saver: 148→118'
+  notes: 'In-game SP at owner''s level: 118'
 - skill_category: active
+  name: Presto Forare
   unlock_tier: 4★
   sp_cost: 72
   skill_type: utility
@@ -146,7 +190,9 @@ skills:
   - Also restore 1 BP to Self.
   upgrades:
   - 'Lv.96: SP Saver: 72→58'
+  notes: 'In-game SP at owner''s level: 58'
 - skill_category: active
+  name: Lancia Fretta
   unlock_tier: 5★
   sp_cost: 152
   skill_type: utility
@@ -163,7 +209,9 @@ skills:
   - Exploits Dagger and Wind weaknesses (damage calculation based on Phys. Polearm attack).
   upgrades:
   - 'Lv.99: SP Saver: 152→122'
+  notes: 'In-game SP at owner''s level: 122'
 - skill_category: active
+  name: Lancia Tempesta
   unlock_tier: 5★
   sp_cost: 72
   skill_type: utility
@@ -182,7 +230,9 @@ skills:
   upgrades:
   - 'Lv.100: SP Saver: 72→58'
   limit_break_upgrade: 'Deal Phys. Polearm damage to Single Foe (potency: 110). Exploits Dagger and Wind weaknesses (damage calculation based on Phys. Polearm attack). Ignores effects that completely dodge or block attacks. Damage Limit of this skill is increased by 100,000. The earlier the action order, the more additional times you attack. Additional attack times: 1st place: +3 times/ 2nd place: +2 times/ 3rd place: +1 time/ 4th or later: No additional attacks. At Max Boost: Reactivate the effect (without SP consumption).'
+  notes: 'In-game SP at owner''s level: 58'
 - skill_category: tp
+  name: Rari Affondi
   sp_cost: 110
   skill_type: utility
   damage_types:

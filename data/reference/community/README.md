@@ -114,3 +114,15 @@ See `resources/reddit-intake/2026-05-31-STATUS.md` for items not promoted (parti
 
 ### Reference updates
 - `data/reference/llm_guidelines.yaml` — gacha planning community pointer
+
+## Promoted files (2026-12-04)
+
+### Community reference
+- `data/reference/community/reddit_ffx_collab_meta.yaml` — FFX collab banners, pull ranking (Reddit JP foresight + GL notice)
+
+### Community reference updates
+- `data/reference/community/reddit_gacha_planning.yaml` — `ffx_collab` section
+
+### Character additions (JP kits from NiaDB)
+- `data/characters/tidus.yaml`, `yuna.yaml`, `auron.yaml` — GL Part 1
+- `data/characters/rikku.yaml`, `jecht.yaml` — Part 2 (not on GL yet)

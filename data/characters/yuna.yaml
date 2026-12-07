@@ -1,0 +1,274 @@
+# Character: Yuna
+# FFX crossover Cleric — GL Part 1 banner (2026-12-03 to 2026-12-31)
+# Kit: NiaDB (JP kit, updated 2026-09-04); strategy: Reddit JP-foresight threads
+
+id: yuna
+display_name: "Yuna"
+rarity: 5
+
+job: cleric
+influence: domination
+origin: "Spira (Final Fantasy X)"
+
+weakness_coverage:
+  - staff
+  - fire
+  - ice
+  - lightning
+  - wind
+  - light
+  - dark
+
+roles: [dps, buffer, healer, debuffer, breaker]
+tank_type: none
+role_notes: |
+  Elemental AoE DPS + damage-cap support. Summons (Valefor wind, Ixion lightning, Anima dark,
+  Bahamut fire) are AoE attacks that also give Yuna and her row partner a summon effect:
+  Yuna follows up after the partner acts. Great Summoner of Spira: after spending 3+ BP or vs
+  a broken enemy, her elemental attacks exploit all six element weaknesses.
+  Moon's Blessing: while any summon or Sending is active, front row gets +100k Damage Limit,
+  1.4x crit multiplier and elemental crits. Ultimate (Sending, back row): party +20% elemental
+  damage and +100k Damage Limit (3T), BP regen +2, SP stock, and unlocks all aeon Overdrives.
+  Also carries a front-row heal + 30% elemental damage, front-row P/E.Atk +30% + barrier,
+  and a twice-per-battle full party heal with auto-revive.
+  Community (JP meta): tied 2nd with Auron behind Rikku; "upwards of 35m to 40m damage (~10m
+  from her FUA)" (u/Opticity). Front row DPS is best, but still useful from the back.
+
+usage_strategy: |
+  Front row on elemental/rainbow teams with 3+ front-row allies (Nirvana passive: +30% elemental
+  damage, 50% cap, -30% SP cost). Cast a summon early so Moon's Blessing (+100k cap, elemental
+  crits) is up for the front row. Use 3+ BP attacks to trigger all-element exploitation and the
+  +300k cap vs broken enemies. Fire Sending from the back row to make every Overdrive available.
+
+best_use_cases:
+  - "Elemental / rainbow teams: hits every element weakness by herself"
+  - "Front-row damage cap support (+100k from summons, +100k party from ultimate)"
+  - "AoE content (multi-enemy fights, Dream Arena)"
+  - "Emergency sustain: twice-per-battle full heal + auto-revive"
+
+weaknesses:
+  - "Only one summon effect active at a time; most value needs a summon kept up"
+  - "Nirvana and Moon's Blessing are front-row focused"
+  - "Physical teams get less from her kit (cap buff applies, elemental buffs do not)"
+
+community_sources:
+  - data/reference/community/reddit_ffx_collab_meta.yaml
+  - url: https://meowdb.com/db/octopath-traveler-cotc/characters/yuna
+    note: "Kit data (NiaDB, JP kit, updated 2026-09-04)"
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1u88ifv/jp_ffx_collab_units_tidus_yuna_auron/
+    author: u/Opticity
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1wvwniq/on_the_upcoming_ff_x_collab/
+
+hp_120: 3922
+sp_120: 600
+p_atk_120: 306
+p_def_120: 412
+e_atk_120: 650
+e_def_120: 514
+crit_120: 308
+speed_120: 316
+
+has_blessing_of_lantern: false
+has_limit_break: true
+awakening_stage: 4
+
+unique_mechanics:
+  - name: "Summon effects (Aeons)"
+    description: |
+      Valefor / Ixion / Anima / Bahamut skills grant self and row partner the matching summon
+      effect: Yuna follows up after the partner acts (once per turn). Only one summon effect is
+      active at a time. While any summon or Sending is active, Moon's Blessing and the BP/potency
+      part of Great Summoner of Spira are on.
+  - name: "Master Summon: Overdrive"
+    description: |
+      EX-slot ability (prep turn 2, reusable from turn 2). Replaces Yuna's command list for one
+      turn with the current aeon's Overdrive; with Sending, all aeon Overdrives are usable.
+  - name: "Sending"
+    description: |
+      Ultimate effect (7T). Makes every aeon Overdrive usable regardless of which aeon is called.
+
+buff_categories:
+  active:
+    - type: elem_damage_up
+      value: 30
+      source_skill: "2★ front-row heal (Max Boost: all allies)"
+    - type: phys_atk_up
+      value: 30
+      source_skill: "4★ front-row regen + P/E.Atk + barrier"
+    - type: elem_atk_up
+      value: 30
+      source_skill: "4★ front-row regen + P/E.Atk + barrier"
+  ultimate:
+    - type: elem_damage_up
+      value: 20
+      source_skill: "Sending"
+
+debuff_categories:
+  active:
+    - type: elem_def_down
+      value: 30
+      source_skill: "3★ single-target Light attack (cap raised to 50%)"
+
+a4_accessory:
+  name: "Yuna's Necklace"
+  passive_effect: "-60 P.Atk, +150 E.Atk, +100 SP. Using a 3+ BP ability restores 1 BP to the front row. In the back row: self BP recovery +2."
+
+skills:
+  - skill_category: active
+    unlock_tier: Initial
+    sp_cost: 24
+    skill_type: heal
+    target: single_ally
+    power: 160/180/220/280
+    effects:
+      - "Restore HP of a single ally (potency: 160/180/220/280)."
+  - skill_category: active
+    unlock_tier: Initial
+    sp_cost: 15
+    skill_type: utility
+    target: single_ally
+    effects:
+      - "Cure a single ally's status ailments and grant ailment immunity (turns: 1; some exceptions)."
+      - "At Max Boost: affects the entire front row (turns: 2/3/4)."
+  - skill_category: active
+    unlock_tier: 1★
+    sp_cost: 107
+    skill_type: mixed
+    damage_types: [wind]
+    target: aoe
+    hit_count: 3x
+    power: "25"
+    effects:
+      - "Deal Wind damage to all foes 3 times (potency: 25), chipping shields even on non-weaknesses (+1 shield damage)."
+      - "Grant self and partner the Summon: Valefor effect: Yuna follows up after the partner acts (once per turn, on its turn)."
+    notes: "JP name (Reddit fan translation): Summon Valefor. Reddit adds the follow-up applies 10% P/E.Def down."
+  - skill_category: active
+    unlock_tier: 2★
+    sp_cost: 80
+    skill_type: mixed
+    target: front_row
+    power: 65/85/115/155
+    effects:
+      - "Restore HP of the entire front row (potency: 65/85/115/155) and raise their elemental damage by 30% (turns: 2)."
+      - "At Max Boost: affects the entire front and back row."
+  - skill_category: active
+    unlock_tier: 2★
+    sp_cost: 84
+    skill_type: mixed
+    damage_types: [lightning]
+    target: aoe
+    hit_count: 6x
+    power: "20"
+    effects:
+      - "Deal Lightning damage to all foes 6 times (potency: 20), ignoring full-dodge effects."
+      - "Grant self and partner the Summon: Ixion effect: Yuna follows up after the partner acts."
+  - skill_category: active
+    unlock_tier: 3★
+    sp_cost: 91
+    skill_type: mixed
+    damage_types: [light]
+    target: single_enemy
+    hit_count: 4x
+    power: 85/95/105/130
+    effects:
+      - "Deal Light damage to a single foe 4 times (potency: 85/95/105/130) and lower its Elem. Def. by 30%, raising the cap of battle-skill Elem. Def. down to 50% (turns: 2)."
+  - skill_category: active
+    unlock_tier: 4★
+    sp_cost: 135
+    skill_type: buff
+    target: front_row
+    effects:
+      - "Grant the entire front row HP regen (potency: 140), Phys. Atk. and Elem. Atk. +30% (turns: 2), and an HP barrier (10% of Yuna's max HP)."
+      - "At Max Boost: affects the entire front and back row and raises the Ultimate gauge by 50%."
+  - skill_category: active
+    unlock_tier: 5★
+    sp_cost: 240
+    skill_type: mixed
+    damage_types: [dark]
+    target: aoe
+    hit_count: 4x
+    power: "180"
+    effects:
+      - "Deal Dark damage to all foes 4 times (potency: 180); this skill's Damage Limit is increased by 200,000 and it ignores defense buffs and damage reduction."
+      - "Grant self and partner the Summon: Anima effect: Yuna follows up after the partner acts."
+  - skill_category: active
+    unlock_tier: 5★
+    sp_cost: 400
+    skill_type: attack
+    damage_types: [fire, ice, lightning, wind, light, dark]
+    target: aoe
+    hit_count: 4x
+    power: 105/115/150/200
+    effects:
+      - "Deal Fire damage to all foes 4 times (potency: 105/115/150/200), exploiting Ice, Lightning, Wind, Light and Dark weaknesses, and ignoring full-dodge and full-block effects."
+      - "At Max Boost while an enemy is broken: cast again at no SP cost."
+  - skill_category: active
+    unlock_tier: Awakening
+    sp_cost: 240
+    skill_type: heal
+    target: all_allies
+    effects:
+      - "Restore HP of the entire front and back row (25%/50%/75%/100% of max HP), then grant auto-revive (restoring 25% of max HP); triggers immediately on KO."
+      - "Usable twice per battle."
+    notes: "NiaDB labels this skill 'Awakening'. Whether GL unlocks it via Blessing of the Lantern is unverified."
+  - skill_category: active
+    skill_type: mixed
+    damage_types: [fire]
+    target: aoe
+    hit_count: 6x
+    power: "180"
+    effects:
+      - "Deal Fire damage to all foes 6 times (potency: 180); this skill's Boost level becomes Lv2/Lv4/Lv6 (BP cost 1/3/5)."
+      - "Grant self and partner the Summon: Bahamut effect: Yuna follows up after the partner acts."
+    notes: "NiaDB lists this as a Base battle skill without SP cost. Reddit lists Bahamut as an aeon Overdrive. Unlock path on GL unverified."
+  - skill_category: ex
+    name: "Master Summon: Overdrive"
+    unlock_tier: EX
+    skill_type: attack
+    damage_types: [wind, lightning, dark, fire]
+    target: aoe
+    effects:
+      - "When selected, Yuna's ability list becomes the summon-specific abilities of the currently called eidolon for 1 turn (all of them while the Sending effect is active)."
+      - "Valefor: 3-hit Wind to all foes, chips shields. Ixion: 6-hit Lightning to all foes, ignores full-dodge. Anima: 4-hit Dark to all foes, +200,000 Damage Limit."
+    ex_trigger: "Prep turn 2, reusable from turn 2"
+    notes: "Reddit (JP translation) adds Bahamut Overdrive: AoE 6x Fire with Lv2/4/6 boost."
+  - skill_category: special
+    name: "Sending"
+    skill_type: buff
+    target: all_allies
+    effects:
+      - "Cast from the back row. Grant self the Sending effect (turns: 7), an SP Stock (100% of max SP) for self and partner, HP regen (potency: 150), and BP recovery +2 (turns: 4)."
+      - "Then grant the entire front and back row elemental damage +20% and +100,000 Damage Limit (turns: 3)."
+      - "Sending: the Master Summon: Overdrive ability becomes fully usable no matter which eidolon is called."
+
+passives:
+  - passive_category: innate
+    name: "Nirvana"
+    unlock_tier: 1★
+    effect: "While 3 or more allies are in the front row: raise own elemental damage by 30%, raise the cap of support-skill and equipment elemental-damage boosts to 50%, and reduce SP cost by 30% (per-slot maximum)."
+    trigger: "3+ front-row allies"
+  - passive_category: innate
+    name: "Moon's Blessing"
+    unlock_tier: 3★
+    effect: "While any Summon effect (Valefor, Ixion, Anima, Bahamut) or the Sending effect is active: grant the entire front row +100,000 Damage Limit, a 1.4x crit damage multiplier (normally 1.25x), and the ability to land critical hits with elemental attacks."
+    trigger: "Summon or Sending active"
+  - passive_category: innate
+    name: "Great Summoner of Spira"
+    unlock_tier: Awakening
+    effect: "After consuming 3+ BP or while an enemy is broken: exploit Fire, Ice, Lightning, Wind, Light and Dark weaknesses with elemental attacks (except basic attack). After consuming 3+ BP while an enemy is broken: also raise own Damage Limit by 300,000. While a Summon or Sending effect is active: gain BP recovery +1 and potency +100%."
+    trigger: "3+ BP or broken enemy"
+    notes: "NiaDB labels this passive 'Awakening'."
+  - passive_category: innate
+    name: "Elemental Resilience"
+    effect: "Raise own Fire and Ice Res. by 10%, Lightning and Wind Res. by 10%, and Light and Dark Res. by 10%."
+    trigger: always
+  - passive_category: innate
+    name: "Damage Limit Up"
+    unlock_tier: 6★
+    effect: "Raise own Damage Limit by 30,000."
+    trigger: always
+
+data_confidence: incomplete
+data_notes: "JP kit from NiaDB. GL kit not yet compared. GL in-game skill names not captured; names in notes are Reddit fan translations of JP."
+data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/yuna (JP kit, 2026-09-04). Strategy: Reddit r/OctopathCotC (June-Oct 2026)."
+last_updated: '2026-12-04'

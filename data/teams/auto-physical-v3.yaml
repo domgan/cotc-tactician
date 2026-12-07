@@ -1,0 +1,154 @@
+# Physical Auto Team v3 — Auron replaces Molrusso EX, Tiziano EX replaces Phenn
+# Theorycraft from auto-physical-v2, re-checked slot by slot against the owner's roster and
+# the GL auto rules (only damage skills fire). Untested.
+
+schema_version: "1.0"
+
+id: auto-physical-v3
+name: "Physical Auto v3 (Auron + Tiziano EX)"
+boss_id: null
+applies_to: [adversary_log, npc_battle, tower, event, other]
+
+strategy_type: sustain
+investment_level: high
+
+target_ex_rank: ex3
+survival_strategy: cover_tank
+minimum_hp_recommended: 3500
+
+front_line:
+  - position: 1
+    character_id: richard-ex
+    role_in_team: primary_dps
+    is_required: true
+    substitute_notes: "Exploits all weapon weaknesses at 3+ BP and follows up on every physical weakness hit by front-row allies. No owned unit does both."
+    key_skills_used:
+      - "3★ AoE Axe+Dagger 4 hits"
+      - "Guardian's Rage (5★ AoE Sword+Bow 4 hits, self 50% HP barrier on weakness hit)"
+      - "2★ AoE Sword+Staff"
+
+  - position: 2
+    character_id: final-emperor
+    role_in_team: primary_dps
+    is_required: true
+    substitute_notes: "Front-row passive: +20% P.Def/E.Def, 10% damage cut, regen, SP regen. TP passive: front-row auto-revive."
+    key_skills_used:
+      - "Initial random Sword 3x55"
+      - "2★ Sword 3x55, 10% P.Def down"
+      - "5★ AoE Sword 260, 10% lifesteal"
+
+  - position: 3
+    character_id: mydia
+    role_in_team: healer
+    is_required: true
+    substitute_notes: "Only owned unit with an AoE damage skill that also heals and barriers the front row. Passives: front-row follow-up on weakness hits, +15% P.Atk at full HP."
+    key_skills_used:
+      - "Shielding Mace only"
+
+  - position: 4
+    character_id: stia
+    role_in_team: healer
+    is_required: true
+    substitute_notes: "Best owned per-action passive heal (10% to all allies after every action). Back-row regen units (Shelby, Ramona, Cedric) are weaker."
+    key_skills_used:
+      - "4★ AoE Axe 4x35, 15% Phys Res down"
+      - "1★ AoE Axe 150"
+
+back_line:
+  - position: 5
+    character_id: rinyuu-ex
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Quadruple Glimmering Plume"
+      - "2★ random Light 4x45"
+
+  - position: 6
+    character_id: auron
+    role_in_team: debuffer
+    is_required: false
+    substitutes: ["molrusso-ex"]
+    substitute_notes: |
+      EX3 loadout (3 slots at A0), in this order: Subjugation, Dragon Fang, Full Break. All three are
+      1-hit, so auto takes Subjugation first; Full Break is the SP fallback. Do NOT equip Tornado (4 hits)
+      or Twofold Slash (2 hits): auto picks the most hits, so either one would stop Subjugation firing.
+      Farming loadout: Tornado alone. Cover and Sentinel never fire on auto.
+    key_skills_used:
+      - "Subjugation (AoE 1 hit; Max Boost: 20% P.Atk/P.Def/E.Atk/E.Def down)"
+      - "Dragon Fang (AoE 1 hit; Max Boost: 30% Speed down)"
+      - "Full Break (single 1 hit; 15% P.Atk/P.Def/E.Atk/E.Def down)"
+      - "EX (turn 3+)"
+      - "Ultimate Seigokuryu"
+
+  - position: 7
+    character_id: aviete
+    role_in_team: buffer
+    is_required: false
+    substitutes: ["yuna"]
+    substitute_notes: "Advent skills only. Yuna (Ixion summon only) is an option for elemental coverage and +100k front-row cap; loses Aviete's Reverence regen and stat buffs."
+    key_skills_used:
+      - "Advent of Yuetu"
+      - "Advent of Svadilfari"
+      - "Advent of Stollenwurm"
+
+  - position: 8
+    character_id: tiziano-ex
+    role_in_team: tank
+    is_required: false
+    substitutes: ["phenn", "shana"]
+    substitute_notes: |
+      His cover is a PASSIVE (3★): in the front row at 60%+ HP he takes single-target hits for the
+      front row with 20% multi-hit damage reduction. Unlike Phenn's skill-based cover, it does not
+      depend on auto choosing a support skill. 1★ passive (front row): +20% P.Atk and raises the
+      passive P.Atk cap to 50%, so it stacks on top of Stia's and Mydia's +15% each.
+      His Blessing of the Lantern is unlocked (Rari Affondi is selectable), so his TP passive should add
+      +15% P.Atk/E.Atk and +100k Damage Limit to the front row after every battle skill.
+      Equip, in this order: Presto Forare (5 hits single, +1 BP), Rari Affondi (4-hit AoE, front row
+      +15% Polearm/Dagger damage; auto prefers AoE when several enemies are present), Tripla Scoppiare
+      (3 hits, shaves shields on any weakness; SP fallback). Skip Lancia Fretta (continuous damage may not
+      fire on auto), Lancia Tempesta (1 base hit, never picked over Presto Forare), Cover, Mass Anti-Attack
+      and Burla Inappropriata (no damage). His EX and ultimate deal no damage, so they never fire on auto.
+      Phenn back in for farming if you want his 10-hit shaver and damaging ultimate; Shana for SP-heavy runs.
+    key_skills_used:
+      - "Presto Forare (single 5 hits, +1 BP)"
+      - "Rari Affondi (TP skill; AoE 4 hits, front row +15% Polearm/Dagger damage)"
+      - "Tripla Scoppiare (single 3 hits, shield shave regardless of weakness)"
+      - "3★ passive cover (front row, 60%+ HP)"
+
+turn_plan:
+  - turn_range: "1+"
+    phase: sustain
+    actions:
+      - "Settings: All Memories, row swap ON, skill SP use Unlimited (75% without Shana/Rinyuu EX)"
+      - "Tiziano EX and Auron rotate into the front row via swaps (Stia's and Final Emperor's columns)"
+      - "Tiziano EX in front: passive cover on single-target hits, front row P.Atk cap 50%"
+      - "Auron in front: max-boost AoE applies 20% Atk/Def down; counters every hit he takes"
+  - turn_range: "3+"
+    phase: sustain
+    actions:
+      - "Auron EX and damaging ultimates fire when ready"
+
+why_it_works: |
+  Every slot was re-checked for what still works when only damage skills fire.
+  Kept: Richard EX, Final Emperor, Mydia, Stia, Rinyuu EX and Aviete; no owned unit gives the same
+  passive or damage-attached value. Changed: Molrusso EX (Enlightened redundant with Richard EX and
+  Final Emperor, ultimate never fires) to Auron for AoE Atk/Def down and counters; Phenn (cover skill
+  confirmed unused on GL auto) to Tiziano EX, whose cover is a passive and whose front-row passive
+  raises the passive P.Atk cap to 50%.
+
+key_synergies:
+  - "Tiziano EX passive cap raise (50%) + Stia Cheer (+15%) + Mydia full-HP (+15%) + Tiziano (+20%) = 50% passive P.Atk"
+  - "Tiziano EX passive cover: the first cover that works on auto"
+  - "Auto max boost + Auron's Max Boost riders: free AoE Atk/Def down"
+
+risks_and_recovery:
+  - "Risk: Tiziano EX's cover turns off below 60% HP; AoE-heavy bosses can drop him under that"
+  - "Risk: Tiziano EX intercepting single-target hits means fewer hits on Auron, so fewer counters"
+  - "Risk: Tiziano EX and Auron only work while swaps put them in the front row"
+  - "Recovery: Phenn back in for Tiziano EX if survival is fine and you want more damage"
+
+verified: false
+
+author: theorycraft
+data_confidence: theoretical
+last_updated: "2026-12-05"

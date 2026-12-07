@@ -1,0 +1,157 @@
+# Team 2 (manual): DK Universal — repo owner's sword/dark backup team
+# Base: u/Vivi_Hallow's universal Adversary Log team (adversary-dk-universal-vivi).
+# Owner swaps (author-suggested): Mydia for Canary, Molrusso EX for Dark Priestess, 6★ O. Odio for Tiziano.
+# No FFX unit fits: the back row is Dark Knight's KO fodder and every front slot is part of the engine.
+
+schema_version: "1.0"
+
+id: manual-dk-universal
+name: "DK Universal (manual, owner's Team 2)"
+boss_id: null
+applies_to: [adversary_log, tower]
+
+strategy_type: burst
+investment_level: high
+
+target_ex_rank: ex3
+survival_strategy: none
+minimum_hp_recommended: 3500
+
+buff_category_coverage:
+  active_atk_up: 30
+  ultimate_potency: 100
+
+front_line:
+  - position: 1
+    character_id: dark-knight
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Purge of Avarice (KOs the whole back row: ultimate use + gauge)"
+      - "Immolate Desire (KOs one ally: +30% Atk and Sword damage, +2 BP to front row)"
+      - "Ashen Sword (260 power, +100k Damage Limit, scales with Cursed Puppets)"
+      - "EX turn 3: Atk/Sword caps 50%, +20% both, +100k Damage Limit, +100% potency"
+
+  - position: 2
+    character_id: pardis-iii
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Despotic Megalomania (+30% Atk and Sword damage; front row at max boost)"
+      - "Unyielding Blade of Devastation (AoE sword, 15% P.Def and Sword Res down)"
+      - "Godblow (530 power, +100k Damage Limit vs broken foe, 300 SP)"
+
+  - position: 3
+    character_id: o-odio
+    role_in_team: primary_dps
+    is_required: true
+    substitutes: ["tiziano"]
+    substitute_notes: "Sublime Dark Lord: every ally KO restores his SP, 5 BP, an ultimate use and full gauge (kit-text reading). Not a KO target."
+    key_skills_used:
+      - "Hatred's Wild Blade (costs 30% HP, 5x55 sword; drops him under 75% for Dead Aim)"
+      - "Widespread Hatred (front row takes 50% HP damage, can't KO; +20% damage, Dead Aim, +1 BP)"
+      - "Shardfall (AoE 3x85 sword, poison/bleed/blind, 38 SP)"
+      - "EX Shadow of Hatred (needs Dead Aim; 12 hits at max boost)"
+
+  - position: 4
+    character_id: mydia
+    role_in_team: buffer
+    is_required: true
+    substitutes: ["canary"]
+    substitute_notes: "In the front row every attacker gets 2 extra hits (hit multiplier)."
+    key_skills_used:
+      - "Punitive Pathos (implants Staff weakness, 15% Staff/Fire/Light Res down)"
+      - "Radiant Smash (6-hit staff shield shave)"
+      - "Grand Abolishment (front row +15% physical damage)"
+
+back_line:
+  - position: 5
+    character_id: signa
+    role_in_team: debuffer
+    is_required: true
+    key_skills_used:
+      - "Guardian's Elegy (15% Sword/Fire/Light Res down)"
+      - "Corroding Nocturne (15% physical and elemental Res down, countdown)"
+      - "Maiden's Spirit (+1 BP regen on Dark Knight)"
+
+  - position: 6
+    character_id: molrusso-ex
+    role_in_team: buffer
+    is_required: false
+    substitutes: ["dark-priestess", "kilns"]
+    substitute_notes: "No longer shared with Team 1 (Yuna took that slot). Kilns remains an option for sword/dark-weak fights."
+    key_skills_used:
+      - "Final Frolic (front row +15% Atk/Mag)"
+      - "Hustle Dance (front row heal)"
+      - "Whistle: Skeleton Swordsman (6 hits at max boost)"
+      - "TP Sweet Talk (fills front row ultimate gauges)"
+
+  - position: 7
+    character_id: rinyuu-ex
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Crusader's Serum (priority, all allies +15% Atk/Mag, +20k Damage Limit; swaps other front-row allies back)"
+      - "Emergency Panacea (heal plus regen)"
+      - "Gracious Serum (barrier, +15% Def; swaps other front-row allies back)"
+
+  - position: 8
+    character_id: shana
+    role_in_team: utility
+    is_required: true
+    key_skills_used:
+      - "Refined Plum Injection (team SP Stock, once per battle)"
+      - "Mass Rejuvenate (regen)"
+      - "Rehabilitate (cleanse)"
+
+speed_order:
+  - shana
+  - rinyuu-ex
+  - signa
+  - mydia
+  - o-odio
+  - molrusso-ex
+  - pardis-iii
+  - dark-knight
+
+speed_tuning_notes: "Dark Knight stays slowest so the team's setup lands before his first KOs."
+
+turn_plan:
+  - turn_range: "1"
+    phase: setup
+    actions:
+      - "Shana: team SP Stock; Signa starts Res down"
+      - "O. Odio: Hatred's Wild Blade (under 75% HP for Dead Aim), then max-boost EX for break"
+      - "Dark Knight: charge ultimate and KO back-row allies (each KO refuels O. Odio)"
+  - turn_range: "2-3"
+    phase: break_push
+    actions:
+      - "Dark Knight: ultimate and another KO; EX on turn 3"
+      - "Rinyuu EX sustains and buffs; Widespread Hatred keeps Dead Aim on the front row"
+  - turn_range: "4+"
+    phase: burst
+    actions:
+      - "Dark Knight, Pardis III and O. Odio burst in break windows; Chomper pet on break"
+
+why_it_works: |
+  Dark Knight's KO engine powers his own skills via Cursed Puppets and, through O. Odio's Sublime Dark Lord,
+  refuels O. Odio's SP, BP and ultimate on every KO. Mydia multiplies hit counts, Signa and Pardis stack
+  Sword Res down, and Dark Knight's EX gives +100% potency. Shares no units with Team 1.
+
+key_synergies:
+  - "Dark Knight KOs + O. Odio Sublime Dark Lord: refuels on every KO"
+  - "Mydia front row: +2 hits per attacker"
+  - "Signa + Pardis III: Sword Res down stack"
+
+risks_and_recovery:
+  - "Risk: author ran A3-A4; owner's units are A0"
+  - "Risk: Rinyuu EX's Crusader's/Gracious Serum swap the other front-row allies back; plan turn order"
+  - "Risk: KOs must hit the back row, never O. Odio"
+  - "Good for Adversary Log and elite towers; weak for Cascade Log and gimmick arena bosses"
+
+verified: false
+
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1prkptv/complete_guide_of_a_perfect_team_that_doesnt_take/"
+data_confidence: theoretical
+last_updated: "2026-12-06"

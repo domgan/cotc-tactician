@@ -1,0 +1,144 @@
+# Physical Auto Team v2 (repo owner's auto-battle team, pre-FFX)
+# SOURCE: front row from u/hayder83's F2P auto team, back row reworked for auto rules (owner chat, Nov 2026)
+# Auto rules this team is built around: data/reference/community/reddit_saga_era_meta.yaml (auto_battle)
+
+schema_version: "1.0"
+
+id: auto-physical-v2
+name: "Physical Auto v2 (farming and EX3 on auto)"
+boss_id: null
+applies_to: [adversary_log, npc_battle, tower, event, other]
+
+strategy_type: sustain
+investment_level: high
+
+target_ex_rank: ex3
+survival_strategy: hp_barrier
+minimum_hp_recommended: 3500
+
+front_line:
+  - position: 1
+    character_id: richard-ex
+    role_in_team: primary_dps
+    is_required: true
+    substitutes: []
+    key_skills_used:
+      - "3★ AoE Axe+Dagger 4 hits (self +30% physical damage on weakness hit)"
+      - "5★ AoE Sword+Bow 4 hits (self 50% HP barrier on weakness hit)"
+      - "2★ AoE Sword+Staff (15% P.Def down on weakness hit)"
+    accessory_requirements: []
+
+  - position: 2
+    character_id: final-emperor
+    role_in_team: primary_dps
+    is_required: true
+    substitutes: []
+    substitute_notes: "Front-row passive (3+ front allies): +20% P.Def/E.Def, 10% damage cut, regen. TP passive: front-row auto-revive with 2+ glimmered skills."
+    key_skills_used:
+      - "Initial random Sword 3x55 (5 hits at max boost)"
+      - "2★ Sword 3x55, 10% P.Def down (glimmers at 5 BP)"
+      - "5★ AoE Sword 260, ignores dodge, 10% lifesteal"
+    accessory_requirements: []
+
+  - position: 3
+    character_id: mydia
+    role_in_team: healer
+    is_required: true
+    substitutes: []
+    substitute_notes: "Equip Shielding Mace only; Radiant Smash (6 hits) would be picked over it by hit count."
+    key_skills_used:
+      - "Shielding Mace (AoE 3x80 + front-row heal and HP barrier)"
+    accessory_requirements: ["SP regen accessory (u/hayder83)"]
+
+  - position: 4
+    character_id: stia
+    role_in_team: healer
+    is_required: true
+    substitutes: []
+    substitute_notes: "Passive heals the front row 10% after every action; Cheer On Points give +15% Atk at 3+."
+    key_skills_used:
+      - "4★ AoE Axe 4x35, 15% Phys Res down"
+      - "1★ AoE Axe 150"
+    accessory_requirements: []
+
+back_line:
+  - position: 5
+    character_id: rinyuu-ex
+    role_in_team: healer
+    is_required: true
+    substitutes: []
+    substitute_notes: "Spams the swap skill on auto; each swap heals 20% HP / 10% SP and grants +1 BP when moving back."
+    key_skills_used:
+      - "Quadruple Glimmering Plume (AoE 4x35, acts faster, swaps other front-row allies back)"
+      - "2★ random Light 4x45"
+    accessory_requirements: []
+
+  - position: 6
+    character_id: molrusso-ex
+    role_in_team: buffer
+    is_required: false
+    substitutes: ["auron", "shana"]
+    substitute_notes: "Jest recasts of Final Frolic / Hustle Dance are the only buffs she adds on auto (kit text, untested). Her Enlightened is redundant for Richard EX and Final Emperor, who exploit all weapon weaknesses at 3+ BP."
+    key_skills_used:
+      - "Whistle: Skeleton Swordsman (6 hits at max boost)"
+      - "Final Frolic (Jest: +15% damage)"
+      - "Hustle Dance (Jest: all allies + SP)"
+    accessory_requirements: []
+
+  - position: 7
+    character_id: aviete
+    role_in_team: buffer
+    is_required: false
+    substitutes: ["yuna"]
+    substitute_notes: "Advent skills only. Each Advent adds 1 Reverence: 3+ front row +10% stats, 6+ regen, 9+ +50k Damage Limit."
+    key_skills_used:
+      - "Advent of Yuetu"
+      - "Advent of Svadilfari"
+      - "Advent of Stollenwurm"
+    accessory_requirements: []
+
+  - position: 8
+    character_id: phenn
+    role_in_team: secondary_dps
+    is_required: false
+    substitutes: ["tiziano-ex", "shana"]
+    substitute_notes: "Cover/barrier skill does NOT fire on GL auto (owner test 2026-11-03). Value on auto: 10-hit bow shaver and damaging ultimate (+100% potency to Warriors/Apothecaries/Hunters/Clerics). Swap Shana in for long SP-heavy farming."
+    key_skills_used:
+      - "2★ 5x single-target bow (+5 hits if target not broken)"
+      - "Resentment Burst"
+      - "Sweeping Sturdy Shot"
+    accessory_requirements: []
+
+turn_plan:
+  - turn_range: "1+"
+    phase: sustain
+    actions:
+      - "Settings: auto-battle memory All Memories, row swap ON, skill SP use Unlimited (75% without Shana/Rinyuu EX)"
+      - "Equip only damage skills, in priority order; auto picks the most hits, then the higher slot"
+      - "Damaging ultimates and EX fire on their own as soon as ready"
+    notes: "Auto always spends all BP, so max-boost riders (Richard EX 3+ BP passive, Final Emperor glimmer) are always on."
+
+why_it_works: |
+  Built for the GL auto AI: only damage skills fire, so every support effect comes from passives
+  or from damage skills that carry a heal, buff or barrier. Richard EX and Final Emperor exploit
+  every weapon weakness at 3+ BP (auto always max-boosts). Sustain stacks from Stia's per-action
+  heal, Mydia's Shielding Mace, Rinyuu EX's swap heals, Final Emperor's front-row defense passive
+  and auto-revive, and Aviete's Reverence regen.
+
+key_synergies:
+  - "Auto max boost + Richard EX / Final Emperor 3+ BP passives: all weapon weaknesses, crit buffs"
+  - "Rinyuu EX swap skill + row swap ON: constant swap heals and BP"
+  - "Stia + Mydia + Final Emperor: three passive or damage-attached front-row heals"
+
+risks_and_recovery:
+  - "Risk: support actives (Phenn cover, Aviete Simurgh, Molrusso ult) never fire on GL auto"
+  - "Recovery: keep only damage skills equipped; play manually when a fight needs them"
+  - "Risk: EX4 and gimmick fights take 50-60 turns on auto vs 5-6 manual (u/BrickSuccessful4703)"
+
+verified: true
+success_rate: "Repo owner reports it handles auto fights well"
+
+author: personal
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1xe42aj/an_unoptimised_f2p_auto_battle_team_for_most/"
+data_confidence: tested
+last_updated: "2026-12-05"

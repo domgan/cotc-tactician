@@ -1,0 +1,272 @@
+# Character: Auron
+# FFX crossover Warrior — GL Part 1 banner (2026-12-03 to 2026-12-31)
+# Kit: NiaDB (JP kit, updated 2026-09-04); strategy: Reddit JP-foresight threads
+
+id: auron
+display_name: "Auron"
+rarity: 5
+
+job: warrior
+influence: approval
+origin: "Spira (Final Fantasy X)"
+
+weakness_coverage:
+  - sword
+  - wind
+  - fire
+  - axe
+  - tome
+  - fan
+
+roles: [tank, dps, debuffer]
+tank_type: cover
+role_notes: |
+  Sword DPS + cover tank in one slot. Base cover skill (priority, up to 4x/battle): Undying +
+  HP Prohibition and takes single-target hits for the front row (1-4T), even from the back row on GL.
+  Sentinel: priority cover + self +30% P.Def/E.Def and 50% of P.Atk added to both defenses. Counterattacks physical and elemental hits (potency 1000,
+  unblockable) with 3+ front-row allies. Awakening passive: +30% P.Atk/Sword damage and
+  Final Damage up to +99% as HP drops — the plan is to tank with Cover, sit at low HP under
+  Undying, then hit back. Most attacks ignore defense buffs and damage reduction.
+  Gathering Strength: skip attacking for a turn → next 2 turns +100% potency, doublecast,
+  extra weakness exploits. EX (turn 3+) is an AoE that exploits fire+wind and lowers
+  P/E.Atk, P/E.Def and Speed.
+  Community (JP meta): tied 2nd with Yuna behind Rikku; "a truly unkillable tank" who can
+  "solo an entire cascade" (u/Opticity). "Basically makes some bosses look like a joke"
+  (u/cockoissant). Still cited as a top physical attacker alongside Noel a year after JP release.
+
+usage_strategy: |
+  Front row with 3 other front-row allies (enables counter + cap passive). Open with Cover to
+  absorb single-target hits; Undying keeps him at 1 HP and HP Prohibition blocks healing, which
+  feeds the low-HP Final Damage passive. Use a non-attacking turn (Cover/debuff) to arm Gathering
+  Strength, then burst with the 4★ single-target or 5★ Tornado at Max Boost. EX on turn 3+ for
+  AoE debuffs. Do not pair with healers expecting to top him up while HP Prohibition is active.
+
+best_use_cases:
+  - "Single-target-heavy bosses where Cover + Undying soaks the damage"
+  - "Physical teams lacking a Fiore EX style cover tank"
+  - "Bosses with defense buffs / damage reduction (most of his kit ignores them)"
+  - "Fire/Wind weak bosses (Tornado at Max Boost, EX)"
+
+weaknesses:
+  - "Cover is single-target only; AoE damage still hits the party"
+  - "HP Prohibition blocks healing on him while Cover/Undying is active"
+  - "Counter and cap passive require 3+ allies in the front row"
+  - "EX only from turn 3"
+
+community_sources:
+  - data/reference/community/reddit_ffx_collab_meta.yaml
+  - url: https://meowdb.com/db/octopath-traveler-cotc/characters/auron
+    note: "Kit data (NiaDB, JP kit, updated 2026-09-04)"
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1u88ifv/jp_ffx_collab_units_tidus_yuna_auron/
+    author: u/Opticity
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1wvwniq/on_the_upcoming_ff_x_collab/
+
+hp_120: 4652
+sp_120: 386
+p_atk_120: 624
+p_def_120: 458
+e_atk_120: 287
+e_def_120: 376
+crit_120: 453
+speed_120: 280
+
+has_blessing_of_lantern: false
+has_limit_break: true
+awakening_stage: 4
+
+unique_mechanics:
+  - name: "HP Prohibition"
+    description: "HP cannot increase from any source. Applied with Undying by the base cover skill."
+  - name: "Gathering Strength"
+    description: |
+      For the turn after one where Auron did not attack: +100% potency, doublecast (extra
+      activation free) and extra weakness exploits for 2 turns.
+
+buff_categories:
+  active:
+    - type: phys_def_up
+      value: 30
+      source_skill: "Sentinel (self only)"
+    - type: elem_def_up
+      value: 30
+      source_skill: "Sentinel (self only)"
+
+debuff_categories:
+  active:
+    - type: phys_atk_down
+      value: 20
+      source_skill: "5★ AoE (Max Boost)"
+    - type: phys_def_down
+      value: 20
+      source_skill: "5★ AoE (Max Boost)"
+    - type: elem_atk_down
+      value: 20
+      source_skill: "5★ AoE (Max Boost)"
+    - type: elem_def_down
+      value: 20
+      source_skill: "5★ AoE (Max Boost)"
+    - type: speed_down
+      value: 30
+      source_skill: "3★ AoE (Max Boost)"
+
+a4_accessory:
+  name: "Legendary Guard Sunglasses"
+  passive_effect: "+120 P.Atk, +50 P.Def, +50 E.Def, -30 Spd. Raise the limit of Sword damage augments from support skills and equipment to 50%. At 50% HP or less: +200,000 Damage Limit."
+
+skills:
+  - skill_category: active
+    name: "Twofold Slash"
+    unlock_tier: Initial
+    sp_cost: 26
+    skill_type: attack
+    damage_types: [sword]
+    target: single_enemy
+    hit_count: 2x
+    power: 2x90/2x105/2x125/2x180
+    effects:
+      - "Deal Phys. Sword damage to Single Foe (potency: 2x90/2x105/2x125/2x180)."
+  - skill_category: active
+    name: "Cover"
+    unlock_tier: Initial
+    sp_cost: 59
+    skill_type: utility
+    target: self
+    priority: true
+    effects:
+      - "Act swiftly to become Undying for 1 turn(s), suppress your ability to recover HP from most sources for 1 turns, and Cover vanguard allies from single-target enemy attacks even whilst in the back row (turns: 1)."
+      - "This skill can only be used 4 times per battle and while your HP recovery is not already suppressed. Undying: survive otherwise lethal attacks with 1 HP (some exceptions)."
+    notes: "GL text from repo owner screenshot (2026-12-05); turns shown at the owner's level. GL covers the front row even from the back row (NiaDB JP text omits this)."
+  - skill_category: active
+    name: "Threaten"
+    unlock_tier: 1★
+    sp_cost: 18
+    skill_type: debuff
+    target: single_enemy
+    effects:
+      - "Lower Phys. Atk., Elem. Atk. and Speed of Single Foe by 10% (turns: 2/3/4/5)."
+  - skill_category: active
+    name: "Guard Break"
+    unlock_tier: 2★
+    sp_cost: 30
+    skill_type: mixed
+    damage_types: [sword]
+    target: single_enemy
+    power: 170/200/240/350
+    effects:
+      - "Deal Phys. Sword damage to Single Foe (potency: 170/200/240/350) and lower their Phys. Def. and Elem. Def. by 10% (turns: 2)."
+  - skill_category: active
+    name: "Full Break"
+    unlock_tier: 2★
+    sp_cost: 50
+    skill_type: mixed
+    damage_types: [sword]
+    target: single_enemy
+    power: 170/200/240/350
+    effects:
+      - "Deal Phys. Sword damage to Single Foe (potency: 170/200/240/350) and lower their Phys. Atk., Phys. Def., Elem. Atk. and Elem. Def. by 15% (turns: 2)."
+    notes: "Separate skill from Guard Break on GL (both listed in Change Skills). GL SP 50 per owner screenshot; NiaDB lists 30."
+  - skill_category: active
+    unlock_tier: 3★
+    sp_cost: 65
+    skill_type: mixed
+    damage_types: [sword]
+    target: aoe
+    power: 210/235/275/340
+    effects:
+      - "Deal Phys. Sword damage to All Foes (potency: 210/235/275/340). Ignores defense augments and damage reductions."
+      - "At Max Boost: also lower their Speed by 30% (turns: 2)."
+    name: "Dragon Fang"
+  - skill_category: active
+    unlock_tier: 4★
+    sp_cost: 61
+    skill_type: attack
+    damage_types: [sword]
+    target: single_enemy
+    power: 290/320/380/500
+    effects:
+      - "Deal Phys. Sword damage to Single Foe (potency: 290/320/380/500). Ignores defense augments and damage reductions."
+      - "At Max Boost: attack count becomes 3."
+    name: "Shooting Star"
+  - skill_category: active
+    name: "Subjugation"
+    unlock_tier: 5★
+    sp_cost: 70
+    skill_type: mixed
+    damage_types: [sword]
+    target: aoe
+    power: 180/205/245/300
+    effects:
+      - "Deal Phys. Sword damage to All Foes (potency: 180/205/245/300). Ignores defense augments and damage reductions."
+      - "At Max Boost: also lower their Phys. Atk., Phys. Def., Elem. Atk. and Elem. Def. by 20% (turns: 2)."
+  - skill_category: active
+    unlock_tier: 5★
+    sp_cost: 88
+    skill_type: attack
+    damage_types: [sword, wind, fire]
+    target: aoe
+    hit_count: 4x
+    power: 4x45/4x55/4x65/4x120
+    effects:
+      - "Deal Phys. Sword damage to All Foes 4 times (potency: 4x45/4x55/4x65/4x120). Exploits Wind weakness and ignores defense augments and damage reductions."
+      - "At Max Boost: potency increases by 1.5x and also exploits Fire weakness."
+    name: "Tornado"
+  - skill_category: active
+    name: "Sentinel"
+    unlock_tier: Awakening
+    sp_cost: 80
+    skill_type: utility
+    target: self
+    priority: true
+    effects:
+      - "Act swiftly to impart 30% Phys. Def. Up and Elem. Def. Up to Self for 2 turns, add 50% of your Phys. Atk. attribute to both of your defense attributes for 2 turns, and Cover vanguard allies from single-target attacks for 2 turns even whilst in the back row."
+    notes: "GL text from repo owner screenshot (2026-12-05), selectable at A0 without Blessing of the Lantern. GL differs from NiaDB JP text (JP: +30% P.Atk/P.Def)."
+  - skill_category: ex
+    unlock_tier: EX
+    skill_type: mixed
+    damage_types: [sword, fire, wind]
+    target: aoe
+    power: 240/265/305/3x570
+    effects:
+      - "Deal Phys. Sword damage to All Foes (potency: 240/265/305/3x570) and lower their Phys. Atk., Phys. Def., Elem. Atk., Elem. Def. and Speed (turns: 2). Exploits Fire and Wind weaknesses and ignores defense augments and damage reductions."
+      - "At Max Boost: attack count becomes 3 and potency increases by 1.5x."
+    ex_trigger: "Turn 3 onwards"
+  - skill_category: special
+    name: "Seigokuryu"
+    skill_type: attack
+    damage_types: [sword]
+    target: single_enemy
+    power: "up to 1000"
+    effects:
+      - "Deal Phys. Sword damage to Single Foe (potency up to 1000). This skill's Damage Limit is increased by 100,000."
+      - "Overcharge: attack count becomes 3 and Damage Limit is further increased by 500,000."
+
+passives:
+  - passive_category: innate
+    unlock_tier: 1★
+    effect: "With 3 or more allies in the front row: gain the ability to counter physical and elemental attacks. With 3 or more front-row allies and a broken enemy present: also raise own Damage Limit by 300,000. Counter: deal Phys. Sword damage to the attacker (potency: 1000); cannot be dodged or blocked and cannot break enemies."
+    trigger: "3+ front-row allies"
+    notes: "JP name (Reddit fan translation): Guard of Legend. Reddit's June 2026 translation ties the +300k cap to 3+ living back-row allies instead; NiaDB text used here."
+  - passive_category: innate
+    unlock_tier: 3★
+    effect: "For the turn after one in which you do not select a command: raise own potency by 100% (turns: 2), gain the ability to activate attacking skills twice (turns: 2; extra activations cost no SP), and exploit Sword, Axe, Tome and Fan weaknesses with some physical attacks (turns: 2)."
+    trigger: "after a non-attacking turn"
+    notes: "JP name (Reddit fan translation): Gathering Strength. Reddit lists the exploited weaknesses as Dagger/Axe/Tome/Fan instead of Sword/Axe/Tome/Fan; dagger is not in weakness_coverage until verified."
+  - passive_category: innate
+    name: "Physical Resilience II"
+    effect: "Raise own Phys. Res. by 15%."
+    trigger: always
+  - passive_category: innate
+    unlock_tier: Awakening
+    effect: "Raise own Phys. Atk. and Sword damage by 30% and Final Damage by an amount inversely proportional to current HP (up to 99% at 1% of max HP). At the end of a turn in which you did not attack: restore 30% of max SP and recover 2 BP."
+    trigger: always
+    notes: "NiaDB labels this passive 'Awakening'."
+  - passive_category: innate
+    name: "Damage Limit Up"
+    unlock_tier: 6★
+    effect: "Raise own Damage Limit by 30,000."
+    trigger: always
+
+data_confidence: incomplete
+data_notes: "JP kit from NiaDB. Battle skills checked against GL Change Skills screenshots (2026-12-05): GL names added; Cover, Sentinel and Full Break SP differ from JP. Passives, EX and ultimate not yet checked against GL. Two passive translations differ between NiaDB and Reddit (see passive notes)."
+data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/auron (JP kit, 2026-09-04). Strategy: Reddit r/OctopathCotC (June-Oct 2026)."
+last_updated: '2026-12-05'
