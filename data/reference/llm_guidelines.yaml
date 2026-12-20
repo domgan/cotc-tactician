@@ -183,6 +183,8 @@ skill_loadout_rules:
     - "When character data lists many attack variants, pick the highest tier the roster likely owns; note lower tiers under alternatives only"
     - "Back-row burst characters often run 1-2 actives + save BP for ult — empty slots are valid"
     - "Reference proven team key_skills_used when available — those are intentional loadouts, not full kits"
+    - "Overcharge (repo owner has it on every unit from ultimate Lv10): plan ultimates at 200% gauge. Support ultimates use Backsurge (cast from the back row while the paired front-row ally still acts); damaging ultimates use Superburst (about 1.5x damage). See progression_systems.yaml special_skill.overcharge"
+    - "Turn plans: put support-ultimate units in the back row and fire them by Backsurge on the turn their partner also needs to act; use 200% gauge fills (e.g. Levina EX2 2★ at Max Boost) to ready Superbursts for the break"
   upgrade_line_signals:
     description: |
       Treat as ONE line (pick one) when skills share the same role and differ mainly by
@@ -321,6 +323,12 @@ common_mistakes:
   - mistake: "Generic advice without specific turns"
     correct: "Provide turn-by-turn tactics for critical phases"
 
+  - mistake: "Planning every ultimate as a front-row action that costs the unit's turn"
+    correct: |
+      The owner has Overcharge on every unit (ultimate Lv10+). At 200% gauge a support ultimate
+      is cast from the back row by Backsurge and its paired front-row ally still acts; a damaging
+      ultimate gets Superburst (about 1.5x). Plan swap columns and gauge fills around this.
+
 # =============================================================================
 # RAINBOW TEAM STRUCTURE (COMMUNITY)
 # =============================================================================
@@ -376,4 +384,4 @@ gacha_planning:
 # METADATA
 # =============================================================================
 data_confidence: verified
-last_updated: 2026-05-31
+last_updated: 2026-12-20

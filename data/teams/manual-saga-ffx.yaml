@@ -2,7 +2,9 @@
 # Base: community "Full Saga" template (general-saga-full-template, u/BrickSuccessful4703).
 # Dec 2026 changes: Yuna replaced Molrusso EX, Auron replaced Tiziano EX; 2026-12-20 Rikku
 # replaces Yuna in front slot 4 (Yuna is her substitute). Full play guide in turn_plan.
-# Theorycraft from kit text; untested. Assumes Blessing of the Lantern unlocked (owner can unlock all).
+# Theorycraft from kit text; untested. Assumes Blessing of the Lantern unlocked and Overcharge
+# (200% ultimate gauge: Superburst / Backsurge) on every unit; the owner can unlock both for all.
+# Readable guide: docs/main-team.md — keep both in sync.
 
 schema_version: "1.0"
 
@@ -24,7 +26,8 @@ buff_category_coverage:
   ultimate_potency: 100
 
 # Columns (front ↔ back swap partner): 1 Empress ↔ 5 Rocbouquet, 2 Emperor ↔ 6 Levina EX2,
-# 3 Noel ↔ 7 Aviete, 4 Rikku ↔ 8 Auron. Only one unit per column acts each turn.
+# 3 Noel ↔ 7 Aviete, 4 Rikku ↔ 8 Auron. Only one unit per column acts each turn, except a
+# back-row Backsurge ultimate (200% gauge): then both units in the column act.
 front_line:
   - position: 1
     character_id: final-empress
@@ -78,7 +81,7 @@ front_line:
       - "Concoct: Trio of 9999 (priority, 2 uses/battle): front row +99,999 cap; at 9+ points also +999,999 cap for 2 attacks (Rikku 4)"
       - "Concoct: Full Defense: +30% P.Atk/E.Atk/Crit/Elem Res, +100k cap at 6+ points; front row at 1+ BP"
       - "Concoct: Shockwave Mine: 3x Light, 30% E.Def + P.Def down, debuff cap 50% at 9+ points"
-      - "Ultimate Supreme Miracle Cure: full heal/revive both rows, barrier, BP +1, auto-revive; 6+: 100% Potency Up 3T; 9+: +200k cap 3T"
+      - "Ultimate Supreme Miracle Cure: full heal/revive both rows, barrier, BP +1, auto-revive; 6+: 100% Potency Up 3T; 9+: +200k cap 3T. Backsurge at 200% (owner confirmed at ult Lv10): cast from the back row while Auron acts"
       - "EX Ailment Master (9+ points, once): every other ally regains 1 Ultimate use and 1 EX use; resets her points to 0"
 
 back_line:
@@ -91,7 +94,7 @@ back_line:
       - "TP skill: all foes -2 shields regardless of weakness, 20% P.Atk/E.Atk down (Rancor: Miss attacks)"
       - "5★ AoE Lightning plus Shock; with Rancor, 15% Def down (118 SP)"
       - "EX (2 uses): all foes -10 shields, Miss attacks, no full dodge/block; with Rancor 30% P.Def/E.Def down, cap 50%"
-      - "Ultimate Passion Perfume (priority): Rancor 4T, +10k-100k cap 3T, +100% potency 1T, Def -> Atk; costs 100 SP from all allies"
+      - "Ultimate Passion Perfume (priority): Rancor 4T, +10k-100k cap 3T, +100% potency 1T, Def -> Atk; costs 100 SP from all allies. Overcharge: all allies BP recovery +1 for 3T; Backsurge from the back row while Empress acts"
     substitute_notes: "TP skill replaces her 2★ 3x Dark: Rikku's Shockwave Mine and Roc's EX already fill the Def-down bracket, and 2 extra shields matter more."
 
   - position: 6
@@ -105,10 +108,10 @@ back_line:
       Sword/Polearm/Axe +75% potency, but her ultimate's BP and cap only reach Warriors, Merchants and
       Apothecaries (here only Final Emperor).
     key_skills_used:
-      - "2★ fill front row's ultimate gauge by 25-200% (90 SP)"
+      - "2★ fill front row's ultimate gauge by 25-200% (90 SP); at Max Boost this alone overcharges the front row's ultimates to 200% for Superburst"
       - "5★ front row +15% P.Atk, Dagger damage and Crit damage (58 SP)"
       - "2★ 10% P.Def/E.Def down plus Dagger Fragility (40 SP)"
-      - "EX (priority, before turn 9, once): -1 to -4 shields regardless of weakness; if the target is broken, inflict Break Turn Extension"
+      - "EX Seduzione (priority, before turn 9, once): remove 1 shield; if the target is broken afterwards, extend the break by 1 turn (does not stack)"
 
   - position: 7
     character_id: aviete
@@ -118,7 +121,7 @@ back_line:
       - "Advent of Simurgh (front row auto-revive, 2 uses, 120 SP)"
       - "Medica III (heal plus regen, 55 SP)"
       - "Advent of Lutiya (AoE Ice, front row +15% Def, 93 SP)"
-      - "Ultimate turn 1 (TP passive fills her gauge at battle start)"
+      - "Ultimate Sacred Tree's Grace turn 1 by Backsurge: owner's Aviete starts with 2 bars. Overcharge adds +50% potency and +50k Damage Limit (3T); Noel still acts"
 
   - position: 8
     character_id: auron
@@ -138,7 +141,7 @@ speed_order: [levina-ex2, rikku, noel, aviete, rocbouquet, final-emperor, final-
 speed_tuning_notes: |
   Lv120 base speeds: Levina EX2 555, Rikku 428, Noel 425, Aviete 381, Rocbouquet 377, Final Emperor
   355, Final Empress 343, Auron 280. Order does not need tuning: the turn-critical actions are priority
-  skills (Trio of 9999, Passion Perfume, Levina EX, Emperor EX, Sentinel/Cover, Roc 4★ heal), and
+  skills (Trio of 9999, Passion Perfume, Seduzione, Emperor EX, Sentinel/Cover, Roc 4★ heal), and
   buffs/debuffs take effect from the next unit's turn, so cast them the turn BEFORE the burst.
 
 buff_stacking:
@@ -149,7 +152,7 @@ buff_stacking:
       - "noel / final-emperor: own +30% self buffs"
       - "rikku passive: front-row Atk buff cap 30% -> 60% at 6+ Concoct pt"
     target_cap: "60% while Rikku is front with 6+ Concoct pt"
-    timing: "Turn before the break; Full Defense and Levina's 5★ at Max Boost last 5 turns"
+    timing: "Before the break; Full Defense and Levina's 5★ at Max Boost last 5 turns"
   - buff_type: "Phys./Elem. Def. Down"
     sources:
       - "rikku: Shockwave Mine 30% E.Def + P.Def (9+ points: cap 50%)"
@@ -157,92 +160,119 @@ buff_stacking:
       - "final-emperor: glimmered Bonecrusher 30% P.Def (cap 50%)"
       - "levina-ex2: 2★ 10%"
     target_cap: "50%"
-    timing: "Last setup turn so both break turns are covered (Shockwave Mine lasts 3 turns)"
+    timing: "Roc's EX and the glimmered Bonecrusher during the shield push; Shockwave Mine (3 turns) to refresh"
   - buff_type: "Damage Limit"
     sources:
       - "rikku: passive +100k front row (9+), Full Defense +100k (6+), ultimate +200k (9+, 3T)"
       - "rikku: Trio of 9999 +999,999 for 2 attacks per ally (4 for Rikku)"
       - "rocbouquet: Passion Perfume +10k-100k (3T)"
+      - "aviete: Overcharge +50k (3T, turn 1)"
       - "noel: Salamander Claw +1M at Max Boost (skill only)"
-    target_cap: "Over +1.4M on each ally's first 2 hits of the break turn"
-    timing: "Trio of 9999 on the first turn of each break (priority, so it lands before the attackers)"
+    target_cap: "Over +1.4M on each ally's first 2 hits of the break"
+    timing: "Trio of 9999 on the first break turn (priority, so it lands before the attackers)"
   - buff_type: "Potency Up (same-type effects do not stack)"
     sources:
       - "rikku: ultimate 100% (3T, at 6+ points)"
       - "rocbouquet: Passion Perfume 100% (1T)"
+      - "aviete: Overcharge 50% (3T, turn 1)"
       - "final-emperor: 3★ passive 50% with 7+ allies alive"
     target_cap: "100%"
-    timing: "Rikku's ultimate on the last setup turn covers both break turns; use Roc's ultimate for Rancor/cap, not potency"
+    timing: "Rikku's ultimate the turn before the break covers the break; use Roc's ultimate for Rancor/cap/BP, not potency"
+  - buff_type: "Superburst (Overcharge, about 1.5x damage on damaging ultimates at 200% gauge)"
+    sources:
+      - "levina-ex2: 2★ gauge fill at Max Boost gives the front row +200%"
+      - "noel: Red Dragon Wave; final-empress: Crimson Flare; final-emperor: Overcharge cap +300k instead of +100k"
+    target_cap: "One Superburst per damage dealer per break"
+    timing: "Gauge fill the turn before the break; fire the Superbursts on break turns 1-3"
 
 turn_plan:
   - turn_range: "1"
     phase: setup
     actions:
+      - "Col 3: Aviete (back row) -> Ultimate by Backsurge (she starts with 2 bars): heal, front row +P/E Atk/Def, 3 Reverence, Overcharge +50% potency / +50k cap (3T). Noel still acts"
+      - "Col 3: Noel -> his +30% P.Atk/phys damage buff, boosted so it lasts until the break"
       - "Col 4: swap Auron in -> Sentinel (priority). Cover lasts 2 turns and keeps working after he swaps back"
-      - "Col 3: swap Aviete in -> Ultimate (gauge full from her TP passive): heal, front row +P/E Atk/Def, 3 Reverence"
       - "Col 1: Final Empress -> 4★ 6-hit Fire/Wind/Light (her passive grants a Technique per element dealt by a front-row ally; her EX needs 2+, ideally all 3)"
       - "Col 2: Final Emperor -> Gilded Strength at 1+ BP (3-8 turns by boost; boost high enough to last through the break)"
-    notes: "Rikku and Noel sit out turn 1. Rikku keeps her 9 Concoct pt and full ultimate gauge in the back row."
+    notes: "Rikku sits out turn 1 in the back row and keeps her 9 Concoct pt and 100% gauge."
   - turn_range: "2"
     phase: setup
     actions:
-      - "Col 4: swap Rikku back in -> Full Defense at 1+ BP (front row +30% Atk/Crit, +100k cap)"
-      - "Col 3: swap Noel back in -> his +30% P.Atk/phys damage buff, boosted so it lasts until the break"
+      - "Col 4: swap Rikku back in -> Full Defense at 1+ BP (front row +30% Atk/Crit, +100k cap; spending BP also charges her gauge toward 200%)"
       - "Col 1: Empress -> 3★ AoE (shields + Fire Technique) or 2★ Def buff if the boss hits hard"
       - "Col 2: Emperor -> Flowing Slash at 5 BP once he has it (glimmer #1); otherwise bank BP and use EX for shields"
+      - "Col 3: Noel -> bank BP for a Max Boost Salamander Claw on the break (provoke if the boss can be provoked)"
     notes: "From here Auron's cover is on; refresh it with Cover only on turns the boss is about to use single-target nukes."
-  - turn_range: "3 until the boss is about to break"
+  - turn_range: "3 until the boss is 1 turn from breaking"
     phase: break_push
     actions:
       - "Shield tools in order of value: Roc EX (swap in for Empress, -10 shields to all), Emperor EX (priority 6 hits, +1 extra shield), Roc TP skill (-2), Rikku Shockwave Mine (3 hits, debuffs)"
-      - "Emperor: glimmer Bonecrusher at 5 BP (glimmer #2) -> TP passive front-row auto-revive"
-      - "Levina: swap in for Emperor -> 2★ gauge fill at Max Boost so Noel/Emperor/Empress ultimates are ready for the break"
-      - "Last setup turn (boss 1 action from breaking): Rikku -> Shockwave Mine (Def down 3 turns) or her Ultimate (100% potency + 200k cap for 3 turns, covers both break turns)"
-      - "Last setup turn: Roc -> Passion Perfume (priority) for Rancor (4 turns): front row +20% Atk, elemental crits, Roc's Def-down riders"
-      - "Finisher: with 4 or fewer shields left, swap Levina in for Emperor and use her EX at Max Boost (priority, -4 shields); if it breaks the boss it also inflicts Break Turn Extension"
+      - "Emperor: glimmer Bonecrusher at 5 BP (glimmer #2) -> TP passive front-row auto-revive; spending 5 BP also charges his gauge"
+      - "Rikku: keep spending BP (Shockwave Mine, Full Defense) so her gauge reaches 200% for Backsurge"
     notes: "Only Roc's EX and Emperor's EX are big shield chunks; save one Roc EX use for the second break."
+  - turn_range: "Turn before the break"
+    phase: break_push
+    actions:
+      - "Col 4: swap Auron in -> Cover (priority). Rikku (back row) -> Ultimate by Backsurge at 200%: 100% potency + 200k cap (3T), heal, BP +1, auto-revive. Both act"
+      - "Col 2: swap Levina in -> 2★ gauge fill at Max Boost: front row +200%, so Empress and Noel can Superburst on the break"
+      - "Col 1: Roc (back row) -> Passion Perfume by Backsurge if at 200% (Empress still acts); otherwise swap Roc in for Empress. Rancor 4T, cap up, all allies BP recovery +1 (3T)"
+      - "Col 3: Noel -> keep banking BP"
+    notes: "If Rikku is not at 200% yet, keep her front and cast the ultimate normally (no Auron that turn)."
   - turn_range: "Break turn 1"
     phase: burst
     actions:
+      - "Swap Rikku and Emperor back to the front"
       - "Rikku -> Concoct: Trio of 9999 (priority): every front-row ally's next 2 attacks get +999,999 cap"
       - "Noel -> Salamander Claw at Max Boost (1 hit: +1M skill cap + Trio + Rikku passives; potency x2 under his Atk buff)"
-      - "Emperor -> Ultimate (6 hits, crits at 1.5x, BP +5 over 3 turns) or glimmered Bonecrusher"
-      - "Empress -> EX with 3 Techniques (3 hits, +500k cap, ignores defense buffs)"
-    notes: "Trio of 9999 is spent per hit: Noel's 1-hit Claw uses 1 charge; Empress's and Emperor's multi-hits burn theirs on the first 2 hits."
+      - "Empress -> Crimson Flare Superburst (6 hits with 3 Techniques) or EX with 3 Techniques"
+      - "Emperor -> Ultimate (Superburst if he reached 200%) or glimmered Bonecrusher"
+    notes: "Trio of 9999 is spent per hit: Noel's 1-hit Claw uses 1 charge; multi-hit skills burn theirs on the first 2 hits."
   - turn_range: "Break turn 2"
     phase: burst
     actions:
-      - "Noel -> Salamander Claw at Max Boost again (or Ultimate Red Dragon Wave if the gauge is full)"
-      - "Empress -> Ultimate Crimson Flare (6 hits with 3 Techniques) or a second EX"
-      - "Emperor -> glimmered Flowing Slash / Bonecrusher with the BP his ultimate restores"
-      - "Rikku -> Full Defense refresh or Shockwave Mine. Do NOT spend the second Trio here: it is your only one for the next break"
+      - "Col 2: swap Levina in -> Seduzione (priority): the boss is still broken, so the break lasts 1 more turn (does not stack)"
+      - "Noel -> Red Dragon Wave Superburst (potency x2 under his Atk buff) or Salamander Claw at Max Boost"
+      - "Empress -> whichever of EX / Crimson Flare she did not use on turn 1"
+      - "Rikku -> Full Defense refresh or Shockwave Mine. Do NOT spend the second Trio: save it for the next break"
+  - turn_range: "Break turn 3 (Seduzione extension)"
+    phase: burst
+    actions:
+      - "Col 2: swap Emperor back in -> Ultimate (Superburst if at 200%) or glimmered Bonecrusher / Flowing Slash"
+      - "Noel -> Salamander Claw at Max Boost; Empress -> EX (3 uses per battle)"
+    notes: "Alternative finisher: if the boss sits at exactly 1 shield, Seduzione (priority) breaks it at the start of the turn, so that whole turn counts as break turn 1 and the break still gets its extra turn."
   - turn_range: "After the break"
     phase: recovery
     actions:
       - "Boss acts first after break recovery: refresh cover (Auron Cover, priority) if it hits single targets hard"
-      - "Rikku -> EX Ailment Master (needs 9+ points): every other ally regains 1 Ultimate and 1 EX use (Roc EX, Emperor EX, Empress EX, Levina EX, Noel EX)"
+      - "Rikku -> EX Ailment Master (needs 9+ points): every other ally regains 1 Ultimate and 1 EX use (Roc EX, Emperor EX, Empress EX, Seduzione, Noel EX)"
       - "Rebuild Rikku to 9+ points before the next break: each skill +1, 3-BP skills +3"
       - "Heal with Roc 4★ (all allies under Rancor) or Aviete Medica III; Aviete Simurgh if a big AoE is coming"
   - turn_range: "Second break"
     phase: burst
     actions:
-      - "Repeat the break push with the refunded EX uses (Roc EX -10, Emperor EX, Levina EX)"
-      - "Rikku's second Trio of 9999 on the first turn of the new break (needs 9+ Concoct pt again)"
+      - "Repeat the break push with the refunded EX uses (Roc EX -10, Emperor EX) and Levina's gauge fill"
+      - "Rikku's second Trio of 9999 on the first break turn (needs 9+ Concoct pt again); Seduzione again on break turn 2"
 
 why_it_works: |
   The Saga core (Empress + Emperor + Noel damage, Rocbouquet's Rancor buffs and shield EX, Levina EX2's
-  gauge fill and Dagger Fragility, Aviete's turn-1 ult and revives) stays. Rikku takes Yuna's front slot:
-  her passive adds +100k cap and raises the front row's Atk buff cap to 60%, Full Defense adds +30% Atk
-  and +100k cap, her ultimate adds 100% potency and +200k cap, and Trio of 9999 adds +999,999 to each
-  ally's first 2 hits of the break. Noel's 1-hit Salamander Claw is the best user of that last part.
-  Her EX refunds every other ally's Ultimate and EX, so the second break gets another round of Roc's
-  -10-shield EX. Auron's back-row cover keeps the front row alive vs provoke-immune EX bosses.
+  gauge fill, Dagger Fragility and break extension, Aviete's turn-1 ult and revives) stays. Rikku takes
+  Yuna's front slot: her passive adds +100k cap and raises the front row's Atk buff cap to 60%, Full
+  Defense adds +30% Atk and +100k cap, her ultimate adds 100% potency and +200k cap, and Trio of 9999
+  adds +999,999 to each ally's first 2 hits of the break. Noel's 1-hit Salamander Claw is the best user
+  of that last part. Overcharge does the rest: Aviete, Rikku and Rocbouquet cast their support ultimates
+  from the back row by Backsurge while their front-row partners still act, and Levina's 200% gauge fill
+  readies Superbursts for the break, which Seduzione stretches to 3 turns. Rikku's EX refunds every
+  other ally's Ultimate and EX for the second break. Auron's back-row cover keeps the front row alive
+  vs provoke-immune EX bosses.
 
 key_synergies:
   - "Rikku Trio of 9999 + Noel Salamander Claw at Max Boost: one hit with +1M skill cap and +999,999 Trio cap"
   - "Rikku passive (Atk cap 60%) + Full Defense 30% + Levina 15% + Noel/Emperor self 30%"
   - "Rikku Shockwave Mine + Roc EX (Rancor) + glimmered Bonecrusher: Def down at the 50% cap"
-  - "Rikku EX: refunds Roc's -10-shield EX, Emperor's shield EX and Levina's break EX for the second break"
+  - "Backsurge: Aviete (turn 1), Rikku and Rocbouquet (turn before the break) ultimates cost no front-row action"
+  - "Levina 2★ at Max Boost (front row +200% gauge) -> Superburst ultimates on the break"
+  - "Seduzione on break turn 2: 3-turn break window"
+  - "Rikku EX: refunds Roc's -10-shield EX, Emperor's shield EX and Seduzione for the second break"
   - "Auron Sentinel/Cover from the back row: front-row DPS keep acting while covered"
   - "Emperor 2 glimmers (TP passive) + Aviete Simurgh + Rikku ultimate: three separate auto-revives"
 
@@ -250,6 +280,7 @@ risks_and_recovery:
   - "Risk: Auron and Rikku share a column; every turn Auron is front, Rikku's passive cap and 60% Atk cap are off"
   - "Risk: Rikku's EX drops her to 0 Concoct pt; Trio of 9999's bonus, her passive and Shockwave Mine's 50% cap need 9+"
   - "Risk: Potency Up does not stack; overlapping Rikku's and Roc's ultimates wastes one"
+  - "Risk: Levina's gauge fill and Seduzione each take Emperor's turn (same column)"
   - "Risk: Cover blocks healing on Auron (Undying keeps him at 1 HP); time heals around it"
   - "Recovery: Yuna back in for Rikku on elemental-heavy fights; Tiziano EX in for Auron when Noel can provoke"
 

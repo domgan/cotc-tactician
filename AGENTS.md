@@ -608,6 +608,12 @@ The `data/reference/` directory contains verified game mechanics knowledge:
 - **Delayed activation**: Takes effect at START of next unit's turn
 - Max duration: 9 turns
 
+**Ultimate Overcharge (owner has it on every unit from ultimate Lv10):**
+- Gauge fills to 200% (2 bars); spending both bars triggers:
+- Superburst (damaging ultimates): about 1.5x damage
+- Backsurge (support ultimates): cast from the back row while the paired front-row ally still acts
+- Details: `progression_systems.yaml` → `special_skill.overcharge`
+
 **Break Window:**
 - Lasts 2 turns (break turn + next turn)
 - Enemy cannot act, takes 2x damage

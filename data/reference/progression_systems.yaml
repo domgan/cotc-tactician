@@ -118,4 +118,30 @@ special_skill:
     
   gauge:
     - "100% gauge: Normal special"
-    - "200% gauge: Enhanced special (if character supports it)"
+    - "200% gauge: Overcharge (see overcharge below)"
+
+  overcharge:
+    description: |
+      Overcharge lets the ultimate gauge fill to 200% (2 bars). It is unlocked per unit in its own tab
+      of the ultimate upgrade screen (Esoteric Orbs or Heroic Seals), separately from ultimate level and
+      Ultimate Awakening (AU). Repo owner's account: available from ultimate Lv10 and unlocked (or
+      unlockable) for every unit, so plans may assume it.
+      Spending both bars gives one of two effects, depending on the ultimate:
+    superburst: |
+      Ultimates that deal damage (and "tank" ultimates): potency up, about 1.5x damage. Tank ultimates
+      also give the user an HP barrier of 50% of max HP.
+    backsurge: |
+      Support ultimates (buff, debuff, heal, revive): can be cast from the back row, and the paired
+      front-row ally still takes their own action that turn. Both act even if both cast Backsurge ultimates.
+    unit_specific: |
+      Many kits list an extra "Overcharge:" line in the ultimate's notes (e.g. Noel: more Damage Limit,
+      Rocbouquet: all allies BP recovery +1 for 3 turns, Aviete: +50% potency and +50k Damage Limit).
+      That bonus applies on top of Superburst/Backsurge when the ultimate is used at 200%.
+    gauge_speed: |
+      Charge per BP differs per unit (see "Gauge Increase" in the ultimate notes); Ultimate Awakening
+      (AU) doubles it. Some units start with 100% from passives/accessories (Rikku, Aviete's TP passive);
+      Levina EX2's 2★ and Ochette EX's Tin Horn fill the front row's gauges by up to 200% at Max Boost.
+    sources:
+      - https://www.reddit.com/r/OctopathCotC/comments/1h26xeu/explaining_level_20_ult_upgrades/
+      - https://www.reddit.com/r/OctopathCotC/comments/1q3al77/backsurge/
+      - https://www.reddit.com/r/OctopathCotC/comments/1v9h0v2/u20_overcharge_priority/

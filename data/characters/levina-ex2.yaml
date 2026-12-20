@@ -61,7 +61,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S+ | 9.9"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then hand-edited (EX GL text, 2026-12-20). Importer skips this file.
 skills:
 - skill_category: active
   unlock_tier: Initial
@@ -187,14 +187,14 @@ skills:
   upgrades:
   - 'Lv.2: Deal Phys. Dagger damage to All Foes 4 time(s) (potency: 4x35). Exploits Lightning and Wind weaknesses (damage calculation based on Phys. Dagger attack). Also lower Phys. Def. and Dagger Res. by 20% (turns: 2-5 based on Boost Lv.). At Max Boost: Restore SP of All Allies (amount: 30).'
 - skill_category: ex
+  name: Seduzione
   unlock_tier: EX
   skill_type: utility
   target: single_enemy
   priority: true
   effects:
-  - Act faster during turn and lower 1-4 Shield Points (based on Boost Lv.) regardless of the weak points.
-  - When the target is broken, also inflict “Break Turn Extension”.
-  notes: 'Usage Condition: Before Turn 9; Uses: 1'
+  - Act swiftly to remove 1 of a Single Foe's Shield Points and if the target is broken afterwards, extend that Broken state by 1 turn (does not stack).
+  notes: 'Usage Condition: Before Turn 9; Uses: 1. GL text from repo owner (2026-12-20). The JP export read "lower 1-4 Shield Points (based on Boost Lv.)"; the GL text names only 1.'
   ex_trigger: Before Turn 9
 - skill_category: special
   name: Dolce Vita
