@@ -1,7 +1,8 @@
 # Team 1 (manual): Saga + FFX — repo owner's main universal team
 # Base: community "Full Saga" template (general-saga-full-template, u/BrickSuccessful4703).
-# Dec 2026 changes: Yuna replaces Molrusso EX (front), Auron replaces Tiziano EX (back).
-# Theorycraft from kit text; untested.
+# Dec 2026 changes: Yuna replaced Molrusso EX, Auron replaced Tiziano EX; 2026-12-20 Rikku
+# replaces Yuna in front slot 4 (Yuna is her substitute). Full play guide in turn_plan.
+# Theorycraft from kit text; untested. Assumes Blessing of the Lantern unlocked (owner can unlock all).
 
 schema_version: "1.0"
 
@@ -18,56 +19,67 @@ survival_strategy: cover_tank
 minimum_hp_recommended: 3500
 
 buff_category_coverage:
-  active_atk_up: 30
-  active_def_down: 30
+  active_atk_up: 60
+  active_def_down: 50
   ultimate_potency: 100
 
+# Columns (front ↔ back swap partner): 1 Empress ↔ 5 Rocbouquet, 2 Emperor ↔ 6 Levina EX2,
+# 3 Noel ↔ 7 Aviete, 4 Rikku ↔ 8 Auron. Only one unit per column acts each turn.
 front_line:
   - position: 1
     character_id: final-empress
     role_in_team: primary_dps
     is_required: true
     key_skills_used:
+      - "4★ 6-hit Fire/Wind/Light single target, 9 hits at Max Boost (56 SP); hitting all three elements gives her all three Techniques"
       - "3★ AoE Wind 3x65, exploits Fire, all allies Fire Technique (77 SP)"
-      - "4★ 6-hit Fire/Wind/Light single target, 9 hits at max boost (56 SP)"
       - "2★ front row +15% P.Def/E.Def, all allies Wind Technique, self +20% elemental damage (64 SP)"
-    substitute_notes: "EX needs 2+ Techniques (3 for 1.2x potency and 3 hits). Her 1★ regen skill grants Light Technique if needed."
+      - "EX (3 uses, needs 2+ Techniques; with all 3: 1.2x potency, 3 hits, +500k Damage Limit)"
+      - "Ultimate Crimson Flare (6 hits with 3 Techniques, Fire/Wind/Light Res and E.Def down)"
+    substitute_notes: "Stays front all battle: her 1★ passive (front row at end of turn) makes all allies act faster next turn, and her 3★ passive needs 7+ allies alive for doublecast."
 
   - position: 2
     character_id: final-emperor
     role_in_team: primary_dps
     is_required: true
     key_skills_used:
-      - "3★ self +30% Atk, +30% Sword/Axe/Staff damage at 1+ BP (72 SP)"
-      - "2★ 3x Sword, 10% P.Def down; glimmers at 5 BP (71 SP)"
-      - "5★ 3x Staff, 15% P.Atk down; glimmers at 5 BP (105 SP)"
-    substitute_notes: "Glimmer two skills (5 BP each) for the TP passive's front-row auto-revive, if his TP is unlocked."
+      - "Gilded Strength (3★): self +30% P.Atk, +30% Sword/Axe/Staff damage at 1+ BP, 3-8 turns (72 SP)"
+      - "Flowing Slash (2★): glimmer at 5 BP -> AoE 4x Sword, 15% P.Atk/P.Def down (71 SP)"
+      - "Bonecrusher (5★): glimmer at 5 BP -> 4x Staff, 30% P.Def down, P.Def-down cap 50%, ignores defense buffs (105 SP)"
+      - "EX (priority, no broken enemy, 2 uses): AoE 6x Sword, shaves shields on any weakness, +1 extra shield, full SP"
+      - "Ultimate: 6x Sword, guaranteed crits at 1.5x, +100k Damage Limit, BP recovery +5 for 3 turns"
+    substitute_notes: "Glimmer both Flowing Slash and Bonecrusher early: with his TP passive, 2 glimmered skills give the front row a one-time full-HP auto-revive."
 
   - position: 3
     character_id: noel
     role_in_team: primary_dps
     is_required: true
     key_skills_used:
-      - "Initial +30% P.Atk and physical damage (80 SP); needed for Salamander Claw's x2"
-      - "Salamander Claw (1-hit Dagger, +500k Damage Limit, 45 SP)"
+      - "Initial self +30% P.Atk and physical damage, 3-6 turns (80 SP); doubles Salamander Claw's potency"
+      - "Salamander Claw (5★): 1-hit Dagger, +500k Damage Limit, +1M at Max Boost (45 SP)"
       - "1★ provoke all foes, block physical, counter (75 SP)"
+      - "EX (turn 3+, 2 uses): provoke + block physical and elemental + Dagger counter 520-900"
+      - "Ultimate Red Dragon Wave (AoE Dagger, potency x2 with P.Atk Up, extra cap with Phys. Damage Up)"
     substitute_notes: "Provoke only helps vs bosses that aren't provoke-immune; on EX bosses Auron's cover carries survival."
 
   - position: 4
-    character_id: yuna
-    role_in_team: secondary_dps
+    character_id: rikku
+    role_in_team: buffer
     is_required: false
-    substitutes: ["molrusso-ex"]
+    substitutes: ["yuna"]
     substitute_notes: |
-      Replaces Molrusso EX. Her Fire/Wind/Light elemental hits feed Final Empress's Technique engine (front-row
-      allies dealing those elements gain the Technique and trigger Empress follow-ups). Any active summon gives the
-      front row +100k Damage Limit and elemental crits (Moon's Blessing). Her 4★ front-row +30% P.Atk/E.Atk is
-      stronger than Molrusso's +15% Final Frolic. With Molrusso EX out, Team 2 keeps him and Kilns is no longer needed.
+      Replaces Yuna (2026-12-20). Must stay front: her passive (front row +100k Damage Limit, Atk buff
+      cap 60% at 6+/9+ Concoct pt), Trio of 9999 and Full Defense only reach the front row. She starts
+      with 9 Concoct pt and a full ultimate gauge; every skill adds 1 point (3 BP: +2 more), so she stays
+      at 9+ until her EX resets her to 0. Her Light hits also earn her Light Technique and Empress
+      follow-ups. Yuna back in for elemental-heavy fights where Fire/Wind summons and Sending matter more
+      than raw cap.
     key_skills_used:
-      - "1★ Valefor summon: AoE 3x Wind, extra shield damage; summon effect (follow-ups, Moon's Blessing)"
-      - "4★ front row regen + P.Atk/E.Atk +30% + HP barrier (Max Boost: all allies, +50% ult gauge)"
-      - "3★ single 4x Light, 30% E.Def down with 50% cap"
-      - "Ultimate Sending (kit: cast from the back row): party +20% elemental damage, +100k Damage Limit, BP +2"
+      - "Concoct: Trio of 9999 (priority, 2 uses/battle): front row +99,999 cap; at 9+ points also +999,999 cap for 2 attacks (Rikku 4)"
+      - "Concoct: Full Defense: +30% P.Atk/E.Atk/Crit/Elem Res, +100k cap at 6+ points; front row at 1+ BP"
+      - "Concoct: Shockwave Mine: 3x Light, 30% E.Def + P.Def down, debuff cap 50% at 9+ points"
+      - "Ultimate Supreme Miracle Cure: full heal/revive both rows, barrier, BP +1, auto-revive; 6+: 100% Potency Up 3T; 9+: +200k cap 3T"
+      - "EX Ailment Master (9+ points, once): every other ally regains 1 Ultimate use and 1 EX use; resets her points to 0"
 
 back_line:
   - position: 5
@@ -75,19 +87,28 @@ back_line:
     role_in_team: buffer
     is_required: true
     key_skills_used:
-      - "2★ 3x Dark; with Rancor, 15% P.Def/E.Def down (60 SP)"
-      - "4★ priority heal plus cleanse; reaches all allies with Rancor (84 SP)"
+      - "4★ priority front-row heal + cleanse; reaches all allies with Rancor (84 SP)"
+      - "TP skill: all foes -2 shields regardless of weakness, 20% P.Atk/E.Atk down (Rancor: Miss attacks)"
       - "5★ AoE Lightning plus Shock; with Rancor, 15% Def down (118 SP)"
-      - "Ultimate Passion Perfume (Rancor 4T, +100% potency, up to +100k Damage Limit)"
+      - "EX (2 uses): all foes -10 shields, Miss attacks, no full dodge/block; with Rancor 30% P.Def/E.Def down, cap 50%"
+      - "Ultimate Passion Perfume (priority): Rancor 4T, +10k-100k cap 3T, +100% potency 1T, Def -> Atk; costs 100 SP from all allies"
+    substitute_notes: "TP skill replaces her 2★ 3x Dark: Rikku's Shockwave Mine and Roc's EX already fill the Def-down bracket, and 2 extra shields matter more."
 
   - position: 6
     character_id: levina-ex2
     role_in_team: buffer
     is_required: true
+    substitutes: ["ochette-ex"]
+    substitute_notes: |
+      Battle start: 9 Dagger Fragility on all foes (Noel's Salamander Claw is Dagger). Ochette EX in for
+      fights where Noel sits out: Tin Horn fills front-row gauges the same way and her TP passive gives
+      Sword/Polearm/Axe +75% potency, but her ultimate's BP and cap only reach Warriors, Merchants and
+      Apothecaries (here only Final Emperor).
     key_skills_used:
       - "2★ fill front row's ultimate gauge by 25-200% (90 SP)"
       - "5★ front row +15% P.Atk, Dagger damage and Crit damage (58 SP)"
       - "2★ 10% P.Def/E.Def down plus Dagger Fragility (40 SP)"
+      - "EX (priority, before turn 9, once): -1 to -4 shields regardless of weakness; if the target is broken, inflict Break Turn Extension"
 
   - position: 7
     character_id: aviete
@@ -97,7 +118,7 @@ back_line:
       - "Advent of Simurgh (front row auto-revive, 2 uses, 120 SP)"
       - "Medica III (heal plus regen, 55 SP)"
       - "Advent of Lutiya (AoE Ice, front row +15% Def, 93 SP)"
-      - "Ultimate turn 1 (passive fills her gauge at battle start)"
+      - "Ultimate turn 1 (TP passive fills her gauge at battle start)"
 
   - position: 8
     character_id: auron
@@ -105,57 +126,136 @@ back_line:
     is_required: false
     substitutes: ["tiziano-ex"]
     substitute_notes: |
-      Replaces Tiziano EX, whose +20% P.Atk passive and passive cover only work in the front row, so they did
-      little from this back-row slot. On GL, Auron's Cover and Sentinel keep covering the front row after he
-      swaps back. Covering is what keeps this team alive vs provoke-immune EX bosses, where Noel's provoke does nothing.
+      On GL, Auron's Cover and Sentinel keep covering the front row after he swaps back. Covering is what
+      keeps this team alive vs provoke-immune EX bosses, where Noel's provoke does nothing. He shares the
+      column with Rikku, so every turn he is front, Rikku's front-row passives are off.
     key_skills_used:
       - "Sentinel (priority; 2 turns: self +30% P.Def/E.Def, 50% of P.Atk added to defenses, covers front row even from back row)"
       - "Cover (priority; Undying 1 turn, covers front row even from back row; 4 uses, blocks his healing)"
       - "Subjugation (AoE; Max Boost: 20% P.Atk/P.Def/E.Atk/E.Def down)"
 
+speed_order: [levina-ex2, rikku, noel, aviete, rocbouquet, final-emperor, final-empress, auron]
+speed_tuning_notes: |
+  Lv120 base speeds: Levina EX2 555, Rikku 428, Noel 425, Aviete 381, Rocbouquet 377, Final Emperor
+  355, Final Empress 343, Auron 280. Order does not need tuning: the turn-critical actions are priority
+  skills (Trio of 9999, Passion Perfume, Levina EX, Emperor EX, Sentinel/Cover, Roc 4★ heal), and
+  buffs/debuffs take effect from the next unit's turn, so cast them the turn BEFORE the burst.
+
+buff_stacking:
+  - buff_type: "Phys./Elem. Atk. Up (active battle skills)"
+    sources:
+      - "rikku: Full Defense +30% (front row at 1+ BP)"
+      - "levina-ex2: 5★ +15% P.Atk (front row)"
+      - "noel / final-emperor: own +30% self buffs"
+      - "rikku passive: front-row Atk buff cap 30% -> 60% at 6+ Concoct pt"
+    target_cap: "60% while Rikku is front with 6+ Concoct pt"
+    timing: "Turn before the break; Full Defense and Levina's 5★ at Max Boost last 5 turns"
+  - buff_type: "Phys./Elem. Def. Down"
+    sources:
+      - "rikku: Shockwave Mine 30% E.Def + P.Def (9+ points: cap 50%)"
+      - "rocbouquet: EX 30% P.Def/E.Def with Rancor (cap 50%)"
+      - "final-emperor: glimmered Bonecrusher 30% P.Def (cap 50%)"
+      - "levina-ex2: 2★ 10%"
+    target_cap: "50%"
+    timing: "Last setup turn so both break turns are covered (Shockwave Mine lasts 3 turns)"
+  - buff_type: "Damage Limit"
+    sources:
+      - "rikku: passive +100k front row (9+), Full Defense +100k (6+), ultimate +200k (9+, 3T)"
+      - "rikku: Trio of 9999 +999,999 for 2 attacks per ally (4 for Rikku)"
+      - "rocbouquet: Passion Perfume +10k-100k (3T)"
+      - "noel: Salamander Claw +1M at Max Boost (skill only)"
+    target_cap: "Over +1.4M on each ally's first 2 hits of the break turn"
+    timing: "Trio of 9999 on the first turn of each break (priority, so it lands before the attackers)"
+  - buff_type: "Potency Up (same-type effects do not stack)"
+    sources:
+      - "rikku: ultimate 100% (3T, at 6+ points)"
+      - "rocbouquet: Passion Perfume 100% (1T)"
+      - "final-emperor: 3★ passive 50% with 7+ allies alive"
+    target_cap: "100%"
+    timing: "Rikku's ultimate on the last setup turn covers both break turns; use Roc's ultimate for Rancor/cap, not potency"
+
 turn_plan:
   - turn_range: "1"
     phase: setup
     actions:
-      - "Aviete: ultimate (+50% potency) from the battle-start gauge"
-      - "Swap Auron in for Yuna: Sentinel (priority) so the cover lasts into turn 2 after he swaps back"
-      - "Final Empress: Technique-granting skill; Final Emperor: self Atk buff"
-      - "Levina EX2: fill the front row's ultimate gauges"
-    notes: "Auron and Yuna share a column: one is always front. Swap Yuna back in once Sentinel is up."
-  - turn_range: "2-3"
+      - "Col 4: swap Auron in -> Sentinel (priority). Cover lasts 2 turns and keeps working after he swaps back"
+      - "Col 3: swap Aviete in -> Ultimate (gauge full from her TP passive): heal, front row +P/E Atk/Def, 3 Reverence"
+      - "Col 1: Final Empress -> 4★ 6-hit Fire/Wind/Light (her passive grants a Technique per element dealt by a front-row ally; her EX needs 2+, ideally all 3)"
+      - "Col 2: Final Emperor -> Gilded Strength at 1+ BP (3-8 turns by boost; boost high enough to last through the break)"
+    notes: "Rikku and Noel sit out turn 1. Rikku keeps her 9 Concoct pt and full ultimate gauge in the back row."
+  - turn_range: "2"
+    phase: setup
+    actions:
+      - "Col 4: swap Rikku back in -> Full Defense at 1+ BP (front row +30% Atk/Crit, +100k cap)"
+      - "Col 3: swap Noel back in -> his +30% P.Atk/phys damage buff, boosted so it lasts until the break"
+      - "Col 1: Empress -> 3★ AoE (shields + Fire Technique) or 2★ Def buff if the boss hits hard"
+      - "Col 2: Emperor -> Flowing Slash at 5 BP once he has it (glimmer #1); otherwise bank BP and use EX for shields"
+    notes: "From here Auron's cover is on; refresh it with Cover only on turns the boss is about to use single-target nukes."
+  - turn_range: "3 until the boss is about to break"
     phase: break_push
     actions:
-      - "Yuna: Valefor summon (shield damage, summon effect for +100k front-row cap)"
-      - "Roc and Levina: Def down; Auron refreshes cover with Cover/Sentinel when it runs out"
-      - "Yuna: Sending when gauge is ready (does not conflict with potency ults)"
-  - turn_range: "3+"
+      - "Shield tools in order of value: Roc EX (swap in for Empress, -10 shields to all), Emperor EX (priority 6 hits, +1 extra shield), Roc TP skill (-2), Rikku Shockwave Mine (3 hits, debuffs)"
+      - "Emperor: glimmer Bonecrusher at 5 BP (glimmer #2) -> TP passive front-row auto-revive"
+      - "Levina: swap in for Emperor -> 2★ gauge fill at Max Boost so Noel/Emperor/Empress ultimates are ready for the break"
+      - "Last setup turn (boss 1 action from breaking): Rikku -> Shockwave Mine (Def down 3 turns) or her Ultimate (100% potency + 200k cap for 3 turns, covers both break turns)"
+      - "Last setup turn: Roc -> Passion Perfume (priority) for Rancor (4 turns): front row +20% Atk, elemental crits, Roc's Def-down riders"
+      - "Finisher: with 4 or fewer shields left, swap Levina in for Emperor and use her EX at Max Boost (priority, -4 shields); if it breaks the boss it also inflicts Break Turn Extension"
+    notes: "Only Roc's EX and Emperor's EX are big shield chunks; save one Roc EX use for the second break."
+  - turn_range: "Break turn 1"
     phase: burst
     actions:
-      - "Rocbouquet: Passion Perfume on the break turn (not the same turn as Aviete's ult)"
-      - "Noel: Salamander Claw under P.Atk Up; Emperor glimmered skills; Empress EX at 3 Techniques"
+      - "Rikku -> Concoct: Trio of 9999 (priority): every front-row ally's next 2 attacks get +999,999 cap"
+      - "Noel -> Salamander Claw at Max Boost (1 hit: +1M skill cap + Trio + Rikku passives; potency x2 under his Atk buff)"
+      - "Emperor -> Ultimate (6 hits, crits at 1.5x, BP +5 over 3 turns) or glimmered Bonecrusher"
+      - "Empress -> EX with 3 Techniques (3 hits, +500k cap, ignores defense buffs)"
+    notes: "Trio of 9999 is spent per hit: Noel's 1-hit Claw uses 1 charge; Empress's and Emperor's multi-hits burn theirs on the first 2 hits."
+  - turn_range: "Break turn 2"
+    phase: burst
+    actions:
+      - "Noel -> Salamander Claw at Max Boost again (or Ultimate Red Dragon Wave if the gauge is full)"
+      - "Empress -> Ultimate Crimson Flare (6 hits with 3 Techniques) or a second EX"
+      - "Emperor -> glimmered Flowing Slash / Bonecrusher with the BP his ultimate restores"
+      - "Rikku -> Full Defense refresh or Shockwave Mine. Do NOT spend the second Trio here: it is your only one for the next break"
+  - turn_range: "After the break"
+    phase: recovery
+    actions:
+      - "Boss acts first after break recovery: refresh cover (Auron Cover, priority) if it hits single targets hard"
+      - "Rikku -> EX Ailment Master (needs 9+ points): every other ally regains 1 Ultimate and 1 EX use (Roc EX, Emperor EX, Empress EX, Levina EX, Noel EX)"
+      - "Rebuild Rikku to 9+ points before the next break: each skill +1, 3-BP skills +3"
+      - "Heal with Roc 4★ (all allies under Rancor) or Aviete Medica III; Aviete Simurgh if a big AoE is coming"
+  - turn_range: "Second break"
+    phase: burst
+    actions:
+      - "Repeat the break push with the refunded EX uses (Roc EX -10, Emperor EX, Levina EX)"
+      - "Rikku's second Trio of 9999 on the first turn of the new break (needs 9+ Concoct pt again)"
 
 why_it_works: |
-  The Saga core (Empress + Emperor + Noel damage, Rocbouquet's Rancor buffs, Levina EX2's gauge fill,
-  Aviete's turn-1 ult and revives) is kept. Yuna takes Molrusso EX's front support slot and adds damage,
-  a stronger front-row Atk buff, elemental hits that feed Empress's Technique engine, and +100k cap from
-  summons and Sending. Auron takes Tiziano EX's back slot and gives the team its first cover that
-  keeps working from the back row, which matters on provoke-immune EX bosses.
+  The Saga core (Empress + Emperor + Noel damage, Rocbouquet's Rancor buffs and shield EX, Levina EX2's
+  gauge fill and Dagger Fragility, Aviete's turn-1 ult and revives) stays. Rikku takes Yuna's front slot:
+  her passive adds +100k cap and raises the front row's Atk buff cap to 60%, Full Defense adds +30% Atk
+  and +100k cap, her ultimate adds 100% potency and +200k cap, and Trio of 9999 adds +999,999 to each
+  ally's first 2 hits of the break. Noel's 1-hit Salamander Claw is the best user of that last part.
+  Her EX refunds every other ally's Ultimate and EX, so the second break gets another round of Roc's
+  -10-shield EX. Auron's back-row cover keeps the front row alive vs provoke-immune EX bosses.
 
 key_synergies:
-  - "Yuna's Fire/Wind/Light hits + Empress passive: Techniques and Empress follow-ups"
-  - "Rocbouquet Rancor: front row +20% P.Atk/E.Atk, elemental damage and crits; Yuna adds +100k cap"
+  - "Rikku Trio of 9999 + Noel Salamander Claw at Max Boost: one hit with +1M skill cap and +999,999 Trio cap"
+  - "Rikku passive (Atk cap 60%) + Full Defense 30% + Levina 15% + Noel/Emperor self 30%"
+  - "Rikku Shockwave Mine + Roc EX (Rancor) + glimmered Bonecrusher: Def down at the 50% cap"
+  - "Rikku EX: refunds Roc's -10-shield EX, Emperor's shield EX and Levina's break EX for the second break"
   - "Auron Sentinel/Cover from the back row: front-row DPS keep acting while covered"
-  - "Potency ults: Aviete T1, Roc T3+; Sending and Moon's Blessing stack on top (cap and elemental damage, not potency)"
+  - "Emperor 2 glimmers (TP passive) + Aviete Simurgh + Rikku ultimate: three separate auto-revives"
 
 risks_and_recovery:
+  - "Risk: Auron and Rikku share a column; every turn Auron is front, Rikku's passive cap and 60% Atk cap are off"
+  - "Risk: Rikku's EX drops her to 0 Concoct pt; Trio of 9999's bonus, her passive and Shockwave Mine's 50% cap need 9+"
+  - "Risk: Potency Up does not stack; overlapping Rikku's and Roc's ultimates wastes one"
   - "Risk: Cover blocks healing on Auron (Undying keeps him at 1 HP); time heals around it"
-  - "Risk: Yuna and Auron share a column, so only one is front at a time"
-  - "Risk: Noel's dagger buffs lose Tiziano EX's Polearm/Dagger support"
-  - "Recovery: Tiziano EX back in for Auron on bosses that aren't provoke-immune (Noel provokes)"
+  - "Recovery: Yuna back in for Rikku on elemental-heavy fights; Tiziano EX in for Auron when Noel can provoke"
 
 verified: false
 
 author: theorycraft
 source_url: "https://www.reddit.com/r/OctopathCotC/comments/1wzw562/how_squads_are_gonna_be_looking_when_we_get_saga/"
 data_confidence: theoretical
-last_updated: "2026-12-06"
+last_updated: "2026-12-20"
