@@ -1,12 +1,13 @@
 # Character: Rikku
-# FFX crossover Scholar — JP Part 2 (2026-07-16). Not yet on GL as of 2026-12-04.
-# Kit: NiaDB (JP kit, updated 2026-09-04); strategy: Reddit JP-foresight threads
+# FFX crossover Scholar — GL Part 2 banner (2026-12-17 to 2026-12-31 07:00 UTC). JP: 2026-07-16.
+# Kit: NiaDB (updated 2026-12-19, incl. EX + ultimate); evaluation: Game8 JP, hakukue, Reddit
 
 id: rikku
 display_name: "Rikku"
 rarity: 5
 
 job: scholar
+influence: opulence
 origin: "Spira (Final Fantasy X)"
 
 weakness_coverage:
@@ -16,41 +17,55 @@ weakness_coverage:
   - dagger
   - axe
 
-roles: [buffer, debuffer, breaker, dps]
+roles: [buffer, debuffer, healer, breaker, dps]
 tank_type: none
 role_notes: |
-  Universal damage-cap support. Starts battle with 9 Compounding Points and +100% ultimate gauge,
-  so her 6+/9+ thresholds are on from turn 1. At 9+ points the front row gets +100k Damage Limit
-  and a 60% P/E.Atk buff cap. Mix: Quartet 99 (priority, 2x/battle) at 9+ points sets the front
-  row's Damage Limit to 999,999 for a set number of attacks (Rikku 4, others 2).
-  Mix: Vigor gives front row +30% P/E.Atk, +30% Elem Res and +100k cap. Blaster Mine debuffs
-  E.Def and P.Def by 30% with a 50% debuff cap. Pineapple Counter: while a foe is broken, the
-  front row gets a Light AoE follow-up (potency up to 3x at 9+ points).
-  Community (JP meta): best unit of the collab. "Unconditional 500k cap up ... absurd utility
-  from her ult" (u/Opticity); "the Rocbouquet of FFX" (u/cockoissant); cited as Noel's best
-  future support. Fits physical and elemental teams.
+  Universal damage-cap support for physical and elemental teams. Starts battle with 9 Concoct pt
+  and a full ultimate gauge, so her 6+/9+ thresholds are on from turn 1. At 9+ points the front
+  row gets +100k Damage Limit and a 60% P/E.Atk buff cap. Concoct: Trio of 9999 (priority,
+  2x/battle) adds +99,999 cap to the front row and, at 9+ points, Trio of 9999 (+999,999 cap)
+  for 2 attacks (Rikku 4). Full Defense: front row +30% P/E.Atk, Crit and Elem Res, +100k cap.
+  Shockwave Mine: 30% E.Def/P.Def down with a 50% debuff cap. Ultimate (usable from the back
+  row): full HP/SP heal + revive for both rows, 100% Potency Up and +200k cap (3 turns).
+  EX: every other ally regains 1 Ultimate and 1 EX use (once per battle, resets her points to 0).
+  Pineapple: while a foe is broken, a Light AoE follow-up after each front-row action (up to 3x).
+  Community: best unit of the collab on JP and GL-planning threads. Game8 JP 10.0/10 ("front
+  row +1.5M Damage Limit total"); NiaDB 10.00/10. Best with low-hit, high-potency attackers
+  (Game8 lists Noel, Auron, Jecht, Kazan, Signa EX). "the Rocbouquet of FFX" (u/cockoissant).
 
 usage_strategy: |
-  Front row support. Turn 1 Quartet 99 or Mix: Vigor for the cap, Blaster Mine for 50%-cap
-  debuffs, then AP Grenade / Lightning Bolt to shave shields. Keep Compounding Points at 9+
-  (every skill use adds 1, 3-BP skills add 2). Quartet 99's 999,999 cap is consumed per attack,
-  so multi-hit rainbow attackers burn it fast; big single hits get the most from it.
+  Front row support. Turn 1: Steal / Shockwave Mine for debuffs, Full Defense for Atk + cap, and
+  fire the ultimate (can be used from the back row) for Potency Up and +200k cap. On the break
+  turn use Trio of 9999 (priority) so the 999,999 cap lands before your big single hits. Keep
+  Concoct pt at 9+ (each skill +1, spending 3 BP +2 more). Save the EX for long fights when your
+  DPS rely on ultimates or EX skills; it drops her to 0 points, so rebuild before the next break.
+  Game8 core slots: Trio of 9999, Shockwave Mine, Steal; Remarkable G when you need Speed.
 
 best_use_cases:
   - "Damage cap support for any team (physical or elemental)"
-  - "Big single-hit DPS that are cap-limited (e.g. Noel per community)"
+  - "Big single-hit DPS that are cap-limited (Noel, Auron, Jecht per Game8 JP)"
   - "Debuffer with 50% P.Def/E.Def cap"
+  - "Long fights: EX refunds every ally's Ultimate and EX use"
+  - "Party-wide recovery: ultimate full-heals and revives both rows"
   - "Light / sword / dagger / axe shield shaving"
 
 weaknesses:
-  - "Quartet 99's 999,999 cap lasts only 2 attacks for allies (4 for Rikku), usable twice per battle"
-  - "Multi-hit attackers exhaust Quartet 99 quickly"
-  - "Not on GL yet; GL Part 2 date not announced as of 2026-12-04"
+  - "Trio of 9999's +999,999 cap lasts only 2 attacks for allies (4 for Rikku), usable twice per battle"
+  - "Multi-hit rainbow attackers burn Trio of 9999 in their first two hits"
+  - "EX resets Concoct pt to 0, turning off her 6+/9+ bonuses until rebuilt"
+  - "Few passive Atk buffs of her own relative to how much cap she adds (Game8 JP)"
+  - "Limited banner: GL Part 2 ends 2026-12-31 07:00 UTC"
 
 community_sources:
   - data/reference/community/reddit_ffx_collab_meta.yaml
   - url: https://meowdb.com/db/octopath-traveler-cotc/characters/rikku
-    note: "Kit data (NiaDB, JP kit, updated 2026-09-04). Ultimate not listed on the page."
+    note: "Kit data incl. EX, ultimate, A4 (NiaDB, updated 2026-12-19). GL release 2026-12-17."
+  - url: https://game8.jp/octopathtraveler-sp/797465
+    note: "Game8 JP evaluation: 10.0/10, recommended skills and teams."
+  - url: https://hakukue.com/ryukku-seinouhyouka/
+    note: "JP review: Trio of 9999 + Pineapple follow-up breakdown."
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1ux3834/jp_ffx_collab_part_2_units_rikku_and_jecht/
+    author: u/Opticity
   - url: https://www.reddit.com/r/OctopathCotC/comments/1wvwniq/on_the_upcoming_ff_x_collab/
   - url: https://www.reddit.com/r/OctopathCotC/comments/1xjpa7g/future_character_discussion/
 
@@ -64,36 +79,45 @@ crit_120: 311
 speed_120: 428
 
 has_blessing_of_lantern: false
-has_limit_break: false
+has_limit_break: true
 awakening_stage: 4
 
 unique_mechanics:
-  - name: "Compounding Points"
+  - name: "Concoct pt"
     description: |
-      Stack resource. +1 per skill use (unaffected by hit count), +2 when spending 3 BP.
-      Battle start: 9 points. 6+ and 9+ thresholds upgrade most Mix skills and her passives.
-  - name: "Quartet 99"
+      Stack resource. +1 per skill use (unaffected by hit count), +2 more when spending 3 BP.
+      Battle start: 9 points. 6+ and 9+ thresholds upgrade most Concoct skills, her passives
+      and her ultimate. The EX skill needs 9+ and drops her to 0.
+  - name: "Trio of 9999"
     description: |
-      From Mix: Quartet 99 at 9+ points. Front row Damage Limit becomes 999,999 for a limited
-      number of attacks (Rikku 4, others 2), consumed per attack regardless of damage.
+      From Concoct: Trio of 9999 at 9+ points. Raises the front row's Damage Limit by 999,999
+      for a limited number of attacks (Rikku 4, others 2), consumed per attack regardless of
+      damage. JP translations call it "Quartet 99" / "Quartet of 9".
 
 buff_categories:
   active:
     - type: phys_atk_up
       value: 30
-      source_skill: "Mix: Vigor (1+ BP: front row)"
+      source_skill: "Concoct: Full Defense (1+ BP: front row)"
     - type: elem_atk_up
       value: 30
-      source_skill: "Mix: Vigor (1+ BP: front row)"
+      source_skill: "Concoct: Full Defense (1+ BP: front row)"
+    - type: crit_up
+      value: 30
+      source_skill: "Concoct: Full Defense (1+ BP: front row)"
+  ultimate:
+    - type: potency_up
+      value: 100
+      source_skill: "Concoct: Supreme Miracle Cure (6+ Concoct pt, both rows, 3 turns)"
 
 debuff_categories:
   active:
     - type: elem_def_down
       value: 30
-      source_skill: "Mix: Blaster Mine (9+ points: cap 50%)"
+      source_skill: "Concoct: Shockwave Mine (9+ points: cap 50%)"
     - type: phys_def_down
       value: 30
-      source_skill: "Mix: Blaster Mine (6+ points; 9+ points: cap 50%)"
+      source_skill: "Concoct: Shockwave Mine (6+ points; 9+ points: cap 50%)"
     - type: phys_def_down
       value: 20
       source_skill: "Steal"
@@ -102,8 +126,8 @@ debuff_categories:
       source_skill: "Steal"
 
 a4_accessory:
-  name: "Al Bhed Daughter's Goggles"
-  passive_effect: "+1000 HP, +90 SP. Fully nullify Fear, Silence, exchange-prohibition and Awe for front and back rows. Front line with Rikku at 2 BP or lower: entire front row BP recovery +1."
+  name: "Al Bhed Girl's Goggles"
+  passive_effect: "+1000 HP, +90 SP. The wearer and their paired ally are immune to Terror, Silence, No Switch and Dread. While the wearer is in the front row with 2 or less BP: grant the entire front row BP recovery +1."
 
 skills:
   - skill_category: active
@@ -113,9 +137,9 @@ skills:
     skill_type: mixed
     target: single_enemy
     effects:
-      - "Lower a single foe's Phys. and Elem. Def. by 20% (turns: 2), raise own Phys. and Elem. Def. by 20% (turns: 2), and gain 1 Compounding Point."
+      - "Lower a single foe's Phys. and Elem. Def. by 20% and raise own Phys. and Elem. Def. by 20% (turns: 2/3/4/5). Gain 1 Concoct pt."
   - skill_category: active
-    name: "Mix: Chaos Grenade"
+    name: "Concoct: Chaos Grenade"
     unlock_tier: Initial
     sp_cost: 62
     skill_type: mixed
@@ -124,9 +148,9 @@ skills:
     power: 150/175/215/260
     effects:
       - "Deal Elem. Light damage to all foes (potency: 150/175/215/260) and inflict Poison and Blind (turns: 1)."
-      - "At 6+ Compounding Points: the attack repeats at no SP cost."
+      - "At 6+ Concoct pt: the attack repeats at no SP cost."
   - skill_category: active
-    name: "Mix: AP Grenade"
+    name: "Concoct: Armor-Piercing Grenade"
     unlock_tier: Initial
     sp_cost: 58
     skill_type: attack
@@ -135,24 +159,25 @@ skills:
     power: 150/175/215/260
     effects:
       - "Deal Elem. Light damage to all foes (potency: 150/175/215/260), chipping shields even on non-weaknesses, and deal 1.3x damage to broken foes."
+    notes: "JP translation name: Mix: AP Grenade."
   - skill_category: active
-    name: "Mix: Vital W"
+    name: "Concoct: Vitality W"
     unlock_tier: Initial
     sp_cost: 66
     skill_type: buff
     target: single_ally
     effects:
-      - "Raise a single ally's max HP by 30% (turns: 2). At Max Boost: affects the entire front row."
+      - "Raise a single ally's max HP by 30% (turns: 2/3/4/5). At Max Boost: affects the entire front row."
   - skill_category: active
-    name: "Mix: Mental W"
+    name: "Concoct: Spirit W"
     unlock_tier: Initial
     sp_cost: 30
     skill_type: utility
     target: single_ally
     effects:
-      - "Grant a single ally an SP stock equal to 5% of Rikku's max SP (does not stack). At Max Boost: affects the entire front row."
+      - "Grant a single ally an SP stock equal to 5/10/20/30% of Rikku's max SP (does not stack). At Max Boost: affects the entire front row."
   - skill_category: active
-    name: "Mix: Blaster Mine"
+    name: "Concoct: Shockwave Mine"
     unlock_tier: Initial
     sp_cost: 82
     skill_type: mixed
@@ -162,9 +187,10 @@ skills:
     power: 85/95/110/140
     effects:
       - "Deal Elem. Light damage to a single foe 3 times (potency: 85/95/110/140) and lower its Elem. Def. by 30% (turns: 3)."
-      - "At 6+ Compounding Points: also lower its Phys. Def. by 30% (turns: 3). At 9+: raise the cap of those debuffs to 50% (turns: 3)."
+      - "At 6+ Concoct pt: also lower its Phys. Def. by 30% (turns: 3). At 9+: raise the cap of those debuffs to 50% (turns: 3)."
+    notes: "JP translation name: Mix: Blaster Mine."
   - skill_category: active
-    name: "Mix: Lightning Bolt"
+    name: "Concoct: Lightning Shock"
     unlock_tier: Initial
     sp_cost: 62
     skill_type: attack
@@ -173,50 +199,73 @@ skills:
     hit_count: 6x
     power: 30/35/40/60
     effects:
-      - "Deal Elem. Light damage to random foes 6 times (potency: 30/35/40/60), chipping shields even on non-weaknesses. At 6+ Compounding Points: attack count becomes 9."
+      - "Deal Elem. Light damage to random foes 6 times (potency: 30/35/40/60), chipping shields even on non-weaknesses. At 6+ Concoct pt: attack count becomes 9."
   - skill_category: active
-    name: "Mix: Vigor"
+    name: "Concoct: Full Defense"
     unlock_tier: Initial
     sp_cost: 94
     skill_type: buff
     target: single_ally
     effects:
-      - "Raise a single ally's Phys. and Elem. Atk. by 30% and Elem. Res. by 30% (turns: 2). At 6+ Compounding Points: also raise their Damage Limit by 100,000 (turns: 2). At 1+ BP: affects the entire front row."
+      - "Raise a single ally's Phys. Atk., Elem. Atk., Crit. and Elem. Res. by 30% (turns: 2/3/4/5). At 6+ Concoct pt: also raise their Damage Limit by 100,000 (turns: 2/3/4/5). At 1+ BP: affects the entire front row."
+    notes: "JP translation names: Mix: Vigor / Mix: NulAll."
   - skill_category: active
-    name: "Mix: Mighty G"
+    name: "Concoct: Remarkable G"
     unlock_tier: Initial
     sp_cost: 72
     skill_type: buff
     target: single_ally
     effects:
-      - "Raise a single ally's Phys. and Elem. Def. and Speed by 30% and grant HP auto-recovery (potency: 120) (turns: 2). At Max Boost: affects the entire front row."
+      - "Raise a single ally's Phys. Def., Elem. Def. and Speed by 30% and grant HP auto-recovery (potency: 120) (turns: 2/3/4/5). At 1+ BP: affects the entire front row. The Speed increase starts on turn 2."
+    notes: "JP translation name: Mix: Mighty G."
   - skill_category: active
-    name: "Mix: Quartet 99"
+    name: "Concoct: Trio of 9999"
     unlock_tier: Initial
     sp_cost: 56
     skill_type: buff
     target: front_row
     priority: true
     effects:
-      - "Act faster during turn, then raise the entire front row's Damage Limit by 99,999 (turns: 1)."
-      - "At 9+ Compounding Points: grant Quartet 99 (Rikku: 4 uses, others: 2 uses, consumed on each attack regardless of damage) and raise their Damage Limit to 999,999 instead. Usable twice per battle."
+      - "Act faster during turn, then raise the entire front row's Damage Limit by 99,999 (turns: 1/2/3/4)."
+      - "At 9+ Concoct pt: also grant the front row Trio of 9999, which raises Damage Limit by 999,999 (Rikku: 4 uses, others: 2 uses, consumed on each attack regardless of damage). Usable twice per battle."
+    notes: "JP translation names: Mix: Quartet 99 / Quartet of 9."
+  - skill_category: ex
+    name: "Concoct: Ailment Master"
+    unlock_tier: EX
+    skill_type: utility
+    target: all_allies
+    effects:
+      - "Every other ally in the front and back row recovers 1 use of their Ultimate and 1 use of their EX skill, and gains 10/20/30/50% of their ultimate gauge."
+      - "Rikku acts slower this turn and her Concoct pt drop to 0. The use of this EX skill cannot be recovered."
+    ex_trigger: "Needs 9+ Concoct pt"
+    notes: "Once per battle. JP translation name: Mix: Eccentrick."
+  - skill_category: special
+    name: "Concoct: Supreme Miracle Cure"
+    skill_type: heal
+    target: all_allies
+    effects:
+      - "Restore the entire front and back row's HP and SP to full, revive the incapacitated with full HP, and cure status ailments."
+      - "Grant them a barrier worth 50% of Rikku's max HP (does not stack), BP recovery +1 and status-ailment immunity (turns: 5, exceptions apply), and an auto-revive at 35% of max HP."
+      - "At 6+ Concoct pt: also grant 100% Potency Up (turns: 3; cannot be extended, does not stack with the same effect). At 9+: also raise their Damage Limit by 200,000 (turns: 3)."
+      - "Can be used from the back row."
+    notes: "Text is the Lv20 ultimate (NiaDB). Starts battle with 100% gauge. Game8 JP name: Mix: Final Elixir."
 
 passives:
   - passive_category: basic
     name: "Rikku's Pouch"
-    effect: "When Rikku uses a skill: restore 30 of her own SP and gain 1 Compounding Point (unaffected by hit count). When she spends 3 BP on a skill: gain 2 Compounding Points instead."
+    effect: "When Rikku uses a skill: restore 30 of her own SP and gain 1 Concoct pt (unaffected by hit count). When she spends 3 BP on a skill: gain 2 more Concoct pt."
     trigger: "skill use"
   - passive_category: innate
-    name: "Al Bhed Leader's Daughter"
-    effect: "Grant the entire front row effects based on Rikku's Compounding Points: at 6+, raise their Phys./Elem. Atk. buff cap to 60%; at 9+, also raise their Damage Limit by 100,000."
+    name: "Al Bhed Chief's Daughter"
+    effect: "Grant the entire front row effects based on Rikku's Concoct pt: at 6+, raise their Phys./Elem. Atk. buff cap to 60%; at 9+, also raise their Damage Limit by 100,000."
     trigger: always
   - passive_category: innate
-    name: "Pineapple Counter"
-    effect: "While a broken foe is present: grant the entire front row a follow-up strike (once per action). If Rikku broke the foe, only she triggers it. Follow-up: Elem. Light damage to all foes (potency: 300), breaking Sword/Dagger/Axe weaknesses as Light damage. At 6+ Compounding Points: potency x2; at 9+: potency x3 (highest multiplier only)."
+    name: "Pineapple (Pursuit)"
+    effect: "While a broken foe is present: grant the entire front row a follow-up strike (once per action). If Rikku broke the foe, only she triggers it. Follow-up: Elem. Light damage to all foes (potency: 300), breaking Sword/Dagger/Axe weaknesses as Light damage. At 6+ Concoct pt: potency x2; at 9+: potency x3 (highest multiplier only)."
     trigger: "broken foe present"
   - passive_category: innate
     name: "Yuna's Guard"
-    effect: "Front row: all Cleric-job allies take 50% less damage (exceptions apply). At battle start: raise own ultimate gauge by 100% and gain 9 Compounding Points (unaffected by break; persists through incapacitation)."
+    effect: "Front row: all Cleric-job allies take 50% less damage (exceptions apply). At battle start: raise own ultimate gauge by 100% and gain 9 Concoct pt (unaffected by break; persists through incapacitation)."
     trigger: always
   - passive_category: innate
     effect: "Raise own Fire/Ice/Wind/Light/Dark Res. by 5%."
@@ -228,7 +277,7 @@ passives:
     effect: "Raise own Damage Limit by 20,000."
     trigger: always
 
-data_confidence: incomplete
-data_notes: "JP kit from NiaDB. Ultimate not on the NiaDB page (community describes it as high-utility; text missing). NiaDB lists all battle skills as Base with no star tiers. Not released on GL yet."
-data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/rikku (JP kit, 2026-09-04). Strategy: Reddit r/OctopathCotC (Oct 2026)."
-last_updated: '2026-12-04'
+data_confidence: complete
+data_notes: "Kit from NiaDB (2026-12-19), which now includes EX, Lv20 ultimate and A4. Skill names follow NiaDB's current English text and may differ from in-game GL names; earlier JP-translation names are kept in skill notes. NiaDB lists all battle skills as Base with no star tiers. Blessing of the Lantern is available on GL from 2026-12-17, but no source has her TP skill/passive text yet."
+data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/rikku (2026-12-19). GL banner: https://seasia.octopathsp.com/news/update/20261218/39957_1323271.html. Evaluation: https://game8.jp/octopathtraveler-sp/797465, https://hakukue.com/ryukku-seinouhyouka/, Reddit r/OctopathCotC."
+last_updated: '2026-12-19'

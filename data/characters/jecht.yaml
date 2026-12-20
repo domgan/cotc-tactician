@@ -1,6 +1,6 @@
 # Character: Jecht
-# FFX crossover Apothecary — JP Part 2 (2026-07-16). Not yet on GL as of 2026-12-04.
-# Kit: NiaDB (JP kit, updated 2026-09-04); strategy: Reddit JP-foresight threads
+# FFX crossover Apothecary — GL Part 2 banner (2026-12-17 to 2026-12-31 07:00 UTC). JP: 2026-07-16.
+# Kit: NiaDB (updated 2026-12-19, incl. EX + ultimate); evaluation: Game8 JP, hakukue, Reddit
 
 id: jecht
 display_name: "Jecht"
@@ -16,34 +16,56 @@ weakness_coverage:
   - fire
   - light
 
-roles: [dps, debuffer, buffer]
+roles: [dps, breaker, debuffer, buffer]
 tank_type: none
 role_notes: |
-  Slow, high-cap physical axe DPS. Father's Fist: with a broken foe and acting 4th or later,
-  +500k Damage Limit on axe attacks (1M during Overdrive at full HP). Overdrive (turn 4+):
-  guaranteed crits, 1.4x crit damage, 30% SP regen per turn, +300k cap. Jecht Finger
-  (single target, +700k cap, recasts free) and Jecht Bomber (AoE; during Overdrive 50% P.Def
-  and Axe Res down with 50% cap). Follow-up attack when exploiting a weakness.
-  Community: least discussed of the collab. "Signa EX wanna-be" (u/cockoissant); listed with
-  Auron/Tidus as physical options (u/notrororo).
+  Slow, high-cap physical axe DPS. Old Man's Fist: with a broken foe and acting 4th or later,
+  +500k Damage Limit on axe attacks (1M during Overdrive at full HP). King of Water Polo: +300k
+  cap in Overdrive, and his physical skills also exploit Sword/Fire/Light weaknesses. Overdrive
+  (1 prep turn, reuse every 4 turns, 2 turns long): guaranteed crits, 1.4x crit damage, 30% SP
+  regen. Jecht Finger implants Axe weakness + brittleness, then in Overdrive hits twice at up to
+  2x potency with +700k cap. EX True Jecht Shot (in Overdrive, 2x/battle): front row +30% P.Atk,
+  +30% Axe damage and 100% Potency Up for 3 turns. Jecht Bombard in Overdrive: 50% P.Def and
+  Axe Res down with a 50% cap. Follow-up attack when he exploits a weakness.
+  Community: Game8 JP 10.0/10 ("own Damage Limit 2M+"); NiaDB 9.67/10. Reddit is cooler:
+  "brings the least utility out of the bunch, meaning he gets replaced the quickest"; needs
+  Mahrez A4 to act on turn 1 and outside passive Atk buffs (u/Opticity). "Signa EX wanna-be"
+  (u/cockoissant). Best partners per Game8: Noel, Auron, Rikku, Ochette EX.
 
 usage_strategy: |
-  Physical team DPS that wants to act late in the turn (4th or later) on break turns. Build to
-  Overdrive on turn 4, keep him at full HP for the 1M cap, then Jecht Finger / Jecht Blade.
+  Front row physical DPS that wants to act 4th or later on break turns, with 3+ front-row allies
+  alive (enables the 50% buff cap) and full HP (for the 1M cap; keep regen on him). Turn 1:
+  Jecht Bombard / Strength Up for debuffs and buffs; trigger Overdrive once its prep turn has
+  passed. Before or on the break turn fire the ultimate, then True Jecht Shot for the party
+  Potency Up, then Jecht Finger on the break. Pair with Rikku's Trio of 9999 for 2 huge hits.
+  Game8 core slots: Jecht Finger, Jecht Bombard, Strength Up.
 
 best_use_cases:
   - "Physical axe teams on break turns"
+  - "Bosses that resist multi-hit attacks (few, very large hits)"
+  - "Any boss: Jecht Finger implants Axe weakness + brittleness"
   - "Debuff support: 50% P.Def / Axe Res down with 50% cap during Overdrive"
+  - "Party Potency Up 100% from EX for physical teams"
 
 weaknesses:
-  - "Overdrive only from turn 4"
-  - "Needs to act 4th or later and stay at full HP for peak cap"
-  - "Not on GL yet; GL Part 2 date not announced as of 2026-12-04"
+  - "Overdrive needs 1 prep turn and has a 4-turn reuse; EX and his best effects need it active"
+  - "Needs to act 4th or later, 3+ front-row allies alive and full HP for peak cap"
+  - "No passive P.Atk / Axe damage % buffs of his own; relies on team passives (hakukue, u/Opticity)"
+  - "Pure DPS: least utility of the FFX units, so community expects him to be powercrept first"
+  - "Limited banner: GL Part 2 ends 2026-12-31 07:00 UTC"
 
 community_sources:
   - data/reference/community/reddit_ffx_collab_meta.yaml
   - url: https://meowdb.com/db/octopath-traveler-cotc/characters/jecht
-    note: "Kit data (NiaDB, JP kit, updated 2026-09-04). EX and ultimate not listed on the page."
+    note: "Kit data incl. EX, ultimate, A4 (NiaDB, updated 2026-12-19). GL release 2026-12-17."
+  - url: https://game8.jp/octopathtraveler-sp/797466
+    note: "Game8 JP evaluation: 10.0/10, recommended skills and teams."
+  - url: https://hakukue.com/jekuto-seinouhyouka/
+    note: "JP review: full-cap conditions (3 front row alive + 4th or later + full HP + Overdrive)."
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1ux3834/jp_ffx_collab_part_2_units_rikku_and_jecht/
+    author: u/Opticity
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1wvwniq/on_the_upcoming_ff_x_collab/
+  - url: https://www.reddit.com/r/OctopathCotC/comments/1vtu3ct/future_phys_meta_dps/
 
 hp_120: 4780
 sp_120: 468
@@ -56,37 +78,57 @@ speed_120: 261
 speed_category: slow
 
 has_blessing_of_lantern: false
-has_limit_break: false
+has_limit_break: true
 awakening_stage: 4
 
 unique_mechanics:
   - name: "Overdrive"
     description: |
-      From the Jecht Overdrive! basic ability (set up turn 1, usable from turn 4), 2 turns:
+      From the Jecht OVERDRIVE! basic ability (prep turns: 1, reuse turns: 4), lasts 2 turns:
       30% max SP regen per turn, guaranteed crits, 1.4x crit damage. Many skills gain extra hits
-      or ignore defense buffs while it is active.
+      or ignore defense buffs while it is active. EX is usable only during Overdrive.
+      Double Overdrive follow-ups shorten the reuse countdown by 1.
 
 buff_categories:
   active:
     - type: phys_atk_up
+      value: 30
+      source_skill: "True Jecht Shot (EX, front row, 3 turns)"
+    - type: axe_damage_up
+      value: 30
+      source_skill: "True Jecht Shot (EX, front row, 3 turns)"
+    - type: potency_up
+      value: 100
+      source_skill: "True Jecht Shot (EX, front row, 3 turns)"
+    - type: phys_atk_up
       value: 20
-      source_skill: "Power Up (Max Boost: front row)"
+      source_skill: "Strength Up (Max Boost: front row)"
+    - type: axe_damage_up
+      value: 20
+      source_skill: "Strength Up (Max Boost: front row)"
+  ultimate:
+    - type: phys_atk_up
+      value: 30
+      source_skill: "Blitzball King (self only)"
+    - type: axe_damage_up
+      value: 30
+      source_skill: "Blitzball King (self only)"
 
 debuff_categories:
   active:
     - type: phys_def_down
       value: 50
-      source_skill: "Jecht Bomber (during Overdrive, cap 50%)"
+      source_skill: "Jecht Bombard (during Overdrive, cap 50%)"
     - type: axe_res_down
       value: 50
-      source_skill: "Jecht Bomber (during Overdrive, cap 50%)"
+      source_skill: "Jecht Bombard (during Overdrive, cap 50%)"
     - type: phys_atk_down
       value: 30
       source_skill: "Jecht Beam"
 
 a4_accessory:
-  name: "Jecht's Bandana"
-  passive_effect: "+150 P.Atk, -60 Crit, -50 Spd, +1500 HP. When an ally breaks a foe: Jecht recovers 3 BP. At full HP: +100,000 Damage Limit."
+  name: "Jecht's Headband"
+  passive_effect: "+150 P.Atk, -60 Crit, -50 Spd, +1500 HP. When an ally breaks a foe: Jecht recovers 3 BP. While at full HP: raise his Damage Limit by 100,000."
 
 skills:
   - skill_category: active
@@ -99,9 +141,9 @@ skills:
     power: 530/560/700/900
     effects:
       - "Give a single foe Axe weakness (1 tier) and Axe brittleness (1 tier), then deal Phys. Axe damage to it (potency: 530/560/700/900)."
-      - "During Overdrive, if Jecht acts 4th or later: deal up to 2x damage. Raises this skill's Damage Limit by 700,000, then reactivates at no SP cost."
+      - "During Overdrive: deal up to 2x damage if Jecht acts 4th or later, raise this skill's Damage Limit by 700,000, and reactivate the effect at no SP cost."
   - skill_category: active
-    name: "Jecht Bomber"
+    name: "Jecht Bombard"
     unlock_tier: Initial
     sp_cost: 108
     skill_type: mixed
@@ -110,17 +152,19 @@ skills:
     power: 210/235/275/340
     effects:
       - "Deal Phys. Axe damage to all foes (potency: 210/235/275/340), ignoring full-evasion and full-guard effects."
-      - "During Overdrive: also lower their Phys. Def. and Axe Res. by 50% and raise the cap of those debuffs to 50% (turns: 2)."
+      - "During Overdrive: also lower their Phys. Def. and Axe Res. by 50% and raise the cap of those debuffs to 50% (turns: 2/3/4/5)."
+    notes: "JP translation name: Jecht Bomber."
   - skill_category: active
-    name: "Power Up"
+    name: "Strength Up"
     unlock_tier: Initial
     sp_cost: 46
     skill_type: buff
     target: single_ally
     effects:
-      - "Raise a single ally's Phys. Atk., Axe damage and weakness damage by 20% (turns: 2). At Max Boost: affects the entire front row."
+      - "Raise a single ally's Phys. Atk., Axe damage and damage against weaknesses by 20% (turns: 2/3/4/5). At Max Boost: affects the entire front row."
+    notes: "JP translation name: Power Up."
   - skill_category: active
-    name: "Triple Slash"
+    name: "Triple Bisection"
     unlock_tier: Initial
     sp_cost: 62
     skill_type: attack
@@ -152,14 +196,16 @@ skills:
     effects:
       - "Deal Phys. Axe damage to random foes 3 times (potency: 65/75/90/120), chipping shields even on non-weaknesses. During Overdrive: becomes 4 hits. Jecht acts slower next turn."
   - skill_category: active
-    name: "Jecht Cleave"
+    name: "Jecht Downward Swing"
     unlock_tier: Initial
     sp_cost: 64
     skill_type: attack
     damage_types: [axe]
     target: aoe
+    power: 180/205/245/300
     effects:
-      - "Deal Phys. Axe damage to all foes (potency baseline), dealing up to 1.5x damage if Jecht acts 4th or later. During Overdrive: becomes 2 hits and ignores defensive buffs and damage-reduction effects."
+      - "Deal Phys. Axe damage to all foes (potency: 180/205/245/300), dealing up to 1.5x damage if Jecht acts 4th or later. During Overdrive: becomes 2 hits and ignores defensive buffs and damage-reduction effects."
+    notes: "JP translation name: Jecht Cleave."
   - skill_category: active
     name: "Jecht Beam"
     unlock_tier: Initial
@@ -170,16 +216,17 @@ skills:
     hit_count: 3x
     power: 65/75/90/120
     effects:
-      - "Deal Phys. Axe damage to a single foe 3 times (potency: 65/75/90/120) and lower its Phys. Atk. by 30% (turns: 2), with a medium chance to inflict Paralysis (turns: 2). During Overdrive: deal 2x damage and grant self BP recovery +1 (turns: 2)."
+      - "Deal Phys. Axe damage to a single foe 3 times (potency: 65/75/90/120) and lower its Phys. Atk. by 30% (turns: 2/3/4/5), with a medium chance to inflict Paralysis (turns: 2). During Overdrive: deal 2x damage and grant self BP recovery +1 (turns: 2/3/4/5)."
   - skill_category: active
-    name: "Power Wave"
+    name: "Potency Surge"
     unlock_tier: Initial
     sp_cost: 44
     skill_type: heal
     target: single_ally
-    power: "230"
+    power: 230/250/290/350
     effects:
-      - "Restore a single ally's HP (potency: 230), cure their status ailments and grant status-ailment immunity (turns: 2, exceptions apply), and remove Phys./Elem. Atk./Def. and Speed down. At Max Boost: affects the entire front row."
+      - "Restore a single ally's HP (potency: 230/250/290/350), cure their status ailments and grant status-ailment immunity (turns: 2/3/4/5, exceptions apply), and remove Phys./Elem. Atk./Def., Crit. and Speed down. At Max Boost: affects the entire front row."
+    notes: "JP translation name: Power Wave."
   - skill_category: active
     name: "Jecht Blade"
     unlock_tier: Initial
@@ -191,25 +238,49 @@ skills:
     power: 230/260/300/400
     effects:
       - "Deal Phys. Axe damage to a single foe 2 times (potency: 230/260/300/400), dealing up to 2x damage if Jecht acts 4th or later. Jecht acts slower next turn. During Overdrive: becomes 3 hits and ignores defensive buffs and damage-reduction effects."
+  - skill_category: ex
+    name: "True Jecht Shot"
+    unlock_tier: EX
+    skill_type: mixed
+    damage_types: [axe]
+    target: aoe
+    hit_count: 2x
+    power: 115/130/150/570
+    effects:
+      - "Raise the entire front row's Phys. Atk. and Axe damage by 30% and grant them 100% Potency Up (turns: 3; the Potency Up cannot be extended and does not stack with the same effect)."
+      - "Then deal Phys. Axe damage to all foes 2 times (potency: 115/130/150/570) with this skill's Damage Limit raised by 150,000."
+    ex_trigger: "During Overdrive"
+    notes: "Twice per battle. JP translation name: Ultimate Jecht Shot."
+  - skill_category: special
+    name: "Blitzball King"
+    skill_type: mixed
+    damage_types: [axe]
+    target: single_enemy
+    hit_count: 3x
+    power: "225"
+    effects:
+      - "Raise own Phys. Atk. and Axe damage by 30% (turns: 2), then deal Phys. Axe damage to a single foe 3 times (potency: 225). During Overdrive: attack count becomes 6."
+    notes: "Text is the Lv20 ultimate (NiaDB)."
 
 passives:
   - passive_category: innate
-    name: "Father's Fist"
+    name: "Old Man's Fist"
     effect: "Add 5% of Jecht's max HP to his Phys. Atk. (includes equipment). While a broken foe is present and Jecht acts 4th or later: raise his Damage Limit by 500,000 on Axe attacks. If he is also at full HP during Overdrive: that Damage Limit becomes 1,000,000 instead."
     trigger: always
   - passive_category: innate
-    name: "King of Blitz"
+    name: "King of Water Polo"
     effect: "Jecht's non-basic physical attacks exploit Sword, Fire and Light weaknesses (damage calculated per attack). With 3+ front-row allies alive: his battle skills' Phys. Atk. and Axe-damage buff caps become 50%. During Overdrive: raise Damage Limit by 300,000."
     trigger: always
   - passive_category: basic
-    name: "Jecht Overdrive!"
-    effect: "Basic ability (set up turn 1, usable from turn 4): grant self Overdrive (turns: 2). Overdrive: auto-recover 30% of max SP each turn, guarantee critical hits, and raise critical damage to 1.4x (from 1.25x). Landing elemental crits still requires a separate crit-enabling effect."
-    trigger: "turn 4+"
+    name: "Jecht OVERDRIVE!"
+    effect: "Basic ability (prep turns: 1, reuse turns: 4): grant self Overdrive (turns: 2). Overdrive: auto-recover 30% of max SP each turn, guarantee critical hits, and raise critical damage to 1.4x (from 1.25x). Landing elemental crits still requires a separate crit-enabling effect."
+    trigger: "after 1 prep turn; reuse every 4 turns"
   - passive_category: innate
-    name: "Double Drive"
-    effect: "When Jecht exploits a weakness: gain a follow-up attack (once per turn, action order only). The follow-up reduces Jecht Overdrive's reuse countdown by 1."
+    name: "Double Overdrive"
+    effect: "When Jecht exploits a weakness: gain a follow-up attack (once per turn, action order only). The follow-up reduces Jecht OVERDRIVE!'s reuse countdown by 1."
     trigger: "weakness hit"
   - passive_category: innate
+    name: "Phys. Resilience"
     effect: "Raise own Sword/Spear/Dagger/Axe/Bow/Staff/Tome/Fan Res. by 5%."
     trigger: always
   - passive_category: innate
@@ -219,7 +290,7 @@ passives:
     effect: "Raise own Damage Limit by 20,000."
     trigger: always
 
-data_confidence: incomplete
-data_notes: "JP kit from NiaDB. EX skill and ultimate not on the NiaDB page. NiaDB lists all battle skills as Base with no star tiers. Not released on GL yet."
-data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/jecht (JP kit, 2026-09-04). Strategy: Reddit r/OctopathCotC (Oct 2026)."
-last_updated: '2026-12-04'
+data_confidence: complete
+data_notes: "Kit from NiaDB (2026-12-19), which now includes EX, Lv20 ultimate and A4. Skill names follow NiaDB's current English text and may differ from in-game GL names; earlier JP-translation names are kept in skill notes. NiaDB's damage-coverage header lists only Sword/Axe; fire and light stay in weakness_coverage because King of Water Polo exploits them the same way it does Sword. Blessing of the Lantern is available on GL from 2026-12-17, but no source has his TP skill/passive text yet."
+data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/jecht (2026-12-19). GL banner: https://seasia.octopathsp.com/news/update/20261218/39957_1323271.html. Evaluation: https://game8.jp/octopathtraveler-sp/797466, https://hakukue.com/jekuto-seinouhyouka/, Reddit r/OctopathCotC."
+last_updated: '2026-12-19'
