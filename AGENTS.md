@@ -135,6 +135,9 @@ Verify with `uv run python scripts/audit_data.py`.
 
 Data gaps, priorities and source limits: `docs/CURATION.md` (numbers from `scripts/audit_data.py`).
 
+Boss research → boss YAML + owner team + `docs/` guide: follow `.cursor/skills/boss-strategy/SKILL.md`.
+`scripts/roster_coverage.py --boss <id>` ranks owned characters by boss weaknesses hit.
+
 **NiaDB (meowdb.com)** is allowed as a curation reference for single units (facts/excerpts
 with the exact page URL in `data_source`). Do not crawl or bulk-import it without permission.
 
