@@ -1,15 +1,16 @@
-# Arena Boss: Aoi Ura (アオイ裏)
-# SOURCE: Game8 JP
+# Arena Boss: Aoi Ura (アオイ裏) — the "inner tourney" / island rematch
+# SOURCE: Game8 JP; stats and skill names from NiaDB in-game data (2026-12-21)
 #
 # Sword master arena champion with stance mechanics
-# HP: ~10,000,000
+# HP: 10,490,040 (Lv100)
 
 id: arena-aoi-ura
-display_name: "Aoi (Ura)"
+display_name: "Aoi (Ura / Inner Tourney, island)"
 display_name_jp: "アオイ（裏）"
 content_type: arena
 difficulty: extreme
-location: "Arena (闘技大会)"
+location: "Side Solistia side story 'Letter from the Island' (from Montwise Underground Arena, after the Aoi Cup): Aoi Lv100 on the southern islands"
+level: 100
 
 # ===========================================================================
 # EX FIGHT / ADVERSARY LOG INFO
@@ -22,16 +23,35 @@ provoke_immunity: true  # Uses "cover" tank instead
 # ===========================================================================
 # STATS
 # ===========================================================================
-hp: 10000000  # ~10 million
+hp: 10490040
 shield_count: 42
+speed: 438
+p_def: 504
+e_def: 504
 
+# NiaDB in-game data (all Aoi levels): weak Dagger, Axe, Bow, Ice, Wind, Dark; resists Sword,
+# Polearm, Staff, Tome, Fan, Fire, Lightning, Light. Game8 listed only Dagger/Bow/Ice/Wind.
+# Weaknesses do not change during the fight.
 weaknesses:
   elements:
     - ice
     - wind
+    - dark
   weapons:
     - dagger
+    - axe
     - bow
+resistances:
+  elements:
+    - fire
+    - lightning
+    - light
+  weapons:
+    - sword
+    - polearm
+    - staff
+    - tome
+    - fan
 
 # ===========================================================================
 # STANCE SYSTEM (Turn-based, not HP-based)
@@ -217,6 +237,23 @@ mechanics:
       - Turns 6-7: Shiyou (break at Turn 6 START!)
       - Repeat with cycling pattern
 
+  - name: "Reading her stance (GL skill names, NiaDB)"
+    mechanic_type: passive
+    trigger: "Every turn; check Aoi's buff icons"
+    target: self
+    damage_type: none
+    threat_level: critical
+    counter_strategy: |
+      Ryuten (流天) = Skyflow Stance: Speed/Crit +20%, reduced multi-hit damage.
+        "Skyflow Insight (Phys.)" = dodges physical attacks; "(Elem.)" = dodges elemental.
+      Shiyou (止揚) = Transcendent Stance: +25% potency, ignores dodge/nullification, Dead Aim,
+        1.4x crit damage. "Fleeting Moonshade (Phys.)" = intercepts (counters) physical attacks;
+        "(Elem.)" = intercepts elemental. Follow-up attacks of that type also trigger it.
+      Every turn, attack only with the type she is NOT dodging/intercepting. Shield removal that
+      is not an attack (Rocbouquet EX / Lantern skill) should be safe either way (unverified).
+      Celestial Shimmer (6-hit AoE) and Celestial Blossoms (12-hit AoE) halve your buffs for 2 turns.
+      Below 30% HP: Weaken Strike locks Phys. AND Elem. attacks (AoE, 3 turns).
+
   - name: "Multi-Hit Damage Reduction (Ryuten)"
     mechanic_type: passive
     trigger: "During Ryuten stance (流天の型)"
@@ -300,8 +337,10 @@ required_roles:
 recommended_weakness_coverage:
   - dagger  # Both physical and elemental options
   - bow     # Both physical and elemental options
+  - axe
   - ice     # Elemental
   - wind    # Elemental
+  - dark
 
 # ===========================================================================
 # STRATEGY
@@ -389,5 +428,15 @@ common_mistakes:
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP (https://game8.jp/octopathtraveler-sp)"
-last_updated: 2025-12-22
+data_notes: |
+  Stance timing from Game8 JP. HP/shields/speed/defenses, weaknesses/resistances and GL skill
+  names from NiaDB in-game data (Lv100 row). Community: u/mr-boof (Shana "Unsinkable" practically
+  mandatory; break when she has the opposite counter of your team's attack type), u/BoltGSR
+  (debuff on the turn you need it; break as soon as she shifts to the offensive stance),
+  u/BrickSuccessful4703 (top teams break turn 2 and burst before stances).
+  Owner team + guide: data/teams/arena-aoi-ura-owner.yaml, docs/aoi-island.md.
+data_source: |
+  Game8 JP (https://game8.jp/octopathtraveler-sp); NiaDB
+  https://meowdb.com/db/octopath-traveler-cotc/enemies/aoi; Reddit r/OctopathCotC 1susd5y,
+  1szld3h; Fandom wiki "Invitation to the Tourney" (Letter from the Island quest)
+last_updated: 2026-12-21

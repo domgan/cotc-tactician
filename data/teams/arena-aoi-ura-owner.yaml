@@ -1,0 +1,210 @@
+# Aoi inner tourney (island, Lv100) — repo owner's team
+# Built from the main Saga + FFX roster (all A0 = 3 battle slots, F2P). Assumes Blessing of the
+# Lantern and Overcharge on every unit. Theorycraft; untested.
+# Readable guide: docs/aoi-island.md — keep both in sync.
+
+schema_version: "1.0"
+
+id: arena-aoi-ura-owner
+name: "Aoi inner tourney (owner's Saga + FFX roster)"
+boss_id: arena-aoi-ura
+
+strategy_type: burst
+investment_level: high
+
+survival_strategy: cover_tank
+minimum_hp_recommended: 3500
+
+# Columns (front ↔ back): 1 Noel ↔ Rocbouquet, 2 Final Emperor ↔ Auron, 3 Levina EX2 ↔ Shana,
+# 4 Rikku ↔ Aviete. Noel and Rocbouquet never need the same turn: Roc shaves, Noel bursts.
+front_line:
+  - position: 1
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Salamander Claw: 1-hit Dagger (always a weakness here), +1M cap at Max Boost, potency x2 under his Atk buff"
+      - "Initial self +30% P.Atk/phys damage"
+      - "2★ AoE 3x Sword, exploits Bow and Wind (shield shaving; plain Sword is resisted)"
+    substitute_notes: "Single hit: multi-hit reduction never touches the Claw. Dagger Fragility from Levina adds +50% Dagger damage and an extra shield per Dagger weakness hit."
+
+  - position: 2
+    character_id: final-emperor
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "EX (priority, 2 uses, no broken enemy): AoE 6 hits, shaves shields on any weakness, +1 extra shield"
+      - "Gilded Strength: self +30% Atk, +30% Sword/Axe/Staff damage"
+      - "Flowing Slash: glimmer at 5 BP -> AoE 4 hits (his passive makes his Sword hits exploit Dagger/Axe/Bow)"
+      - "Bonecrusher: glimmer at 5 BP -> 4 hits, 30% P.Def down (cap 50%), ignores defense buffs"
+    substitute_notes: "His priority EX is the break opener on her offensive-stance turn (physical, so only when she counters elemental)."
+
+  - position: 3
+    character_id: levina-ex2
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Passive: battle start Dagger Fragility x9 on Aoi (+50% Dagger damage, +1 shield per Dagger weakness hit)"
+      - "3★ random 4x Dagger, shaves shields even without a weakness"
+      - "2★ front row ultimate gauge +25-200% (Max Boost = Superburst ready)"
+      - "4★ (300 SP) 2x Dagger 315, +200k cap; with Break Turn Extension on the target: +600k cap and recast"
+      - "EX Seduzione (priority, once before turn 9): -1 shield; if broken afterwards the break lasts 1 more turn"
+    substitute_notes: "Fastest unit (555), outspeeds Aoi (438)."
+
+  - position: 4
+    character_id: rikku
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Concoct: Trio of 9999 (priority, 2 uses): front row +999,999 cap for 2 attacks"
+      - "Concoct: Full Defense: front row +30% P/E Atk, Crit, Elem Res, +100k cap"
+      - "Concoct: Lightning Shock: random 6-9 Light hits, shaves shields without a weakness (elemental: not on her elemental-dodge turns)"
+      - "Ultimate: cure + 5-turn ailment immunity (Silence), barrier, auto-revive, 100% potency, +200k cap"
+      - "EX Ailment Master: everyone regains 1 ultimate and 1 EX use"
+    substitute_notes: "Pineapple follow-up (while broken) exploits Dagger/Axe as Light; follow-ups only fire while Aoi is broken, when she cannot counter."
+
+back_line:
+  - position: 5
+    character_id: rocbouquet
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "EX (2 uses): -10 shields regardless of weakness; with Rancor 30% P.Def/E.Def down (cap 50%)"
+      - "Lantern skill: -2 shields regardless of weakness, 20% P.Atk/E.Atk down"
+      - "4★ priority front-row heal + cleanse"
+      - "2★ 3x Dark (Dark is a weakness; elemental)"
+    substitute_notes: "Her 1★ follow-up (Wind) is elemental: keep her in the back row on turns Aoi counters elemental."
+
+  - position: 6
+    character_id: auron
+    role_in_team: tank
+    is_required: false
+    substitutes: ["osvald-ex", "cecil"]
+    key_skills_used:
+      - "Sentinel (priority): +30% P/E Def, covers the front row 2 turns, even from the back row"
+      - "Cover (priority, 4 uses): Undying + cover 1 turn"
+      - "Subjugation: AoE, Max Boost 20% P/E Atk and Def down (apply on the turn you need it)"
+    substitute_notes: |
+      Cover only catches single-target hits (Guillotine, Spirited Slash, Paralyzing Thunderbird,
+      Transcendent Twofold/Trifold). His Sword damage is resisted. Osvald EX instead if you want an
+      elemental Dark nuke for her physical-counter turns.
+
+  - position: 7
+    character_id: shana
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "EX (after spending 60% SP): all allies Undying, +20k cap, BP +3 for 1 turn ('Unsinkable')"
+      - "Rehabilitate (All): front-row cure + immunity; Max Boost also cures Silence, Comatose, Can't Switch"
+      - "Cura Salute: all allies regen, max HP +20%, HP barrier (by SP spent)"
+      - "Triple Windbolt Gash: AoE 3x Axe (weakness), twice at full SP"
+
+  - position: 8
+    character_id: aviete
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Ultimate turn 1 by Backsurge (starts with 2 bars): heal, front row stats up, +50% potency, +50k cap"
+      - "Advent of Simurgh (2 uses): front row auto-revive"
+      - "Medica III: front-row heal + regen"
+      - "Advent of Lutiya: AoE Ice (weakness), front row +15% Def"
+
+speed_order: [levina-ex2, rikku, noel, aviete, rocbouquet, shana, final-emperor, auron]
+speed_tuning_notes: |
+  Aoi (Lv100) has 438 speed: she acts before everyone except Levina EX2 (555) and priority skills
+  (Final Emperor EX, Seduzione, Trio of 9999, Roc 4★ heal, Sentinel/Cover). The breaking hit on her
+  offensive-stance turn must be a priority skill.
+
+buff_stacking:
+  - buff_type: "Shield removal (42)"
+    sources:
+      - "rocbouquet: EX -10 (x2), Lantern skill -2"
+      - "final-emperor: EX 6 hits + 1 extra (x2)"
+      - "levina-ex2: 3★ 4 Dagger hits, +1 shield each from Dagger Fragility"
+      - "noel 2★ (Wind/Bow), shana Triple Windbolt Gash (Axe), aviete Lutiya (Ice), rikku Lightning Shock"
+    target_cap: "Break on turn 2; second break at the start of her offensive stance"
+    timing: "Rikku's EX refunds one Roc EX and one Emperor EX for the second break"
+  - buff_type: "Damage on the break"
+    sources:
+      - "noel: Salamander Claw (Dagger weakness x2.5, break x2, Fragility +50%, +1M cap)"
+      - "rikku: Trio +999,999, ultimate +200k / 100% potency, Full Defense +100k / +30% Atk"
+      - "levina-ex2: 4★ with Break Turn Extension (+800k cap, recast)"
+      - "final-emperor: ultimate Superburst after Levina's 200% gauge fill"
+    target_cap: "Single hits; multi-hit damage is reduced while she is in a stance"
+    timing: "Break turns"
+
+turn_plan:
+  - turn_range: "1"
+    phase: break_push
+    actions:
+      - "Col 4: Aviete (back) -> Ultimate by Backsurge. Rikku still acts: Full Defense at 1+ BP"
+      - "Col 1: swap Rocbouquet in -> EX: -10 shields"
+      - "Col 2: Final Emperor -> EX (priority): 6 hits + 1 extra shield"
+      - "Col 3: Levina -> 3★ random 4x Dagger (Fragility: 2 shields per hit)"
+    notes: "No stance yet on turns 1-2: no dodges, no counters, no multi-hit reduction."
+  - turn_range: "2 (break)"
+    phase: break_push
+    actions:
+      - "Emperor -> EX #2 (priority); Roc -> EX #2 to break (she acts before Roc this turn)"
+      - "Rikku -> Ultimate: 5-turn ailment immunity, barrier, auto-revive, 100% potency + 200k cap for 3 turns"
+      - "Levina -> 2★ gauge fill at Max Boost: front row +200% for Superbursts"
+    notes: "If 42 shields don't fall on turn 2, do not break during turns 3-5 (Ryuten): skip to the offensive-stance break."
+  - turn_range: "3 (break turn 2)"
+    phase: burst
+    actions:
+      - "Col 1: swap Noel in for Rocbouquet"
+      - "Rikku -> Trio of 9999 (priority)"
+      - "Levina -> Seduzione (priority): she is still broken, so the break lasts 1 more turn"
+      - "Noel -> Salamander Claw at Max Boost; Emperor -> ultimate Superburst"
+  - turn_range: "4 (extended break)"
+    phase: burst
+    actions:
+      - "Levina -> 4★ (Break Turn Extension on her: +600k cap and recast)"
+      - "Noel -> Salamander Claw at Max Boost; Emperor -> glimmered Bonecrusher or ultimate"
+      - "Rikku -> Full Defense refresh (save the second Trio)"
+  - turn_range: "Defensive stance (Ryuten), after recovery"
+    phase: sustain
+    actions:
+      - "Each turn read her buff: 'Skyflow Insight (Phys.)' dodges physical, '(Elem.)' dodges elemental; only use the other type"
+      - "Rikku -> EX: refunds Roc EX, Emperor EX and Seduzione, plus ultimates"
+      - "Shave her down to a few shields with Roc's EX/Lantern skill and the matching-type AoE; do NOT break here"
+      - "Celestial Shimmer (6-hit AoE) halves buffs: Shana Cura Salute / Aviete Medica, then recast buffs"
+      - "Silence: Shana Rehabilitate at Max Boost"
+    notes: "Usually 4 turns, or 2 once she is below about half HP (Game8: HP yellow)."
+  - turn_range: "Offensive stance (Shiyou)"
+    phase: break_window
+    actions:
+      - "Before it: Shana EX (all allies Undying) or Rikku's ultimate"
+      - "On the turn her buff reads 'Fleeting Moonshade (Elem.)' (she counters elemental): open with Final Emperor's EX (priority, physical) to break, then physical burst"
+      - "Keep Rocbouquet and other elemental follow-ups in the back row that turn"
+      - "Burst: Trio of 9999 #2, Salamander Claw, Superbursts; Seduzione again if refunded"
+    notes: "If she counters physical first, survive that turn (Undying, Cover) and break on the next."
+
+why_it_works: |
+  Aoi's weaknesses never change and Dagger is one of them, so Noel's single-hit Salamander Claw always
+  exploits it, Levina's battle-start Dagger Fragility adds +50% Dagger damage and an extra shield per
+  Dagger hit, and multi-hit reduction never applies to a single hit. Rocbouquet's EX (-10) and Final
+  Emperor's priority EX remove most of the 42 shields without caring about weakness, so the turn-2
+  break before any stance is realistic. Levina's Seduzione stretches that break to 3 turns. For later
+  breaks, Final Emperor's priority EX is the physical opener on the turn she only counters elemental.
+  Survival comes from Shana's Undying EX, Rikku's ultimate, Aviete's revives and Auron's cover.
+
+key_synergies:
+  - "Levina Dagger Fragility + Noel Salamander Claw (Dagger weakness, +50% damage)"
+  - "Roc EX + Emperor EX: ~34 shields in 2 turns without weakness requirements"
+  - "Seduzione on break turn 2: 3-turn break"
+  - "Rikku EX refunds Roc EX, Emperor EX and Seduzione for break 2"
+  - "Final Emperor EX (priority, physical) breaks her on the elemental-counter stance turn"
+
+risks_and_recovery:
+  - "Risk: hitting the type she dodges/counters (follow-ups count too: Roc's Wind, Rikku's Lightning Shock)"
+  - "Risk: breaking during the defensive stance wastes the burst (multi-hit reduction, debuffs cleared)"
+  - "Risk: Celestial Shimmer / Blossoms halve buffs right before the burst"
+  - "Risk: below 30% HP Weaken Strike locks both attack types for 3 turns"
+  - "Recovery: restart early if the turn-2 break fails badly"
+
+verified: false
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1susd5y/any_advice_on_beating_aoi_on_the_island/"
+data_confidence: theoretical
+last_updated: "2026-12-21"

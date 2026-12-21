@@ -5,8 +5,8 @@ Strategy guide for our roster. The data copies used by the MCP tools are
 [`data/teams/story-shadow-of-twin-worlds-owner.yaml`](../data/teams/story-shadow-of-twin-worlds-owner.yaml) (team).
 Update them together.
 
-**Status:** theorycraft from kit text plus community clears, not yet tested.
-**Last updated:** 2026-12-20.
+**Status:** **cleared on the first attempt** (2026-12-21) with this team, even with a few deviations from the plan.
+**Last updated:** 2026-12-21.
 **Assumes:**
 - **Blessing of the Lantern:** unlocked for every unit.
 - **Overcharge:** unlocked for every unit.
