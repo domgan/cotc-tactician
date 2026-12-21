@@ -1,0 +1,218 @@
+# Side Solistia true final boss (Shadow of Twin Worlds) — repo owner's team
+# Built from the main Saga + FFX team for the owner's roster (all A0 = 3 battle slots).
+# Assumes Blessing of the Lantern and Overcharge on every unit. Theorycraft; untested.
+# Readable guide: docs/shadow-of-twin-worlds.md — keep both in sync.
+
+schema_version: "1.0"
+
+id: story-shadow-of-twin-worlds-owner
+name: "Shadow of Twin Worlds (owner's Saga + FFX roster)"
+boss_id: story-shadow-of-twin-worlds
+
+strategy_type: burst
+investment_level: high
+
+survival_strategy: cover_tank
+minimum_hp_recommended: 3500
+
+# Columns (front ↔ back): 1 Rocbouquet ↔ Auron, 2 Final Emperor ↔ Sail, 3 Noel ↔ Shana,
+# 4 Rikku ↔ Aviete. A back-row Backsurge ultimate lets both units in a column act.
+front_line:
+  - position: 1
+    character_id: rocbouquet
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "EX (2 uses): all foes -10 shields regardless of weakness; with Rancor 30% P.Def/E.Def down, cap 50%"
+      - "Lantern skill: all foes -2 shields regardless of weakness, 20% P.Atk/E.Atk down"
+      - "4★ priority front-row heal + cleanse (all allies while Rancor is up)"
+      - "5★ AoE Lightning 3x65 (shields in Lightning sets)"
+      - "Ultimate Passion Perfume: Rancor 4T, +cap; Overcharge BP +1 for all; Backsurge while Auron acts"
+    substitute_notes: "The fight's key breaker: two EX uses take 20 shields off each twin. Rikku's EX refunds a third."
+
+  - position: 2
+    character_id: final-emperor
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "EX (priority, 2 uses, only while no enemy is broken): AoE 6 hits, shaves shields on any weakness, +1 extra shield"
+      - "Gilded Strength: self +30% Atk, +30% Sword/Axe/Staff damage"
+      - "Flowing Slash: glimmer at 5 BP -> AoE 4x Sword, 15% P.Atk/P.Def down"
+      - "Bonecrusher: glimmer at 5 BP -> single 4x Staff, 30% P.Def down (cap 50%), ignores defense buffs"
+    substitute_notes: "Exploits every weapon weakness, and every weakness set has 2+ weapons, so he always hits a weakness."
+
+  - position: 3
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Initial self +30% P.Atk/phys damage (doubles Salamander Claw's potency)"
+      - "Salamander Claw: 1-hit Dagger, +500k cap (+1M at Max Boost), exploits Fire"
+      - "5★ AoE 5x Sword, 20% Dagger Res down; at Max Boost activates twice (10 hits per foe)"
+    substitute_notes: |
+      One hit means the Shadow's 50% multi-hit Damage Limit cut does not touch Salamander Claw. It hits
+      a weakness only in Fire sets (B, D); still the best single hit through its cap. Do not use his
+      AoE ultimate while the twins are broken.
+
+  - position: 4
+    character_id: rikku
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Concoct: Trio of 9999 (priority, 2 uses): front row +999,999 cap for 2 attacks (Rikku 4)"
+      - "Concoct: Full Defense: front row +30% P/E Atk, Crit, Elem Res, +100k cap"
+      - "Concoct: Lightning Shock: random 6 hits (9 at 6+ points), shaves shields on any weakness"
+      - "Ultimate: cure + 5-turn ailment immunity for both rows, barrier, auto-revive, 100% potency, +200k cap"
+      - "EX Ailment Master: allies regain 1 ultimate and 1 EX use (refunds Roc EX, Emperor EX)"
+    substitute_notes: |
+      Her Pineapple follow-up (Light AoE while a foe is broken) also hits the twins. Watch their HP;
+      if one gets near 10%, skip other AoE that turn.
+
+back_line:
+  - position: 5
+    character_id: auron
+    role_in_team: tank
+    is_required: true
+    key_skills_used:
+      - "Sentinel (priority): covers the front row 2 turns, even after he swaps back"
+      - "Cover (priority, 4 uses): Undying + covers the front row 1 turn"
+      - "Shooting Star: single 1-hit Sword 500, ignores defense buffs (3 hits at Max Boost)"
+      - "Ultimate Seigokuryu: single hit; Overcharge 3 hits, +500k cap"
+    substitute_notes: "Swaps in for Rocbouquet. Covers single-target ailments/nukes; on Shadow break turns he is a third single-target hitter."
+
+  - position: 6
+    character_id: sail
+    role_in_team: utility
+    is_required: true
+    key_skills_used:
+      - "Drum of Life (3 uses): revive + 50% ultimate gauge"
+      - "Spirited Flash: AoE 2x Sword, +1 BP"
+      - "Hachimonjikuzure: single Sword 450, guaranteed crit at Max Boost, 15% P.Def down"
+    substitute_notes: "Required by the story. Reddit: his in-fight Dawn engraving makes him hit harder than his kit suggests."
+
+  - position: 7
+    character_id: shana
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Rehabilitate (All): front row cure + immunity; at Max Boost also cures Comatose, Silence, Can't Switch"
+      - "Cura Salute: cure self; all allies regen, max HP +20%, barrier (by SP spent)"
+      - "Triple Windbolt Gash: AoE 3x Axe, exploits Lightning/Wind; twice at full SP"
+    substitute_notes: "Swaps in for Noel on non-burst turns when Comatose/Silence/Sleep lands."
+
+  - position: 8
+    character_id: aviete
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Ultimate turn 1 by Backsurge (starts with 2 bars): heal, front row stats up, +50% potency, +50k cap"
+      - "Advent of Simurgh (2 uses): front row auto-revive"
+      - "Medica III: front-row heal + regen"
+      - "Advent of Lutiya: AoE 3-4x Ice (shields in Ice sets), front row +15% Def"
+
+speed_order: [rikku, noel, aviete, rocbouquet, shana, final-emperor, sail, auron]
+speed_tuning_notes: |
+  Lv120 base speeds: Lyblac 552 and Lucian 438 outspeed everything except priority skills; the Shadow
+  is 301. Ours: Rikku 428, Noel 425, Aviete 381, Rocbouquet 377, Shana 361, Final Emperor 355, Sail
+  310, Auron 280. Priority skills (Emperor EX, Trio of 9999, Sentinel/Cover, Roc 4★ heal) act first.
+
+buff_stacking:
+  - buff_type: "Shield removal on the twins (29 Lucian / 25 Lyblac)"
+    sources:
+      - "rocbouquet: EX -10 each (x2)"
+      - "final-emperor: EX 6 hits + 1 extra shield each (x2, before any break)"
+      - "noel: 5★ AoE 5 hits (10 at Max Boost)"
+      - "rocbouquet: Lantern skill -2 each; rikku: Lightning Shock 6-9 random"
+    target_cap: "Both twins broken on the same turn (turn 2 if possible)"
+    timing: "Turns 1-2; then turns 1-2 of every new veil"
+  - buff_type: "Damage Limit on the Shadow"
+    sources:
+      - "rikku: Trio +999,999 (2 hits), passive +100k, Full Defense +100k, ultimate +200k"
+      - "noel: Salamander Claw +1M at Max Boost"
+      - "auron: Seigokuryu Overcharge +500k"
+    target_cap: "Single hits; multi-hit Damage Limit is halved"
+    timing: "Shadow break turns"
+  - buff_type: "Ailment protection"
+    sources:
+      - "rikku: ultimate 5-turn immunity (both rows)"
+      - "shana: Rehabilitate (All) at Max Boost"
+      - "rocbouquet: 4★ cleanse + immunity"
+    target_cap: "Immunity up before the twins' heavy turns"
+    timing: "Rikku's ultimate on the twins' break turn; Shana as needed"
+
+turn_plan:
+  - turn_range: "1"
+    phase: break_push
+    actions:
+      - "Col 4: Aviete (back) -> Ultimate by Backsurge (2 bars at start). Rikku still acts: Full Defense at 1+ BP"
+      - "Col 2: Final Emperor -> EX (priority): 6 hits on all foes, shaves the twins regardless of weakness"
+      - "Col 1: Rocbouquet -> EX: twins -10 shields each"
+      - "Col 3: Noel -> 5★ AoE 5x Sword on the twins (sword is weak in the starting set)"
+    notes: "The Shadow is under the veil: its 4-turn countdown starts and hits on it do nothing. Target the twins only."
+  - turn_range: "2 (twins' break turn)"
+    phase: break_push
+    actions:
+      - "Emperor -> EX #2 (priority) first: should break whichever twin is low"
+      - "Rocbouquet -> EX #2 (-10 each) or Lantern skill (-2) to finish both twins on THIS turn"
+      - "Rikku -> Ultimate: cure + 5-turn ailment immunity, barrier, auto-revive, 100% potency + 200k cap for 3 turns (covers the Shadow burst)"
+      - "Noel -> 5★ AoE if a twin still has shields; otherwise Atk buff for the burst"
+      - "Once both twins break the veil lifts: use leftover hits to bring the Shadow down to 1-3 shields, but do not break it yet"
+    notes: "If only one twin breaks, break the other before the first recovers (next turn at the latest)."
+  - turn_range: "3 (Shadow break turn 1)"
+    phase: burst
+    actions:
+      - "First non-priority actor removes the Shadow's last shields: Rikku Lightning Shock, else Noel's 5★ AoE"
+      - "Everyone after nukes the Shadow with single hits: Noel Salamander Claw at Max Boost, Emperor glimmered Bonecrusher or ultimate (Superburst at 200%)"
+      - "Col 1: swap Auron in -> Shooting Star (1 hit) or Seigokuryu"
+      - "Breaking the Shadow keeps both twins broken 1 extra turn"
+  - turn_range: "4 (Shadow break turn 2)"
+    phase: burst
+    actions:
+      - "Rikku -> Trio of 9999 (priority): every front-row ally's next 2 hits get +999,999 cap"
+      - "Noel -> Salamander Claw at Max Boost; Auron -> Seigokuryu Superburst or Shooting Star; Emperor -> ultimate or glimmered Bonecrusher"
+      - "Rocbouquet (back) -> Passion Perfume by Backsurge if at 200% (Auron still acts)"
+    notes: "No AoE nukes while the twins are broken: at 10% HP they heal to full and gain extra actions."
+  - turn_range: "Recovery"
+    phase: recovery
+    actions:
+      - "The veil returns, all three re-roll weaknesses, and a new 4-turn countdown starts"
+      - "Rikku -> EX Ailment Master: refunds one Roc EX and one Emperor EX (and everyone's ultimate)"
+      - "Shana swaps in for Noel -> Rehabilitate (All) at Max Boost if Comatose/Silence/Sleep landed"
+      - "Auron -> Cover on turns a twin is about to single-target; Aviete Simurgh or Sail Drum of Life for revives"
+      - "Recast Full Defense / Gilded Strength / Noel's buff after Wave of Nothingness strips them"
+  - turn_range: "Next cycle"
+    phase: break_push
+    actions:
+      - "Repeat: refunded Roc EX + Emperor EX on the twins, then AoE shaving (Noel 5★, Shana Triple Windbolt Gash, Aviete Lutiya, Sail Spirited Flash, Rikku Lightning Shock) by the rolled weakness set"
+      - "Break both twins together, Shadow next turn, burst with single hits; Rikku's second Trio needs 9+ Concoct pt again"
+    notes: "Aim to kill the Shadow in 2 break windows. Below 40% it adds Absorb (heals) and Vanguard (+15% damage)."
+
+why_it_works: |
+  The fight is a shield race, not a damage race against the twins. Rocbouquet's EX and Final Emperor's
+  EX remove 20+ shields from each twin with no weakness needed, so both can break on turn 2 and lift the
+  veil before the 4-turn countdown. The Shadow's 50% multi-hit Damage Limit cut favors single big
+  hits: Noel's Salamander Claw (+1M at Max Boost), Auron's Shooting Star / Seigokuryu and Final
+  Emperor's glimmered Bonecrusher, all lifted by Rikku's Trio of 9999 and Damage Limit buffs. Rikku's
+  ultimate gives 5 turns of ailment immunity, Shana cleanses Comatose/Silence at Max Boost, Auron
+  covers single-target nukes, and Aviete/Sail/Rikku stack revives. Rikku's EX refunds both breaker EX
+  skills for the second cycle.
+
+key_synergies:
+  - "Roc EX x2 (-20 each) + Emperor EX (6 hits + 1) -> both twins broken on turn 2"
+  - "Break the Shadow the turn after the twins: twins stay broken 1 extra turn"
+  - "Rikku Trio of 9999 + Noel Salamander Claw: one hit, Damage Limit cut does not apply"
+  - "Rikku ultimate (5-turn ailment immunity) + Shana Rehabilitate (Comatose/Silence) + Roc 4★ cleanse"
+  - "Rikku EX refunds Roc EX and Emperor EX for the second cycle"
+
+risks_and_recovery:
+  - "Risk: AoE damage (Rikku's Pineapple, Noel's ultimate) drops a twin to 10%: it heals and gains actions"
+  - "Risk: the weakness re-roll can leave Noel's Claw without a weakness (no Fire in sets A/C)"
+  - "Risk: Terror Howl swaps rows and makes units lose their turn; Physical/Magic Seal lock attackers for 3 turns"
+  - "Risk: a twin at full BP (Homme Fatale overkill / Femme Fatale front-row Comatose)"
+  - "Recovery: restart instead of paying rubies to revive (u/Winter_Code2286)"
+
+verified: false
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1t0w1t9/my_strategy_against_side_solistia_true_final_boss/"
+data_confidence: theoretical
+last_updated: "2026-12-20"

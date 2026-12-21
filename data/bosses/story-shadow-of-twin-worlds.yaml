@@ -1,0 +1,291 @@
+# Story Boss: Shadow of Twin Worlds (with Lucian and Lyblac)
+# Side Solistia true final boss — The Chosen One's True Final Chapter, Domain of Chaos (Tomb of Ouma).
+# SOURCE: Fandom wiki (mechanics), NiaDB (stats/skills), Reddit r/OctopathCotC (strategy). 2026-12-20.
+
+id: story-shadow-of-twin-worlds
+display_name: "Shadow of Twin Worlds"
+content_type: story_boss
+difficulty: extreme
+location: "Side Solistia — The Chosen One True Final Chapter, Domain of Chaos (depths of the Tomb of Ouma)"
+# Aliases: Side Solistia true final boss, SS true final boss, Lucian + Lyblac + Shadow
+
+# ===========================================================================
+# STATS (main body: Shadow of Twin Worlds)
+# ===========================================================================
+hp: 8888888
+shield_count: 16
+speed: 301
+p_def: 783
+e_def: 783
+
+# Starting weakness set. All weaknesses are locked under Veil of Darkness until both
+# Lucian and Lyblac are broken. After each break recovery the set changes at random.
+weaknesses:
+  weapons:
+    - sword
+    - polearm
+    - axe
+    - staff
+  elements:
+    - ice
+    - light
+
+weakness_sets:
+  - set: A
+    weapons: [sword, polearm, axe, staff]
+    elements: [ice, light]
+  - set: B
+    weapons: [sword, polearm, staff]
+    elements: [fire, lightning, wind]
+  - set: C
+    weapons: [polearm, axe, staff]
+    elements: [ice, lightning, light]
+  - set: D
+    weapons: [sword, axe]
+    elements: [fire, ice, wind, light]
+weakness_change_trigger: |
+  Start of the turn after recovering from a break (Shadow, Lucian and Lyblac each roll one of the
+  four sets). Staff and polearm are in 3 of 4 sets; sword, axe, ice and light in 3 of 4; every set
+  has at least one weapon a Final Emperor-style "exploit all weapons" attacker can hit.
+
+recommended_weakness_coverage:
+  - sword
+  - axe
+  - staff
+  - polearm
+  - ice
+  - light
+  - fire
+  - wind
+
+# ===========================================================================
+# MULTI-ENEMY ENCOUNTER
+# ===========================================================================
+enemies:
+  - name: "Shadow of Twin Worlds (center)"
+    is_main_target: true
+    hp: 8888888
+    shield_count: 16
+    speed: 301
+    p_def: 783
+    e_def: 783
+    notes: |
+      Killing it ends the fight. Starts under Veil of Darkness (cannot be damaged, all weaknesses
+      locked) until both Lucian and Lyblac are broken. Multi-hit attacks have their Damage Limit cut
+      by 50% for the whole fight. Immune to weakness implants. Special gauge +1 per turn (max 20);
+      breaking it lowers the gauge by 10. When it breaks, Lucian and Lyblac stay broken 1 extra turn.
+  - name: "Lucian"
+    is_main_target: false
+    hp: 1224300
+    shield_count: 29
+    speed: 438
+    p_def: 783
+    e_def: 783
+    notes: |
+      Starts with permanent Undying and Light locked (removed on break). Immune to weakness implants.
+      At 10% HP or less (end of turn) heals to 100% and gets stronger: 1st time 2 actions/turn,
+      2nd Steadfast Defense, 3rd also ignores evasion and damage nullification, 4th 3 actions/turn.
+      At full BP: Homme Fatale overkills one traveler. With 1+ BP can give the Shadow 3 BP.
+      Special gauge +1 per turn (max 8); breaking it lowers the gauge by 5.
+  - name: "Lyblac"
+    is_main_target: false
+    hp: 1224300
+    shield_count: 25
+    speed: 552
+    p_def: 783
+    e_def: 783
+    notes: |
+      Starts with permanent Undying and Light locked (removed on break). Immune to weakness implants.
+      At 10% HP or less (end of turn) heals to 100%: 1st time 2 actions/turn and shield cap 28,
+      2nd shield cap 31, 3rd 3 actions/turn and cap 34, then +3 shields each time.
+      At full BP: Femme Fatale hits the front row hard with Comatose and -P/E Atk/Def, Crit, Speed.
+      With 1+ BP can give the Shadow 3 BP. Special gauge +1 per turn (max 8); break lowers it by 5.
+
+# ===========================================================================
+# MECHANICS
+# ===========================================================================
+mechanics:
+  - name: "Veil of Darkness"
+    mechanic_type: buff_self
+    trigger: "Start of battle and after each break recovery"
+    target: self
+    effects:
+      - "Permanent Phys./Elem. Res. Up, Null All (attacks do not reach it), all weaknesses locked"
+      - "Also Rehabilitate, Null Grant Weakness and Multi-hit Damage Limit -50%"
+      - "Lifted when BOTH Lucian and Lyblac are broken: weaknesses unlock, Res Up and Null All removed"
+      - "Multi-hit Damage Limit -50%, Null Grant Weakness and Rehabilitate stay for the whole fight"
+    threat_level: critical
+    counter_strategy: |
+      Ignore the Shadow until both Lucian and Lyblac break on the same turn (or the second breaks
+      before the first recovers). Then break the Shadow right away. Weakness implants never work here.
+
+  - name: "Countdown → Release"
+    mechanic_type: attack
+    trigger: "First action at battle start and after each break recovery: 4-turn countdown"
+    target: front_row
+    element: light
+    effects:
+      - "If the Shadow is not broken before the countdown ends: Light damage to the front row once per Shadow BP (up to 10)"
+      - "With 11+ BP: also hits the back row once per BP above 10"
+    threat_level: critical
+    counter_strategy: |
+      Break the Shadow within 4 turns of each veil. Keep its BP low: Lucian and Lyblac each give
+      it 3 BP when they have 1+ BP, Soul Snatching gives 2, Absorb 1. Elem. Res up and barriers
+      soften it.
+
+  - name: "Shadow break extends the twins' break"
+    mechanic_type: passive
+    trigger: "When the Shadow breaks"
+    target: all
+    effects:
+      - "Lucian and Lyblac stay broken for 1 extra turn"
+    threat_level: low
+    counter_strategy: "Break the twins, then break the Shadow on the next turn so everyone stays broken together."
+
+  - name: "Twin regeneration at 10% HP"
+    mechanic_type: enrage
+    trigger: "End of turn with Lucian or Lyblac at 10% HP or less"
+    target: self
+    effects:
+      - "Heals to 100% HP"
+      - "Permanent extra actions (2, then 3), Steadfast Defense, and for Lyblac a higher shield cap"
+      - "Critical-HP weakness roll also heals 30% and locks 2 weaknesses (3 after the first break)"
+    threat_level: high
+    counter_strategy: |
+      The twins cannot be killed; damage on them only makes them stronger. Break them with
+      low-potency multi-hit AoE and fixed shield removal, and put big damage on the Shadow with
+      single-target skills. Avoid big AoE nukes while the twins are broken.
+
+  - name: "Full-BP finishers (Homme Fatale / Femme Fatale)"
+    mechanic_type: ultimate
+    trigger: "Lucian or Lyblac at full BP"
+    target: front_row
+    effects:
+      - "Lucian Homme Fatale: overkill damage to one traveler"
+      - "Lyblac Femme Fatale: heavy Dark damage to the front row, Comatose, -P/E Atk/Def, Crit, Speed (3 turns)"
+    threat_level: critical
+    counter_strategy: "Break the twins on schedule so they never sit at full BP; keep auto-revives and Rehabilitate ready."
+
+  - name: "Ailments and seals"
+    mechanic_type: debuff_party
+    trigger: "Twin actions"
+    target: random
+    effects:
+      - "Lucian: Physical Seal / Magic Seal (front row, 3 turns), Double-Break Sealing Slash (AoE Silence), Doom and Dizziness (Stun), Fatal Bite (Max HP down), Shadow Shock (Paralysis), Hemorrhage"
+      - "Lyblac: Forsaken Slash and Stygian Sortilege (Comatose), Wild Doctrine Claw (Charm), Sanguine Sortilege (SP Sap), Shadow Wave (Sleep), Weakness (50% down on all stats)"
+      - "Lyblac Repress: front row -3 BP, Lyblac +3 BP"
+    threat_level: high
+    counter_strategy: |
+      Shana's Rehabilitate (All) at Max Boost cures Comatose, Silence and Can't Switch and grants
+      immunity. Rikku's ultimate cures ailments and grants 5 turns of immunity. Cover redirects
+      single-target ailments onto the tank.
+
+  - name: "Terror Howl"
+    mechanic_type: other
+    trigger: "Shadow action"
+    target: front_row
+    effects:
+      - "Forces front and back rows to swap; units that act after being hit slip and lose their turn"
+    threat_level: high
+    counter_strategy: "Keep useful units in the back row too; after a Howl, swap the plan's front row back."
+
+  - name: "Wave of Nothingness"
+    mechanic_type: debuff_party
+    trigger: "Shadow action"
+    target: front_row
+    effects:
+      - "Removes attribute buffs and regeneration from the front row"
+    threat_level: medium
+    counter_strategy: "Recast the key buffs the turn before the burst, not three turns early."
+
+hp_thresholds:
+  - hp_percent: 70
+    event: "Shadow below 70% HP"
+    behavior_changes: "Adds Auspices of the Fallen (removes its own debuffs), Supply (heals 2%), Soul Snatching (+2 BP), Rise, and more"
+  - hp_percent: 40
+    event: "Shadow below 40% HP"
+    behavior_changes: "Adds Absorb (Dark hit on one of its parts, heals that much, +1 BP), Levy, Vanguard (+15% Phys/Elem damage 3 turns)"
+  - hp_percent: 10
+    event: "Lucian or Lyblac at 10% HP or less"
+    behavior_changes: "Twin heals to full and gains actions; the Shadow buffs them (Atk, Speed, Crit, Steadfast Defense)"
+
+# ===========================================================================
+# TEAM REQUIREMENTS
+# ===========================================================================
+required_roles:
+  - role: breaker
+    priority: required
+    reason: "Break Lucian (29) and Lyblac (25) together, then the Shadow (16) within the 4-turn countdown"
+  - role: dps
+    priority: required
+    reason: "8.9M HP behind a 50% multi-hit Damage Limit cut: big single hits"
+  - role: healer
+    priority: required
+    reason: "Comatose, Silence, seals and Sleep: Rehabilitate-type cleanse plus revives"
+  - role: tank
+    priority: strongly_recommended
+    reason: "Cover soaks single-target ailments and nukes (Reddit clear: Cecil cover carried)"
+  - role: buffer
+    priority: recommended
+    reason: "Damage Limit and Atk buffs for the Shadow burst"
+
+required_capabilities:
+  - "Sail in the party (story requirement)"
+  - "Fixed or weakness-independent shield removal for the twins (Rocbouquet EX, Final Emperor EX)"
+  - "Multi-hit AoE shield shaving across random weakness sets"
+  - "Single-hit nukes for the Shadow (multi-hit Damage Limit is halved)"
+  - "Cleanse for Comatose/Silence (Shana Rehabilitate at Max Boost) and auto-revives"
+
+# ===========================================================================
+# STRATEGY
+# ===========================================================================
+general_strategy: |
+  Three parts: the Shadow (center, main target, 8.9M HP, 16 shields) and Lucian (29 shields) and
+  Lyblac (25 shields), 1.22M HP each. Sail is required in the party.
+
+  CORE LOOP (wiki + Reddit):
+  1. The Shadow cannot be damaged and has a 4-turn countdown. Break Lucian and Lyblac on the same
+     turn to lift the veil (u/mr-boof: "break the two ads together, then break the boss on the next turn").
+  2. Break the Shadow on the next turn: the twins stay broken 1 extra turn (u/Guille_DMM: "the other
+     two remain broken until the portal recovers").
+  3. Burst the Shadow with single big hits; multi-hit attacks have their Damage Limit halved.
+  4. After recovery the veil returns, weaknesses re-roll and a new countdown starts. Repeat.
+  5. Do not damage the twins: at 10% HP they heal to full and gain extra actions (2, then 3).
+
+  COMMUNITY CLEARS:
+  - u/Winter_Code2286: Sail, Dark Priestess (weakness enabler), Cecil (cover + 5-hit AoE breaker),
+    Dark Knight (main DPS with Airy pet for an extra ult), Signa, Rinyuu (regen). 10+ attempts; boss
+    "does not have a defined pattern"; restart instead of paying rubies to revive.
+  - u/Guille_DMM: break everything fast with AoE and follow-ups, nuke with Partitio; Molrusso's
+    Jest Rehabilitate for the party; beat it in ~15 turns.
+  - u/Conscious_Spare_99: Shana + Canary + Hikari EX breaking, Pardis + Hikari EX DPS, Kilns
+    buffs/debuffs, Shana Rehabilitate + Rinyuu Gracious Prayer to cleanse; ~20 turns, Simurgh insurance.
+  - u/charlielovesu: Sail does great damage thanks to the Dawn engraving; buff him.
+  - u/Mountain_Stretch8906: alternative is no-break DK nuke with anti-debuff artifact.
+
+  OWNER TEAM: see data/teams/story-shadow-of-twin-worlds-owner.yaml and docs/shadow-of-twin-worlds.md.
+
+common_mistakes:
+  - "Hitting the Shadow before both twins are broken (Null All: no damage, no shields)"
+  - "Breaking only one twin and letting it recover before the other breaks"
+  - "Big AoE nukes while the twins are broken: they hit 10% HP, heal to full and gain extra actions"
+  - "Letting the countdown run out with the Shadow at high BP (Release hits once per BP)"
+  - "Letting a twin reach full BP (Homme Fatale / Femme Fatale)"
+  - "Relying on weakness implants (all three parts nullify them)"
+  - "Paying rubies to revive mid-fight instead of restarting (u/Winter_Code2286)"
+
+# ===========================================================================
+# METADATA
+# ===========================================================================
+data_confidence: community_unverified
+data_notes: |
+  HP/shields/speed/defenses: NiaDB enemy pages (shadow-of-twin-worlds, lucian, lyblac-2). Mechanics:
+  Fandom wiki pages "Shadow of Twin Worlds", "Lucian (Shadow of Twin Worlds)", "Lyblac (Shadow of
+  Twin Worlds)" (fetched via the wiki API). Provoke immunity unknown. Sail's in-fight kit may differ
+  from his roster kit (Reddit mentions a "Dawn engraving" buff).
+data_source: |
+  https://octopathtraveler.fandom.com/wiki/Shadow_of_Twin_Worlds;
+  https://meowdb.com/db/octopath-traveler-cotc/enemies/shadow-of-twin-worlds,
+  /enemies/lucian, /enemies/lyblac-2;
+  Reddit r/OctopathCotC 1t0w1t9 (u/Winter_Code2286), 1sbcnli, 1sckuz8 (u/mr-boof)
+last_updated: 2026-12-20

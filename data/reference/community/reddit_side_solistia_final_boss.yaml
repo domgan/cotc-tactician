@@ -1,20 +1,23 @@
 # Side Solistia True Final Boss — Community Strategies
-# SOURCE: Reddit intake round 2 (2026-05-31)
+# SOURCE: Reddit intake round 2 (2026-05-31), updated 2026-12-20
 # data_confidence: community_unverified
-# NOTE: No boss YAML in repo yet — reference only until imported.
+# Boss YAML: data/bosses/story-shadow-of-twin-worlds.yaml; owner team + guide:
+# data/teams/story-shadow-of-twin-worlds-owner.yaml, docs/shadow-of-twin-worlds.md
 
 schema_version: "1.0"
 data_confidence: community_unverified
-last_updated: "2026-05-31"
+last_updated: "2026-12-20"
 
 encounter:
-  name: "Side Solistia True Final Boss"
+  name: "Shadow of Twin Worlds (Side Solistia True Final Boss)"
+  boss_id: story-shadow-of-twin-worlds
   aliases:
     - "SS true final boss"
     - "Sail fight"
   composition: |
-    Three-enemy encounter: Lyblac, Lucian, and Galdera (NOT Evil Sail).
-    Sail (The Useless One) must be in party per u/eloguent.
+    Three parts: the Shadow of Twin Worlds (center, main target) with Lucian and Lyblac
+    (the Fandom wiki notes it combines Galdera and Vide motifs). Not the Evil Sail fight.
+    Sail must be in party per u/eloguent.
   sources:
     - url: https://www.reddit.com/r/OctopathCotC/comments/1sbcnli/really_need_a_big_help_for_the_true_final_boss/
       author: u/eloguent
@@ -46,6 +49,26 @@ strategies:
       Sail benefits from Dawn engraving; EX skill blows up front two protecting back.
       Mydia ult + Sail ult for massive DK/Pardis damage to main boss.
     source: https://www.reddit.com/r/OctopathCotC/comments/1sbcnli/really_need_a_big_help_for_the_true_final_boss/
+
+  break_twins_then_shadow:
+    description: |
+      Break Lucian and Lyblac together to lift the veil, then break the Shadow on the next turn:
+      breaking the Shadow extends the twins' break by 1 turn.
+    quotes:
+      - author: u/mr-boof
+        text: "try and break the two ads together, then break the boss on the next turn because breaking the boss extends the break duration on the two ads by one."
+      - author: u/Guille_DMM
+        text: "If you break the other two and the next turn you break the portal, the other two remain broken until the portal recovers."
+    sources:
+      - https://www.reddit.com/r/OctopathCotC/comments/1sckuz8/team_for_ss_final_chapter_and_epilogue/
+      - https://www.reddit.com/r/OctopathCotC/comments/1sbcnli/really_need_a_big_help_for_the_true_final_boss/
+
+  winter_code_clear:
+    description: |
+      u/Winter_Code2286: Sail, Dark Priestess, Alaune EX, Cecil (cover + 5-hit AoE, "really carried"),
+      Dark Knight (main DPS, Airy pet for an extra ult), Richard, Signa, Rinyuu. Boss has no fixed
+      pattern; twins act 2x after the second break and 3x later; restart rather than ruby-revive.
+    source: https://www.reddit.com/r/OctopathCotC/comments/1t0w1t9/my_strategy_against_side_solistia_true_final_boss/
 
   rocbouquet_skip:
     description: "Saga units — boss attacks miss or Rocbouquet charm procs skip turns"
