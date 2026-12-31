@@ -8,6 +8,8 @@ base_boss_id: tower-thief-f5-ex
 ex_rank: ex2
 allowed_jobs:
   - thief
+required_character_ids:
+  - ri-tu
 actions_per_turn: 2
 shield_count: 27
 shield_scaling: 27 → 29 → 31 → 33 → 35 → 37
@@ -100,6 +102,7 @@ hp_thresholds:
     behavior_changes: 3 actions per turn (the page says red gauge, not an exact number)
     actions_per_turn: 3
 general_strategy: |
+  Ri Tu must be in the party.
   Defeat the thief first. If the henchman falls first, the thief acts 3 times per turn with nasty new effects.
   He also gets 3 actions when his HP gauge turns red, so save your damage to skip that part.
   He may lock his dagger weakness after each break. Bring skills that cut shields without a weakness,
@@ -109,8 +112,7 @@ general_strategy: |
 common_mistakes:
   - Defeating the henchman first without the damage to finish quickly
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known. Four other job towers 
-  require their arena champion for EX2. This page does not say so, but its clear team includes Ri Tu, so check
-  the entry screen.
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+  Ri Tu is an entry requirement per a player report (GL, 2026-12-31).
 data_source: https://game8.jp/octopathtraveler-sp/604250
 last_updated: 2026-12-31

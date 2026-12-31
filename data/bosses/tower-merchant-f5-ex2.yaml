@@ -8,6 +8,8 @@ base_boss_id: tower-merchant-f5-ex
 ex_rank: ex2
 allowed_jobs:
   - merchant
+required_character_ids:
+  - largo
 shield_count: 33
 weaknesses:
   weapons:
@@ -110,6 +112,7 @@ hp_thresholds:
     event: Shield lock
     behavior_changes: The younger limits shield loss on the elder to 4 per action
 general_strategy: |
+  Largo must be in the party.
   Cut both shield bars together, break both on the same turn and damage both evenly.
   There is no time to alternate as in the EX version, because both brothers have BP gauges.
   Defeat both on the same turn. Otherwise the fallen one is revived with about 25% HP.
@@ -119,8 +122,7 @@ general_strategy: |
 common_mistakes:
   - Defeating the brothers on different turns
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known. Four other job towers 
-  require their arena champion for EX2. This page does not say so, but its clear team includes Largo, so check
-  the entry screen.
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+  Largo is an entry requirement per a player report (GL, 2026-12-31).
 data_source: https://game8.jp/octopathtraveler-sp/614021
 last_updated: 2026-12-31
