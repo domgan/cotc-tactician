@@ -333,6 +333,9 @@
       state.roster = rosterData.characters || {};
       state.path = rosterData.path || "";
       $("roster-path").textContent = state.path;
+      if (rosterData.error) {
+        setStatus(`${rosterData.error} Fix the file, or replace it with Import.`, "err");
+      }
       updateOwnedCount();
 
       const jobs = [...new Set(state.characters.map((c) => c.job))].sort();

@@ -23,6 +23,11 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+
+class RosterFileError(ValueError):
+    """The roster file exists but can't be read, so it must not be overwritten."""
+
+
 FEASIBILITY_ORDER = {"full": 0, "partial": 1, "unavailable": 2}
 INVESTMENT_LEVEL_ORDER = {
     InvestmentLevel.LOW.value: 0,
@@ -66,21 +71,6 @@ def resolve_roster(
     return owned_character_ids(roster), roster
 
 
-def resolve_roster_character_ids(
-    available_characters: list[str] | None,
-    path: Path | None = None,
-    known_ids: set[str] | None = None,
-) -> list[str] | None:
-    """
-    Resolve roster filter IDs for tool calls.
-
-    Explicit available_characters wins; else load from disk; missing file → None.
-    Always reads from disk (no in-memory cache).
-    """
-    ids, _ = resolve_roster(available_characters, path, known_ids)
-    return ids
-
-
 def sanitize_roster_entries(
     roster: PlayerRoster,
     known_ids: set[str],
@@ -121,35 +111,34 @@ def validate_character_ids_strict(
     return valid, errors
 
 
-def _parse_roster_file(file_path: Path) -> PlayerRoster | None:
-    """Parse roster YAML from disk. Returns None if missing or invalid."""
+def _parse_roster(content: str, source: str) -> PlayerRoster | None:
+    """Parse roster YAML text. Empty → None; invalid → RosterFileError naming the source."""
+    try:
+        data = yaml.safe_load(content)
+        return PlayerRoster.model_validate(data) if data else None
+    except (yaml.YAMLError, ValidationError) as e:
+        raise RosterFileError(f"Invalid roster in {source}: {e}") from e
+
+
+def _read_roster_file(file_path: Path) -> PlayerRoster | None:
+    """Read the roster file. Missing or empty → None; invalid → RosterFileError."""
     if not file_path.is_file():
         return None
-
-    try:
-        with file_path.open(encoding="utf-8") as f:
-            data = yaml.safe_load(f)
-    except yaml.YAMLError as e:
-        logger.error("Failed to parse roster YAML %s: %s", file_path, e)
-        return None
-
-    if not data:
-        return None
-
-    try:
-        return PlayerRoster.model_validate(data)
-    except ValidationError as e:
-        logger.error("Roster validation error in %s:\n%s", file_path, e)
-        return None
+    return _parse_roster(file_path.read_text(encoding="utf-8"), str(file_path))
 
 
 def load_roster(path: Path | None = None, known_ids: set[str] | None = None) -> PlayerRoster | None:
     """
-    Load roster from disk. Missing file → None (not an error).
+    Load roster from disk for reading. Missing or invalid file → None (invalid is logged).
 
     When known_ids is provided, unknown character IDs are dropped with warnings.
+    Code that saves the roster back must use _read_roster_file, which refuses invalid files.
     """
-    roster = _parse_roster_file(path or roster_path())
+    try:
+        roster = _read_roster_file(path or roster_path())
+    except RosterFileError as e:
+        logger.error("%s", e)
+        return None
     if roster is None:
         return None
     if known_ids is not None:
@@ -161,17 +150,21 @@ def load_roster_with_meta(
     path: Path | None = None,
     known_ids: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Load roster and return metadata for API/MCP (includes skipped_invalid_ids)."""
+    """Load roster and return metadata for API/MCP (`error` is set when the file is invalid)."""
     file_path = path or roster_path()
-    roster = _parse_roster_file(file_path)
+    empty = {
+        "configured": False,
+        "path": str(file_path),
+        "owned_count": 0,
+        "characters": {},
+        "skipped_invalid_ids": [],
+    }
+    try:
+        roster = _read_roster_file(file_path)
+    except RosterFileError as e:
+        return {**empty, "error": str(e)}
     if roster is None:
-        return {
-            "configured": False,
-            "path": str(file_path),
-            "owned_count": 0,
-            "characters": {},
-            "skipped_invalid_ids": [],
-        }
+        return empty
 
     skipped: list[str] = []
     if known_ids is not None:
@@ -193,7 +186,11 @@ def save_roster(
     path: Path | None = None,
     known_ids: set[str] | None = None,
 ) -> Path:
-    """Persist roster to disk. Strict: raises ValueError on unknown IDs if known_ids set."""
+    """
+    Persist roster to disk. Strict: raises ValueError on unknown IDs if known_ids set.
+
+    Writes a temporary file and renames it, so a crash can't leave a half-written roster.
+    """
     file_path = path or roster_path()
     roster.last_updated = date.today()
 
@@ -204,10 +201,13 @@ def save_roster(
             raise ValueError("; ".join(errors))
 
     file_path.parent.mkdir(parents=True, exist_ok=True)
-    payload = roster.model_dump(mode="json")
-    with file_path.open("w", encoding="utf-8") as f:
-        yaml.safe_dump(payload, f, default_flow_style=False, sort_keys=False)
-
+    target = file_path.resolve()  # Keep a symlinked roster a symlink
+    temporary = target.with_name(f"{target.name}.tmp")
+    temporary.write_text(
+        yaml.safe_dump(roster.model_dump(mode="json"), default_flow_style=False, sort_keys=False),
+        encoding="utf-8",
+    )
+    temporary.replace(target)
     return file_path
 
 
@@ -378,7 +378,7 @@ def upsert_roster_characters(
 ) -> PlayerRoster:
     """Merge character entries into saved roster."""
     file_path = path or roster_path()
-    roster = load_roster(file_path) or PlayerRoster()
+    roster = _read_roster_file(file_path) or PlayerRoster()
 
     if known_ids is not None:
         ids = list(updates.keys())
@@ -400,7 +400,7 @@ def remove_roster_characters(
 ) -> PlayerRoster:
     """Remove characters from saved roster."""
     file_path = path or roster_path()
-    roster = load_roster(file_path) or PlayerRoster()
+    roster = _read_roster_file(file_path) or PlayerRoster()
     for char_id in character_ids:
         roster.characters.pop(char_id, None)
     save_roster(roster, file_path)
@@ -413,15 +413,18 @@ def import_roster_yaml(
     path: Path | None = None,
     known_ids: set[str] | None = None,
 ) -> PlayerRoster:
-    """Import roster from YAML string (replace or merge)."""
-    data = yaml.safe_load(yaml_content)
-    if not data:
+    """
+    Import roster from YAML string (replace or merge).
+
+    Replacing also works when the saved file is invalid, so it can repair one.
+    """
+    incoming = _parse_roster(yaml_content, "the imported text")
+    if incoming is None:
         raise ValueError("Empty YAML content.")
-    incoming = PlayerRoster.model_validate(data)
 
     file_path = path or roster_path()
     if merge:
-        existing = load_roster(file_path) or PlayerRoster()
+        existing = _read_roster_file(file_path) or PlayerRoster()
         existing.characters.update(incoming.characters)
         if incoming.last_updated:
             existing.last_updated = incoming.last_updated

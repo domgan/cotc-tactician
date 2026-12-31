@@ -42,7 +42,7 @@ def test_roster_get_empty(client: TestClient) -> None:
     assert data["owned_count"] == 0
 
 
-def test_roster_put_and_patch(client: TestClient) -> None:
+def test_roster_put(client: TestClient) -> None:
     put = client.put(
         "/api/roster",
         json={
@@ -54,17 +54,23 @@ def test_roster_put_and_patch(client: TestClient) -> None:
     )
     assert put.status_code == 200
     assert put.json()["owned_count"] == 1
+    assert client.get("/api/roster").json()["characters"]["solon"]["awakening"] == 4
 
-    patch = client.patch(
-        "/api/roster/solon",
-        json={"awakening": 3, "au": False, "ult_level": 10},
-    )
-    assert patch.status_code == 200
-    assert patch.json()["characters"]["solon"]["awakening"] == 3
 
-    delete = client.delete("/api/roster/solon")
-    assert delete.status_code == 200
-    assert delete.json()["owned_count"] == 0
+def test_invalid_roster_file_is_reported_and_not_overwritten(
+    client: TestClient, tmp_path: Path
+) -> None:
+    content = "characters: {solon: {awakening: 9}}"
+    (tmp_path / "roster.yaml").write_text(content, encoding="utf-8")
+
+    assert "Invalid roster" in client.get("/api/roster").json()["error"]
+    assert client.put("/api/roster", json={"characters": {}}).status_code == 409
+    assert (tmp_path / "roster.yaml").read_text(encoding="utf-8") == content
+
+
+def test_import_of_broken_yaml_is_a_client_error(client: TestClient) -> None:
+    res = client.post("/api/roster/import", json={"content": "characters: ["})
+    assert res.status_code == 400
 
 
 def test_roster_put_rejects_unknown(client: TestClient) -> None:

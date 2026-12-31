@@ -11,12 +11,14 @@ import yaml
 from src.data_loader import DataLoader
 from src.models import PlayerRoster, RosterEntry, Team
 from src.roster import (
+    RosterFileError,
     battle_skill_slot_count,
+    import_roster_yaml,
     load_roster,
     load_roster_with_meta,
     owned_character_ids,
+    remove_roster_characters,
     resolve_roster,
-    resolve_roster_character_ids,
     roster_entry_for_character,
     sanitize_roster_entries,
     save_roster,
@@ -219,12 +221,12 @@ def test_resolve_roster_explicit_overrides_file(roster_path: Path, known_ids: se
         path=roster_path,
         known_ids=known_ids,
     )
-    assert resolve_roster_character_ids(["phenn"], roster_path) == ["phenn"]
-    assert resolve_roster_character_ids(None, roster_path) == ["solon"]
+    assert resolve_roster(["phenn"], roster_path)[0] == ["phenn"]
+    assert resolve_roster(None, roster_path)[0] == ["solon"]
 
 
 def test_resolve_roster_missing_file_returns_none(roster_path: Path) -> None:
-    assert resolve_roster_character_ids(None, roster_path) is None
+    assert resolve_roster(None, roster_path) == (None, None)
 
 
 def test_load_roster_sanitizes_with_known_ids(roster_path: Path, known_ids: set[str]) -> None:
@@ -292,3 +294,50 @@ def test_sanitize_roster_entries(known_ids: set[str]) -> None:
     assert skipped == ["bad-id"]
     assert "solon" in cleaned.characters
     assert "bad-id" not in cleaned.characters
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        "characters:\n  solon: {awakening: 4}\n  phenn: {awakening: 9}\n",
+        "characters: {solon: {awakening: 4}\n",
+    ],
+    ids=["value out of range", "broken YAML"],
+)
+def test_invalid_roster_file_is_reported_and_never_overwritten(
+    roster_path: Path, content: str
+) -> None:
+    roster_path.write_text(content, encoding="utf-8")
+
+    assert load_roster(roster_path) is None
+    assert str(roster_path) in load_roster_with_meta(roster_path)["error"]
+    with pytest.raises(RosterFileError):
+        upsert_roster_characters({"noel": RosterEntry()}, path=roster_path)
+    with pytest.raises(RosterFileError):
+        remove_roster_characters(["solon"], path=roster_path)
+    with pytest.raises(RosterFileError):
+        import_roster_yaml("characters: {noel: {}}", merge=True, path=roster_path)
+    assert roster_path.read_text(encoding="utf-8") == content
+
+
+def test_import_can_replace_an_invalid_roster_file(roster_path: Path) -> None:
+    roster_path.write_text("characters: [", encoding="utf-8")
+    import_roster_yaml("characters: {noel: {}}", path=roster_path)
+    assert owned_character_ids(load_roster(roster_path)) == ["noel"]
+
+
+def test_import_rejects_broken_yaml_as_value_error(roster_path: Path) -> None:
+    with pytest.raises(ValueError, match="the imported text"):
+        import_roster_yaml("characters: [", path=roster_path)
+    assert not roster_path.exists()
+
+
+def test_save_keeps_symlink_and_leaves_no_temporary_file(tmp_path: Path) -> None:
+    real = tmp_path / "real.yaml"
+    real.touch()
+    link = tmp_path / "link.yaml"
+    link.symlink_to(real)
+    save_roster(PlayerRoster(characters={"noel": RosterEntry()}), link)
+    assert link.is_symlink()
+    assert "noel" in real.read_text(encoding="utf-8")
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["link.yaml", "real.yaml"]

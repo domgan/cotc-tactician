@@ -25,7 +25,6 @@ os.environ["TQDM_DISABLE"] = "1"  # Disable tqdm progress bars
 os.environ["TRANSFORMERS_VERBOSITY"] = "error"  # Suppress transformers logging
 
 from mcp.server.fastmcp import FastMCP
-from pydantic import ValidationError
 
 from .community_notes import count_character_notes
 from .community_notes import search_community_notes as search_community_notes_in
@@ -1355,6 +1354,7 @@ def get_my_roster() -> dict:
 
     Returns:
         path, owned_count, characters dict, skipped_invalid_ids from lenient load.
+        `error` means the file is invalid: tell the user, nothing was filtered by roster.
     """
     retrieval = get_retrieval()
     known = known_character_ids(retrieval)
@@ -1384,7 +1384,7 @@ def set_roster_characters(characters: dict[str, dict]) -> dict | str:
 
 
 @mcp.tool()
-def remove_roster_characters(character_ids: list[str]) -> dict:
+def remove_roster_characters(character_ids: list[str]) -> dict | str:
     """
     Remove characters from the saved roster.
 
@@ -1392,10 +1392,13 @@ def remove_roster_characters(character_ids: list[str]) -> dict:
         character_ids: Character IDs to remove from ownership.
 
     Returns:
-        Updated roster summary.
+        Updated roster summary or error message.
     """
     retrieval = get_retrieval()
-    remove_chars_from_roster(character_ids)
+    try:
+        remove_chars_from_roster(character_ids)
+    except ValueError as e:
+        return str(e)
     return load_roster_with_meta(known_ids=known_character_ids(retrieval))
 
 
@@ -1415,7 +1418,7 @@ def import_roster_yaml_content(yaml_content: str, merge: bool = False) -> dict |
     known = known_character_ids(retrieval)
     try:
         import_roster_yaml(yaml_content, merge=merge, known_ids=known)
-    except (ValueError, ValidationError) as e:
+    except ValueError as e:
         return str(e)
     return load_roster_with_meta(known_ids=known)
 

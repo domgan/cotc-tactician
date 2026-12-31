@@ -28,12 +28,6 @@ class RosterPutBody(BaseModel):
     characters: dict[str, RosterEntry] = Field(default_factory=dict)
 
 
-class RosterPatchBody(BaseModel):
-    awakening: int = Field(default=0, ge=0, le=4)
-    au: bool = False
-    ult_level: int = Field(default=0, ge=0, le=20)
-
-
 class ImportBody(BaseModel):
     content: str
 
@@ -71,6 +65,8 @@ def create_app(data_dir: Path, characters: list[Character] | None = None) -> Fas
 
     @app.put("/api/roster")
     def put_roster(body: RosterPutBody) -> dict:
+        if error := load_roster_with_meta().get("error"):
+            raise HTTPException(status_code=409, detail=error)
         roster = PlayerRoster(
             schema_version=body.schema_version,
             characters=body.characters,
@@ -79,36 +75,6 @@ def create_app(data_dir: Path, characters: list[Character] | None = None) -> Fas
             save_roster(roster, known_ids=known)
         except ValueError as e:
             raise HTTPException(status_code=400, detail=str(e)) from e
-        return load_roster_with_meta(known_ids=known)
-
-    @app.patch("/api/roster/{character_id}")
-    def patch_roster(character_id: str, body: RosterPatchBody) -> dict:
-        if character_id not in known:
-            raise HTTPException(status_code=400, detail=f"Unknown character '{character_id}'")
-        meta = load_roster_with_meta(known_ids=known)
-        characters = {
-            cid: RosterEntry.model_validate(data)
-            for cid, data in meta.get("characters", {}).items()
-        }
-        characters[character_id] = RosterEntry(
-            awakening=body.awakening,
-            au=body.au,
-            ult_level=body.ult_level,
-        )
-        roster = PlayerRoster(characters=characters)
-        save_roster(roster, known_ids=known)
-        return load_roster_with_meta(known_ids=known)
-
-    @app.delete("/api/roster/{character_id}")
-    def delete_roster_character(character_id: str) -> dict:
-        meta = load_roster_with_meta(known_ids=known)
-        characters = {
-            cid: RosterEntry.model_validate(data)
-            for cid, data in meta.get("characters", {}).items()
-            if cid != character_id
-        }
-        roster = PlayerRoster(characters=characters)
-        save_roster(roster, known_ids=known)
         return load_roster_with_meta(known_ids=known)
 
     @app.post("/api/roster/import")
