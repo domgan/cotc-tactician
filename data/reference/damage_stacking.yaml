@@ -122,16 +122,22 @@ damage_categories:
     display_name: "Pets"
     cap: varies
     description: |
-      Damage bonuses from equipped pets.
-      Activated during break or specific conditions.
+      Damage bonuses from equipped pets (keepers). Each casts one effect after its
+      preparation turns, then goes on cooldown. Full list: data/keepers/catalog.yaml
       
     key_pets:
+      - name: "Chomper"
+        effect: "30% damage up for one ally (1 turn), but 30% higher SP cost"
+        notes: "Use on the burst turn"
+      - name: "White & Gray Cat (Meowguste)"
+        effect: "5-20% Phys. Atk. and Crit up for one ally (1 turn), but 30% Phys. Def. down and Taunt"
+        notes: "Max boost for 20%"
       - name: "Linde"
-        effect: "Damage up during break"
-        notes: "Top-tier damage pet"
+        effect: "Guaranteed crits for the owner (1 turn)"
+        notes: "Not a damage-up effect"
       - name: "Hägen"
-        effect: "Damage up during break"
-        notes: "Alternative to Linde"
+        effect: "5-10% Phys. Def. down on all enemies (1 turn); Hunters also get Bow damage up"
+        notes: "Debuff, not a damage-up effect"
       - name: "Attack stat pets"
         effect: "+50 P.ATK or E.ATK"
         notes: "Flat stat bonus, always useful"
@@ -191,15 +197,15 @@ stacking_example:
       buff: "20% damage (Primrose EX)"
       multiplier: 1.20
     - category: pet
-      buff: "20% damage on break (Linde)"
-      multiplier: 1.20
+      buff: "30% damage (Chomper)"
+      multiplier: 1.30
     - category: divine_beast
       buff: "10% damage (Simurgh)"
       multiplier: 1.10
       
   calculation: |
-    1.30 × 1.30 × 1.15 × 1.15 × 2.00 × 1.20 × 1.20 × 1.10
-    = 6.67x damage multiplier (567% increase)
+    1.30 × 1.30 × 1.15 × 1.15 × 2.00 × 1.20 × 1.30 × 1.10
+    = 7.67x damage multiplier (667% increase)
     
   note: |
     This is why meta teams can hit 500k+ on a single attack.
