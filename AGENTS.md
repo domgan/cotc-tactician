@@ -99,6 +99,21 @@ Skills and passives are added by `import_skills_from_markdown.py`.
 
 Default CSV path: newest `resources/Character List/*_all.csv` (277 characters).
 
+### 2b1. Character Index Import (`scripts/import_character_index.py`)
+
+Reads the community Character Index spreadsheet (newer than the Notion export, no skill names):
+
+```bash
+D="resources/Character Index <date>"
+uv run python scripts/import_character_index.py extract --xlsx <file.xlsx> --dir "$D"
+uv run python scripts/import_character_index.py releases --dir "$D"        # JP/GL release dates
+uv run python scripts/import_character_index.py new-characters --dir "$D"  # never overwrites
+```
+
+`gl_released`: `true` on Global, `false` JP only at the export date, `null` not listed (mostly launch and 3-4★ units).
+Re-run `releases` with each new export. Existing kits are already the GL version; the sheet's "Global Unique Kits" tab is a
+cross-check, not an import source.
+
 ### 2b2. Stats Merge Script (`scripts/merge_character_stats_from_csv.py`)
 
 Updates stats/tiers/progression flags on existing YAML using **ruamel.yaml** round-trip (preserves comments and key order). Does not touch skills, passives, roles, or manual notes.
@@ -133,9 +148,12 @@ Tier tags like `(Initial)`, `(3★)`, `(EX)` go to `unlock_tier`, never `name`. 
 below `# Skills - parsed from markdown` is rewritten; hand-edited kits must drop that marker.
 Verify with `uv run python scripts/audit_data.py`.
 
+**Shared data is written for any player.** Example teams state what they need in `requirements`; personal results are
+evidence ("player test, GL, date"), never assumptions. Keep one player's plans in private guides (gitignored `docs/`).
+
 Data gaps, priorities and source limits: `docs/CURATION.md` (numbers from `scripts/audit_data.py`).
 
-Boss research → boss YAML + owner team + `docs/` guide: follow `.cursor/skills/boss-strategy/SKILL.md`.
+Boss research → boss YAML + example team (+ optional private guide in `docs/`): follow `.ai/skills/boss-strategy/SKILL.md`.
 `scripts/roster_coverage.py --boss <id>` ranks owned characters by boss weaknesses hit.
 
 **NiaDB (meowdb.com)** is allowed as a curation reference for single units (facts/excerpts
@@ -328,7 +346,8 @@ cotc-tactician mcp-serve
 | `list_by_tier` | Characters by tier rating (S+, S, A, etc.); roster-default |
 | `list_by_role` | Exact match on curated `roles` (many are still empty); roster-default |
 | `find_tanks_by_type` | Curated `tank_type`; roster-default |
-| `get_proven_teams` | Human-curated proven team comps; roster feasibility when configured |
+| `get_proven_teams` | Example team summaries incl. `requirements`; roster feasibility when configured |
+| `get_team` | One example team in full: turn plan, buff stacking, substitute notes, risks |
 | `list_all_character_ids` | List all available character IDs |
 | `get_database_stats` | Get indexed entity counts |
 | `search_bosses` | Search for bosses by description |
@@ -596,6 +615,8 @@ The `data/reference/` directory contains verified game mechanics knowledge:
 | `ex_mechanics.yaml` | EX fight mechanics (Adversary Log), HP scaling, auras |
 | `survival_strategies.yaml` | Tank archetypes (provoke, dodge, cover, HP barrier) |
 | `damage_stacking.yaml` | 5 multiplicative damage categories for speedkill |
+| `auto_battle.yaml` | Auto-battle skill choice, team-building rules, player test log |
+| `follow_up_attacks.yaml` | Follow-up (追撃) rules: who attacks, triggers, shields, counters |
 | `llm_guidelines.yaml` | **CRITICAL** - Party structure (8 chars), skill loadout rules, roster behavior, EX scaling |
 
 ### Key Mechanics Summary
@@ -611,7 +632,7 @@ The `data/reference/` directory contains verified game mechanics knowledge:
 - **Delayed activation**: Takes effect at START of next unit's turn
 - Max duration: 9 turns
 
-**Ultimate Overcharge (owner has it on every unit from ultimate Lv10):**
+**Ultimate Overcharge (unlocked per unit, seen from ultimate Lv10; list it in a team's `requirements`):**
 - Gauge fills to 200% (2 bars); spending both bars triggers:
 - Superburst (damaging ultimates): about 1.5x damage
 - Backsurge (support ultimates): cast from the back row while the paired front-row ally still acts

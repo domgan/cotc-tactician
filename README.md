@@ -19,9 +19,9 @@ A local-first prototype combining human-editable game knowledge, vector-based se
 
 ## Features
 
-- **Human-Editable Data**: All game knowledge stored in YAML files (260+ characters, 270+ bosses)
+- **Human-Editable Data**: All game knowledge stored in YAML files (290+ characters, 320 bosses, example teams with turn plans)
 - **Semantic Search**: Vector database for finding relevant characters/bosses/teams
-- **MCP Server**: Use Claude in Cursor as your reasoning engine (no API costs!) - 17 tools
+- **MCP Server**: Use Claude in Cursor as your reasoning engine (no API costs!) - 23 tools
 - **EX Fight Support**: Full schema for Adversary Log mechanics (EX1/EX2/EX3 variants)
 - **Team Building**: Tank types, buff/debuff stacking categories, survival strategies
 - **LLM Reasoning**: Alternatively use Ollama or OpenAI for team composition
@@ -36,7 +36,7 @@ This repo uses **uv** as the canonical package/project manager (lockfile-based, 
 
 ```bash
 # Clone the repository
-git clone https://github.com/example/cotc-tactician.git
+git clone https://github.com/domgan/cotc-tactician.git
 cd cotc-tactician
 
 # Create/update .venv and install dependencies from uv.lock (created/updated automatically)
@@ -57,9 +57,17 @@ uv sync --extra dev
 uv sync --all-extras
 ```
 
-### 2. Add Game Data
+### 2. Connect your AI assistant
 
-The system requires human-curated game data. Start by copying the templates:
+The game data ships with the repo, so there is nothing to add first. Connect the MCP server as described in
+[Option 1](#option-1-mcp-server-with-cursor-recommended), optionally [save your roster](#player-roster), and ask for a team.
+
+Coverage varies: character kits are mostly complete, and most bosses have mechanics, but EX ranks often rely on the story version of the fight. Check `data_confidence` on every
+boss and `verified` / `requirements` on every team.
+
+#### Optional: add or correct data
+
+Start by copying the templates:
 
 ```bash
 # Copy character template
@@ -117,16 +125,16 @@ uv run cotc-tactician index
 
 ```bash
 # With a known boss
-uv run cotc-tactician compose --boss example-boss
+uv run cotc-tactician compose --boss arena-tikilen
 
 # With a description of an unknown boss
 uv run cotc-tactician compose --desc "Boss with party-wide nuke every 5 turns, weak to fire"
 
 # With specific available characters
-uv run cotc-tactician compose --boss example-boss --chars "char1,char2,char3"
+uv run cotc-tactician compose --boss arena-tikilen --chars "char1,char2,char3"
 
 # With saved roster (auto-loaded when --chars omitted and ~/.cotc-tactician/roster.yaml exists)
-uv run cotc-tactician compose --boss example-boss
+uv run cotc-tactician compose --boss arena-tikilen
 ```
 
 ### Player Roster
@@ -186,14 +194,14 @@ Requires [Ollama](https://ollama.ai/) installed:
 
 ```bash
 ollama pull llama3.1
-uv run cotc-tactician compose --boss example-boss --llm ollama
+uv run cotc-tactician compose --boss arena-tikilen --llm ollama
 ```
 
 ### Option 3: Cloud LLM (OpenAI)
 
 ```bash
 export OPENAI_API_KEY="your-api-key"
-uv run cotc-tactician compose --boss example-boss --llm openai
+uv run cotc-tactician compose --boss arena-tikilen --llm openai
 ```
 
 ## CLI Commands
@@ -237,7 +245,8 @@ and report `roster_applied` / `recommendation_pool`):
 | Tool | Description |
 |------|-------------|
 | `get_team_building_guide` | **CALL FIRST** - Party structure, roles, EX scaling (from reference YAML) |
-| `get_proven_teams` | Human-curated proven team comps; roster feasibility when configured |
+| `get_proven_teams` | Example team summaries for a boss, with requirements; roster feasibility when configured |
+| `get_team` | One example team in full: turn plan, buff stacking, substitutes, risks |
 | `plan_team_for_boss` | Team planning with roster filtering, proven_teams, weakness/role gaps |
 | `check_buff_coverage` | Analyze buff/debuff stacking categories for a team |
 
@@ -289,7 +298,7 @@ You don't need to document everything. Focus on:
 ```mermaid
 flowchart TB
     subgraph data ["📁 Data Layer"]
-        yaml[(YAML Files<br/>260+ characters<br/>bosses, teams)]
+        yaml[(YAML Files<br/>290+ characters<br/>bosses, teams)]
         chromadb[(ChromaDB<br/>Vector Store)]
     end
 
@@ -302,7 +311,7 @@ flowchart TB
 
     subgraph interfaces ["🔌 Interfaces"]
         cli[CLI Commands<br/>compose, search, index]
-        mcp[MCP Server<br/>17 tools for Claude]
+        mcp[MCP Server<br/>23 tools for Claude]
     end
 
     subgraph llm ["🤖 LLM Options"]
@@ -389,7 +398,7 @@ uv run ruff format
 ## Future Roadmap
 
 - [x] MCP Server for Cursor/Claude integration (17 tools)
-- [x] Import 260+ characters from community spreadsheet
+- [x] Import 290+ characters from community spreadsheet
 - [x] Skill/passive data from Notion exports
 - [x] EX fight schema (Adversary Log mechanics)
 - [x] Arena boss data (8 bosses + EX variants = 32 files)

@@ -2,14 +2,14 @@
 name: boss-strategy
 description: >-
   Researches a COTC boss (wiki, NiaDB, Reddit, Game8), writes or corrects its boss YAML, builds an
-  owner team YAML from the saved roster, and writes a readable strategy guide in docs/. Use when the
+  example team YAML any player can adapt, and optionally a private strategy guide in docs/. Use when the
   user asks how to beat a boss, story fight, arena/tourney fight or EX rank, or wants a team and
   tactics doc for one.
 ---
 
 # Boss strategy workflow
 
-Produces three linked files: `data/bosses/<boss-id>.yaml`, `data/teams/<boss-id>-owner.yaml`,
+Produces `data/bosses/<boss-id>.yaml`, `data/teams/<boss-id>-<strategy>.yaml` and, if the user wants one, a private
 `docs/<short-name>.md`. Game facts come only from sources (AGENTS.md); this skill is the workflow.
 
 ```
@@ -36,9 +36,11 @@ Produces three linked files: `data/bosses/<boss-id>.yaml`, `data/teams/<boss-id>
 | NiaDB | WebFetch `https://meowdb.com/db/octopath-traveler-cotc/enemies/<slug>` (per-fight variants: `lyblac-2`) | HP, shields, speed, defenses, weaknesses/resistances, GL skill names, HP-threshold moves |
 | Fandom wiki | WebFetch returns 403. Use the API (needs `required_permissions: ["all"]`): `curl -sL -A "Mozilla/5.0" "https://octopathtraveler.fandom.com/api.php?action=parse&page=<Page_Name>&prop=wikitext&format=json"`; find pages with `action=query&list=search&srsearch=<terms>` | Mechanics text, part/sub-pages (`{{:Page}}` includes), quest location |
 | Reddit | WebSearch `r/OctopathCotC <boss> ...`, WebFetch thread URLs | Clears, timing tricks, team archetypes |
-| Game8 JP | Often already in repo YAML | Turn timelines, stance cycles |
+| Game8 JP | Often already in repo YAML; weaknesses are icon `alt` text, so parse the raw HTML | Turn timelines, stance cycles |
+| Bahamut (TW) | `forum.gamer.com.tw/C.php?bsn=36225&snA=<id>`; 夜行人 posts free-accessory clears with per-turn skills and gear | Realistic F2P clears |
+| Clear videos | `yt-dlp` and `imageio-ffmpeg` in a venv under `/tmp`, then frame contact sheets | Boss HP per phase, damage per hit, action order |
 
-Conflict rules: in-game data (NiaDB enemy pages) beats Game8; the owner's in-game GL text beats
+Conflict rules: in-game data (NiaDB enemy pages) beats Game8; in-game GL text from a player beats
 everything. Record conflicts in `data_notes`. Save raw downloads only under `resources/boss-intake/`
 (gitignored) and delete it when done.
 
@@ -54,18 +56,24 @@ in `general_strategy` with attribution; never in kit fields.
 
 - `uv run --no-sync python scripts/roster_coverage.py --boss <boss-id>` ranks owned units by
   weaknesses hit.
-- Start from the owner's main team (`docs/main-team.md`) and swap only what the fight demands.
-- Account assumptions (owner-confirmed): A0 = 3 battle slots unless the roster says A2+;
+- Start from the closest example team (`get_team`, e.g. `manual-noel-absorption` or `manual-saga-ffx`) and swap
+  only what the fight demands.
+- Protect the front row on turns 1-2 before stacking buffs, and note which defenses act before a faster boss.
+- Check the gauge before planning a Backsurge (needs 200%). Rikku starts at 100% and can't do it on turn 3.
+- Write account assumptions into `requirements`: A0 = 3 battle slots unless the roster says A2+;
   Blessing of the Lantern and Overcharge on every unit (Backsurge for support ults from the back
   row, Superburst for damaging ults; see `progression_systems.yaml` → `special_skill.overcharge`).
 - Use exact kit text (`get_character` or the YAML) for every skill named; one skill per slot.
 - Map each boss mechanic to a counter from the kit (shield race, damage caps, ailments, counters).
+- Count follow-up attacks in shield math: list providers in the chosen front row
+  (`search_skill_effects` pattern `follow-up|pursuit`) and apply `data/reference/follow_up_attacks.yaml`
+  (once per action, who attacks, row rules, counters).
 
 ## 5. Team YAML and guide
 
-- Team: `data/teams/<boss-id>-owner.yaml` with `boss_id`, swap columns in a header comment,
+- Team: `data/teams/<boss-id>-<strategy>.yaml` with `boss_id`, `requirements`, swap columns in a header comment,
   `key_skills_used`, `speed_order`, `buff_stacking`, phase-based `turn_plan`, `verified: false`,
-  `data_confidence: theoretical`, and a header line `Readable guide: docs/<name>.md`.
+  `data_confidence: theoretical`.
 - Guide: follow [guide-template.md](guide-template.md). Tables for turns and loadouts; bold the
   action; plain language; a "To verify in game" checklist for every unconfirmed assumption.
 
@@ -79,7 +87,7 @@ uv run --no-sync ruff check .
 
 Also confirm the team scores 8/8 owned (`src.roster.score_team_feasibility`).
 
-## After the owner plays it
+## After a player tries it
 
 - Cleared: team `verified: true`, `data_confidence: tested`, `last_verified`, `clear_time` note;
   guide status line updated.

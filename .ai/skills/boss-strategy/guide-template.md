@@ -7,7 +7,7 @@ Copy into `docs/<short-name>.md`. Worked examples: `docs/shadow-of-twin-worlds.m
 
 Strategy guide for our roster. The data copies used by the MCP tools are
 [`data/bosses/<id>.yaml`](../data/bosses/<id>.yaml) (boss) and
-[`data/teams/<id>-owner.yaml`](../data/teams/<id>-owner.yaml) (team). Update them together.
+[`data/teams/<team-id>.yaml`](../data/teams/<team-id>.yaml) (team). Update them together.
 
 **Status:** theorycraft ... / cleared on <date>.
 **Last updated:** <date>.

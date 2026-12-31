@@ -5,30 +5,34 @@ Every game fact lives in `data/`; the MCP only reasons over what is written ther
 
 Live numbers: `uv run python scripts/audit_data.py --list` (also ranks your own roster).
 
-## Snapshot (2026-10-31)
+## Snapshot (2026-12-31)
 
 | Area | Gap | Count | Fillable from |
 |---|---|---|---|
-| Characters | `roles` empty | 187 / 277 | Kit text (`get_character`, `search_skill_effects`), NiaDB page |
-| Characters | Your **invested** units without roles | 67 | same; do these first |
-| Characters | No `buff_categories` / `debuff_categories` | 260 | Kit text |
-| Characters | No `tank_type` | 250 | Kit text (taunt, Sidestep, cover, HP barrier) |
-| Characters | No `gl_tier` | 109 | Community spreadsheet CSV re-export |
-| Characters | Not in repo at all | FFX collab (Rikku, Auron, Yuna, Tidus, Jecht), Delitia, Bargello EX2, Sonia EX | New Notion/CSV export after GL release |
-| Bosses | No weaknesses | 23 | In-game, NiaDB boss page (no CSV has them) |
-| Bosses | `general_strategy` is TODO | 39 | Fight Notes CSV (only 11 fights covered), community guides |
-| Bosses | EX3 whose base fight file is missing | 14 | Sheet only has EX3 rows for these |
-| Bosses | 120 NPC EX3 files with no base | 5 | 120 NPC sheet has no ranks |
-| Bosses | EX/arena without HP | 6 | Not in sources at that rank |
+| Characters | `roles` empty | 63 / 295 | Kit text (`get_character`, `search_skill_effects`), NiaDB page |
+| Characters | Your **invested** units without roles | 3 | same; do these first |
+| Characters | No `buff_categories` / `debuff_categories` | 170 | Kit text |
+| Characters | No `tank_type` | 126 | Kit text (taunt, Sidestep, cover, HP barrier) |
+| Characters | No `gl_tier` | 127 | Community spreadsheet CSV re-export |
+| Characters | Not in repo at all | Aedelgard EX, Hasumi EX (empty in the 2026-12-30 sheet) | Next Character Index export |
+| Bosses | No mechanics | 26 of 320 | No source found for Streibough, Siva & Zash, Simurgh, Mysterious Assassin, Yuetu, Kainé, Black Airy, Knave of Hearts. Base Aoi and Kagemune only have the hidden version documented |
+| Bosses | No weaknesses | 2 | Black Airy EX3, Knave of Hearts EX3 (in-game) |
+| Bosses | EX mechanics come from the story version | most EX files (`theoretical`) | In-game text or EX clears; EX ranks may add skills |
+| Bosses | Skill names are translations from Japanese | files citing Game8 | In-game GL text |
+| Bosses | EX/arena without HP | 5 | Not in sources at that rank |
 | Bosses | **EX4 ranks** (live in GL) | 0 files | New Adversary Log export; `ex_rank: ex4` is supported |
-| Bosses | No file at all | Al the Servant, Dreadwrought Endbringer, Bestower of All, Cascade Log, Garrison, job towers | New exports |
+| Bosses | No file at all | Al the Servant, Dreadwrought Endbringer, Aelfric and the guardian beasts (Game8 491074, 505195), Cascade Log, Garrison, job towers | Game8 JP, new exports |
 | Teams | Names that match no character | 4 teams | Rewatch the source video, then fix `unresolved_character_ids` |
-| Teams | EX3 fights without a boss-specific team | 79 | Reddit/YouTube clears with full 8-unit rosters |
+| Teams | EX3 fights without a boss-specific team | 83 | Reddit/YouTube clears with full 8-unit rosters |
 
 Known source conflicts, deliberately left unchanged (verify in game before editing):
-`adversary-sazantos*` (matches the Lv. 50 Sazantos rows, not a different Lv. 75 "Sazantos"),
-King Pardis III EX3 shields 31 vs sheet 28, Cursed Princess Elrica EX3 shields 40 vs 52,
-Adventurer & Fox EX level 100 vs 120, Kagemune EX3 speed/P.Def. Kainé's weaknesses are unverified.
+King Pardis III EX3 shields 31 vs 28, Cursed Princess Elrica EX3 shields 40 vs 52, Pardis the Scholarking rank 1
+shields 15 (sheet) vs 20 (Game8), Adventurer & Fox EX level 100 vs 120, Kagemune EX3 speed/P.Def.
+Kainé's weaknesses are unverified.
+
+**Easy to mix up:** `adversary-sazantos` (Lv. 50 log), `adversary-sazantos-signa` (Lv. 75 log) and
+`adversary-saint-sazantos` are three fights. `adversary-master-of-all` (全てを極めし者) and `story-master-of-all`
+(全てを授けし者) are two different bosses.
 
 ## Priority order
 
@@ -110,8 +114,10 @@ condensed, attributed findings to `data/reference/community/*.yaml`; agents read
 | Source | Use for | Limits |
 |---|---|---|
 | Notion Character Index export (`resources/Character List/`) | Kits (skills, passives, EX, ultimate, A4) | Newest exports lack skill names; parser keeps `unlock_tier` instead |
+| Character Index spreadsheet (`import_character_index.py`) | Release dates per server, new characters, Lantern Lv.1/Lv.2 text | No skill names; some stats are typos, so never bulk-overwrite ours |
 | Community spreadsheet CSV | Stats, tiers, progression flags | Tiers are opinions; GL tier lags new units |
-| Adversary Log CSVs (`resources/Adversary Log*/`) | Boss HP, shields, speed, defenses | New export dropped weakness icons; no 120 NPC ranks; EX4 absent |
+| Adversary Log CSVs (`resources/Adversary Log*/`) | Boss HP, shields, speed, defenses | **The new sheet has no weaknesses.** Its blocks sit side by side: check that comments and stats belong to the right boss (several were copied from a neighbour). New export dropped weakness icons; no 120 NPC ranks; EX4 absent |
+| [Game8 JP](https://game8.jp/octopathtraveler-sp/357326) | Boss skills, weaknesses, tips, log shields | Japanese. Weaknesses are icon `alt` text in the HTML. Write short own summaries with the page URL, never copy the guide. EX1 is usually the highest log rank listed |
 | [NiaDB](https://meowdb.com/db/octopath-traveler-cotc) | Single-unit facts and role curation | Excerpts/facts only, with the exact page URL in `data_source`. **No crawling or bulk import** without emailing contact@meowdb.com (then max 1 request / 10 s). Its Community Teams page is sourced from this repo, so it is not an independent team source |
 | Reddit (`reddit-rss` MCP) | Meta, clears, mechanics discussion | Curation only, attribute URLs, no redistribution or model training (Reddit Responsible Builder Policy). RSS truncates bodies/comments and rate-limits (~1 call/min) |
 | YouTube transcripts (`MCP_DOCKER`) | Creator guides | Auto-captions garble names; verify every ID |
