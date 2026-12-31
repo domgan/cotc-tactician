@@ -5,7 +5,7 @@ The system prompt enforces data-only reasoning.
 The LLM is treated as ignorant of COTC game knowledge.
 """
 
-from .models import AccessoryPick, KeeperPick
+from .models import AccessoryPick, Boss, KeeperPick, Weaknesses
 
 SYSTEM_PROMPT = """# COTC Team Composition Analyst
 
@@ -221,20 +221,24 @@ OUTPUT_SCHEMA = """{
 }"""
 
 
+def _format_weaknesses(boss: Boss) -> str:
+    """Weaknesses of the boss, or of each enemy in a multi-enemy fight."""
+
+    def values(weaknesses: Weaknesses | None) -> str:
+        if weaknesses is None:
+            return "unknown"
+        found = [*(weaknesses.elements or []), *(weaknesses.weapons or [])]
+        return ", ".join(w.value for w in found) or "unknown"
+
+    if boss.weaknesses or not boss.enemies:
+        return values(boss.weaknesses)
+    return "; ".join(f"{enemy.name}: {values(enemy.weaknesses)}" for enemy in boss.enemies)
+
+
 def format_boss_data(boss) -> str:
     """Format boss data for the prompt."""
     if boss is None:
         return "No boss data provided. Using free-text description."
-
-    # Handle optional weaknesses
-    if boss.weaknesses:
-        weak_elements = (
-            [e.value for e in boss.weaknesses.elements] if boss.weaknesses.elements else []
-        )
-        weak_weapons = [w.value for w in boss.weaknesses.weapons] if boss.weaknesses.weapons else []
-    else:
-        weak_elements = []
-        weak_weapons = []
 
     lines = [
         f"ID: {boss.id}",
@@ -242,9 +246,7 @@ def format_boss_data(boss) -> str:
         f"Difficulty: {boss.difficulty.value}",
         f"Content Type: {boss.content_type.value}",
         "",
-        "Weaknesses:",
-        f"  Elements: {weak_elements}",
-        f"  Weapons: {weak_weapons}",
+        f"Weaknesses: {_format_weaknesses(boss)}",
         "",
         f"Shield Count: {boss.shield_count}",
         "",
@@ -303,18 +305,7 @@ def format_similar_bosses(bosses: list) -> str:
         lines.append(f"### {boss.display_name} ({boss.id})")
         lines.append(f"Difficulty: {boss.difficulty.value}")
 
-        # Handle optional weaknesses
-        if boss.weaknesses:
-            weak_elements = (
-                [e.value for e in boss.weaknesses.elements] if boss.weaknesses.elements else []
-            )
-            weak_weapons = (
-                [w.value for w in boss.weaknesses.weapons] if boss.weaknesses.weapons else []
-            )
-        else:
-            weak_elements = []
-            weak_weapons = []
-        lines.append(f"Weaknesses: {weak_elements}, {weak_weapons}")
+        lines.append(f"Weaknesses: {_format_weaknesses(boss)}")
 
         strategy = (
             boss.general_strategy[:200] if boss.general_strategy else "No strategy documented"
@@ -346,11 +337,15 @@ def format_proven_teams(teams: list) -> str:
         lines.append(f"Strategy: {team.strategy_type.value}")
         lines.append(f"Investment: {team.investment_level.value}")
         lines.append(f"Verified: {team.verified}")
+        if team.requirements:
+            lines.append(f"Requirements: {team.requirements}")
         lines.append("")
         lines.append("Composition:")
 
-        for slot in team.front_line:
-            lines.append(f"  Position {slot.position}: {slot.character_id}")
+        front_row = len(team.front_line)
+        for index, slot in enumerate([*team.front_line, *team.back_line]):
+            row = "front" if index < front_row else "back"
+            lines.append(f"  Position {slot.position} ({row} row): {slot.character_id}")
             lines.append(f"    Role: {slot.role_in_team.value}")
             lines.append(f"    Required: {slot.is_required}")
             lines.append(f"    Key Skills: {slot.key_skills_used}")

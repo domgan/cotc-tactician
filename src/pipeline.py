@@ -66,7 +66,7 @@ class OpenAIClient:
             temperature=0.3,  # Lower temperature for more consistent reasoning
             response_format={"type": "json_object"},
         )
-        return response.choices[0].message.content
+        return response.choices[0].message.content or ""
 
 
 class OllamaClient:
@@ -195,9 +195,11 @@ class ReasoningPipeline:
             available_character_ids=available_character_ids,
         )
 
-        # Check if we have any data
-        if not context["boss"] and not context["similar_bosses"]:
-            logger.warning("No boss data found in context")
+        if boss_id and not context["boss"]:
+            return {
+                "error": f"Boss '{boss_id}' not found.",
+                "data_completeness": context["data_completeness"],
+            }
 
         if not context["candidate_characters"]:
             logger.warning("No candidate characters found")
@@ -222,8 +224,8 @@ class ReasoningPipeline:
                 system_prompt=SYSTEM_PROMPT,
                 user_prompt=user_prompt,
             )
-        except Exception as e:
-            logger.error(f"LLM call failed: {e}")
+        except Exception as e:  # Each provider raises its own error types
+            logger.exception("LLM call failed")
             return {
                 "error": f"LLM call failed: {str(e)}",
                 "data_completeness": context["data_completeness"],
@@ -234,8 +236,10 @@ class ReasoningPipeline:
             result = json.loads(response)
         except json.JSONDecodeError as e:
             logger.error(f"Failed to parse LLM response as JSON: {e}")
+            result = None
+        if not isinstance(result, dict):
             return {
-                "error": "LLM returned invalid JSON",
+                "error": "LLM did not return a JSON object",
                 "raw_response": response,
                 "data_completeness": context["data_completeness"],
             }

@@ -312,68 +312,35 @@ class RetrievalService:
 
         THIS LOGIC COMES FROM DATA (boss fields), NOT THE MODEL.
 
-        Filters by:
-        - Element matching boss weaknesses
-        - Weapons matching boss weaknesses
-        - Roles matching boss required roles
+        Ranks by similarity to the boss's weaknesses and required roles.
 
         Args:
             boss: The target boss.
-            available_character_ids: Optional list of characters the user has.
-                                    If None, searches all characters.
+            available_character_ids: Characters the user has. None searches everyone;
+                                    an empty list matches nobody.
             n_results: Maximum number of results.
 
         Returns:
             List of suitable Character models.
         """
-        # Build search query from boss requirements
+        ids = self.eligible_character_ids(boss, available_character_ids)
+        if ids is not None and not ids:
+            return []
+
         query_parts = []
-
-        # Add weakness elements
-        if boss.weaknesses and boss.weaknesses.elements:
-            elements = [e.value for e in boss.weaknesses.elements]
-            query_parts.append(f"Element: {', '.join(elements)}")
-
-        # Add weakness weapons
-        if boss.weaknesses and boss.weaknesses.weapons:
-            weapons = [w.value for w in boss.weaknesses.weapons]
-            query_parts.append(f"Weapons: {', '.join(weapons)}")
-
-        # Add required roles
+        if weaknesses := self.get_boss_weaknesses(boss):
+            query_parts.append(f"Weakness coverage: {', '.join(weaknesses)}")
         if boss.required_roles:
             roles = [rr.role.value for rr in boss.required_roles]
             query_parts.append(f"Roles: {', '.join(roles)}")
 
-        query = " ".join(query_parts) if query_parts else "DPS character"
-
-        # Semantic search
-        if boss.allowed_jobs:
-            available_character_ids = self.eligible_character_ids(boss, available_character_ids)
+        # Filter inside the search: filtering afterwards drops owned units that rank low
         results = self.vector_store.search_characters(
-            query=query,
-            # Get extra to filter; one job is a small slice, so rank everyone
-            n_results=len(self.character_pool()) if boss.allowed_jobs else n_results * 2,
+            query=" ".join(query_parts) or "DPS character",
+            n_results=n_results,
+            where={"id": {"$in": ids}} if ids is not None else None,
         )
-
-        # Filter by availability if specified
-        candidates = []
-        for result in results:
-            char_id = result["id"]
-
-            # Skip if not in available list
-            if (
-                available_character_ids or boss.allowed_jobs
-            ) and char_id not in available_character_ids:
-                continue
-
-            char = self.get_character_by_id(char_id)
-            if char:
-                candidates.append(char)
-
-            if len(candidates) >= n_results:
-                break
-
-        return candidates
+        return self.get_characters_by_ids([r["id"] for r in results])
 
     def find_characters_by_role(
         self,
@@ -867,7 +834,7 @@ class RetrievalService:
             )
 
             # Get characters based on available list or general search
-            if available_character_ids:
+            if available_character_ids is not None:
                 context["candidate_characters"] = self.get_characters_by_ids(
                     available_character_ids
                 )

@@ -20,17 +20,23 @@ from rich.table import Table
 
 from .pipeline import OllamaClient, OpenAIClient, ReasoningPipeline
 from .retrieval import RetrievalService
-from .roster import load_roster, owned_character_ids, roster_path
+from .roster import (
+    load_roster,
+    owned_character_ids,
+    roster_path,
+    validate_character_ids_strict,
+)
 from .vector_store import VectorStore
 
-# Setup rich console
+# Results go to stdout; progress, warnings and logs go to stderr
 console = Console()
+status_console = Console(stderr=True)
 
 # Setup logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(message)s",
-    handlers=[RichHandler(console=console, rich_tracebacks=True)],
+    handlers=[RichHandler(console=status_console, rich_tracebacks=True)],
 )
 logger = logging.getLogger(__name__)
 
@@ -40,6 +46,9 @@ app = typer.Typer(
     help="AI-powered team composition assistant for COTC",
     add_completion=False,
 )
+
+
+LLM_CLIENTS = {"ollama": OllamaClient, "openai": OpenAIClient}
 
 
 def get_data_dir() -> Path:
@@ -58,6 +67,11 @@ def get_vector_store_dir() -> Path:
         return Path(env_path)
 
     return Path(__file__).parent.parent / ".vectordb"
+
+
+def _print_json(data: dict) -> None:
+    """Print machine-readable JSON. Rich would wrap lines and eat [bracketed] text."""
+    typer.echo(json.dumps(data, indent=2, default=str, ensure_ascii=False))
 
 
 def create_retrieval_service() -> RetrievalService:
@@ -84,15 +98,8 @@ def create_pipeline(
         vector_store=vector_store,
     )
 
-    # Configure LLM client
-    if llm_provider == "openai":
-        model = llm_model or "gpt-4-turbo-preview"
-        client = OpenAIClient(model=model)
-    else:
-        model = llm_model or "llama3.1"
-        client = OllamaClient(model=model)
-
-    pipeline.set_llm_client(client)
+    client_class = LLM_CLIENTS[llm_provider]
+    pipeline.set_llm_client(client_class(model=llm_model) if llm_model else client_class())
     return pipeline
 
 
@@ -153,11 +160,13 @@ def compose(
     output_json: bool = typer.Option(False, "--json", help="Output raw JSON"),
 ):
     """Compose a team for a boss encounter."""
-    console.print("[bold blue]COTC Tactician - Team Composition[/]")
-    console.print()
+    status_console.print("[bold blue]COTC Tactician - Team Composition[/]")
 
     if not boss_id and not description:
-        console.print("[red]Error: Must provide --boss or --desc[/]")
+        status_console.print("[red]Error: Must provide --boss or --desc[/]")
+        raise typer.Exit(1)
+    if llm not in LLM_CLIENTS:
+        status_console.print(f"[red]Error: Unknown --llm '{llm}'. Use {', '.join(LLM_CLIENTS)}[/]")
         raise typer.Exit(1)
 
     # Parse character list — explicit --chars overrides saved roster
@@ -168,7 +177,7 @@ def compose(
         saved = load_roster()
         if saved and saved.characters:
             char_list = owned_character_ids(saved)
-            console.print(
+            status_console.print(
                 f"[dim]Using roster from {roster_path()} ({len(char_list)} characters)[/]"
             )
 
@@ -176,18 +185,24 @@ def compose(
     try:
         pipeline = create_pipeline(llm_provider=llm, llm_model=model)
     except ImportError as e:
-        console.print(f"[red]Error: Missing dependency for {llm}: {e}[/]")
-        raise typer.Exit(1)
+        status_console.print(f"[red]Error: Missing dependency for {llm}: {e}[/]")
+        raise typer.Exit(1) from e
 
-    with console.status("Initializing..."):
+    with status_console.status("Initializing..."):
         pipeline.initialize()
 
-    console.print(f"Boss: {boss_id or description[:50] + '...'}")
-    if char_list:
-        console.print(f"Available characters: {', '.join(char_list)}")
-    console.print()
+    if characters:
+        known = set(pipeline.list_characters())
+        _, unknown = validate_character_ids_strict(char_list, known)
+        if unknown:
+            status_console.print("\n".join(unknown), style="red")
+            raise typer.Exit(1)
 
-    with console.status("Analyzing and composing team..."):
+    status_console.print(f"Boss: {boss_id or description[:50] + '...'}")
+    if char_list:
+        status_console.print(f"Available characters: {', '.join(char_list)}")
+
+    with status_console.status("Analyzing and composing team..."):
         result = pipeline.compose_team(
             boss_id=boss_id,
             boss_description=description,
@@ -195,14 +210,18 @@ def compose(
         )
 
     if output_json:
-        console.print(json.dumps(result, indent=2, default=str))
-        return
-
-    # Pretty print results
+        _print_json(result)
     if "error" in result:
-        console.print(Panel(f"[red]{result['error']}[/]", title="Error"))
+        status_console.print(Panel(result["error"], title="Error", style="red"))
+        raise typer.Exit(1)
+    if output_json:
         return
 
+    _print_composition(result)
+
+
+def _print_composition(result: dict) -> None:
+    """Print a compose result as panels and tables."""
     # Boss Analysis
     if "boss_analysis" in result:
         analysis = result["boss_analysis"]
@@ -279,7 +298,7 @@ def compose(
 @app.command()
 def list_bosses():
     """List all indexed bosses."""
-    with console.status("Loading data..."):
+    with status_console.status("Loading data..."):
         service = create_retrieval_service()
 
     bosses = service.list_boss_ids()
@@ -296,7 +315,7 @@ def list_bosses():
 @app.command()
 def list_characters():
     """List all indexed characters."""
-    with console.status("Loading data..."):
+    with status_console.status("Loading data..."):
         service = create_retrieval_service()
 
     characters = service.list_character_ids()
@@ -316,7 +335,7 @@ def info(
     entity_id: str = typer.Argument(..., help="Entity ID"),
 ):
     """Get information about a specific entity."""
-    with console.status("Loading data..."):
+    with status_console.status("Loading data..."):
         service = create_retrieval_service()
 
     if entity_type == "boss":
@@ -329,14 +348,14 @@ def info(
         team = service.get_team_by_id(entity_id)
         data = team.model_dump() if team else None
     else:
-        console.print(f"[red]Unknown entity type: {entity_type}[/]")
+        status_console.print(f"[red]Unknown entity type: {entity_type}[/]")
         raise typer.Exit(1)
 
     if data is None:
-        console.print(f"[yellow]Not found: {entity_type} '{entity_id}'[/]")
-        return
+        status_console.print(f"[yellow]Not found: {entity_type} '{entity_id}'[/]")
+        raise typer.Exit(1)
 
-    console.print(json.dumps(data, indent=2, default=str))
+    _print_json(data)
 
 
 @app.command()
@@ -348,7 +367,7 @@ def search(
     limit: int = typer.Option(5, "--limit", "-n", help="Max results"),
 ):
     """Semantic search across game data."""
-    with console.status("Loading data..."):
+    with status_console.status("Loading data..."):
         service = create_retrieval_service()
 
     vs = service.vector_store
