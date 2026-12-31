@@ -13,12 +13,10 @@ The LLM is treated as ignorant - all game knowledge comes from data.
 
 import json
 import logging
-from pathlib import Path
 from typing import Protocol
 
 from .prompts import SYSTEM_PROMPT, build_prompt
 from .retrieval import RetrievalService
-from .vector_store import VectorStore
 
 logger = logging.getLogger(__name__)
 
@@ -115,44 +113,16 @@ class ReasoningPipeline:
     5. Parse and return structured output
     """
 
-    def __init__(
-        self,
-        data_dir: str | Path,
-        llm_client: LLMClient | None = None,
-        vector_store: VectorStore | None = None,
-    ):
+    def __init__(self, retrieval: RetrievalService, llm_client: LLMClient):
         """
         Initialize the reasoning pipeline.
 
         Args:
-            data_dir: Path to the data directory.
-            llm_client: LLM client for reasoning. If None, must be set later.
-            vector_store: Vector store for semantic search.
+            retrieval: Game data access.
+            llm_client: LLM client for reasoning.
         """
-        self.retrieval = RetrievalService(
-            data_dir=data_dir,
-            vector_store=vector_store,
-        )
+        self.retrieval = retrieval
         self.llm_client = llm_client
-        self._initialized = False
-
-    def initialize(self, force_reindex: bool = False) -> dict[str, int]:
-        """
-        Initialize the pipeline by loading and indexing data.
-
-        Args:
-            force_reindex: If True, reindex even if already done.
-
-        Returns:
-            Statistics about indexed data.
-        """
-        stats = self.retrieval.initialize(force_reindex=force_reindex)
-        self._initialized = True
-        return stats
-
-    def set_llm_client(self, client: LLMClient) -> None:
-        """Set the LLM client."""
-        self.llm_client = client
 
     def compose_team(
         self,
@@ -171,12 +141,6 @@ class ReasoningPipeline:
         Returns:
             Structured team composition recommendations.
         """
-        if not self._initialized:
-            self.initialize()
-
-        if self.llm_client is None:
-            raise RuntimeError("LLM client not configured. Call set_llm_client() first.")
-
         # Step 1: Validate input
         if not boss_id and not boss_description:
             return {
@@ -253,62 +217,3 @@ class ReasoningPipeline:
         }
 
         return result
-
-    def get_boss_info(self, boss_id: str) -> dict | None:
-        """
-        Get information about a specific boss.
-
-        This is a helper method for exploration, not for team composition.
-
-        Args:
-            boss_id: The boss's unique ID.
-
-        Returns:
-            Boss data as dictionary, or None if not found.
-        """
-        if not self._initialized:
-            self.initialize()
-
-        boss = self.retrieval.get_boss_by_id(boss_id)
-        if boss:
-            return boss.model_dump()
-        return None
-
-    def get_character_info(self, character_id: str) -> dict | None:
-        """
-        Get information about a specific character.
-
-        Args:
-            character_id: The character's unique ID.
-
-        Returns:
-            Character data as dictionary, or None if not found.
-        """
-        if not self._initialized:
-            self.initialize()
-
-        character = self.retrieval.get_character_by_id(character_id)
-        if character:
-            return character.model_dump()
-        return None
-
-    def list_bosses(self) -> list[str]:
-        """List all indexed boss IDs."""
-        if not self._initialized:
-            self.initialize()
-
-        return self.retrieval.list_boss_ids()
-
-    def list_characters(self) -> list[str]:
-        """List all indexed character IDs."""
-        if not self._initialized:
-            self.initialize()
-
-        return self.retrieval.list_character_ids()
-
-    def list_teams(self) -> list[str]:
-        """List all indexed team IDs."""
-        if not self._initialized:
-            self.initialize()
-
-        return self.retrieval.list_team_ids()

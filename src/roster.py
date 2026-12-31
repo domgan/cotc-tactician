@@ -11,15 +11,12 @@ import logging
 import os
 from datetime import date
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import yaml
 from pydantic import ValidationError
 
 from .models import InvestmentLevel, PlayerRoster, RosterEntry, Team
-
-if TYPE_CHECKING:
-    from .retrieval import RetrievalService
 
 logger = logging.getLogger(__name__)
 
@@ -434,10 +431,3 @@ def import_roster_yaml(
 
     save_roster(roster, file_path, known_ids=known_ids)
     return roster
-
-
-def known_character_ids(retrieval: RetrievalService) -> set[str]:
-    """All valid character IDs from the data loader."""
-    if not retrieval._characters_cache:
-        retrieval.initialize()
-    return set(retrieval._characters_cache.keys())

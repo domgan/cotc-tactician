@@ -10,6 +10,8 @@ from pathlib import Path
 
 import yaml
 
+from .text_search import compile_terms
+
 META_KEYS = {"schema_version", "data_confidence", "last_updated"}
 MAX_TEXT = 2000
 
@@ -49,12 +51,7 @@ def search_community_notes(
     limit: int = 10,
 ) -> list[dict]:
     """Units matching every term (case-insensitive regex) and mentioning character_id."""
-    patterns = []
-    for term in terms or []:
-        try:
-            patterns.append(re.compile(term, re.IGNORECASE))
-        except re.error:
-            patterns.append(re.compile(re.escape(term), re.IGNORECASE))
+    patterns = compile_terms(terms or [])
 
     results = []
     for unit in _load_units(data_dir):

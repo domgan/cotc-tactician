@@ -526,21 +526,6 @@ class Character(BaseModel):
     data_source: str | None = None
     last_updated: date | None = None
 
-    @property
-    def primary_weapon(self) -> Weapon:
-        """Derive primary weapon from job."""
-        job_to_weapon = {
-            Job.WARRIOR: Weapon.SWORD,
-            Job.MERCHANT: Weapon.POLEARM,
-            Job.THIEF: Weapon.DAGGER,
-            Job.APOTHECARY: Weapon.AXE,
-            Job.HUNTER: Weapon.BOW,
-            Job.CLERIC: Weapon.STAFF,
-            Job.SCHOLAR: Weapon.TOME,
-            Job.DANCER: Weapon.FAN,
-        }
-        return job_to_weapon.get(self.job, Weapon.SWORD)
-
     def get_embedding_text(self) -> str:
         """Generate text for vector embedding."""
         parts = [
@@ -819,6 +804,14 @@ class Boss(BaseModel):
     data_source: str | None = None
     last_updated: date | None = None
 
+    @property
+    def main_weaknesses(self) -> Weaknesses | None:
+        """Weaknesses of the boss, or of the main target in a multi-enemy fight."""
+        if self.weaknesses or not self.enemies:
+            return self.weaknesses
+        main = next((e for e in self.enemies if e.is_main_target), self.enemies[0])
+        return main.weaknesses
+
     def get_embedding_text(self) -> str:
         """Generate text for vector embedding."""
         parts = [self.display_name]
@@ -1027,20 +1020,6 @@ class Team(BaseModel):
 
 
 # =============================================================================
-# QUERY/OUTPUT MODELS
-# =============================================================================
-
-
-class BossQuery(BaseModel):
-    """User query for team composition."""
-
-    boss_id: str | None = None  # Known boss
-    description: str | None = None  # Free-text for unknown boss
-    available_characters: list[str] = Field(default_factory=list)  # Character IDs user has
-    constraints: str | None = None  # Any specific constraints
-
-
-# =============================================================================
 # PLAYER ROSTER
 # =============================================================================
 
@@ -1059,36 +1038,3 @@ class PlayerRoster(BaseModel):
     schema_version: str = "1.0"
     last_updated: date | None = None
     characters: dict[str, RosterEntry] = Field(default_factory=dict)
-
-
-class MechanicAnalysis(BaseModel):
-    """Analysis of a single mechanic."""
-
-    mechanic_name: str
-    threat_level: ThreatLevel
-    counter_needed: str
-    source: str  # Where this info came from
-
-
-class TeamProposal(BaseModel):
-    """A proposed team composition."""
-
-    name: str
-    confidence: DataConfidence
-    confidence_reason: str
-    strategy_type: StrategyType
-    composition: list[dict]  # Simplified for output
-    key_synergies: list[str]
-    risks: list[str]
-    source: str  # "proven_team: {id}" or "inferred"
-
-
-class CompositionOutput(BaseModel):
-    """Output from the reasoning pipeline."""
-
-    data_completeness: dict
-    boss_analysis: dict
-    proposed_teams: list[TeamProposal]
-    characters_not_recommended: list[dict]
-    additional_notes: list[str]
-    data_gaps: list[str]

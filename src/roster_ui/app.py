@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import yaml
@@ -13,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from ..data_loader import DataLoader
 from ..models import Character, PlayerRoster, RosterEntry
+from ..paths import get_data_dir
 from ..roster import (
     import_roster_yaml,
     load_roster_with_meta,
@@ -106,12 +106,6 @@ def _roster_to_yaml(meta: dict) -> str:
     return yaml.safe_dump(payload, default_flow_style=False, sort_keys=False)
 
 
-def _default_data_dir() -> Path:
-    if env_path := os.environ.get("COTC_DATA_DIR"):
-        return Path(env_path)
-    return Path(__file__).parent.parent.parent / "data"
-
-
 def create_app_for_uvicorn() -> FastAPI:
     """Factory entrypoint for uvicorn --reload."""
-    return create_app(_default_data_dir())
+    return create_app(get_data_dir())

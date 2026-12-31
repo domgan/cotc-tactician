@@ -10,6 +10,7 @@ Provides commands for:
 import json
 import logging
 import os
+import webbrowser
 from pathlib import Path
 
 import typer
@@ -18,7 +19,8 @@ from rich.logging import RichHandler
 from rich.panel import Panel
 from rich.table import Table
 
-from .pipeline import OllamaClient, OpenAIClient, ReasoningPipeline
+from .paths import get_data_dir, get_vector_store_dir
+from .pipeline import LLMClient, OllamaClient, OpenAIClient, ReasoningPipeline
 from .retrieval import RetrievalService
 from .roster import (
     load_roster,
@@ -51,56 +53,25 @@ app = typer.Typer(
 LLM_CLIENTS = {"ollama": OllamaClient, "openai": OpenAIClient}
 
 
-def get_data_dir() -> Path:
-    """Get the data directory path."""
-    # Check environment variable first
-    if env_path := os.environ.get("COTC_DATA_DIR"):
-        return Path(env_path)
-
-    # Default to ./data relative to project root
-    return Path(__file__).parent.parent / "data"
-
-
-def get_vector_store_dir() -> Path:
-    """Get the vector store directory path."""
-    if env_path := os.environ.get("COTC_VECTOR_DIR"):
-        return Path(env_path)
-
-    return Path(__file__).parent.parent / ".vectordb"
-
-
 def _print_json(data: dict) -> None:
     """Print machine-readable JSON. Rich would wrap lines and eat [bracketed] text."""
     typer.echo(json.dumps(data, indent=2, default=str, ensure_ascii=False))
 
 
-def create_retrieval_service() -> RetrievalService:
-    """Create retrieval service for read-only CLI commands (no LLM required)."""
-    data_dir = get_data_dir()
-    vector_dir = get_vector_store_dir()
-    vector_store = VectorStore(persist_directory=vector_dir)
-    service = RetrievalService(data_dir=data_dir, vector_store=vector_store)
-    service.initialize()
+def create_retrieval_service(force_reindex: bool = False) -> RetrievalService:
+    """Load the game data and bring the vector index up to date."""
+    service = RetrievalService(
+        data_dir=get_data_dir(),
+        vector_store=VectorStore(persist_directory=get_vector_store_dir()),
+    )
+    service.initialize(force_reindex=force_reindex)
     return service
 
 
-def create_pipeline(
-    llm_provider: str = "ollama",
-    llm_model: str | None = None,
-) -> ReasoningPipeline:
-    """Create and configure the reasoning pipeline."""
-    data_dir = get_data_dir()
-    vector_dir = get_vector_store_dir()
-
-    vector_store = VectorStore(persist_directory=vector_dir)
-    pipeline = ReasoningPipeline(
-        data_dir=data_dir,
-        vector_store=vector_store,
-    )
-
-    client_class = LLM_CLIENTS[llm_provider]
-    pipeline.set_llm_client(client_class(model=llm_model) if llm_model else client_class())
-    return pipeline
+def create_llm_client(provider: str, model: str | None = None) -> LLMClient:
+    """LLM client for a provider in LLM_CLIENTS, using its default model unless one is given."""
+    client_class = LLM_CLIENTS[provider]
+    return client_class(model=model) if model else client_class()
 
 
 # =============================================================================
@@ -127,14 +98,8 @@ def index(
         console.print(f"[red]Error: Data directory not found: {data_dir}[/]")
         raise typer.Exit(1)
 
-    vector_store = VectorStore(persist_directory=vector_dir)
-    pipeline = ReasoningPipeline(
-        data_dir=data_dir,
-        vector_store=vector_store,
-    )
-
     with console.status("Indexing data..."):
-        stats = pipeline.initialize(force_reindex=force)
+        stats = create_retrieval_service(force_reindex=force).vector_store.get_collection_stats()
 
     table = Table(title="Indexed Data")
     table.add_column("Entity Type", style="cyan")
@@ -181,19 +146,17 @@ def compose(
                 f"[dim]Using roster from {roster_path()} ({len(char_list)} characters)[/]"
             )
 
-    # Create pipeline
     try:
-        pipeline = create_pipeline(llm_provider=llm, llm_model=model)
+        llm_client = create_llm_client(llm, model)
     except ImportError as e:
         status_console.print(f"[red]Error: Missing dependency for {llm}: {e}[/]")
         raise typer.Exit(1) from e
 
     with status_console.status("Initializing..."):
-        pipeline.initialize()
+        service = create_retrieval_service()
 
     if characters:
-        known = set(pipeline.list_characters())
-        _, unknown = validate_character_ids_strict(char_list, known)
+        _, unknown = validate_character_ids_strict(char_list, set(service.list_character_ids()))
         if unknown:
             status_console.print("\n".join(unknown), style="red")
             raise typer.Exit(1)
@@ -203,7 +166,7 @@ def compose(
         status_console.print(f"Available characters: {', '.join(char_list)}")
 
     with status_console.status("Analyzing and composing team..."):
-        result = pipeline.compose_team(
+        result = ReasoningPipeline(service, llm_client).compose_team(
             boss_id=boss_id,
             boss_description=description,
             available_character_ids=char_list,
@@ -308,7 +271,7 @@ def list_bosses():
         return
 
     console.print("[bold]Indexed Bosses:[/]")
-    for boss_id in sorted(bosses):
+    for boss_id in bosses:
         console.print(f"  • {boss_id}")
 
 
@@ -325,7 +288,7 @@ def list_characters():
         return
 
     console.print("[bold]Indexed Characters:[/]")
-    for char_id in sorted(characters):
+    for char_id in characters:
         console.print(f"  • {char_id}")
 
 
@@ -427,7 +390,7 @@ def roster_ui(
         console.print("[red]Error: roster-ui requires the ui extra. Run: uv sync --extra ui[/]")
         raise typer.Exit(1) from e
 
-    from .roster_ui.app import create_app
+    from .roster_ui.app import create_app  # Needs the ui extra
 
     url = f"http://localhost:{port}"
     console.print("[bold blue]COTC Tactician — Roster UI[/]")
@@ -439,14 +402,10 @@ def roster_ui(
     console.print()
 
     if not no_open:
-        import webbrowser
-
         webbrowser.open(url)
 
     data_dir = get_data_dir()
     if reload:
-        import os
-
         os.environ.setdefault("COTC_DATA_DIR", str(data_dir))
         roster_ui_dir = Path(__file__).parent / "roster_ui"
         uvicorn.run(
@@ -482,7 +441,7 @@ def mcp_serve():
       }
     }
     """
-    from .mcp_server import run_mcp_server
+    from .mcp_server import run_mcp_server  # Replaces the logging setup on import
 
     run_mcp_server()
 

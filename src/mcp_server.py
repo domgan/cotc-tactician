@@ -16,7 +16,6 @@ IMPORTANT: MCP uses stdio for JSON-RPC communication.
 import logging
 import os
 import sys
-from pathlib import Path
 from typing import Any
 
 # Suppress stdout from libraries BEFORE importing them
@@ -28,11 +27,11 @@ from mcp.server.fastmcp import FastMCP
 
 from .community_notes import count_character_notes
 from .community_notes import search_community_notes as search_community_notes_in
-from .models import ContentType, ExRank, RolePriority, RosterEntry
+from .models import Accessory, ContentType, ExRank, RolePriority, RosterEntry
+from .paths import get_data_dir, get_vector_store_dir
 from .retrieval import RetrievalService, _normalize_weakness, strength_sort_key
 from .roster import (
     import_roster_yaml,
-    known_character_ids,
     load_roster_with_meta,
     resolve_roster,
     roster_entry_for_character,
@@ -43,6 +42,17 @@ from .roster import (
 )
 from .roster import (
     remove_roster_characters as remove_chars_from_roster,
+)
+from .serializers import (
+    accessory_to_dict,
+    boss_summary,
+    boss_to_dict,
+    character_summary,
+    character_to_dict,
+    keeper_to_dict,
+    owns_a4,
+    plan_team_character_entry,
+    team_to_dict,
 )
 from .team_guide import load_team_building_guide
 from .vector_store import VectorStore
@@ -66,23 +76,10 @@ logger = logging.getLogger(__name__)
 # Initialize FastMCP server
 mcp = FastMCP("cotc-tactician")
 
+_A4_TIER_ORDER = {"SS": 0, "S": 1, "A": 2, "B": 3}
+
 # Global retrieval service (initialized lazily)
 _retrieval: RetrievalService | None = None
-
-
-def get_data_dir() -> Path:
-    """Get the data directory path."""
-    if env_path := os.environ.get("COTC_DATA_DIR"):
-        return Path(env_path)
-    # Default to ./data relative to project root
-    return Path(__file__).parent.parent / "data"
-
-
-def get_vector_store_dir() -> Path:
-    """Get the vector store directory path."""
-    if env_path := os.environ.get("COTC_VECTOR_DIR"):
-        return Path(env_path)
-    return Path(__file__).parent.parent / ".vectordb"
 
 
 def get_retrieval() -> RetrievalService:
@@ -97,60 +94,8 @@ def get_retrieval() -> RetrievalService:
     return _retrieval
 
 
-def character_to_dict(char: Any) -> dict:
-    """Full character kit for JSON output (every skill, passive and stacking category)."""
-    kit_fields = {
-        "skills",
-        "passives",
-        "a4_accessory",
-        "unique_mechanics",
-        "buff_categories",
-        "debuff_categories",
-    }
-    return {
-        "id": char.id,
-        "display_name": char.display_name,
-        "job": char.job.value,
-        "rarity": char.rarity,
-        "gl_released": char.gl_released,
-        "gl_release_date": str(char.gl_release_date) if char.gl_release_date else None,
-        "weakness_coverage": char.weakness_coverage,
-        "roles": [r.value for r in char.roles],
-        "role_notes": char.role_notes,
-        "tank_type": char.tank_type.value if char.tank_type else None,
-        "gl_tier": char.gl_tier,
-        "jp_tier": char.jp_tier,
-        "stats": {
-            "hp": char.hp,
-            "p_atk": char.p_atk,
-            "e_atk": char.e_atk,
-            "speed": char.speed,
-        },
-        **char.model_dump(
-            mode="json", include=kit_fields, exclude_none=True, exclude_defaults=True
-        ),
-        "data_confidence": char.data_confidence.value,
-        "data_notes": char.data_notes,
-        "data_source": char.data_source,
-    }
-
-
-def character_summary(char: Any, roster: Any = None) -> dict:
-    """Create a brief summary of a character for list results."""
-    summary = {
-        "id": char.id,
-        "display_name": char.display_name,
-        "job": char.job.value,
-        "weakness_coverage": char.weakness_coverage,
-        "roles": [r.value for r in char.roles],
-        "gl_tier": char.gl_tier,
-        "jp_tier": char.jp_tier,
-        "gl_released": char.gl_released,
-    }
-    investment = roster_entry_for_character(roster, char.id)
-    if investment:
-        summary["investment"] = investment
-    return summary
+def known_character_ids(retrieval: RetrievalService) -> set[str]:
+    return set(retrieval.list_character_ids())
 
 
 def resolve_pool(available_characters: list[str] | None) -> tuple[Any, list[str] | None, Any]:
@@ -166,118 +111,6 @@ def pool_meta(filter_ids: list[str] | None) -> dict:
         "roster_applied": filter_ids is not None,
         "recommendation_pool": "roster" if filter_ids is not None else "full_database",
     }
-
-
-def plan_team_character_entry(char: Any, roster: Any = None) -> dict:
-    """Compact character entry for plan_team_for_boss recommendations."""
-    entry = {
-        "id": char.id,
-        "display_name": char.display_name,
-        "job": char.job.value,
-        "roles": [r.value for r in char.roles] if char.roles else [],
-        "jp_tier": char.jp_tier,
-        "gl_released": char.gl_released,
-    }
-    investment = roster_entry_for_character(roster, char.id)
-    if investment:
-        entry["investment"] = investment
-    return entry
-
-
-def accessory_to_dict(acc: Any, roster: Any = None) -> dict:
-    """Convert an Accessory model to a JSON-friendly dict.
-
-    A4 accessories include `owned: true/false` when a roster is configured
-    (awakening >= 4 on the owner). General accessories never carry `owned`.
-    """
-    result: dict[str, Any] = {
-        "id": acc.id,
-        "name": acc.name,
-        "level": acc.level,
-        "stats": acc.stats,
-    }
-    if acc.effect is not None:
-        result["effect"] = acc.effect
-    if acc.owner_character_id is not None:
-        result["owner_character_id"] = acc.owner_character_id
-        if roster is not None and roster.characters:
-            entry = roster.characters.get(acc.owner_character_id)
-            result["owned"] = bool(entry and entry.awakening >= 4)
-    if acc.a4_tier is not None:
-        result["a4_tier"] = acc.a4_tier
-    if acc.server is not None:
-        result["server"] = acc.server
-    if acc.aliases:
-        result["aliases"] = acc.aliases
-    return result
-
-
-_A4_TIER_ORDER = {"SS": 0, "S": 1, "A": 2, "B": 3}
-
-
-def team_slot_to_dict(slot: Any) -> dict:
-    """Convert a TeamSlot to a JSON-friendly dict."""
-    result: dict[str, Any] = {
-        "position": slot.position,
-        "character_id": slot.character_id,
-        "role_in_team": slot.role_in_team.value,
-        "is_required": slot.is_required,
-        "substitutes": slot.substitutes,
-        "key_skills_used": slot.key_skills_used,
-    }
-    if slot.accessories:
-        result["accessories"] = [
-            pick.model_dump(mode="json", exclude_none=True) for pick in slot.accessories
-        ]
-    if slot.accessory_requirements:
-        result["accessory_requirements"] = slot.accessory_requirements
-    if slot.keepers:
-        result["keepers"] = [
-            pick.model_dump(mode="json", exclude_none=True) for pick in slot.keepers
-        ]
-    return result
-
-
-def keeper_to_dict(keeper: Any) -> dict:
-    """Convert a Keeper to a JSON-friendly dict; says so when the source lists no effect."""
-    result = keeper.model_dump(mode="json", exclude_none=True, exclude_defaults=True)
-    if keeper.effect is None:
-        result["effect_note"] = "Effect not in source. Do not assume it has none; check in game."
-    return result
-
-
-def team_to_dict(team: Any) -> dict:
-    """Convert a Team model to a JSON-friendly dict for MCP output."""
-    result = {
-        "id": team.id,
-        "name": team.name,
-        "scope": "boss" if team.boss_id else "universal",
-        "boss_id": team.boss_id,
-        "strategy_type": team.strategy_type.value,
-        "investment_level": team.investment_level.value,
-        "front_line": [team_slot_to_dict(s) for s in team.front_line],
-        "back_line": [team_slot_to_dict(s) for s in team.back_line],
-        "why_it_works": team.why_it_works,
-        "key_synergies": team.key_synergies,
-        "verified": team.verified,
-        "data_confidence": team.data_confidence.value,
-        "requirements": team.requirements,
-        "clear_time": team.clear_time,
-        "has_turn_plan": bool(team.turn_plan),
-    }
-    if team.target_ex_rank:
-        result["target_ex_rank"] = team.target_ex_rank.value
-    if team.survival_strategy:
-        result["survival_strategy"] = team.survival_strategy.value
-    if team.minimum_hp_recommended is not None:
-        result["minimum_hp_recommended"] = team.minimum_hp_recommended
-    if team.buff_category_coverage:
-        result["buff_category_coverage"] = team.buff_category_coverage.model_dump(exclude_none=True)
-    if team.applies_to:
-        result["applies_to"] = [c.value for c in team.applies_to]
-    if team.unresolved_character_ids:
-        result["unresolved_character_ids"] = team.unresolved_character_ids
-    return result
 
 
 # =============================================================================
@@ -597,17 +430,11 @@ def search_accessories(
     """
     retrieval, filter_ids, roster = resolve_pool(None)
     found = retrieval.search_accessories(terms, match_all=match_all, kind=kind)
-    has_roster = roster is not None and bool(roster.characters)
 
-    def sort_key(acc: Any) -> tuple[int, int, str]:
-        if acc.owner_character_id is not None and has_roster:
-            entry = roster.characters.get(acc.owner_character_id)
-            is_owned = bool(entry and entry.awakening >= 4)
-            group = 0 if is_owned else 2
-        else:
-            group = 1
-        tier_rank = _A4_TIER_ORDER.get(acc.a4_tier or "", 99)
-        return (group, tier_rank, acc.name)
+    def sort_key(acc: Accessory) -> tuple[int, int, str]:
+        unowned_a4 = acc.owner_character_id is not None and not owns_a4(acc, roster)
+        group = 1 if acc.owner_character_id is None or roster is None else 2 if unowned_a4 else 0
+        return (group, _A4_TIER_ORDER.get(acc.a4_tier or "", 99), acc.name)
 
     found.sort(key=sort_key)
     return {
@@ -728,51 +555,9 @@ def search_bosses(query: str, limit: int = 5) -> list[dict]:
         n_results=limit,
     )
 
-    bosses = []
-    for result in results:
-        boss = retrieval.get_boss_by_id(result["id"])
-        if boss:
-            # Handle weaknesses - may be None for multi-enemy encounters
-            if boss.weaknesses:
-                weaknesses = {
-                    "elements": [e.value for e in boss.weaknesses.elements]
-                    if boss.weaknesses.elements
-                    else [],
-                    "weapons": [w.value for w in boss.weaknesses.weapons]
-                    if boss.weaknesses.weapons
-                    else [],
-                }
-            elif boss.enemies:
-                # Extract from first enemy for multi-enemy encounters
-                first_enemy = boss.enemies[0] if boss.enemies else None
-                if first_enemy and first_enemy.weaknesses:
-                    weaknesses = {
-                        "elements": [e.value for e in first_enemy.weaknesses.elements]
-                        if first_enemy.weaknesses.elements
-                        else [],
-                        "weapons": [w.value for w in first_enemy.weaknesses.weapons]
-                        if first_enemy.weaknesses.weapons
-                        else [],
-                    }
-                else:
-                    weaknesses = {"elements": [], "weapons": []}
-            else:
-                weaknesses = {"elements": [], "weapons": []}
-
-            bosses.append(
-                {
-                    "id": boss.id,
-                    "display_name": boss.display_name,
-                    "content_type": boss.content_type.value if boss.content_type else None,
-                    "difficulty": boss.difficulty.value if boss.difficulty else None,
-                    "shield_count": boss.shield_count,
-                    "weaknesses": weaknesses,
-                    "ex_rank": boss.ex_rank.value if boss.ex_rank else None,
-                    "data_confidence": boss.data_confidence.value if boss.data_confidence else None,
-                }
-            )
-
-    return bosses
+    return [
+        boss_summary(boss) for result in results if (boss := retrieval.get_boss_by_id(result["id"]))
+    ]
 
 
 @mcp.tool()
@@ -792,108 +577,7 @@ def get_boss(boss_id: str) -> dict | str:
     if boss is None:
         return f"Boss '{boss_id}' not found."
 
-    result = {
-        "id": boss.id,
-        "display_name": boss.display_name,
-        "content_type": boss.content_type,
-        "difficulty": boss.difficulty.value if boss.difficulty else None,
-        "shield_count": boss.shield_count,
-        "shield_scaling": boss.shield_scaling,
-        "hp": boss.hp,
-        "speed": boss.speed,
-        "actions_per_turn": boss.actions_per_turn,
-        "turn_limit": boss.turn_limit,
-        "weakness_sets": boss.weakness_sets,
-        "weakness_change_trigger": boss.weakness_change_trigger,
-        "hp_thresholds": [h.model_dump(exclude_defaults=True) for h in boss.hp_thresholds],
-        "common_mistakes": boss.common_mistakes,
-        "required_roles": [
-            {"role": rr.role.value, "priority": rr.priority, "reason": rr.reason}
-            for rr in (boss.required_roles or [])
-        ],
-        "required_capabilities": boss.required_capabilities,
-        "allowed_jobs": [j.value for j in boss.allowed_jobs],
-        "required_character_ids": boss.required_character_ids,
-        "general_strategy": boss.general_strategy,
-        "data_confidence": boss.data_confidence.value,
-        "data_notes": boss.data_notes,
-    }
-
-    # Handle weaknesses (can be None for multi-enemy bosses)
-    if boss.weaknesses:
-        result["weaknesses"] = {
-            "elements": [e.value for e in boss.weaknesses.elements]
-            if boss.weaknesses.elements
-            else [],
-            "weapons": [w.value for w in boss.weaknesses.weapons]
-            if boss.weaknesses.weapons
-            else [],
-        }
-    else:
-        result["weaknesses"] = None
-
-    # Handle multi-enemy encounters
-    if boss.enemies:
-        result["enemies"] = [
-            {
-                "name": e.name,
-                "name_jp": e.name_jp,
-                "is_main_target": e.is_main_target,
-                "shield_count": e.shield_count,
-                "weaknesses": {
-                    "elements": [el.value for el in e.weaknesses.elements]
-                    if e.weaknesses and e.weaknesses.elements
-                    else [],
-                    "weapons": [w.value for w in e.weaknesses.weapons]
-                    if e.weaknesses and e.weaknesses.weapons
-                    else [],
-                }
-                if e.weaknesses
-                else None,
-                "notes": e.notes,
-            }
-            for e in boss.enemies
-        ]
-
-    if boss.mechanics:
-        result["mechanics"] = [
-            {
-                "name": m.name,
-                "type": m.mechanic_type,
-                "trigger": m.trigger,
-                "target": m.target,
-                "damage_type": m.damage_type,
-                "element": m.element.value if m.element else None,
-                "effects": m.effects,
-                "threat_level": m.threat_level,
-                "counter_strategy": m.counter_strategy,
-            }
-            for m in boss.mechanics
-        ]
-
-    # Include special mechanics if present
-    if boss.special_mechanics:
-        result["special_mechanics"] = [
-            {
-                "name": sm.get("name", ""),
-                "description": sm.get("description", ""),
-            }
-            for sm in boss.special_mechanics
-        ]
-
-    # Include actions if present
-    if boss.actions:
-        result["actions"] = [
-            {
-                "name": a.name,
-                "name_jp": a.name_jp,
-                "effect": a.effect,
-                "threat_level": a.threat_level,
-            }
-            for a in boss.actions
-        ]
-
-    return result
+    return boss_to_dict(boss)
 
 
 @mcp.tool()
@@ -1152,26 +836,18 @@ def get_ex_variants(boss_id: str) -> dict | str:
     if base_boss is None:
         return f"Boss '{boss_id}' not found."
 
-    # Find all bosses with this base_boss_id
-    variants = []
-    for boss in retrieval._bosses_cache.values():
-        if hasattr(boss, "base_boss_id") and boss.base_boss_id == boss_id:
-            variants.append(
-                {
-                    "id": boss.id,
-                    "display_name": boss.display_name,
-                    "ex_rank": boss.ex_rank.value if boss.ex_rank else None,
-                    "shield_count": boss.shield_count,
-                    "actions_per_turn": boss.actions_per_turn,
-                    "provoke_immunity": boss.provoke_immunity,
-                    "difficulty": boss.difficulty.value if boss.difficulty else None,
-                }
-            )
-
-    # Sort by EX rank
-    rank_order = {"ex1": 1, "ex2": 2, "ex3": 3, "ex4": 4}
-    variants.sort(key=lambda v: rank_order.get(v.get("ex_rank", ""), 0))
-
+    variants = [
+        {
+            "id": boss.id,
+            "display_name": boss.display_name,
+            "ex_rank": boss.ex_rank.value if boss.ex_rank else None,
+            "shield_count": boss.shield_count,
+            "actions_per_turn": boss.actions_per_turn,
+            "provoke_immunity": boss.provoke_immunity,
+            "difficulty": boss.difficulty.value,
+        }
+        for boss in retrieval.get_ex_variants(boss_id)
+    ]
     return {
         "base_boss": {
             "id": base_boss.id,

@@ -22,12 +22,10 @@ def _weakness_embedding(texts: list[str]) -> list[list[float]]:
 
 
 class _ScriptedLLM:
-    def __init__(self, response: str):
+    def __init__(self, response: str = "{}"):
         self.response = response
-        self.user_prompt = ""
 
     def chat(self, system_prompt: str, user_prompt: str) -> str:
-        self.user_prompt = user_prompt
         return self.response
 
 
@@ -36,11 +34,6 @@ def service() -> RetrievalService:
     service = RetrievalService(DATA_DIR, VectorStore(embedding_function=_weakness_embedding))
     service.initialize(force_reindex=True)
     return service
-
-
-@pytest.fixture
-def pipeline(service: RetrievalService) -> ReasoningPipeline:
-    return ReasoningPipeline(DATA_DIR, vector_store=service.vector_store)
 
 
 def _bow_boss(**overrides) -> Boss:
@@ -94,37 +87,42 @@ def test_prompt_shows_weaknesses_of_every_enemy():
     assert "Weaknesses: Guard: fire, axe; Mage: unknown" in text
 
 
-def test_unknown_boss_is_named_in_the_error(pipeline):
-    pipeline.set_llm_client(_ScriptedLLM("{}"))
+def test_unknown_boss_is_named_in_the_error(service):
+    pipeline = ReasoningPipeline(service, _ScriptedLLM())
     assert pipeline.compose_team(boss_id="nope")["error"] == "Boss 'nope' not found."
 
 
 @pytest.mark.parametrize("response", ["", "not json", "[]"])
-def test_unusable_llm_response_is_an_error(pipeline, response):
-    pipeline.set_llm_client(_ScriptedLLM(response))
-    result = pipeline.compose_team(boss_id="arena-tikilen")
+def test_unusable_llm_response_is_an_error(service, response):
+    result = ReasoningPipeline(service, _ScriptedLLM(response)).compose_team(
+        boss_id="arena-tikilen"
+    )
     assert result["error"] == "LLM did not return a JSON object"
     assert result["raw_response"] == response
 
 
 @pytest.fixture
-def cli(pipeline, service, monkeypatch, tmp_path):
+def llm() -> _ScriptedLLM:
+    return _ScriptedLLM()
+
+
+@pytest.fixture
+def cli(llm, service, monkeypatch, tmp_path):
     """CLI with the model and the embedding download replaced; everything else is real."""
     monkeypatch.setenv("COTC_ROSTER_FILE", str(tmp_path / "roster.yaml"))
-    monkeypatch.setattr(main, "create_pipeline", lambda **_: pipeline)
+    monkeypatch.setattr(main, "create_llm_client", lambda provider, model: llm)
     monkeypatch.setattr(main, "create_retrieval_service", lambda: service)
     return lambda *args: CliRunner().invoke(main.app, list(args))
 
 
-def test_compose_json_output_is_only_json(cli, pipeline):
-    pipeline.set_llm_client(_ScriptedLLM('{"additional_notes": ["[Priority] first"]}'))
+def test_compose_json_output_is_only_json(cli, llm):
+    llm.response = '{"additional_notes": ["[Priority] first"]}'
     result = cli("compose", "--boss", "arena-tikilen", "--json")
     assert result.exit_code == 0
     assert json.loads(result.stdout)["additional_notes"] == ["[Priority] first"]
 
 
-def test_compose_errors_exit_non_zero(cli, pipeline):
-    pipeline.set_llm_client(_ScriptedLLM("{}"))
+def test_compose_errors_exit_non_zero(cli):
     result = cli("compose", "--boss", "nope", "--json")
     assert result.exit_code == 1
     assert "not found" in json.loads(result.stdout)["error"]
@@ -138,8 +136,7 @@ def test_compose_errors_exit_non_zero(cli, pipeline):
         (["--chars", ","], "No character data"),
     ],
 )
-def test_compose_rejects_bad_options(cli, pipeline, args, message):
-    pipeline.set_llm_client(_ScriptedLLM("{}"))
+def test_compose_rejects_bad_options(cli, args, message):
     result = cli("compose", "--boss", "arena-tikilen", *args)
     assert result.exit_code == 1
     assert message in result.stderr

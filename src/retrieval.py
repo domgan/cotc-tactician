@@ -7,12 +7,12 @@ All retrieved data is human-curated - the LLM does NOT participate in retrieval.
 
 import logging
 import re
-import unicodedata
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterator
 from pathlib import Path
 
-from .data_loader import CatalogT, DataLoader
+from .data_loader import DataLoader
 from .models import Accessory, Boss, Character, Keeper, Role, Team
+from .text_search import compile_terms, match_by_name, normalize_name, search_catalog
 from .vector_store import VectorStore
 
 logger = logging.getLogger(__name__)
@@ -44,48 +44,6 @@ def tier_score(character: Character) -> float:
 def strength_sort_key(character: Character) -> tuple[float, str]:
     """Sort key: highest JP tier score first, then name."""
     return (-tier_score(character), character.display_name)
-
-
-def _compile_term(term: str) -> re.Pattern[str]:
-    try:
-        return re.compile(term, re.IGNORECASE)
-    except re.error:
-        return re.compile(re.escape(term), re.IGNORECASE)
-
-
-def _normalize_name_key(value: str) -> str:
-    """Letters and digits only, lowercase, accents dropped ("Hägen" -> "hagen")."""
-    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", value).lower())
-
-
-def _match_by_name(items: dict[str, CatalogT], query: str) -> list[CatalogT]:
-    """Items matching a query by ID, else by exact name/alias, else by partial name/alias."""
-    if item := items.get(query.lower()):
-        return [item]
-
-    key = _normalize_name_key(query)
-    if not key:
-        return []
-    keys = {i.id: [_normalize_name_key(n) for n in (i.name, *i.aliases)] for i in items.values()}
-    exact = [i for i in items.values() if key in keys[i.id]]
-    return exact or [i for i in items.values() if any(key in k for k in keys[i.id])]
-
-
-def _search_catalog(
-    items: Iterable[CatalogT], terms: list[str], match_all: bool = False
-) -> list[CatalogT]:
-    """Items whose name, aliases or effect match any (or all) of the regex terms."""
-    patterns = [_compile_term(t) for t in terms if t.strip()]
-    if not patterns:
-        return []
-    combine = all if match_all else any
-    return [
-        item
-        for item in items
-        if combine(
-            p.search(" ".join([item.name, *item.aliases, item.effect or ""])) for p in patterns
-        )
-    ]
 
 
 _A4_OWNER_QUERY_RE = re.compile(r"^(.*?)(?:'s|’s)?\s+a4(?:\s+accessory)?$", re.IGNORECASE)
@@ -123,6 +81,14 @@ def _kit_entries(character: Character) -> Iterator[dict]:
 def _without_none(entry: dict) -> dict:
     entry["texts"] = [t for t in entry["texts"] if t]
     return {k: v for k, v in entry.items() if v is not None}
+
+
+def _character_completeness(characters: list[Character]) -> str:
+    """complete / partial / minimal, by the share of verified characters."""
+    if not characters:
+        return "minimal"
+    verified = sum(c.data_confidence.value == "verified" for c in characters) / len(characters)
+    return "complete" if verified > 0.8 else "partial" if verified > 0.5 else "minimal"
 
 
 class RetrievalService:
@@ -201,6 +167,10 @@ class RetrievalService:
         logger.info(f"Initialized retrieval service: {stats}")
         return stats
 
+    def _ensure_loaded(self) -> None:
+        if not self._indexed:
+            self.initialize()
+
     # =========================================================================
     # BOSS RETRIEVAL
     # =========================================================================
@@ -217,15 +187,14 @@ class RetrievalService:
         Returns:
             Boss model if found, None otherwise.
         """
-        # Check cache first
-        if boss_id in self._bosses_cache:
-            return self._bosses_cache[boss_id]
+        self._ensure_loaded()
+        return self._bosses_cache.get(boss_id)
 
-        # Try loading directly
-        boss = self.data_loader.load_boss_by_id(boss_id)
-        if boss:
-            self._bosses_cache[boss_id] = boss
-        return boss
+    def get_ex_variants(self, boss_id: str) -> list[Boss]:
+        """EX versions of a base boss, lowest rank first."""
+        self._ensure_loaded()
+        variants = [b for b in self._bosses_cache.values() if b.base_boss_id == boss_id]
+        return sorted(variants, key=lambda b: b.ex_rank.value if b.ex_rank else "")
 
     def find_similar_bosses(
         self,
@@ -244,19 +213,8 @@ class RetrievalService:
         Returns:
             List of similar Boss models.
         """
-        results = self.vector_store.search_bosses(
-            query=description,
-            n_results=n_results,
-        )
-
-        bosses = []
-        for result in results:
-            boss_id = result["id"]
-            boss = self.get_boss_by_id(boss_id)
-            if boss:
-                bosses.append(boss)
-
-        return bosses
+        results = self.vector_store.search_bosses(query=description, n_results=n_results)
+        return [boss for r in results if (boss := self.get_boss_by_id(r["id"]))]
 
     # =========================================================================
     # CHARACTER RETRIEVAL
@@ -274,32 +232,8 @@ class RetrievalService:
         Returns:
             Character model if found, None otherwise.
         """
-        # Check cache first
-        if character_id in self._characters_cache:
-            return self._characters_cache[character_id]
-
-        # Try loading directly
-        character = self.data_loader.load_character_by_id(character_id)
-        if character:
-            self._characters_cache[character_id] = character
-        return character
-
-    def get_characters_by_ids(self, character_ids: list[str]) -> list[Character]:
-        """
-        Get multiple characters by their IDs.
-
-        Args:
-            character_ids: List of character IDs.
-
-        Returns:
-            List of found Character models (missing IDs are skipped).
-        """
-        characters = []
-        for char_id in character_ids:
-            char = self.get_character_by_id(char_id)
-            if char:
-                characters.append(char)
-        return characters
+        self._ensure_loaded()
+        return self._characters_cache.get(character_id)
 
     def find_characters_for_boss(
         self,
@@ -340,65 +274,17 @@ class RetrievalService:
             n_results=n_results,
             where={"id": {"$in": ids}} if ids is not None else None,
         )
-        return self.get_characters_by_ids([r["id"] for r in results])
-
-    def find_characters_by_role(
-        self,
-        roles: list[Role],
-        weakness_type: str | None = None,
-        n_results: int = 10,
-    ) -> list[Character]:
-        """
-        Find characters matching specific roles.
-
-        Args:
-            roles: List of roles to search for.
-            weakness_type: Optional element/weapon coverage filter (e.g., 'fire', 'sword').
-            n_results: Maximum number of results.
-
-        Returns:
-            List of matching Character models.
-        """
-        role_strings = [r.value for r in roles]
-
-        results = self.vector_store.search_characters_by_role(
-            roles=role_strings,
-            weakness_type=weakness_type,
-            n_results=n_results,
-        )
-
-        characters = []
-        for result in results:
-            char_id = result["id"]
-            char = self.get_character_by_id(char_id)
-            if char:
-                characters.append(char)
-
-        return characters
-
-    def get_all_characters(self) -> list[Character]:
-        """Get all loaded characters."""
-        if not self._characters_cache:
-            self.initialize()
-        return list(self._characters_cache.values())
+        return self.character_pool([r["id"] for r in results])
 
     def list_boss_ids(self) -> list[str]:
         """Return sorted boss IDs from the loaded cache."""
-        if not self._bosses_cache:
-            self.initialize()
+        self._ensure_loaded()
         return sorted(self._bosses_cache.keys())
 
     def list_character_ids(self) -> list[str]:
         """Return sorted character IDs from the loaded cache."""
-        if not self._characters_cache:
-            self.initialize()
+        self._ensure_loaded()
         return sorted(self._characters_cache.keys())
-
-    def list_team_ids(self) -> list[str]:
-        """Return sorted team IDs from the loaded cache."""
-        if not self._teams_cache:
-            self.initialize()
-        return sorted(self._teams_cache.keys())
 
     def get_boss_weaknesses(self, boss: Boss) -> list[str]:
         """
@@ -406,23 +292,11 @@ class RetrievalService:
 
         Returns lowercased element/weapon strings, e.g. ["bow", "light", "fan"].
         """
-        weaknesses: list[str] = []
-        if boss.weaknesses:
-            if boss.weaknesses.elements:
-                weaknesses.extend(e.value for e in boss.weaknesses.elements)
-            if boss.weaknesses.weapons:
-                weaknesses.extend(w.value for w in boss.weaknesses.weapons)
-        elif boss.enemies:
-            main_enemy = next(
-                (e for e in boss.enemies if e.is_main_target),
-                boss.enemies[0] if boss.enemies else None,
-            )
-            if main_enemy and main_enemy.weaknesses:
-                if main_enemy.weaknesses.elements:
-                    weaknesses.extend(e.value for e in main_enemy.weaknesses.elements)
-                if main_enemy.weaknesses.weapons:
-                    weaknesses.extend(w.value for w in main_enemy.weaknesses.weapons)
-        return [_normalize_weakness(w) for w in weaknesses]
+        weaknesses = boss.main_weaknesses
+        if weaknesses is None:
+            return []
+        found = [*(weaknesses.elements or []), *(weaknesses.weapons or [])]
+        return [_normalize_weakness(w.value) for w in found]
 
     def find_characters_by_weakness(
         self,
@@ -490,8 +364,7 @@ class RetrievalService:
 
         Roster mode never falls back to the global pool when it yields no matches.
         """
-        if not self._characters_cache:
-            self.initialize()
+        self._ensure_loaded()
         if character_ids is None:
             return list(self._characters_cache.values())
         return [
@@ -521,7 +394,7 @@ class RetrievalService:
         An entry matches when any term (or every term with match_all) hits its text.
         Returns (character, matching entries) sorted strongest first.
         """
-        patterns = [_compile_term(t) for t in terms if t.strip()]
+        patterns = compile_terms(terms)
         if not patterns:
             return []
         wanted = {s.lower() for s in sources} if sources else None
@@ -547,13 +420,9 @@ class RetrievalService:
     # ACCESSORY RETRIEVAL
     # =========================================================================
 
-    def _ensure_accessories_loaded(self) -> None:
-        if not self._indexed:
-            self.initialize()
-
     def get_a4_for_character(self, character_id: str) -> Accessory | None:
         """Return the primary (non-JP-only) A4 accessory for a character, if any."""
-        self._ensure_accessories_loaded()
+        self._ensure_loaded()
         candidates = self._a4_by_owner.get(character_id, [])
         if not candidates:
             return None
@@ -564,7 +433,7 @@ class RetrievalService:
 
     def accessory_count(self) -> int:
         """Return total number of loaded accessories."""
-        self._ensure_accessories_loaded()
+        self._ensure_loaded()
         return len(self._accessories_cache)
 
     def find_accessories(self, query: str) -> list[Accessory]:
@@ -574,19 +443,19 @@ class RetrievalService:
 
         Returns all matching candidates when a name is ambiguous.
         """
-        self._ensure_accessories_loaded()
+        self._ensure_loaded()
         # Owner shorthand: "Bargello's A4", "bargello a4", "Xerc A4"
         if owner_match := _A4_OWNER_QUERY_RE.match(query.strip()):
-            owner_key = _normalize_name_key(owner_match.group(1))
+            owner_key = normalize_name(owner_match.group(1))
             owner_hits = [
                 acc
                 for cid, char in self._characters_cache.items()
-                if owner_key in (_normalize_name_key(cid), _normalize_name_key(char.display_name))
+                if owner_key in (normalize_name(cid), normalize_name(char.display_name))
                 for acc in self._a4_by_owner.get(cid, [])
             ]
             if owner_hits:
                 return owner_hits
-        return _match_by_name(self._accessories_cache, query.strip())
+        return match_by_name(self._accessories_cache, query.strip())
 
     def search_accessories(
         self,
@@ -603,12 +472,12 @@ class RetrievalService:
             match_all: Require every term to match.
             kind: "a4", "general", or "all".
         """
-        self._ensure_accessories_loaded()
+        self._ensure_loaded()
         pool = self._accessories_cache.values()
         kind = kind.lower().strip()
         if kind in ("a4", "general"):
             pool = [a for a in pool if (a.owner_character_id is not None) == (kind == "a4")]
-        return _search_catalog(pool, terms, match_all)
+        return search_catalog(pool, terms, match_all)
 
     # =========================================================================
     # KEEPER RETRIEVAL
@@ -616,8 +485,7 @@ class RetrievalService:
 
     def keeper_count(self) -> int:
         """Return total number of loaded keepers."""
-        if not self._indexed:
-            self.initialize()
+        self._ensure_loaded()
         return len(self._keepers_cache)
 
     def find_keepers(self, query: str) -> list[Keeper]:
@@ -626,12 +494,11 @@ class RetrievalService:
 
         Ignores accents and a trailing "keeper"/"pet". Returns every candidate when ambiguous.
         """
-        if not self._indexed:
-            self.initialize()
+        self._ensure_loaded()
         cleaned = query.strip()
         short = re.sub(r"\s+(keeper|pet)s?$", "", cleaned, flags=re.IGNORECASE)
         # Full query first: "Sheep Keeper" is an alias, while "Sheep" alone is ambiguous
-        return _match_by_name(self._keepers_cache, cleaned) or _match_by_name(
+        return match_by_name(self._keepers_cache, cleaned) or match_by_name(
             self._keepers_cache, short
         )
 
@@ -648,9 +515,8 @@ class RetrievalService:
         ready_by_turn keeps keepers usable by that turn at keeper level 10
         (N preparation turns = usable from turn N + 1).
         """
-        if not self._indexed:
-            self.initialize()
-        found = _search_catalog(self._keepers_cache.values(), terms, match_all)
+        self._ensure_loaded()
+        found = search_catalog(self._keepers_cache.values(), terms, match_all)
         if ready_by_turn is not None:
             found = [
                 k
@@ -674,34 +540,8 @@ class RetrievalService:
         Returns:
             Team model if found, None otherwise.
         """
-        if team_id in self._teams_cache:
-            return self._teams_cache[team_id]
-
-        # Teams don't have direct file lookup, search cache
-        return None
-
-    def get_teams_for_boss(self, boss_id: str) -> list[Team]:
-        """
-        Get all proven teams for a specific boss.
-
-        THIS MUST COME FROM DATA, NOT THE MODEL.
-
-        Args:
-            boss_id: The boss's unique ID.
-
-        Returns:
-            List of Team models for this boss.
-        """
-        # Check cache
-        teams = [t for t in self._teams_cache.values() if t.boss_id == boss_id]
-
-        if not teams:
-            # Try loading from disk
-            teams = self.data_loader.load_teams_for_boss(boss_id)
-            for team in teams:
-                self._teams_cache[team.id] = team
-
-        return teams
+        self._ensure_loaded()
+        return self._teams_cache.get(team_id)
 
     def get_universal_teams(self, boss: Boss) -> list[Team]:
         """
@@ -709,8 +549,7 @@ class RetrievalService:
 
         Teams targeting the boss's EX rank come first. Job towers only get teams that may enter.
         """
-        if not self._teams_cache:
-            self.initialize()
+        self._ensure_loaded()
         teams = [
             t
             for t in self._teams_cache.values()
@@ -728,38 +567,9 @@ class RetrievalService:
 
     def get_teams_for_planning(self, boss: Boss) -> list[Team]:
         """Boss-specific proven teams followed by matching universal teams."""
-        return self.get_teams_for_boss(boss.id) + self.get_universal_teams(boss)
-
-    def find_similar_teams(
-        self,
-        query: str,
-        n_results: int = 5,
-    ) -> list[Team]:
-        """
-        Find teams with similar strategies.
-
-        Used when no exact boss match exists.
-
-        Args:
-            query: Description of desired strategy or boss mechanics.
-            n_results: Number of results to return.
-
-        Returns:
-            List of similar Team models.
-        """
-        results = self.vector_store.search_teams(
-            query=query,
-            n_results=n_results,
-        )
-
-        teams = []
-        for result in results:
-            team_id = result["id"]
-            team = self.get_team_by_id(team_id)
-            if team:
-                teams.append(team)
-
-        return teams
+        self._ensure_loaded()
+        specific = [t for t in self._teams_cache.values() if t.boss_id == boss.id]
+        return specific + self.get_universal_teams(boss)
 
     # =========================================================================
     # COMPOSITE RETRIEVAL
@@ -785,79 +595,34 @@ class RetrievalService:
         Returns:
             Dictionary with all retrieved context.
         """
-        context = {
-            "boss": None,
-            "similar_bosses": [],
-            "proven_teams": [],
-            "candidate_characters": [],
+        boss = self.get_boss_by_id(boss_id) if boss_id else None
+        similar_bosses: list[Boss] = []
+        teams: list[Team] = []
+        candidates: list[Character] = []
+
+        if boss:
+            teams = self.get_teams_for_planning(boss)
+            candidates = self.find_characters_for_boss(boss, available_character_ids)
+        elif boss_description and not boss_id:
+            similar_bosses = self.find_similar_bosses(boss_description)
+            by_id = {t.id: t for b in similar_bosses for t in self.get_teams_for_planning(b)}
+            teams = list(by_id.values())
+            if available_character_ids is None:
+                found = self.vector_store.search_characters(query=boss_description, n_results=15)
+                available_character_ids = [r["id"] for r in found]
+            candidates = self.character_pool(available_character_ids)
+
+        boss_data = "minimal"
+        if boss:
+            boss_data = "complete" if boss.data_confidence.value == "verified" else "partial"
+        return {
+            "boss": boss,
+            "similar_bosses": similar_bosses,
+            "proven_teams": teams,
+            "candidate_characters": candidates,
             "data_completeness": {
-                "boss_data": "minimal",
-                "character_data": "minimal",
-                "proven_teams_available": False,
+                "boss_data": boss_data,
+                "character_data": _character_completeness(candidates),
+                "proven_teams_available": bool(teams),
             },
         }
-
-        # Get boss data
-        if boss_id:
-            boss = self.get_boss_by_id(boss_id)
-            if boss:
-                context["boss"] = boss
-                context["data_completeness"]["boss_data"] = (
-                    "complete" if boss.data_confidence.value == "verified" else "partial"
-                )
-
-                # Get proven teams for this boss (plus matching universal teams)
-                teams = self.get_teams_for_planning(boss)
-                context["proven_teams"] = teams
-                context["data_completeness"]["proven_teams_available"] = len(teams) > 0
-
-                # Get candidate characters based on boss requirements
-                characters = self.find_characters_for_boss(
-                    boss,
-                    available_character_ids,
-                )
-                context["candidate_characters"] = characters
-
-        elif boss_description:
-            # Find similar bosses for pattern matching
-            similar = self.find_similar_bosses(boss_description, n_results=3)
-            context["similar_bosses"] = similar
-
-            # Find teams for similar bosses
-            teams_by_id = {
-                team.id: team for boss in similar for team in self.get_teams_for_planning(boss)
-            }
-            context["proven_teams"].extend(teams_by_id.values())
-
-            context["data_completeness"]["proven_teams_available"] = (
-                len(context["proven_teams"]) > 0
-            )
-
-            # Get characters based on available list or general search
-            if available_character_ids is not None:
-                context["candidate_characters"] = self.get_characters_by_ids(
-                    available_character_ids
-                )
-            else:
-                # Search based on description
-                results = self.vector_store.search_characters(
-                    query=boss_description,
-                    n_results=15,
-                )
-                for result in results:
-                    char = self.get_character_by_id(result["id"])
-                    if char:
-                        context["candidate_characters"].append(char)
-
-        # Update character data completeness
-        if context["candidate_characters"]:
-            verified_count = sum(
-                1 for c in context["candidate_characters"] if c.data_confidence.value == "verified"
-            )
-            ratio = verified_count / len(context["candidate_characters"])
-            if ratio > 0.8:
-                context["data_completeness"]["character_data"] = "complete"
-            elif ratio > 0.5:
-                context["data_completeness"]["character_data"] = "partial"
-
-        return context
