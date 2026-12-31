@@ -81,15 +81,17 @@ enemies:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~2x HP.
-  
-  Key changes from base:
+  Bring one tank. Early on, put a Phys. Atk debuff on Petra, an Elem. Atk debuff on Miluca and both on Hammy.
+  Take about 30% off Miluca first, then bring Petra down by 50% or more.
+  Lower both helpers to about 25% HP but not below, and leave their shields just short of a break.
+  Break and kill the easier helper, then break and kill the other one at once.
+  Kill Hammy last. In her final pattern the attack trap always follows Corner of the Roster.
+
+  EARLIER NOTES (community spreadsheet):
   - Higher HP (1,002,540)
   - Higher shield count (26)
   - Higher speed (515)
   - 2 actions per turn
-  
-  Recommended HP per character: 3000+
 
 required_roles:
   - role: debuffer
@@ -110,6 +112,108 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/493451"
+last_updated: 2026-12-31
+mechanics:
+  - name: Pass the Blame
+    mechanic_type: other
+    target: self
+    effects:
+      - 'Physical version: Petra covers Hammy for 3 turns and dodges 6 physical attacks'
+      - 'Elemental version (なすりつけ(属性)): Miluca covers Hammy for 3 turns and dodges 6 elemental attacks'
+      - If that helper is down, the other one receives the effect
+    threat_level: high
+    counter_strategy: Attack the helper who is not covering, or use up the dodges with multi-hit attacks of 
+      the same type before breaking
+  - name: Hammy Trap (Attack)
+    mechanic_type: counter
+    trigger: Used after any one enemy is at 50% HP or lower, and by Hammy alone at the end
+    target: front_row
+    damage_type: physical
+    effects:
+      - Counters physical and elemental attacks for 2 turns (1 turn once both helpers are down)
+      - The counter is 2 extremely strong tome hits on the front row, about 3000 to 4000 damage
+      - Also Phys. Def and Elem. Def down for 3 turns
+    threat_level: critical
+    counter_strategy: Do not hit Hammy while it is active; use area attacks only while a helper is covering 
+      her
+  - name: Hammy Trap (Heal)
+    mechanic_type: counter
+    trigger: Used after any one enemy is at 75% HP or lower
+    target: self
+    effects:
+      - For 2 turns, attacking Hammy heals all enemies by about 20000 HP
+    threat_level: medium
+    counter_strategy: Wear the helpers down with single-target attacks
+  - name: Weakness Analysis into Triple Ice Flash
+    mechanic_type: attack
+    trigger: Turn 4 of the opening pattern, after Weakness Analysis (弱点分析) on turn 2
+    target: front_row
+    damage_type: elemental
+    element: ice
+    effects:
+      - Weakness Analysis lowers Phys. Def and Elem. Def for 3 turns
+      - Triple Ice Flash hits the front row 3 times and lines up with Petra's front row sword attack
+    threat_level: high
+    counter_strategy: Stack buffs and debuffs fully before turn 4
+  - name: Contestant Introduction
+    mechanic_type: buff_self
+    trigger: After any one enemy is at 75% HP or lower
+    target: self
+    effects:
+      - Phys. Atk and Elem. Atk up for 3 turns for Hammy and one helper
+      - That helper also gains 3 BP
+    threat_level: medium
+    counter_strategy: Keep attack debuffs on all three enemies
+  - name: Stance of Fury (helpers)
+    mechanic_type: enrage
+    trigger: End of the turn in which another enemy falls (break recovery if broken)
+    target: self
+    effects:
+      - The remaining helper gains permanent buffs to all stats, BP and two actions per turn
+    threat_level: critical
+    counter_strategy: Bring both helpers close to a break first, then kill one and break and kill the other 
+      right away
+  - name: Hammy Finally Takes the Stage!
+    mechanic_type: phase_transition
+    trigger: End of the turn in which both helpers are down (break recovery if broken)
+    target: self
+    effects:
+      - Permanent Phys. Atk, Elem. Atk and tome damage up
+      - Permanent multi-hit shield lock (対多段シールドロック)
+      - Maximum shields become 11
+    threat_level: high
+    counter_strategy: Follow her fixed pattern; have her at 1 shield on the Corner of the Roster turn so you 
+      can break her on the trap turn
+  - name: Corner of the Roster and Hammy Finish
+    mechanic_type: ultimate
+    trigger: Hammy Finish at full BP
+    target: single
+    damage_type: physical
+    effects:
+      - 'Hammy Finish: extremely strong tome attack'
+      - 'Corner of the Roster (名簿のカド): strong tome attack with a chance of Bleeding, Paralysis or Blindness for
+        3 turns'
+    threat_level: high
+    counter_strategy: Bring one tank and keep a Phys. Atk debuff on Hammy
+hp_thresholds:
+  - hp_percent: 75
+    event: Any one enemy at 75% or lower
+    behavior_changes: All enemies change pattern; Hammy puts the cover on Miluca and starts using the healing 
+      trap
+  - hp_percent: 50
+    event: Any one enemy at 50% or lower
+    behavior_changes: All enemies change pattern; Hammy starts using the attack trap and stops using Triple 
+      Ice Flash
+  - hp_percent: 25
+    event: Any one enemy at 25% or lower
+    behavior_changes: All enemies change to a stronger pattern; covers and both traps are mixed at the end of 
+      turns
+display_name_jp: ハミィ
+common_mistakes:
+  - Killing Hammy first, which gives both helpers two actions per turn
+  - Dropping a helper below about 25% HP before you are ready to finish
+  - Triggering the attack trap with an area attack when no helper is covering Hammy
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

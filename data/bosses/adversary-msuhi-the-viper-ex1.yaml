@@ -78,24 +78,10 @@ enemies:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~104x HP from base.
-  
-  Key changes from base:
-  - Higher HP (2,084,730 main, 1,035,419 thieves)
-  - Much higher shield count (50 main!)
-  - Higher speed (399)
-  - 2 actions per turn
-  
-  M'suhi swaps between two weakness sets:
-  - Set 1: Bow, Staff, Fan, Fire, Light
-  - Set 2: Sword, Axe, Tome, Ice, Lightning
-  
-  Build a team that can hit BOTH sets reliably!
-  
-  Thieves are weak to: Axe, Bow, Fan, Fire, Light
-  (Fire and Light hit both Thieves and M'suhi Set 1)
-  
-  Recommended HP per character: 3000+
+  Kill the two low-HP Thieves first, then work on the boss. No gimmick punishes this.
+  Below 50% HP, stop using polearm, dagger, wind and dark skills.
+  Watch multi-weakness skills as well: a dark attack that also hits a fire weakness still triggers the counter.
+  Swap front and back rows more often than usual and use HP regen, because it drains SP and spreads Poison.
 
 required_roles:
   - role: debuffer
@@ -126,6 +112,63 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 25~"
-last_updated: 2025-12-23
+data_confidence: theoretical # community sheet only; weaknesses and mechanics not cross-checked
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 25~; https://game8.jp/octopathtraveler-sp/360287"
+last_updated: 2026-12-31
+mechanics:
+  - name: Retaliation Stance
+    mechanic_type: counter
+    trigger: Next action after its HP drops to 50% or less (not on a break recovery)
+    target: self
+    damage_type: physical
+    effects:
+      - Permanent counter against polearm, dagger, wind and dark attacks
+      - The counter is a strong sword hit on the attacker
+    threat_level: high
+    counter_strategy: Below 50% HP avoid polearm, dagger, wind and dark skills, including shield skills that 
+      ignore weaknesses
+  - name: Weakness Change
+    mechanic_type: phase_transition
+    trigger: Break recovery
+    target: self
+    effects:
+      - Switches to the other weakness set
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Gluttonous Bug Sword
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong sword attack
+      - Paralysis and deadly poison for 3 turns
+    threat_level: high
+    counter_strategy: Swap rows often to keep HP and SP high; the brace message comes one turn ahead
+  - name: Serpent's Bite and Crawling Viper
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - "Serpent's Bite: removes 2 BP and 20% of current SP"
+      - 'Crawling Viper: deadly poison for 3 turns and removes 30% of current SP'
+    threat_level: medium
+    counter_strategy: Swap rows often so SP recovers
+  - name: Poison Sword and Wild Poison Sword
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 'Poison Sword: one sword hit on a single target, Poison for 4 turns'
+      - 'Wild Poison Sword: 3 sword hits on random targets, each adds Poison for 4 turns'
+    threat_level: medium
+    counter_strategy: Use HP regen and swap rows often
+hp_thresholds:
+  - hp_percent: 50
+    event: Retaliation Stance
+    behavior_changes: Permanently counters polearm, dagger, wind and dark attacks with a strong sword hit
+display_name_jp: 毒蛇のム・シウヒ
+common_mistakes:
+  - Relying on dagger or wind skills that cut shields without a weakness after the boss drops below 50% HP
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

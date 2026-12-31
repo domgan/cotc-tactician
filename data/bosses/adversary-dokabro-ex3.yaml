@@ -5,6 +5,7 @@
 
 id: adversary-dokabro-ex3
 display_name: "Dokabro EX3"
+display_name_jp: "ドカブロ"
 content_type: adversary_log
 difficulty: extreme
 location: "Adversary Log (宿敵の写記) - Solistia Lvl 1"
@@ -38,6 +39,10 @@ enemies:
   - name: "Dagger Minion"
     hp: 342817
     notes: "Locks Dokabro's Light weakness"
+
+weaknesses:
+  weapons: [sword, polearm, bow]
+  elements: [fire, light]
 
 # ===========================================================================
 # MECHANICS (from Adversary Log New spreadsheet comments)
@@ -92,6 +97,7 @@ required_roles:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Solistia Lvl 1)"
-last_updated: 2026-01-04
+data_confidence: incomplete  # weaknesses sourced; mechanics still thin
+data_notes: "Weaknesses added 2026-12-31. Sword and Light are locked at battle start. Both henchmen are weak to Sword, Axe, Fan, Ice and Light."
+data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Solistia Lvl 1); weaknesses: https://game8.jp/octopathtraveler-sp/537870"
+last_updated: 2026-12-31

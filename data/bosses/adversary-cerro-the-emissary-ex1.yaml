@@ -42,15 +42,10 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~110x HP.
-  
-  Key changes from base:
-  - Higher HP (2,970,000)
-  - Higher shield count (28)
-  - Higher speed (354)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  Turn 1 always opens with Crush Claw, so have a strong instant heal ready for the unit it hits.
+  A provoke tank keeps Crush Claw on one unit and makes healing easier. The guide names Devin and Gilderoy.
+  Paralysis cures are optional but remove the luck. The guide names Shelby and Alfyn.
+  For the story version the guide asks for level 40+ units with level 40+ armor at least.
 
 required_roles:
   - role: debuffer
@@ -73,6 +68,53 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359546"
+last_updated: 2026-12-31
+mechanics:
+  - name: Crush Claw
+    mechanic_type: attack
+    trigger: Always on turn 1, then from time to time
+    target: single
+    effects:
+      - Cuts one unit's HP to 10% of its max HP
+      - If HP plus BHP is 100% of max HP or more, it deals damage equal to 90% of max HP instead
+      - No effect on a unit at 10% HP or less
+    threat_level: high
+    counter_strategy: Heal the target right after it, best with a strong instant heal. A provoke tank fixes 
+      who gets hit
+  - name: Deadly Claw
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: front_row
+    effects:
+      - Sets the HP of the whole front row to 1
+    threat_level: critical
+    counter_strategy: No specific counter known
+  - name: Paralyze Claw
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 hits on random targets, each adds Paralysis for 3 turns
+    threat_level: medium
+    counter_strategy: Bring an apothecary who cures Paralysis, or give the tank a Paralysis resistance charm
+  - name: All Claw
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+    threat_level: medium
+    counter_strategy: Wear up-to-date armor, since its attack power is high
+  - name: Double Claw
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 2 fairly weak physical hits on one unit
+    threat_level: low
+    counter_strategy: Use a tank that is strong against physical attacks
+display_name_jp: 使者セロ
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

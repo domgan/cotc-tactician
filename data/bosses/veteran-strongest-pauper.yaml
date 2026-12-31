@@ -1,0 +1,71 @@
+id: veteran-strongest-pauper
+display_name: Strongest Pauper
+display_name_jp: 最強の貧民
+content_type: npc_battle
+difficulty: hard
+level: 85
+location: Cragspear slums (クラグスピア)
+shield_count: 14
+weaknesses:
+  weapons:
+    - sword
+  elements:
+    - lightning
+mechanics:
+  - name: Double Crack
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 2 hits on one unit
+      - A critical hit can KO even a 5-star unit above level 85
+    threat_level: critical
+    counter_strategy: Let a merchant tank draw it, and break every 2 turns to limit its actions
+  - name: Life Snatch
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical hit that heals itself
+    threat_level: medium
+    counter_strategy: Deny its actions with breaks so it cannot undo your damage
+  - name: Magic Steal
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical hit that lowers SP
+    threat_level: medium
+    counter_strategy: Bring one more SP-restoring supporter than you think you need, or swap
+  - name: Ripper Assault
+    mechanic_type: attack
+    target: all
+    damage_type: physical
+    effects:
+      - Physical attack on the party
+    threat_level: medium
+    counter_strategy: Healing is not needed if the fight stays short
+  - name: Gets Serious
+    mechanic_type: enrage
+    trigger: Turn 15 or later
+    target: self
+    effects:
+      - Becomes immune to status ailments
+      - Uses Veteran Wave (歴戦の波動) from the next turn on
+    threat_level: critical
+    counter_strategy: Win before turn 15
+recommended_weakness_coverage:
+  - sword
+  - lightning
+general_strategy: |
+  Remove all 14 shields within 2 turns and keep that cycle going.
+  Put shield breakers in front and attackers in back, then swap on the break so BP and SP are not shared.
+  This also means shield breakers are safely in back when it recovers and attacks.
+  Spend maximum boosts from strong sword or lightning attackers during each break.
+  Plan for SP with supporters or back-row SP recovery. A healer is not needed for a fight of about 10 turns.
+data_confidence: verified
+data_notes: 'Drops the Veteran dagger (歴戦 weapon). Names are translations from Japanese, not the GL names. HP is
+  not known. Unclear: The table says Ripper Assault hits the whole party (味方全体). Page 447876 lists the same skill,
+  on an enemy it says has the same moves, as front row only.'
+data_source: https://game8.jp/octopathtraveler-sp/366082; https://game8.jp/octopathtraveler-sp/472454
+last_updated: 2026-12-31

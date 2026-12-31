@@ -6,6 +6,7 @@
 
 id: adversary-rondo-of-the-knights-ardante
 display_name: "Rondo of the Knights Ardante"
+display_name_jp: "聖火騎士ロンド"
 content_type: adversary_log
 difficulty: extreme
 location: "Adversary Log (宿敵の写記)"
@@ -52,11 +53,19 @@ enemies:
     speed: 305
 
 
+weaknesses:
+  weapons: [axe, bow, fan]
+  elements: [lightning, dark]
+
 # ===========================================================================
 # STRATEGY
 # ===========================================================================
 general_strategy: |
-  TODO: Add strategy notes for this fight.
+  Defeat the flames, not Rondo. If his HP reaches 0 you start over.
+  Hold back area and random attacks because they also hit him.
+  Clear groups of 2, 3 and 4 flames. After that Rondo finishes the last group himself.
+  Fan and dark hit every flame, so single-target multi-hit skills of those types are best.
+  The next fight, against Sonzon, is not back to back. You can rest and change your party first.
 
 required_roles:
   - role: breaker
@@ -66,11 +75,53 @@ required_roles:
     priority: required
     reason: "Deal damage during break windows"
 
-recommended_weakness_coverage: []  # No weaknesses parsed
+recommended_weakness_coverage: [axe, bow, fan, lightning, dark]
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Adversary Log New spreadsheet (Lvl 75)"
-last_updated: 2026-10-31
+data_confidence: verified    # weaknesses sourced; mechanics still thin
+data_notes: "Weaknesses added 2026-12-31. In the story version of this fight Rondo must survive: kill the sacred
+  flames instead (right pair: Polearm, Bow, Fan, Ice, Dark; left pair: Sword, Axe, Fan, Wind, Dark). Mechanics and
+  tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear: The page covers only
+  the story trial. It has no skill table for Rondo or the flames and no Adversary Log section, so log_shields is
+  left out and only 4 mechanics are supported. It also does not say whether the Adversary Log version uses the same
+  protect-Rondo rule. Rondo's own shield count on the page is 9."
+data_source: "Adversary Log New spreadsheet (Lvl 75); weaknesses: https://game8.jp/octopathtraveler-sp/456545"
+last_updated: 2026-12-31
+mechanics:
+  - name: Protect Rondo
+    mechanic_type: other
+    trigger: Rondo's HP reaches 0
+    target: self
+    effects:
+      - The trial fails and must be restarted if Rondo falls
+      - Rondo counts as an enemy, so your own attacks can hit him
+    threat_level: critical
+    counter_strategy: Use single-target attacks on the flames and avoid area and random attacks
+  - name: Flames burn Rondo
+    mechanic_type: attack
+    target: self
+    effects:
+      - The Sacred Flames around Rondo deal damage to him
+    threat_level: high
+    counter_strategy: Defeat the flames quickly with single-target multi-hit fan or dark skills
+  - name: Flames return in greater numbers
+    mechanic_type: phase_transition
+    trigger: All current flames are defeated
+    target: self
+    effects:
+      - The fight starts with 2 flames; they return as 3, then as 4
+      - The right and left flames have different weaknesses, but all share fan and dark
+    threat_level: high
+    counter_strategy: Bring dancers or dark attackers with single-target multi-hit skills
+  - name: Rondo ends the trial
+    mechanic_type: other
+    trigger: About 1 to 2 turns after the first group of 4 flames is defeated and 4 more appear
+    target: self
+    effects:
+      - Rondo destroys every flame with 99999 damage and the trial is cleared
+    threat_level: low
+    counter_strategy: Keep Rondo alive until it happens; the last group does not have to be defeated
+common_mistakes:
+  - Using area or random attacks that also damage Rondo

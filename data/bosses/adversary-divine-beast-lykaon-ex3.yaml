@@ -42,26 +42,9 @@ weaknesses:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  Key changes from base:
-  - Extreme HP (4,549,249)
-  - Maximum shield count (39)
-  - Very high speed (469)
-  - 3 actions per turn from early fight
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  - May take 50-100+ turns without optimal setup
-  
-  Recommended HP per character: 4000+
-  
-  Fight notes:
-  - Goat8 doesn't have any info on this one so I'll try to pick up the slack
-  - Attacks:  a range of 1-3x dark rt, i don't think they cause any status ailments but i had some immunnities so couldnt say for sure 3x rt phys, 2t bleeding per hit 1x aoe dark + 2t blindness  aura: doesn't seem to appear above 50% HP but i wouldn't know, i broke too fast to tell. 8x rt phys, might have some status ailment  below 50%: 2x aoe dark + 2t blindness  when returning from break, does an aoe terror as its action. don't know how many turns because i had rinyuu active
-  - all attacks are fairly weak, 30 patk/eatk down + 15% passive pdef from tatloch was enough to handle all aoe's. ex h'aanit + hammy + sidestep pet easily handles the rest of it
+  One player's report: all attacks are fairly weak. 30% Phys. and Elem. Atk down plus 15% passive Phys. Def from Tatloch
+  was enough for the area attacks. EX H'aanit, Hammy and a sidestep pet handled the rest.
+  Keep Terror and Blindness protection ready, especially after each break.
 
 required_roles:
   - role: debuffer
@@ -87,6 +70,53 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: community_unverified
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes"
+last_updated: 2026-12-31
+mechanics:
+  - name: Dark hits
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: dark
+    effects:
+      - 1 to 3 dark hits on random targets
+    threat_level: medium
+    counter_strategy: 30% Phys. and Elem. Atk down was enough for all area attacks
+  - name: Bleeding hits
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 physical hits on random targets, each with Bleeding for 2 turns
+    threat_level: medium
+    counter_strategy: Keep Phys. Atk down on it
+  - name: Dark wave
+    mechanic_type: attack
+    target: all
+    damage_type: elemental
+    element: dark
+    effects:
+      - 1 dark hit on everyone with Blindness for 2 turns
+      - 2 hits below 50% HP
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on it
+  - name: Aura attack
+    mechanic_type: ultimate
+    trigger: Not seen above 50% HP
+    target: random
+    damage_type: physical
+    effects:
+      - 8 physical hits on random targets
+    threat_level: high
+    counter_strategy: A dodge tank handled this for the player
+  - name: Howl on recovery
+    mechanic_type: debuff_party
+    trigger: Break recovery
+    target: all
+    effects:
+      - Terror on everyone
+    threat_level: high
+    counter_strategy: Bring Terror protection or a cure
+data_notes: Mechanics come from one player's notes in the community spreadsheet, who was partly immune to 
+  ailments.

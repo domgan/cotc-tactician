@@ -42,24 +42,14 @@ weaknesses:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  Key changes from base:
-  - Extreme HP (2,887,281)
-  - Maximum shield count (33)
-  - Very high speed (346)
-  - 3 actions per turn from early fight
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  - May take 50-100+ turns without optimal setup
-  
-  Recommended HP per character: 4000+
-  
-  Fight notes:
-  - Need to break on either turn 1 or 3 to remove All Phys resist for the next break
+  Bring both weapon and elemental weakness damage. His resistance starts as physical and switches type after each break.
+  The resistance stays active during break, so only use the damage type he is not resisting.
+  Resistance can be ignored while removing shields, so go for the fastest break.
+  He does not attack on turns 1 and 2. Use them to set up buffs and debuffs, or to start on his shields.
+  Below about half HP he heals often, so break him early and finish him. Splitting shield breakers and damage dealers helps.
+
+  PLAYER NOTES (community spreadsheet, not confirmed):
+  - Break on turn 1 or turn 3 to remove his physical resistance for the next break.
 
 required_roles:
   - role: debuffer
@@ -85,6 +75,80 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/360324"
+last_updated: 2026-12-31
+mechanics:
+  - name: Physical Resistance
+    mechanic_type: buff_self
+    trigger: Turn 1 (uses his action), then at the end of the turn he recovers from every even-numbered break
+    target: self
+    effects:
+      - Removes his existing buffs
+      - Phys. Atk up and resistance to all weapon types (permanent)
+      - Resisted damage is cut to about half, and resisted hits off his weaknesses deal 1 damage
+    threat_level: high
+    counter_strategy: Deal damage with elemental weaknesses while it is active, including during break
+  - name: Elemental Resistance
+    mechanic_type: buff_self
+    trigger: End of the turn he recovers from every odd-numbered break
+    target: self
+    effects:
+      - Removes his existing buffs
+      - Phys. Atk up and resistance to all elements (permanent)
+    threat_level: high
+    counter_strategy: Deal damage with weapon weaknesses while it is active, including during break
+  - name: Quick Stance
+    mechanic_type: buff_self
+    trigger: Turn 2
+    target: self
+    effects:
+      - Acts twice per turn from the next turn (permanent)
+    threat_level: medium
+    counter_strategy: He does not attack on turns 1 and 2, so use them for buffs, debuffs or early shield 
+      damage
+  - name: Mighty Blow
+    mechanic_type: ultimate
+    trigger: The turn after he swings his arm back, which also drops him to one action per turn
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong physical attack
+      - He returns to two actions per turn from the next turn
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Inhale
+    mechanic_type: buff_self
+    trigger: Used often once his HP is below about half
+    target: self
+    effects:
+      - Heals himself (400 HP listed for the story fight)
+    threat_level: medium
+    counter_strategy: Break him quickly and finish him before he heals back the damage
+  - name: Crush
+    mechanic_type: debuff_party
+    target: single
+    damage_type: physical
+    effects:
+      - Strong physical attack
+      - Paralysis (3 turns)
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Roundhouse Kick and Flurry
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Roundhouse Kick hits the whole front row
+      - Flurry hits random targets 3 times, and he has weaker single-target attacks
+    threat_level: medium
+    counter_strategy: No specific counter known
+hp_thresholds:
+  - hp_percent: 50
+    event: Frequent self-healing
+    behavior_changes: From about half HP he uses Inhale often to heal himself
+display_name_jp: ロッソ
+common_mistakes:
+  - Using the resisted damage type during break. The resistance is not removed by the break
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

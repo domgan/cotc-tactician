@@ -59,11 +59,133 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  TODO: Add strategy notes for this fight.
+  Defeat the two riders first. They have less HP and fewer shields, they do not come back, and there is no penalty for killing them.
+  Fan and fire hit all three enemies in the first half, so multi-hit fan or fire attacks on all enemies remove shields from everyone.
+  Wind hits both riders and Nagu's second weakness set, so it is useful in both halves.
+  At 50% HP or lower his weaknesses change completely. Plan attacks around his HP and the turn order.
+  On the break recovery turn he returns to the first set before you act, then changes back one turn later.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/372558"
+last_updated: 2026-12-31
+mechanics:
+  - name: Nagu Starts Riding Around
+    mechanic_type: phase_transition
+    trigger: His next action after falling to 50% HP or lower, and again the turn after each break recovery
+    target: self
+    effects:
+      - Weaknesses change to ice, lightning, wind and light
+      - Acts twice per turn from the next turn
+    threat_level: high
+    counter_strategy: Watch his HP and the turn order. The two weakness sets share nothing
+  - name: The Panther Stops
+    mechanic_type: phase_transition
+    trigger: Break recovery, once he has started riding around
+    target: self
+    effects:
+      - Weaknesses return to sword, bow, fan, fire and dark before your units act
+      - Back to 1 action per turn
+    threat_level: high
+    counter_strategy: On the recovery turn, choose attacks for the first set, not for the weaknesses shown 
+      when you pick commands
+  - name: Panther Follow-ups
+    mechanic_type: passive
+    trigger: After every action
+    target: random
+    damage_type: physical
+    effects:
+      - One extra physical hit on a random target
+      - Nagu may instead hit the whole front row (豹の猛追)
+      - Both riders also have the random follow-up
+    threat_level: high
+    counter_strategy: Defeat the two riders first to cut the number of hits
+  - name: Blinding Claws
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical damage and Blindness for 2 turns
+      - A single-target version also exists
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Sweeping Heavy Claws
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Fairly strong physical damage
+      - A two-hit version (全体二連剛爪) also exists
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Battle Cry
+    mechanic_type: buff_self
+    target: all
+    effects:
+      - Phys. Atk up for the whole enemy side for 3 turns
+    threat_level: medium
+    counter_strategy: Defeat the riders early so fewer enemies benefit
+hp_thresholds:
+  - hp_percent: 50
+    event: Weakness change and second action
+    behavior_changes: Weaknesses change to ice, lightning, wind and light, and he acts twice per turn until 
+      break recovery
+    actions_per_turn: 2
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - sword
+        - bow
+        - fan
+      elements:
+        - fire
+        - dark
+  - set: B
+    weaknesses:
+      weapons: []
+      elements:
+        - ice
+        - lightning
+        - wind
+        - light
+weakness_change_trigger: Changes to set B once he is at 50% HP or lower, and keeps it during a break. On break
+  recovery he returns to set A for one turn, then changes to set B again
+enemies:
+  - name: Captain Na'gu
+    name_jp: 隊長ナ・グー
+    is_main_target: true
+  - name: Panther Rider (Bow)
+    name_jp: 騎豹兵(弓)
+    shield_count: 8
+    weaknesses:
+      weapons:
+        - polearm
+        - tome
+        - fan
+      elements:
+        - fire
+        - wind
+    notes: 'Bow attacks that lower Speed for 3 turns, a front row bow attack, and a random follow-up hit after each
+      action. Adversary Log shields: 7 / 9 / 11, EX1-EX3 14 / 16 / 18.'
+  - name: Panther Rider (Polearm)
+    name_jp: 騎豹兵(槍)
+    shield_count: 7
+    weaknesses:
+      weapons:
+        - bow
+        - tome
+        - fan
+      elements:
+        - fire
+        - wind
+    notes: 'Polearm attacks that raise its own Speed for 2 turns, a front row polearm attack, and a random follow-up
+      hit after each action. Adversary Log shields: 8 / 10 / 12, EX1-EX3 15 / 17 / 19.'
+display_name_jp: 隊長ナ・グー
+common_mistakes:
+  - Attacking the displayed weaknesses on the break recovery turn, which removes no shields
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The story table gives the bow rider 8 shields and the polearm rider 7, but the Adversary Log section gives 7 and
+  8 at Rank 1. One of them is probably swapped. shield_count uses the story table.'

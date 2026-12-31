@@ -39,15 +39,12 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~7x HP.
-  
-  Key changes from base:
-  - Higher HP (1,885,689)
-  - Higher shield count (20)
-  - Higher speed (452)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  A long fight is not possible, so plan to win with one break and an all-out attack.
+  Put shield breakers in the front row and damage dealers in the back row.
+  Turn 1: apply defense debuffs and start on the shields. Turn 2: bring the shields down to 1.
+  Turns 3 and 4: break and attack with everything.
+  From turn 2 its first action comes at about 340 speed and its second is always last, so a healer slower than that can heal in between if the party survives the first hit.
+  If one break is not enough, use Paralysis or Sleep; both work on it.
 
 required_roles:
   - role: debuffer
@@ -68,6 +65,73 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/441652"
+last_updated: 2026-12-31
+mechanics:
+  - name: 'A170: Scanner'
+    mechanic_type: debuff_party
+    trigger: Battle start
+    target: front_row
+    effects:
+      - Permanent Polearm, Fire and Lightning Res down
+    threat_level: high
+    counter_strategy: Start with shield breakers in front and keep the damage dealers in the back row
+  - name: Consecutive Action Stance
+    mechanic_type: buff_self
+    trigger: Turn 1
+    target: self
+    effects:
+      - Acts twice per turn from turn 2 (permanent)
+      - It does not attack on turn 1
+    threat_level: high
+    counter_strategy: Use turn 1 for defense debuffs and multi-hit shield damage
+  - name: Flurry of Thrusts
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 4 extremely strong polearm hits on random targets
+    threat_level: critical
+    counter_strategy: Expect to lose most of the front row on turn 2; use armor with equal Phys. Def and Elem.
+      Def
+  - name: Hacking
+    mechanic_type: ultimate
+    trigger: The turn after the ████████ message
+    target: single
+    damage_type: elemental
+    effects:
+      - Extremely strong elemental attack on one character
+      - Phys. Atk, Phys. Def, Polearm Res, Fire Res and Lightning Res down for 6 turns
+    threat_level: critical
+    counter_strategy: Finish the fight in one break; otherwise try to stop its actions with Paralysis or Sleep
+  - name: 'R050: Spear and A130: Bomb'
+    mechanic_type: attack
+    target: front_row
+    effects:
+      - 'R050: Spear: 2 polearm hits on the front row'
+      - 'A130: Bomb (A130:ボム): 2 fire hits on the front row'
+    threat_level: high
+    counter_strategy: Use armor with equal Phys. Def and Elem. Def
+  - name: 'A150: Volt'
+    mechanic_type: attack
+    target: single
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Strong lightning attack on one character
+      - Phys. Atk and Phys. Def down for 3 turns
+    threat_level: medium
+    counter_strategy: Use armor with equal Phys. Def and Elem. Def
+  - name: 'A120: Repair (Continuous)'
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Regenerates about 29000 HP per turn for 3 turns
+    threat_level: medium
+    counter_strategy: Aim to win in one break
+display_name_jp: 9S?
+common_mistakes:
+  - Leaving damage dealers in the front row on turn 2
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

@@ -27,20 +27,20 @@ weaknesses:
 
 hp_thresholds:
   - hp_percent: 50
-    event: "Spirit Stone Summon"
-    behavior_changes: "Summons Autonomous Spirit Stone"
+    event: Spirit stone powers up
+    behavior_changes: The stone is summoned if it is not there yet, gains the weakness counter and acts twice 
+      per turn
   - hp_percent: 35
-    event: "Musou Munen (無想無念)"
-    behavior_changes: "E.ATK buff + very dangerous attacks"
-
+    event: No Thought
+    behavior_changes: Permanent Elem. Atk up and a stronger pattern with a boosted attack
 general_strategy: |
   EX2 version with ~3x HP.
-  
+
   Key challenges:
   - Higher HP pools
   - Faster enemies
   - Spirit Stone healing more impactful
-  
+
   CRITICAL:
   - 3500+ HP per character
   - E.DEF gear essential
@@ -66,5 +66,110 @@ recommended_weakness_coverage:
   - staff
 
 data_confidence: theoretical
-data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/378306"
+last_updated: 2026-12-31
+mechanics:
+  - name: 'Trump Card: summons the spirit stone'
+    mechanic_type: phase_transition
+    trigger: End of the turn in which both helpers are down, or Varkyn is at 50% HP or lower
+    target: self
+    effects:
+      - Summons the Autonomous Spirit Stone
+    threat_level: high
+    counter_strategy: Ignore the stone as a target and focus on Varkyn
+  - name: Strange Light (stone)
+    mechanic_type: debuff_party
+    trigger: End of every turn while the stone is present
+    target: front_row
+    effects:
+      - Removes all buffs that are not permanent from the front row
+    threat_level: high
+    counter_strategy: Stop using buffs; rely on debuffs for both damage and survival
+  - name: Weakness Interception Light (stone)
+    mechanic_type: counter
+    trigger: The turn Varkyn is at 50% HP or lower (the next turn if the stone is summoned later)
+    target: single
+    damage_type: elemental
+    element: light
+    effects:
+      - "Permanent: hitting the stone's current weakness triggers an extremely strong light counter on the attacker"
+    threat_level: critical
+    counter_strategy: Use single-target attacks on Varkyn, and check the stone's current weakness before any 
+      area attack
+  - name: Stone support actions
+    mechanic_type: debuff_party
+    trigger: Acts twice per turn once Varkyn is at 50% HP or lower
+    target: single
+    effects:
+      - '気滅の術: one character loses 3 BP'
+      - '虚脱の術: SP damage of 20% of maximum to the front row or 40% to one character'
+      - '光耐性破壊(全体)Ⅲ: Light Res down on the front row for 3 turns'
+      - '大乱光明魔法: 3 light hits on random targets, each lowering Light Res'
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: No Thought
+    mechanic_type: enrage
+    trigger: Next action after Varkyn's HP is under 35%, once
+    target: self
+    effects:
+      - Permanent Elem. Atk up
+      - Changes to a stronger pattern
+      - The stone's weakness then changes at random
+    threat_level: critical
+    counter_strategy: Break just before or just after it and finish with every attacker
+  - name: Giant Light Magic (Single)
+    mechanic_type: ultimate
+    trigger: The turn after it braces (大きく身構えた), after No Thought
+    target: single
+    damage_type: elemental
+    element: light
+    effects:
+      - 3 light hits on one character
+    threat_level: high
+    counter_strategy: Finish the fight around 35% HP before this comes
+  - name: Light magic
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Light attacks on the front row; the strong version is used in the later patterns
+      - '大乱光明魔法: 3 light hits on random targets, each lowering Light Res for 2 turns'
+    threat_level: high
+    counter_strategy: Wear armor that favors Elem. Def
+enemies:
+  - name: Varkyn EX2
+    name_jp: ヴァルカン
+    is_main_target: true
+  - name: Strategy Researcher
+    name_jp: 軍略研究家
+    weaknesses:
+      weapons:
+        - sword
+        - polearm
+        - bow
+      elements:
+        - light
+    notes: 'Dark attacks on the front row or one character, a tome attack on the front row, and Elem. Def down on
+      the front row. Log shields: rank 1-3 12/14/16, EX1-3 18/20/22.'
+  - name: Scheming Dancer
+    name_jp: 策士な踊子
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+        - tome
+      elements:
+        - ice
+    notes: 'Elem. Atk up and Speed up for all enemies, Light Res down on the front row, plus dark and fan attacks
+      on the front row. Log shields: rank 1-3 16/18/20, EX1-3 22/24/26.'
+  - name: Autonomous Spirit Stone
+    name_jp: 自律型精霊石
+    notes: Summoned during the fight. Infinite shields, so it cannot be broken or defeated. It has one 
+      weakness at a time (sword, staff or ice), which changes at the end of every turn. Disappears when Varkyn
+      falls.
+common_mistakes:
+  - Buffing before a break while the stone is present
+  - Hitting the stone's weakness with an area attack
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

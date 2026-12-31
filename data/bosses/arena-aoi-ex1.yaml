@@ -84,18 +84,18 @@ required_roles:
 # ===========================================================================
 general_strategy: |
   EX1 Aoi - same stance mechanics as Ura with +2 shields.
-  
+
   EX1 DIFFERENCES:
   - Shield count 44 (vs 42)
   - Higher HP
   - Faster speed
-  
+
   Same critical timing:
   - Turns 3-5: Ryuten (don't break)
   - Turns 6-7: Shiyou (break at Turn 6!)
   - Track physical/elemental evasion
   - Use cover tanks, not provoke
-  
+
   REWARD: アオイの覚醒石 x1
 
 # ===========================================================================
@@ -103,4 +103,100 @@ general_strategy: |
 # ===========================================================================
 data_confidence: verified
 data_source: "Game8 JP - 宿敵の写記"
-last_updated: 2025-12-22
+last_updated: 2026-12-31
+mechanics:
+  - name: "Stance Cycling System"
+    mechanic_type: phase_transition
+    trigger: "Turn-based automatic cycling"
+    target: all
+    damage_type: none
+    threat_level: critical
+    counter_strategy: |
+      Track turn count carefully!
+      - Turns 1-2: Normal (good break window)
+      - Turns 3-5: Ryuten (defensive, DON'T break)
+      - Turns 6-7: Shiyou (break at Turn 6 START!)
+      - Repeat with cycling pattern
+
+  - name: "Reading her stance (GL skill names, NiaDB)"
+    mechanic_type: passive
+    trigger: "Every turn; check Aoi's buff icons"
+    target: self
+    damage_type: none
+    threat_level: critical
+    counter_strategy: |
+      Ryuten (流天) = Skyflow Stance: Speed/Crit +20%, reduced multi-hit damage.
+        "Skyflow Insight (Phys.)" = dodges physical attacks; "(Elem.)" = dodges elemental.
+      Shiyou (止揚) = Transcendent Stance: +25% potency, ignores dodge/nullification, Dead Aim,
+        1.4x crit damage. "Fleeting Moonshade (Phys.)" = intercepts (counters) physical attacks;
+        "(Elem.)" = intercepts elemental. Follow-up attacks of that type also trigger it.
+      Every turn, attack only with the type she is NOT dodging/intercepting. Shield removal that
+      is not an attack (Rocbouquet EX / Lantern skill) should be safe either way (unverified).
+      Celestial Shimmer (6-hit AoE) and Celestial Blossoms (12-hit AoE) halve your buffs for 2 turns.
+      Below 30% HP: Weaken Strike locks Phys. AND Elem. attacks (AoE, 3 turns).
+
+  - name: "Multi-Hit Damage Reduction (Ryuten)"
+    mechanic_type: passive
+    trigger: "During Ryuten stance (流天の型)"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: |
+      Multi-hit attacks deal reduced damage during Ryuten.
+      Don't try to burst during this stance.
+      Wait for Shiyou stance for big damage.
+
+  - name: "Deadly Counter (Shiyou)"
+    mechanic_type: counter
+    trigger: "Using evaded attack type during Shiyou stance"
+    target: front_row
+    damage_type: physical
+    threat_level: critical
+    counter_strategy: |
+      During Shiyou stance:
+      - Turn 6: Evades PHYSICAL (use elemental only!)
+      - Turn 7: Evades ELEMENTAL (use physical only!)
+
+      Counter is 6-hit AoE ignoring all defenses!
+      DISABLE pursuit abilities on characters like Midiya, Erika EX!
+
+  - name: "Parameter Enhancement Halving"
+    mechanic_type: debuff_party
+    trigger: "星霜閃耀 (Turn 5) and later"
+    target: front_row
+    damage_type: none
+    effects: ["buff_halving"]
+    threat_level: high
+    counter_strategy: |
+      Halves all buff effects on front row.
+      Move attackers to back row before Turn 5.
+      Use "Cover" tanks (Cecil) to protect attackers.
+
+  - name: "Debuff Clear at Turn End (Ryuten)"
+    mechanic_type: passive
+    trigger: "End of each Ryuten turn"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: |
+      All debuffs on Aoi are cleared at end of Ryuten turns!
+      Must apply debuffs DURING the turn you want to use them.
+      Or apply during Shiyou stance (no auto-clear).
+
+  - name: "Silence/静寂 Application"
+    mechanic_type: debuff_party
+    trigger: "Turn 3, Turn 7, various"
+    target: front_row
+    damage_type: none
+    effects: ["silence"]
+    threat_level: high
+    counter_strategy: |
+      Silence prevents ability use.
+      Use 静寂無効 accessories (Aerial Boots, etc.).
+      Or move affected characters to back row before Turn 3.
+
+# ===========================================================================
+# TEAM REQUIREMENTS
+# ===========================================================================
+data_notes: Mechanics copied from arena-aoi-ura (hidden version, which the log ranks are based on); turn 
+  timing can differ, see general_strategy.

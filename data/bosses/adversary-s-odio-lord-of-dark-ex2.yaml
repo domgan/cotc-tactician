@@ -42,20 +42,11 @@ weaknesses:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~11x HP.
-  
-  Key changes from base:
-  - Much higher HP (4,390,434)
-  - Higher shield count (33)
-  - Much higher speed (343)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  The first fight is an event battle that cannot be lost. The points below are for the second fight.
+  Keep an Elem. Atk debuff on the boss at all times; the page says the fight is not very hard if it never drops.
+  Watch the visible BP and be ready for Wave of Despair at 8 BP.
+  When holding shields for a timed break, stop at 5, because NPC Oersted's 4-hit sword attack can break the boss for you.
+  Weapons that raise damage against 辺獄 enemies work on this boss and are useful for the EX rank.
 
 required_roles:
   - role: debuffer
@@ -81,6 +72,112 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/520723"
+last_updated: 2026-12-31
+mechanics:
+  - name: 'First fight: event battle'
+    mechanic_type: other
+    trigger: First fight only (level 62, 99 shields, weak to sword and dark)
+    target: single
+    damage_type: elemental
+    element: dark
+    effects:
+      - You control only the special character Odio O (オディオ・O), not your own party
+      - The boss uses dark attacks on Odio O and, after bracing for a turn, sets his HP to 1
+      - Odio O regenerates more than his maximum HP each turn, so you cannot lose
+    threat_level: low
+    counter_strategy: Play it out; the game saves and the second fight starts with your own party
+  - name: Wave of Despair
+    mechanic_type: ultimate
+    trigger: 'Second fight: when its BP is full (8)'
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Extremely strong dark attack on the front row
+      - Spends 8 BP
+    threat_level: critical
+    counter_strategy: A break removes 3 BP. If you cannot stop it, prepare an Elem. Atk debuff and Elem. Def 
+      buffs beforehand
+  - name: Jet-Black Curse
+    mechanic_type: buff_self
+    trigger: 'Second fight: end of every turn, up to 4 times until its SP is restored'
+    target: self
+    effects:
+      - Spends 50 SP to gain 1 BP
+      - Desperphobia (デスパーフォビア) restores 200 SP at the end of the turn in which Wave of Despair is used
+    threat_level: high
+    counter_strategy: Treat 4 turns as the real time limit before Wave of Despair
+  - name: Saint Alicia
+    mechanic_type: phase_transition
+    trigger: 'Second fight: end of the turn in which HP is 50% or lower (end of the break recovery turn if reached
+      during a break)'
+    target: front_row
+    effects:
+      - Sets the HP of the whole front row to 1
+      - Permanent Phys. Atk, Elem. Atk, Phys. Def, Elem. Def, Speed and Crit down
+      - Permanent Poison, Bleeding, Paralysis and Blindness
+    threat_level: high
+    counter_strategy: The allied NPC Oersted answers at once with a full heal and cleanse for both rows; use 
+      it to recover your setup
+  - name: Chain of Despair
+    mechanic_type: enrage
+    trigger: 'Second fight: start of the turn after HP reaches 40%, and again after 25% (at break recovery if reached
+      during a break)'
+    target: self
+    effects:
+      - 'At 40%: permanent Elem. Atk up'
+      - 'At 25%: permanent damage up'
+    threat_level: high
+    counter_strategy: Break after Saint Alicia and push HP down to about the right edge of the sword weakness 
+      icon in one go to skip the first one
+  - name: Hollow Obsession
+    mechanic_type: buff_self
+    trigger: 'Second fight: break recovery; after Chain of Despair, also when the effect has run out'
+    target: self
+    effects:
+      - Elem. Atk up and dark damage up for 6 turns
+    threat_level: medium
+    counter_strategy: Keep the Elem. Atk debuff active
+  - name: Noir Abyss
+    mechanic_type: attack
+    trigger: Second fight
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark attack on the front row
+      - Paralysis for 3 turns
+    threat_level: high
+    counter_strategy: Keep the Elem. Atk debuff active
+  - name: Other dark attacks
+    mechanic_type: attack
+    trigger: Second fight
+    target: random
+    damage_type: elemental
+    element: dark
+    effects:
+      - '狂気の穿炎: 3 hits on random targets, each lowering Dark Res for 3 turns'
+      - '憤怒の息吹: 3 hits on the front row'
+      - '憤怒の波動: fairly strong hit on one character'
+      - 'ライブイレイザー: 3 hits on one character, and the boss recovers about 2800 HP'
+    threat_level: medium
+    counter_strategy: Keep the Elem. Atk debuff active
+hp_thresholds:
+  - hp_percent: 50
+    event: Saint Alicia
+    behavior_changes: Front row HP is set to 1 with permanent debuffs and ailments; NPC Oersted then heals and
+      cleanses both rows
+  - hp_percent: 40
+    event: Chain of Despair (first)
+    behavior_changes: Permanent Elem. Atk up
+  - hp_percent: 25
+    event: Chain of Despair (second)
+    behavior_changes: Permanent damage up
+display_name_jp: 魔王オディオ・S
+common_mistakes:
+  - Leaving 4 or fewer shields before Oersted acts, which can cause an early break
+  - Letting the Elem. Atk debuff run out in the second half
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

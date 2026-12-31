@@ -12,7 +12,8 @@ location: "Adversary Log (宿敵の写記)"
 # ===========================================================================
 # EX VARIANT INFO
 # ===========================================================================
-base_boss_id: adversary-king-pardis-iii-edoras-defender-of-wealth-edoras-defender-of-power-edoras-defender-of-fame
+base_boss_id: 
+  adversary-king-pardis-iii-edoras-defender-of-wealth-edoras-defender-of-power-edoras-defender-of-fame
 ex_rank: ex3
 actions_per_turn: 3
 provoke_immunity: true  # Most EX bosses are provoke immune
@@ -100,21 +101,11 @@ enemies:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  Key changes from base:
-  - Extreme HP (4,583,890)
-  - Maximum shield count (31)
-  - Very high speed (388)
-  - 3 actions per turn from early fight
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  - May take 50-100+ turns without optimal setup
-  
-  Recommended HP per character: 4000+
+  In the log version all three Defenders arrive on turn 1. A break, Paralysis or Charm on the first action prevents it.
+  Awe stops boosting and BP recovery. Split breakers, who multi-hit without boosting, from attackers, and swap rows for the break.
+  Put the single Proof of Courage accessory on your most important attacker.
+  Never let the aura attack through: it adds Awe, swap block, Bleeding and SP Taint at once.
+  Light works against every weakness set, so bring as many light multi-hit units as you can.
 
 required_roles:
   - role: debuffer
@@ -140,6 +131,128 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359672"
+last_updated: 2026-12-31
+mechanics:
+  - name: Soldiers, Offer Your Lives
+    mechanic_type: other
+    trigger: Turn 1
+    target: self
+    effects:
+      - Summons the three Edoras Defenders
+    threat_level: high
+    counter_strategy: Stop its first action with a break, Paralysis or Charm and the Defenders do not appear
+  - name: Bow Before Me
+    mechanic_type: ultimate
+    trigger: The turn after ominous power overflows from the ring
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical attack plus SP damage of 15% of max SP
+      - Awe, swap block and Bleeding for 4 turns
+      - SP Taint for 3 turns (15% of max SP)
+    threat_level: critical
+    counter_strategy: Break the boss before it fires, whatever it takes
+  - name: Awe
+    mechanic_type: debuff_party
+    trigger: Added by most of its attacks, including its basic attack
+    target: single
+    effects:
+      - The unit cannot boost and does not recover BP at the end of the turn
+      - Ends only through a break or when its turns run out; normal ailment cures do not work
+    threat_level: high
+    counter_strategy: Use shield breakers that multi-hit without boosting. One Proof of Courage accessory 
+      makes its wearer immune
+  - name: Oppressive Pressure
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Elemental attack on the front row
+      - Awe for 3 turns
+    threat_level: high
+    counter_strategy: Keep attackers in the back row and swap them in for the break
+  - name: Flood of Despair
+    mechanic_type: debuff_party
+    target: single
+    effects:
+      - SP damage of 15% of max SP
+      - SP Taint for 3 turns (15% of max SP) and Awe for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Absolute One's Mighty Sword
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong sword attack on the front row
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Hellfire Wild Sword
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: fire
+    effects:
+      - 3 fire hits on random targets
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Ring Glow
+    mechanic_type: phase_transition
+    trigger: Break recovery
+    target: self
+    effects:
+      - Changes its weaknesses
+    threat_level: medium
+    counter_strategy: Light is a weakness in all five sets
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - staff
+      elements:
+        - ice
+        - light
+  - set: B
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+        - tome
+      elements:
+        - fire
+        - light
+  - set: C
+    weaknesses:
+      weapons:
+        - dagger
+        - axe
+        - fan
+      elements:
+        - ice
+        - light
+  - set: D
+    weaknesses:
+      weapons:
+        - dagger
+        - bow
+        - staff
+      elements:
+        - lightning
+        - light
+  - set: E
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - staff
+      elements:
+        - wind
+        - light
+weakness_change_trigger: When it recovers from a break
+display_name_jp: パーディス三世
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

@@ -1,154 +1,232 @@
-# Adversary Log Boss: Cropdale (120 NPC) EX3
-# SOURCE: Adversary Log New spreadsheet (120 NPCs)
-#
-# Multi-enemy 120 NPC with kill-order mechanics
-# TODO: move to 120npc yamls
+# Lv120 NPC: Monster-enticing Woman, near Cropdale
+# Rewritten 2026-12-31: the old file described the Sanctum Knights' mechanics. Overworld NPC, not an EX3 log entry; id kept.
 
 id: adversary-120npc-cropdale-ex3
-display_name: "Cropdale 120 NPC EX3"
-content_type: adversary_log
+display_name: Monster-enticing Woman (Cropdale Lv120 NPC)
+display_name_jp: 引き寄せ体質の女性
+content_type: npc_battle
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - 120 NPCs"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
-ex_rank: ex3
+level: 120
+location: Forest path near Cropdale (森の小道), night only
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
-# Multi-enemy encounter
-shield_count: 40
 hp: 12825625
+shield_count: 40
 speed: 567
-
+p_def: 715
+e_def: 715
+weaknesses:
+  weapons:
+  - staff
+  - fan
+  elements:
+  - dark
 enemies:
-  - name: "Main NPC"
-    is_main_target: true
-    hp: 12825625
-    shield_count: 40
-  - name: "Add 1"
-    hp: 501360
-  - name: "Add 2"
-    hp: 656140
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
+- name: Monster-enticing Woman
+  name_jp: 引き寄せ体質の女性
+  is_main_target: true
+  hp: 12825625
+  shield_count: 40
+  speed: 567
+  p_def: 715
+  e_def: 715
+  weaknesses:
+    weapons:
+    - staff
+    - fan
+    elements:
+    - dark
+- name: Enticed Howl
+  name_jp: 香惑のホウル別種
+  shield_count: 17
+  weaknesses:
+    weapons: []
+    elements:
+    - ice
+    - lightning
+    - light
+    - dark
+  notes: Wave 1.
+- name: Enticed Fungus
+  name_jp: 香惑のあばれる菌類
+  shield_count: 18
+  weaknesses:
+    weapons: []
+    elements:
+    - fire
+    - wind
+    - light
+    - dark
+  notes: Wave 1.
+- name: Enticed Tree
+  name_jp: 香惑のあばれる樹木
+  shield_count: 18
+  weaknesses:
+    weapons: []
+    elements:
+    - fire
+    - lightning
+    - wind
+    - dark
+  notes: Wave 1.
+- name: Enticed Poison Mushroom (x3)
+  name_jp: 香惑の猛毒きのこ
+  shield_count: 18
+  weaknesses:
+    weapons: []
+    elements:
+    - fire
+    - light
+  hp: 501360
+  notes: Wave 2. They cover the woman while alive.
+- name: Enticed Nine-Lives Tree
+  name_jp: 香惑の九命樹
+  shield_count: 20
+  weaknesses:
+    weapons: []
+    elements:
+    - fire
+    - light
+    - dark
+  hp: 656140
+  notes: 'Wave 2. Atk down plus Terror on the front row: break it first.'
+- name: Enticed Tusked Boar (x2)
+  name_jp: 香惑の大牙イノシシ別種
+  shield_count: 19
+  weaknesses:
+    weapons: []
+    elements:
+    - ice
+    - lightning
+    - dark
+  notes: Wave 3. 19 and 21 shields. A turn after its charge stance it forces the whole row to switch.
+- name: Enticed Falpas
+  name_jp: 香惑のファルパス別種
+  shield_count: 22
+  weaknesses:
+    weapons: []
+    elements:
+    - ice
+    - wind
+    - light
+  notes: Wave 3. Paralysis on the front row.
+- name: Enticed Eerie Bird
+  name_jp: 香惑の不気味な鳥
+  shield_count: 24
+  weaknesses:
+    weapons: []
+    elements:
+    - lightning
+    - light
+    - dark
+  notes: Wave 4. Appears when one wave 3 monster dies.
+- name: Enticed Silk Moth
+  name_jp: 香惑のオオシロカイコガ
+  shield_count: 22
+  weaknesses:
+    weapons: []
+    elements:
+    - fire
+    - lightning
+    - light
+  notes: Wave 4. Appears when two or more wave 3 monsters died.
 mechanics:
-  - name: "Successive Strike Resistance"
-    mechanic_type: passive
-    trigger: "Permanent (all 120 NPCs)"
-    target: all
-    effects: ["Multi-hit attacks deal less damage per hit"]
-    threat_level: high
-    counter_strategy: "Use single-hit nukes for damage"
-  - name: "100% Damage Reduction"
-    mechanic_type: buff_self
-    trigger: "When one NPC is broken while the other is also broken"
-    target: all
-    effects: ["Reduces damage taken by 100%"]
-    threat_level: critical
-    counter_strategy: "DON'T let both be broken simultaneously at end of action!"
-  - name: "Kill Order Requirement"
-    mechanic_type: other
-    trigger: "Kill phase"
-    target: all
-    effects: ["Must kill one and then the other separately, OR kill both with same move"]
-    threat_level: critical
-    counter_strategy: "Break one, nearly kill it, break other, kill first, then kill second - OR kill both simultaneously"
-  - name: "Top Add: Sword Damage Up + Direct Hit"
-    mechanic_type: buff_self
-    trigger: "Turn 4"
-    target: all
-    effects: ["Sword Damage Up", "Direct Hit (ignores defense)"]
-    threat_level: high
-    counter_strategy: "Consider killing top add first"
-  - name: "Top Add: Full BP Attack"
-    mechanic_type: ultimate
-    trigger: "Full BP (top add)"
-    target: all
-    effects: ["2x AoE Sword attacks", "Fire attack to both frontrow and backrow"]
-    threat_level: critical
-    counter_strategy: "Break before full BP"
-  - name: "Bottom Add: 25% Multi-Hit Damage Reduction"
-    mechanic_type: buff_self
-    trigger: "Turn 4"
-    target: all
-    effects: ["25% Multi-Hit damage reduction"]
-    threat_level: medium
-    counter_strategy: "Single-hit attacks preferred anyway"
-  - name: "Bottom Add: Full BP Attack"
-    mechanic_type: ultimate
-    trigger: "Full BP (bottom add)"
-    target: random
-    effects: ["8x RT Light attack", "Inflicts Read (reveals stats?)"]
-    threat_level: critical
-    counter_strategy: "Break before full BP"
-  - name: "Bottom Add Revival"
-    mechanic_type: other
-    trigger: "Top add killed while bottom not broken"
-    target: all
-    effects: ["Bottom add revives top add"]
-    threat_level: high
-    counter_strategy: "Break bottom before killing top, OR kill both simultaneously"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  120 NPC Cropdale - Complex kill-order mechanics.
-  
-  EX3 CHARACTERISTICS:
-  - Main HP: 12,825,625 + 2 adds
-  - Shields: 40
-  - Speed: 567
-  
-  CRITICAL MECHANIC:
-  - If BOTH NPCs are broken at end of an action, one gains 100% damage reduction!
-  - DON'T break both at the same time if you can't kill!
-  
-  KILL ORDER OPTIONS:
-  1. Break one → nearly kill → break other → kill first → kill second
-  2. Kill both with the same attack (difficult but avoids revive)
-  
-  ADD MECHANICS (Turn 4):
-  - Top add: Sword Damage Up + Direct Hit
-  - Bottom add: 25% Multi-Hit Damage Reduction
-  
-  FULL BP ATTACKS:
-  - Top: 2x AoE Sword + Fire to all rows
-  - Bottom: 8x RT Light + Read
-  
-  REVIVAL MECHANIC:
-  - If top add killed while bottom NOT broken, bottom revives top!
-  - Solution: Break bottom before killing top
-  
-  SUCCESSIVE STRIKE RESISTANCE applies!
-
+- name: Monsters rush in
+  mechanic_type: phase_transition
+  trigger: Battle start, then whenever no monster is left
+  target: all
+  effects:
+  - 4 waves of monsters, weak only to elements
+  - They sometimes hit her and she hits them
+  threat_level: critical
+  counter_strategy: Elemental AoE that covers their weaknesses. Clear each wave quickly.
+- name: Defensive stance
+  mechanic_type: passive
+  trigger: Battle start until all waves are gone, or turn 11
+  target: self
+  effects:
+  - At most 5 shields removed per action
+  - Reduced multi-hit damage
+  threat_level: high
+  counter_strategy: Save the main burst for after the last wave. Attacks that ignore damage reduction work earlier.
+- name: Concentration Stance (countdown 3, later 2)
+  mechanic_type: ultimate
+  trigger: Set while monsters are present
+  target: all
+  effects:
+  - 'At 0: Explosive Wind Wave, a huge elemental hit on your front row and all monsters, plus Charm for 3 turns'
+  threat_level: critical
+  counter_strategy: Kill the whole wave or break her before it reaches 0. Kill all wave 3 monsters in one turn,
+    or the countdown keeps running.
+- name: Full-gauge Explosive Wind Wave
+  mechanic_type: ultimate
+  trigger: Gauge full (max 7, +1 per turn; a break lowers it by 5)
+  target: front_row
+  effects:
+  - Fire on all monsters, then 3 Wind hits plus Charm for 3 turns
+  - Ignores dodge and counters
+  threat_level: critical
+  counter_strategy: Expect it once. Charm immunity on key units, or put units in front that don't need to act.
+- name: Attacking stance
+  mechanic_type: buff_self
+  trigger: All waves cleared, or turn 11
+  target: self
+  effects:
+  - Speed +20%, potency +25%, elemental crits
+  - Loses the shield cap and multi-hit reduction
+  - Can use Silent Windstorm (Stillness) and a kick that blocks switching
+  threat_level: high
+  counter_strategy: Break her quickly, then burst.
+- name: Master's Wrath
+  mechanic_type: enrage
+  trigger: From turn 15
+  target: all
+  effects:
+  - 999,999 fixed damage to both rows, and she restores shields each turn
+  threat_level: critical
+  counter_strategy: Win within 14 turns.
+turn_limit: 14
+enrage_turn: 15
+enrage_description: 'Master''s Wrath: 999,999 fixed damage'
 required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Stack debuffs carefully around kill order"
-  - role: healer
-    priority: required
-    reason: "Survive full BP attacks"
-  - role: buffer
-    priority: required
-    reason: "Single-hit nuke damage"
-  - role: dps
-    priority: required
-    reason: "Precise damage control for kill order"
-  - role: breaker
-    priority: required
-    reason: "40 shields on main; careful break timing"
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
+- role: dps
+  priority: required
+  reason: Elemental AoE for the waves, then Staff, Fan or Dark burst on her
+- role: healer
+  priority: required
+  reason: Regen for both rows and ailment cures
+- role: buffer
+  priority: required
+  reason: 12.8M HP in one or two breaks
+- role: tank
+  priority: strongly_recommended
+  reason: Cover tank with ailment immunity
+required_capabilities:
+- Elemental AoE every turn
+- Charm, Terror and Paralysis protection
+recommended_weakness_coverage:
+- dark
+- light
+- fire
+- lightning
+- staff
+- fan
+general_strategy: |
+  Clear the four waves before each countdown ends, then break her and burst with multi-hit damage.
+  Dark hits most waves and her, so Dark AoE is the simplest plan.
+  Normal ailment immunity does not stop Charm, Stillness or Can't Switch; those need specific accessories.
+  Community: bring damage dealers with reusable AoE; Dark Priestess helps with weakness coverage and revives
+  (u/First-Grapefruit-453, who counts 5 waves because wave 4 arrives in two parts). Ditraina EX's bow team worked better
+  than a Dark team for u/Spare-College. Killing the top-right monster makes her countdown attack weaker (u/Octadic-Oratorio).
+  Game8 cleared with Pardis III, Ditraina EX and Mydia for AoE, and Cecil covering with ailment immunity.
+common_mistakes:
+- Leaving one wave 3 monster alive, so the countdown is not reset
+- Physical-only damage against the waves
+- Bursting her while the defensive stance is up
 data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+data_notes: 'Stats and skills: NiaDB in-game data. Waves, countdown and stances: Game8 JP. Monster names are translations;
+  HP is known only for wave 2 (community sheet).'
+data_source: https://meowdb.com/db/octopath-traveler-cotc/enemies/monster-enticing-woman; https://game8.jp/octopathtraveler-sp/630335;
+  https://www.reddit.com/r/OctopathCotC/comments/1qt3zsu/; https://www.reddit.com/r/OctopathCotC/comments/1x3qa5g/;
+  https://www.reddit.com/r/OctopathCotC/comments/1q6q2ce/; https://www.reddit.com/r/OctopathCotC/comments/1m4y5yv/
+last_updated: 2026-12-31

@@ -5,6 +5,7 @@
 
 id: adversary-ceraphina-the-charitable-ex3
 display_name: "Ceraphina the Charitable EX3"
+display_name_jp: "霊薬公セラフィナ"
 content_type: adversary_log
 difficulty: extreme
 location: "Adversary Log (宿敵の写記)"
@@ -30,90 +31,97 @@ e_atk: 1974
 e_def: 722
 
 weaknesses:
-  elements:
-    - lightning
-    - wind
-    - dark
-  weapons:
-    - polearm
-    - bow
+  weapons: [polearm, bow]
+  elements: [lightning, wind, dark]
 
 # ===========================================================================
 # MECHANICS (from Adversary Log New spreadsheet comments)
 # ===========================================================================
 mechanics:
-  - name: "Kilns and Signa Cheese"
-    mechanic_type: other
-    trigger: "Passive exploit"
-    target: all
-    effects: ["Ceraphina cannot remove debuffs from Kilns and Signa passives"]
-    threat_level: low
-    counter_strategy: "EXPLOIT: Bring Kilns/Signa for permanent debuffs!"
-  - name: "Mass Status Ailment Attack"
+  - name: Black Curse
     mechanic_type: debuff_party
-    trigger: "First action at battle start AND after break recovery"
+    trigger: Turn 1 and break recovery, then at the end of every turn except while she is broken
     target: front_row
-    effects: ["Poison", "Bleeding", "Silence", "Sleep", "Paralysis", "Terror", "Weakness", "Blindness"]
+    effects:
+      - Each front row unit gets one random ailment for 2 turns
+      - 'Possible ailments: Poison, Paralysis, Bleeding, Blindness, Sleep, Terror, Silence, weakening (衰弱)'
+      - Stops triggering from about 15% HP
     threat_level: critical
-    counter_strategy: "Status immunity essential; she applies EVERYTHING"
-  - name: "2x RT Ice (Comatose)"
+    counter_strategy: Bring units that cure or prevent ailments. Paralysis, Sleep, Blindness and Terror are 
+      the worst
+  - name: How Dare You!
+    mechanic_type: counter
+    trigger: When she acts while she has any debuff (status ailments do not count)
+    target: front_row
+    effects:
+      - Phys. Atk, Phys. Def, Elem. Atk, Elem. Def, Crit and Speed down for 2 turns
+      - Removes her own debuffs
+    threat_level: high
+    counter_strategy: Use defense buffs instead of attack debuffs. In an emergency, debuff her on purpose to 
+      use up one of her two actions
+  - name: No One Can Stop Me!
+    mechanic_type: passive
+    trigger: Battle start, and the end of a turn in which she gains her aura
+    target: self
+    effects:
+      - Acts twice per turn
+    threat_level: high
+    counter_strategy: A debuff on her fixes one of the two actions
+  - name: Coma Skills
     mechanic_type: attack
-    trigger: "Regular action"
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Light damage, Coma and Silence for 2 turns
+      - 'Dark version (漆黒の翼): dark damage, Coma and Blindness for 2 turns'
+      - 'Ice version (氷睡柱): 2 ice hits on random targets, each with Coma for 2 turns'
+      - Coma stops all actions, and taking damage does not end it
+    threat_level: critical
+    counter_strategy: Coma cannot be cured or prevented. It is short, so wait it out
+  - name: Hour of the End
+    mechanic_type: ultimate
+    trigger: The turn after she asks if you are ready (さぁ…覚悟はいいか), above 50% HP
     target: random
     damage_type: elemental
-    element: ice
-    effects: ["Comatose"]
+    effects:
+      - 3 elemental hits on random targets
+      - Each hit adds one random ailment for 2 turns
     threat_level: high
-    counter_strategy: "Comatose cleanse"
-  - name: "Dark/Light (Comatose)"
-    mechanic_type: attack
-    trigger: "Regular action"
-    target: single
+    counter_strategy: Keep Elem. Def buffs and ailment cures ready
+  - name: Hour of Demise
+    mechanic_type: ultimate
+    trigger: The turn after her warning line, at 50% HP or lower
+    target: front_row
     damage_type: elemental
-    effects: ["Comatose"]
+    effects:
+      - Elemental damage
+      - One random ailment for 2 turns
     threat_level: high
-    counter_strategy: "Comatose cleanse"
-  - name: "Self Cleanse + Stat Debuff"
+    counter_strategy: Keep Elem. Def buffs and ailment cures ready
+  - name: Let Me Send You to Heaven!
+    mechanic_type: attack
+    target: single
+    effects:
+      - Reduces one unit's HP to 1
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Divine Power Wells Up!
     mechanic_type: buff_self
-    trigger: "Regular action"
-    target: all
-    effects: ["Removes enfeebling effects on self", "Debuffs frontrow stats for 2 turns"]
-    threat_level: high
-    counter_strategy: "Debuffs get cleansed (except Kilns/Signa!)"
-
-# ===========================================================================
-# STRATEGY (EX3 SPECIFIC)
-# ===========================================================================
+    trigger: Used again at the end of the turn it runs out, except on a turn she gains her aura
+    target: self
+    effects:
+      - Phys. Atk and Elem. Atk up for 5 turns
+    threat_level: medium
+    counter_strategy: Use Phys. Def and Elem. Def buffs
 general_strategy: |
-  EX3 Ceraphina - Status ailment nightmare with an EXPLOIT!
-  
-  EX3 CHARACTERISTICS:
-  - HP: 3,649,026
-  - Shields: 31
-  - Speed: 350
-  
-  EXPLOIT (FROM SPREADSHEET):
-  - Kilns and Signa's passive debuffs CANNOT BE REMOVED!
-  - Ceraphina cannot cleanse these specific debuffs
-  - BRING KILNS AND/OR SIGNA for permanent debuffs!
-  
-  MASS STATUS ATTACK:
-  At battle start and after each break recovery, applies to frontrow:
-  - Poison, Bleeding, Silence, Sleep, Paralysis, Terror, Weakness, Blindness
-  - That's 8 STATUS AILMENTS at once!
-  
-  OTHER ATTACKS:
-  - 2x RT Ice (Comatose)
-  - Dark/Light (Comatose)
-  - Self cleanse + frontrow stat debuff
-  
-  STRATEGY:
-  1. BRING KILNS AND/OR SIGNA (permanent debuffs!)
-  2. Status immunity or instant full cleanse ESSENTIAL
-  3. Prepare for status bomb after each break
-  4. She cleanses other debuffs - don't rely on normal debuffers
-  
-  Recommended HP per character: 4000+
+  Cover as many ailments as you can. The front row gets random ones every turn unless she is broken.
+  The page recommends Soleil, who cures ailments, and Rinyuu, who prevents Paralysis and Sleep (also Terror and Silence).
+  Defend with Phys. Def and Elem. Def buffs, because she clears attack debuffs right away.
+  If you cannot survive two attacks in a turn, debuff her to turn one action into her cleanse. The whole front row is debuffed in return, so do not do it all the time.
+  In the story, the Lyblac fight follows without a rest. Build around wind, which both are weak to, and revive fallen units before you finish Ceraphina.
+
+  UNCONFIRMED (earlier notes): the passive debuffs of Kilns and Signa are said to stay on her, because she cannot remove them.
 
 required_roles:
   - role: debuffer
@@ -132,16 +140,24 @@ required_roles:
     priority: strongly_recommended
     reason: "Fiore EX Cover or dodge tank for survival"
 
-recommended_weakness_coverage:
-  - polearm
-  - bow
-  - lightning
-  - wind
-  - dark
+recommended_weakness_coverage: [polearm, bow, lightning, wind, dark]
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+data_confidence: theoretical # weaknesses sourced; mechanics still thin
+data_notes: "Weaknesses confirmed 2026-12-31. Mechanics and tips: story version on Game8 JP. Skill names are translations,
+  not the GL names. EX ranks have more HP and shields, usually act more often, and may add skills that are not listed
+  here."
+data_source: "Adversary Log New spreadsheet; weaknesses: https://game8.jp/octopathtraveler-sp/417817"
+last_updated: 2026-12-31
+hp_thresholds:
+  - hp_percent: 50
+    event: Boosted attack changes
+    behavior_changes: The boosted attack hits the whole front row instead of random targets
+  - hp_percent: 15
+    event: Black Curse stops
+    behavior_changes: From about this point Black Curse no longer triggers
+common_mistakes:
+  - Relying on attack debuffs for defense
+  - Trying to cure or prevent Coma

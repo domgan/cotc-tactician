@@ -42,15 +42,10 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~72x HP.
-  
-  Key changes from base:
-  - Higher HP (2,155,022)
-  - Higher shield count (26)
-  - Higher speed (211)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  Every attack is physical and nearly all are single or random target, so a tank makes this fight much easier.
+  The guide suggests Serenoa, who can tank and also hit a weakness.
+  Forced swaps can push the tank out. Until the tank is back in front, keep the party healed.
+  Always save enough shield damage to break the boss when its aura appears.
 
 required_roles:
   - role: debuffer
@@ -73,6 +68,62 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359152"
+last_updated: 2026-12-31
+mechanics:
+  - name: Raging Iron Ball
+    mechanic_type: ultimate
+    trigger: The turn after its war cry
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong staff hit that can KO a unit in one blow
+    threat_level: critical
+    counter_strategy: Break the boss as soon as the aura appears
+  - name: War Cry
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Atk up for 2 turns
+      - Uses Raging Iron Ball next turn
+    threat_level: high
+    counter_strategy: Keep enough shield damage ready to break it after this message
+  - name: Shove and Send Flying
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - 'Send Flying: staff attack on the front row that forces a swap with the back row'
+      - 'Shove: the same forced swap on a single target'
+      - Units swapped this way cannot act
+    threat_level: high
+    counter_strategy: If the tank is swapped out, watch party HP on the next turn and heal if needed
+  - name: Shield Reinforcement
+    mechanic_type: buff_self
+    trigger: First break recovery
+    target: self
+    effects:
+      - Max shields up by 5
+    threat_level: medium
+    counter_strategy: Plan for 5 more shields on every break after the first
+  - name: Iron Ball of Destruction
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong staff hit
+      - Phys. Def down for 3 turns
+    threat_level: medium
+    counter_strategy: Let a tank draw it
+  - name: Swinging Iron Ball
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 staff hits on random targets
+    threat_level: medium
+    counter_strategy: Let a tank draw the hits
+display_name_jp: 鉄腕のゴンザレス
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

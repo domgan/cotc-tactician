@@ -41,15 +41,12 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~8x HP.
-  
-  Key changes from base:
-  - Higher HP (3,914,976)
-  - Higher shield count (34)
-  - Higher speed (388)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  Swap often. Stillness disables more skills the longer a unit stays in front.
+  Each break removes weaknesses, so bring units that remove shields without hitting a weakness.
+  The weakness he has when he breaks stays during the break. Pick a moment when your damage dealers can hit it.
+  From about 50% HP, stop every boosted attack with a break, even at the cost of a weak break turn.
+  At 25% HP the party is fully restored and Oskha has 1 shield, so keep attacking to reach that point and break him right away.
+  Bargello attacks without regard for your shield plan, so leave some margin when you want to delay a break.
 
 required_roles:
   - role: debuffer
@@ -71,6 +68,118 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/406837"
+last_updated: 2026-12-31
+mechanics:
+  - name: Hundred Hands of Plunder
+    mechanic_type: passive
+    trigger: Battle start, and again after his boosted attack turns
+    target: self
+    effects:
+      - Acts 3 times per turn
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Let Go of Everything!
+    mechanic_type: debuff_party
+    trigger: Used on turn 1 and on break recovery, then takes effect at the end of turns
+    target: front_row
+    effects:
+      - Applies Stillness (静寂) for 2 turns
+      - Stillness disables one more skill at the start of each command phase
+      - Normal status ailment cures and immunity do not work on it
+    threat_level: high
+    counter_strategy: Swap often so disabled skills do not pile up on the same unit
+  - name: Blaze of Deadly Wealth
+    mechanic_type: ultimate
+    trigger: Boosted attack, the turn after his warning line, from about 50% HP
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Strong fire damage, used up to 3 times in the turn
+      - No swapping for 3 turns
+    threat_level: critical
+    counter_strategy: Always break him before it goes off, even if you lack the BP or buffs to use the break 
+      well
+  - name: Thousand Hands of Plunder
+    mechanic_type: ultimate
+    trigger: Alternative boosted action, the turn after his warning line
+    target: self
+    effects:
+      - Acts 6 times on the next turn, once on the turn after, then returns to 3 actions
+    threat_level: critical
+    counter_strategy: Always break him before it goes off
+  - name: The Ring Shines Brighter
+    mechanic_type: phase_transition
+    trigger: End of the turn in which he falls to about 25% HP
+    target: front_row
+    effects:
+      - Front row HP drops to 1 and swapping is blocked
+      - 'Bargello then steps in: full HP, SP and BP for both rows, knocked out units revived, Stillness and the
+        swap block removed from the front row'
+      - Oskha is left with 1 shield and all his stats are lowered for 9 turns
+    threat_level: high
+    counter_strategy: Push him to 25% even if your team is in bad shape, then break him at once
+  - name: I Am the One Who Has Nothing
+    mechanic_type: phase_transition
+    trigger: Break recovery, up to 2 times
+    target: self
+    effects:
+      - Changes to a smaller set of weaknesses
+      - Maximum shields drop by 3
+    threat_level: high
+    counter_strategy: Bring units that can remove shields without hitting a weakness, and break on a weakness 
+      you can use for damage
+  - name: Throw It Away!
+    mechanic_type: debuff_party
+    trigger: When your party has buffs
+    target: all
+    effects:
+      - Removes buffs from both rows
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Forced Swap and Swap Block
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Severing Strike hits one unit, forces it to swap and puts both paired units to Sleep for 3 turns
+      - Severing Clap (絶縁大合掌) hits the front row and blocks swapping for 3 turns
+    threat_level: high
+    counter_strategy: Do not build around a tank. Only a tank that evades physical attacks can avoid the 
+      forced swap
+hp_thresholds:
+  - hp_percent: 50
+    event: Boosted attacks begin
+    behavior_changes: From about this point he uses the Blaze or the 6-action boosted turn
+  - hp_percent: 25
+    event: Ring event
+    behavior_changes: Front row drops to 1 HP, then Bargello fully restores the party and leaves Oskha with 1 
+      shield and all stats lowered
+weakness_sets:
+  - set: Stage 1
+    weaknesses:
+      weapons:
+        - dagger
+        - bow
+      elements:
+        - ice
+        - dark
+  - set: Stage 2 (after 1 break)
+    weaknesses:
+      weapons:
+        - dagger
+      elements:
+        - ice
+        - dark
+weakness_change_trigger: On break recovery, up to 2 times. In stage 3 he has two random weaknesses out of 
+  dagger, ice and dark, which change on break recovery, at the end of the recovery turn and at the end of a 
+  turn in which he gains his aura. In EX he starts at stage 2 and goes down to one random weakness
+display_name_jp: 紳商伯オスカ
+common_mistakes:
+  - Letting a boosted attack go off to save BP or buffs
+  - Keeping the same front row while Stillness builds up
+  - Relying on a tank despite the forced swaps and many elemental attacks
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

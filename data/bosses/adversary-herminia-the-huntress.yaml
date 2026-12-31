@@ -67,14 +67,91 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  - A4 serenoa hitting about 6000 HP with 15% active edef up, 30% active edef up, and 20% e atk down on herminia can probably tank the first 4x light and then from there more damage mitigation = always takes it
-  - very annoying fight if you can't 2 break, but otherwise easy
-  - SP sap per turn is 25% of max SP
-  - i'm sure someone could figure out exactly how many turns you have in between each break, but with sonia it's not that bad anyway
+  The approach is the same as for Lady Herminia: lower her attack, heal regularly and do not count on SP.
+  Bring characters whose basic attacks hit a weakness, such as apothecaries, dagger thieves or tome scholars.
+  Her SP damage only affects the front row. Put breakers using basic attacks in front and damage dealers in the back.
+  Bring the damage dealers forward and use their skills when she is broken.
+  When she fires the shining arrow into the sky, break her before the countdown of 4 ends. A break cancels the attack.
+
+  PLAYER NOTES (community spreadsheet, not confirmed):
+  - Very annoying if you cannot finish within 2 breaks, otherwise easy.
+  - The SP drain is 25% of max SP per turn. Sonia helps.
+  - Serenoa with his A4 accessory, about 6000 HP, Elem. Def up (15% and 30%) and 20% Elem. Atk down on her can probably tank the first 4 light hits.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes; https://game8.jp/octopathtraveler-sp/359609"
+last_updated: 2026-12-31
+mechanics:
+  - name: Barrier of Mental Collapse
+    mechanic_type: debuff_party
+    trigger: Turn 1 and break recovery
+    target: front_row
+    effects:
+      - SP Taint on the front row until she is broken
+      - Moving to the back row cures it, moving to the front row applies it
+    threat_level: high
+    counter_strategy: Keep damage dealers in the back row to save their SP, and remove shields with basic 
+      attacks from the front
+  - name: Shining Arrow to the Heavens
+    mechanic_type: ultimate
+    trigger: Starts a countdown of 4. The hits land when it ends
+    target: random
+    damage_type: elemental
+    element: light
+    effects:
+      - 5 strong light hits on random targets when the countdown ends
+      - A break removes the countdown
+    threat_level: critical
+    counter_strategy: Break her before the countdown ends
+  - name: Huntress's Grief
+    mechanic_type: ultimate
+    trigger: The turn after the message that she looks sad
+    target: front_row
+    damage_type: physical
+    effects:
+      - Extremely strong bow attack and SP damage on the front row
+      - SP Taint (3 turns)
+    threat_level: critical
+    counter_strategy: Keep the characters who need SP in the back row
+  - name: Abyssal Arrow
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Bow attack
+      - SP damage equal to 20% of the target's max SP
+    threat_level: medium
+    counter_strategy: Her SP damage only hits the front row, so keep characters who need SP in the back
+  - name: Moonlit Temptation
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - Sleep on random targets, 3 times (2 turns)
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Predation
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical attack
+      - Bleeding (3 turns)
+      - Heals her for 100% of the damage dealt
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Moonlight
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: light
+    effects:
+      - 4 fairly weak light hits on random targets
+    threat_level: low
+    counter_strategy: Keep Elem. Atk down on her and heal regularly
+display_name_jp: 狩王女ヘルミニア
+common_mistakes:
+  - Letting the countdown finish instead of breaking her
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names.'

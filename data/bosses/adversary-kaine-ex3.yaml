@@ -29,14 +29,8 @@ e_atk: 2141
 e_def: 471
 
 weaknesses:
-  elements:
-    - fire
-    - ice
-    - wind
-    - light
-  weapons:
-    - sword
-    - dagger
+  weapons: [polearm, axe]
+  elements: [dark]
 
 # ===========================================================================
 # STRATEGY
@@ -63,24 +57,14 @@ required_roles:
     reason: "Damage stacking"
   - role: dps
     priority: required
-    reason: "Sword/Dagger/Fire/Ice/Wind/Light coverage"
+    reason: "Polearm, Axe or Dark coverage"
 
-recommended_weakness_coverage:
-  - sword
-  - dagger
-  - fire
-  - ice
-  - wind
-  - light
+recommended_weakness_coverage: [polearm, axe, dark]
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_notes: >-
-  2026-10-31: hp, speed, p_atk and e_atk held S. Odio, Lord of Dark EX3's row (5268520 / 374 /
-  2323 / 2735), the neighbouring block in the Lvl 50 sheet; corrected from the Kainé? EX3 row.
-  Shields and defenses already matched Kainé. The sheet has no weakness data for Kainé, so the
-  weaknesses below are unverified.
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+data_confidence: incomplete  # weaknesses sourced; mechanics still thin
+data_notes: "Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). Weaknesses change during the fight; the later set is not in our sources. 2026-10-31: hp, speed, p_atk and e_atk corrected; they had held S. Odio EX3's row."
+data_source: "Adversary Log New spreadsheet; weaknesses: https://meowdb.com/db/octopath-traveler-cotc/enemies/kain"
+last_updated: 2026-12-31

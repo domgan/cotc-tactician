@@ -100,20 +100,12 @@ enemies:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~31x HP.
-  
-  Key changes from base:
-  - Much higher HP (2,198,635)
-  - Higher shield count (25)
-  - Much higher speed (430)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  Fast route: kill one henchman and bring the other down to about 10-20% HP.
+  Then let your first unit finish that henchman and break Delvecchio with the other three in the same turn.
+  Break him again on the turn he recovers, or he summons at the end of that turn and you start over.
+  Use break turns to refresh HP regeneration, buffs and debuffs, not only to deal damage.
+  If you can survive the hits, you can keep killing henchmen until the 4 summons run out. The page says the EX fight needs this method because of its shield count.
+  Bring strong damage dealers with some multi-hit skills. If you can simply burst him down, do that.
 
 required_roles:
   - role: debuffer
@@ -139,6 +131,77 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/369523"
+last_updated: 2026-12-31
+mechanics:
+  - name: Henchmen Protect Delvecchio
+    mechanic_type: passive
+    trigger: Battle start
+    target: self
+    effects:
+      - Locks all of Delvecchio's weaknesses
+      - The lock ends once no henchmen are on the field
+    threat_level: high
+    counter_strategy: Defeat the henchmen first, then break Delvecchio
+  - name: Summon Henchmen
+    mechanic_type: other
+    trigger: End of turn while no henchmen are on the field
+    target: self
+    effects:
+      - Calls 2 henchmen
+      - Can be used only 4 times per battle
+    threat_level: high
+    counter_strategy: Break Delvecchio in the same turn the last henchman falls so he cannot summon, or 
+      outlast all 4 summons
+  - name: Useless Lot!
+    mechanic_type: enrage
+    trigger: Start of the turn after a summon fails because all 4 were used
+    target: self
+    effects:
+      - Permanent Phys. Atk and Elem. Atk up
+    threat_level: medium
+    counter_strategy: Expect harder hits if you win by exhausting the summons
+  - name: Severe Poison Bottle Flurry
+    mechanic_type: debuff_party
+    trigger: The turn after he says he will torment you more (もっといたぶってやろう)
+    target: random
+    effects:
+      - 3 hits on random targets, each inflicting severe Poison for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Severe Bleeding Bottle Bomb
+    mechanic_type: attack
+    trigger: The turn after he says he will get serious (本気を見せてやる)
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire damage
+      - Severe Bleeding for 3 turns
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Heal Slash
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Axe damage
+      - Delvecchio restores his own HP
+    threat_level: low
+    counter_strategy: No specific counter known
+  - name: Slashes and Axe Throws
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 'Axe Throw Rush: 5 weak axe hits on random targets'
+      - Single-target slashes that add Poison or Bleeding for 3 turns
+    threat_level: medium
+    counter_strategy: Keep HP regeneration running
+display_name_jp: デベッキオ
+common_mistakes:
+  - Killing henchmen one after another without a plan to break Delvecchio before the end of the turn
+  - Spending the whole break on damage and not preparing for the recovery turn
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

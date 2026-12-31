@@ -39,23 +39,18 @@ required_roles:
   - role: healer
     priority: required
     reason: "High damage output, long fight"
-    
   - role: tank
     priority: strongly_recommended
     reason: "May need taunt for survival"
-    
   - role: breaker
     priority: required
     reason: "Need tome/light multi-hits"
-    
   - role: buffer
     priority: required
     reason: "Need max damage buffs for 1M+ HP"
-    
   - role: debuffer
     priority: required
     reason: "Defense debuffs critical"
-    
   - role: dps
     priority: required
     reason: "High damage for 1M HP pool"
@@ -68,21 +63,24 @@ recommended_weakness_coverage:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
+  Deal with the Poison before the follow-up hit: cure it, or swap the whole front row after the Poison lands.
+  Break it on turn 5 so it never gains the shield lock.
+  Curing the Poison makes it skip an action, so everything after comes one turn earlier and the break has to as well.
+  After it recovers it still moves to 3 actions per turn, so go for the next break quickly.
+
+  EARLIER NOTES:
   Hardest 100 NPC in the normal world (★★★★★).
-  
   Key challenges:
   - Over 1 MILLION HP (1,071,010)
   - Very high defenses (363/368)
   - Fast speed (432)
   - Only tome/light weakness
   - 20% status immunity
-  
   Required approach:
   1. Full buff/debuff stacking (30% caps)
   2. Multiple break cycles likely needed
   3. Strong tome/light DPS essential
   4. Healing required for sustained fight
-  
   Character recommendations:
   - Scholars with tome attacks
   - Light elemental DPS
@@ -92,5 +90,60 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "MeowDB"
-last_updated: 2025-12-21
+data_source: "MeowDB; https://game8.jp/octopathtraveler-sp/418212"
+last_updated: 2026-12-31
+mechanics:
+  - name: Poison Staff
+    mechanic_type: debuff_party
+    trigger: Turn 2 or 3
+    target: front_row
+    damage_type: physical
+    effects:
+      - Staff attack with Poison for 2 turns
+      - Sets up Poison Burst Staff on the next turn
+    threat_level: high
+    counter_strategy: Cure the Poison, or swap every unit out before its next action
+  - name: Poison Burst Staff
+    mechanic_type: attack
+    trigger: Turn 3 or 4, right after Poison Staff
+    target: single
+    damage_type: physical
+    effects:
+      - Much stronger against a poisoned target, over 3000 damage even without a critical hit
+      - Removes the target's Poison
+    threat_level: critical
+    counter_strategy: If the Poison is cured it skips this attack and moves on to its next action
+  - name: Execution Preparation
+    mechanic_type: buff_self
+    trigger: End of turn 5, or one turn earlier if Poison Burst Staff was skipped
+    target: self
+    effects:
+      - Shields drop by at most 1 per action, permanently
+      - Critical damage up, permanently
+      - The party's front row cannot swap for 2 turns
+    threat_level: critical
+    counter_strategy: Break it on turn 5, or on turn 4 if you cured the Poison
+  - name: Blast Staff
+    mechanic_type: phase_transition
+    trigger: Turn 6, or on break recovery if it was broken on turn 5
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong staff attack
+      - Acts 3 times per turn from the next turn
+    threat_level: critical
+    counter_strategy: Rush the next break
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+common_mistakes:
+  - Curing the Poison but still planning the break for turn 5
+  - Leaving poisoned units in front
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page lists two opening patterns and says other patterns appear on rare occasions.'

@@ -5,6 +5,7 @@
 
 id: adversary-mandarino-remone-ex3
 display_name: "Mandarino & Remone EX3"
+display_name_jp: "マンダリノ・レモーネ"
 content_type: adversary_log
 difficulty: extreme
 location: "Adversary Log (宿敵の写記) - Lvl 50"
@@ -35,6 +36,18 @@ enemies:
   - name: "Remone"
     hp: 2081788
     shield_count: 22
+
+weaknesses:
+  weapons: [sword, dagger]
+  elements: [lightning, dark]
+weakness_sets:
+  - set: A
+    weapons: [sword, dagger]
+    elements: [lightning, dark]
+  - set: B
+    weapons: [axe, staff]
+    elements: [fire, wind]
+weakness_change_trigger: "The two swap weaknesses with each other"
 
 # ===========================================================================
 # MECHANICS (from Adversary Log New spreadsheet comments)
@@ -98,6 +111,7 @@ required_roles:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Lvl 50)"
-last_updated: 2026-01-04
+data_confidence: incomplete  # weaknesses sourced; mechanics still thin
+data_notes: "Weaknesses added 2026-12-31. Listed weaknesses are Mandarino's; Remone starts with the other set."
+data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Lvl 50); weaknesses: https://game8.jp/octopathtraveler-sp/369550"
+last_updated: 2026-12-31

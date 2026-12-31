@@ -40,24 +40,21 @@ weaknesses:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~424x HP from base.
-  
-  Key changes from base:
+  Her first action is always 5 wind hits on random targets, which can KO a character hit several times.
+  Use a fast character, such as a thief, to apply Elem. Atk down before she acts.
+  If someone is KO'd on turn 1, retiring and starting again is a valid option.
+  She drains SP, so bring plenty of merchants, hunters and dancers who can remove shields with basic attacks.
+
+  EARLIER NOTES (community spreadsheet):
   - Much higher HP (3,193,030)
   - Higher shield count (21)
   - Extreme speed (535)
   - 2 actions per turn
-  
-  CRITICAL:
   - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
   - Dodge tank essential (Fiore EX or H'aanit EX)
-  
   DODGE STRATEGY:
   - EX Fiore with sidestep
   - Ophilia with magic sidestep pet
-  
-  Recommended HP per character: 3500+
 
 required_roles:
   - role: tank
@@ -83,6 +80,69 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 1~"
-last_updated: 2025-12-23
+data_confidence: theoretical # community sheet only; weaknesses and mechanics not cross-checked
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 1~; https://game8.jp/octopathtraveler-sp/360161"
+last_updated: 2026-12-31
+mechanics:
+  - name: I Won't Let You Get in His Way
+    mechanic_type: attack
+    trigger: Always on turn 1, and the turn after I'll Leave You Helpless
+    target: random
+    damage_type: elemental
+    element: wind
+    effects:
+      - 5 wind hits on random targets
+      - Several hits on the same character can KO them
+    threat_level: critical
+    counter_strategy: Apply Elem. Atk down with a fast character before she acts on turn 1
+  - name: I'll Leave You Helpless
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - SP damage equal to 90% of current SP on the front row
+      - Uses the 5-hit wind attack on the next turn
+    threat_level: high
+    counter_strategy: Bring characters whose basic attacks hit her weaknesses, and prepare for the wind attack
+  - name: Soul-Breaking Verse
+    mechanic_type: attack
+    target: single
+    damage_type: elemental
+    element: dark
+    effects:
+      - Dark attack
+      - SP damage equal to 50% of the target's current SP
+    threat_level: medium
+    counter_strategy: Remove shields with basic attacks if SP runs out
+  - name: Verse of Ruin
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Dark attack on the front row
+      - Phys. Atk down (3 turns)
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on her
+  - name: I'll Take You Down with Me
+    mechanic_type: attack
+    target: single
+    damage_type: elemental
+    element: dark
+    effects:
+      - Dark attack
+      - She also damages herself (about 210 listed for the story fight)
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on her
+  - name: Wind Attacks
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: wind
+    effects:
+      - 3 wind hits on random targets
+      - She also has a 2-hit wind attack and a plain dark attack on one target
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on her
+display_name_jp: 大女優フランセスカ
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

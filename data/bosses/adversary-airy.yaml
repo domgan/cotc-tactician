@@ -65,13 +65,100 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  - Gains permanent 30k hp/turn regen at around 50% health or below
-  - Probably won't be doing this until my spear DPS is good enough to 1 break from 50% (2,295,390) HP, no real point in doing this otherwise since relatively easy fight to understand
-  - Action pattern and actions don't seem to change based on HP%?
+  Build the party so that everyone who may attack hits a weakness.
+  Bring at least an Elem. Atk debuff so that Zeta Flare is always survivable.
+  Healing over time with Fire Res up helps, but the listed characters who have it do not hit a weakness, so do not let them attack.
+  Keep an instant heal ready for Fatal Disease.
+  With Sarisa, use the 2-hit fire skill Backdraft for shields instead of Burst Step.
+
+  PLAYER NOTES (community spreadsheet, not confirmed):
+  - At about 50% HP and below it gains permanent regeneration of 30k HP per turn. The player's plan was a single break from 50% HP.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes; https://game8.jp/octopathtraveler-sp/519073"
+last_updated: 2026-12-31
+mechanics:
+  - name: Off-Weakness Recovery Stance
+    mechanic_type: passive
+    trigger: Battle start and the start of the break recovery turn
+    target: self
+    effects:
+      - Nullifies attacks that do not hit a weakness (permanent, removed by a break)
+      - Recovers HP when hit by an attack that does not hit a weakness
+    threat_level: critical
+    counter_strategy: Only attack with characters who hit polearm, tome, fire or lightning
+  - name: Zeta Flare
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire attack on the whole front row; this is the main attack
+    threat_level: high
+    counter_strategy: Keep an Elem. Atk debuff on the boss; use healing over time that includes Fire Res up if
+      you have it
+  - name: Acedia
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Fire Res down for 5 turns
+      - Removes Phys. Atk, Phys. Def, Elem. Atk and Elem. Def buffs from the front row
+      - Removes the same four types of debuff from the boss
+    threat_level: high
+    counter_strategy: Expect it together with Zeta Flare on the double action turn and keep HP high
+  - name: Brave
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Acts twice on the next turn
+      - Spends all BP (at least 3)
+    threat_level: high
+    counter_strategy: Prepare for Acedia plus Zeta Flare on the next turn
+  - name: Fatal Disease
+    mechanic_type: attack
+    target: single
+    effects:
+      - Sets one character's HP to 1
+    threat_level: high
+    counter_strategy: Use an instant heal right away; healing over time alone often does not refill the target
+      before the next Zeta Flare
+  - name: I Am Invincible!
+    mechanic_type: buff_self
+    trigger: End of the turn in which HP is 50% or lower (end of the break recovery turn if reached during a 
+      break)
+    target: self
+    effects:
+      - Permanent HP regeneration
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Heavy Slaughter
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 10 fairly weak hits on random targets
+      - Each hit inflicts Poison for 2 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Dark Abyss
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Inflicts Terror for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+hp_thresholds:
+  - hp_percent: 50
+    event: I Am Invincible!
+    behavior_changes: Gains permanent HP regeneration at the end of the turn
+display_name_jp: エアリー
+common_mistakes:
+  - Attacking with a character who does not hit a weakness, which heals the boss
+  - Relying only on healing over time after Fatal Disease
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The skill table says off-weakness attacks are nullified, but a tip says a mixed party can still win if its damage
+  exceeds the healing. The Adversary Log section lists only ranks 1-3 and EX1. EX1 shields (39) are far above rank
+  3 (17); copied as shown.'

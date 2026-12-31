@@ -65,26 +65,26 @@ weaknesses:
 # ===========================================================================
 general_strategy: |
   EX2 variant with ~6.6x HP from base.
-  
+
   Key changes from base:
   - Much higher HP (3,523,424 Adventurer, 64,318 Fox)
   - Higher speed (339 Adventurer, 474 Fox)
   - 2 actions per turn
-  
+
   CRITICAL:
   - Stack all 5 damage multiplier categories
   - Speed tuning required for debuffers
   - Consider dodge tank for survival
-  
+
   KEY INSIGHT: Fox's Dispel does NOT remove:
   - Richard's "Damage Up" buff
   - Bargello's "Damage Up" buff
   - Regen effects
-  
+
   STRATEGIES:
   1. One-break kill with full buff stacking
   2. Continuous breaking with Sonia for SP
-  
+
   Recommended HP per character: 3500+
 
 required_roles:
@@ -113,6 +113,17 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
+data_confidence: community_unverified # community sheet only; weaknesses and mechanics not cross-checked
 data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-23
+last_updated: 2026-12-31
+mechanics:
+  - name: Fox's Dispel
+    mechanic_type: debuff_party
+    trigger: Random
+    target: all
+    effects:
+      - Removes party buffs
+      - Does not remove Regen or the 'Damage Up' buffs of Richard and Bargello
+    threat_level: high
+    counter_strategy: Win in one break, keep the Adventurer broken, or swap rows on key turns
+data_notes: The only known mechanic comes from player notes in the community spreadsheet.

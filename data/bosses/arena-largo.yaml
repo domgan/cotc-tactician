@@ -24,22 +24,19 @@ e_def: 162
 
 # HP-based thresholds
 hp_thresholds:
-  - hp_percent: 75
-    event: "Stage 2 Robots"
-    behavior_changes: "Summons Largo-Type II"
-    actions_per_turn: 1
-  - hp_percent: 50
-    event: "Stage 3 Robots"
-    behavior_changes: "Summons Red/Blue Robot pair"
-    actions_per_turn: 1
+  - hp_percent: 85
+    event: Stage 2 machines
+    behavior_changes: Summons III (covers Largo) and IV (heals all enemies)
+  - hp_percent: 65
+    event: Stage 3 machines
+    behavior_changes: Summons V (covers Largo) and VI (heals all enemies); Largo switches to Thunder Crossbow
+  - hp_percent: 45
+    event: Stage 4 machines
+    behavior_changes: Summons Crimson (covers Largo) and Azure (heals all enemies)
   - hp_percent: 25
-    event: "Stage 4 + TRIPLE ACTIONS"
-    behavior_changes: "Summons Gold/Silver pair, TRIPLE ACTIONS permanent!"
+    event: Largo's Boost Shoes
+    behavior_changes: Three actions per turn and permanent Speed up; happens earlier if Crimson or Azure falls
     actions_per_turn: 3
-
-# ===========================================================================
-# MULTI-ENEMY ENCOUNTER (4 stages of robot adds)
-# ===========================================================================
 enemies:
   - name: "Largo"
     name_jp: "ラルゴ"
@@ -54,7 +51,7 @@ enemies:
     notes: |
       Main boss. Summons robots at HP thresholds.
       At HP ≤25% or Red/Blue robot dead: TRIPLE ACTIONS!
-      
+
   - name: "Largo-Type I"
     name_jp: "魔導機(ラルゴ型)Ⅰ"
     is_main_target: false
@@ -68,7 +65,6 @@ enemies:
         - sword
         - staff
     notes: "Stage 1. Uses COVER to protect Largo."
-      
   - name: "Largo-Type II"
     name_jp: "魔導機(ラルゴ型)Ⅱ"
     is_main_target: false
@@ -82,7 +78,6 @@ enemies:
         - bow
         - fan
     notes: "Stage 1. Fire attacks."
-      
   - name: "Largo-Type III"
     name_jp: "魔導機(ラルゴ型)Ⅲ"
     is_main_target: false
@@ -96,7 +91,6 @@ enemies:
         - dagger
         - staff
     notes: "Stage 2 (HP ≤85%). Uses COVER + P.ATK buff."
-      
   - name: "Largo-Type IV"
     name_jp: "魔導機(ラルゴ型)Ⅳ"
     is_main_target: false
@@ -110,7 +104,6 @@ enemies:
         - bow
         - fan
     notes: "Stage 2. E.ATK buff + heals enemies (~16000)."
-      
   - name: "Largo-Type V"
     name_jp: "魔導機(ラルゴ型)Ⅴ"
     is_main_target: false
@@ -123,7 +116,6 @@ enemies:
         - sword
         - dagger
     notes: "Stage 3 (HP ≤65%). Uses COVER + P.ATK buff."
-      
   - name: "Largo-Type VI"
     name_jp: "魔導機(ラルゴ型)Ⅵ"
     is_main_target: false
@@ -136,7 +128,6 @@ enemies:
         - polearm
         - fan
     notes: "Stage 3. E.ATK buff + heals enemies (~23000)."
-      
   - name: "Largo-Type Red"
     name_jp: "魔導機(ラルゴ型)・紅"
     is_main_target: false
@@ -151,7 +142,7 @@ enemies:
     notes: |
       Stage 4 (HP ≤45%). Uses COVER + P.ATK/P.DEF buff.
       Self-repairs HP and shields!
-      
+
   - name: "Largo-Type Blue"
     name_jp: "魔導機(ラルゴ型)・蒼"
     is_main_target: false
@@ -260,62 +251,63 @@ special_mechanics:
       Robots with COVER protect Largo from attacks!
       While Cover is active, attacks on Largo hit the robot instead.
       Cover is disabled when the robot is broken.
-      
+
       COVER ROBOTS BY STAGE:
       - Stage 1: Type I
       - Stage 2: Type III
       - Stage 3: Type V
       - Stage 4: Type Red (then Type Blue takes over!)
-      
+
   - name: "Thunder Crossbow Aura Attack"
     description: |
       Most dangerous attack: "Thunder Crossbow" (single target, instant-kill tier)
-      
+
       COUNTER: Use PROVOKE + elemental evasion!
       - Provoke works on Largo
       - Use Beast summon with elemental evasion
       - Or use Hammy to grant evasion
-      
+
   - name: "Debuff While Covered"
     description: |
       While robots are covering Largo, attacks don't hit him.
       BUT non-attack debuffs (like "Anti-Attack II") DO work!
-      
+
       ESSENTIAL: Keep 30% P.ATK/E.ATK debuffs on Largo at all times!
       Use 2 different non-attack debuff skills.
-      
+
   - name: "Kill Both Stage 4 Robots Together"
     description: |
       When you kill ONE of Red/Blue, the other takes over Cover,
       and Largo gets triple actions!
-      
+
       STRATEGY: Damage both Red and Blue to near-death,
       then kill BOTH in the same turn!
-      
+
   - name: "Stage Skip Behavior"
     description: |
       If you push Largo through multiple HP thresholds in one break,
       robots appear one stage at a time, each lasting one turn before
       being replaced by the next stage.
-      
+
       This can cause chaotic situations - plan carefully!
 
 # ===========================================================================
 # TEAM REQUIREMENTS
 # ===========================================================================
+weaknesses:
+  weapons: [dagger, bow]
+  elements: [ice]
+
 required_roles:
   - role: tank
     priority: required
     reason: "Provoke + elemental evasion for Thunder Crossbow"
-    
   - role: debuffer
     priority: required
     reason: "Non-attack debuffs work through Cover!"
-    
   - role: healer
     priority: required
     reason: "Heavy damage from multiple sources"
-    
   - role: breaker
     priority: required
     reason: "Multiple weakness types for different robots"
@@ -333,27 +325,27 @@ recommended_weakness_coverage:
 # ===========================================================================
 general_strategy: |
   Very complex arena fight with 4 stages of robot adds.
-  
+
   EQUIPMENT: Balanced P.DEF/E.DEF (mixed attack types)
-  
+
   KEY RULES:
   1. Robots with COVER block attacks on Largo!
   2. Non-attack debuffs (Anti-Attack II) STILL work on Largo!
   3. Kill Cover robot first to damage Largo
   4. Use provoke + elemental evasion for Thunder Crossbow
   5. Kill Red+Blue robots TOGETHER to avoid early triple actions
-  
+
   STAGE BY STAGE:
   Stage 1 (initial): Kill Type I first (Cover), then attack Largo+Type II
   Stage 2 (HP 85%): Kill Type IV first (heals), then Type III
   Stage 3 (HP 65%): Kill Type VI first (heals), then Type V
   Stage 4 (HP 45%): Damage BOTH to near-death, kill together!
-  
+
   THUNDER CROSSBOW HANDLING:
   - Appears at HP <65%
   - Use provoke tank with elemental evasion Beast summon
   - Or Hammy to grant evasion
-  
+
   HP THRESHOLD NOTES:
   - HP 85% → Stage 2 robots
   - HP 65% → Stage 3 robots
@@ -372,5 +364,89 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/420192"
+last_updated: 2026-12-31
+mechanics:
+  - name: Cover (machines)
+    mechanic_type: other
+    trigger: Machines I, III, V and Crimson when they appear; Azure after Crimson falls
+    target: self
+    effects:
+      - The machine takes attacks aimed at Largo (permanent, inactive while it is broken)
+    threat_level: high
+    counter_strategy: Deal with the machines first and damage Largo while none is covering
+  - name: New inventions
+    mechanic_type: phase_transition
+    trigger: End of the turn in which Largo is at 85%, 65% or 45% HP or lower (end of the break recovery turn 
+      if reached during a break)
+    target: self
+    effects:
+      - '85%: machines III and IV'
+      - '65%: machines V and VI'
+      - '45%: Crimson and Azure'
+    threat_level: high
+    counter_strategy: Clear each pair before pushing Largo to the next stage
+  - name: Thunder Crossbow
+    mechanic_type: ultimate
+    trigger: The turn after Largo braces (大きく身構えた), under 65% HP
+    target: single
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Extremely strong lightning attack on one character
+      - Paralysis for 3 turns
+    threat_level: critical
+    counter_strategy: Use a tank with elemental dodge, granted by a pet or by Hammy just before it
+  - name: Largo's Boost Shoes
+    mechanic_type: enrage
+    trigger: Next action after Crimson or Azure falls, or Largo is at 25% HP or lower, once
+    target: self
+    effects:
+      - Acts three times per turn from the next turn (permanent)
+      - Permanent Speed up
+    threat_level: critical
+    counter_strategy: Bring Crimson and Azure both to very low HP, then defeat them in the same turn
+  - name: Explosive Crossbow
+    mechanic_type: attack
+    trigger: The turn after Largo braces, at 65% HP or higher; also in the three-action pattern
+    target: random
+    damage_type: elemental
+    element: fire
+    effects:
+      - 3 fire hits on random targets
+      - Each hit inflicts Bleeding for 3 turns
+    threat_level: high
+    counter_strategy: Use a tank with elemental dodge
+  - name: Great Invention Plum Lance
+    mechanic_type: attack
+    trigger: HP 65% or lower
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong polearm attack on one character
+      - Largo recovers 10 SP
+    threat_level: high
+    counter_strategy: Keep the Phys. Atk debuff at 30%
+  - name: Front row attacks
+    mechanic_type: attack
+    target: front_row
+    effects:
+      - 'ぶん回し and ぶんぶん回し: 2 polearm hits on the front row'
+      - '火の精霊石 and its (特大) version: fire attack on the front row'
+    threat_level: high
+    counter_strategy: Keep Phys. Atk and Elem. Atk debuffs at 30% and every character at 3000 HP or more
+  - name: Grape Shower (machines IV, VI and Azure)
+    mechanic_type: other
+    target: self
+    effects:
+      - Heals all enemies by about 16000 (IV), 23000 (VI) or 26000 (Azure) HP
+    threat_level: medium
+    counter_strategy: In stages 2 and 3, defeat the healer first
+common_mistakes:
+  - Killing only one of Crimson and Azure, which gives Largo three actions while the other covers him
+  - Pushing Largo from above 65% to 25% HP or lower without finishing him; he gets three actions while 
+    machines still cover him
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page describes one arena version without a difficulty label, plus Adversary Log ranks 1-3 and EX1 only. If
+  one break passes several summon thresholds, Largo replaces the machines one stage per turn, so those early machines
+  are not worth attacking. Machine names are literal translations.'

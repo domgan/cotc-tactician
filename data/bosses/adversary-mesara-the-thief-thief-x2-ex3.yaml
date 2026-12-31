@@ -74,21 +74,10 @@ enemies:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  Key changes from base:
-  - Extreme HP (3,218,814)
-  - Maximum shield count (23)
-  - Very high speed (439)
-  - 3 actions per turn from early fight
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  - May take 50-100+ turns without optimal setup
-  
-  Recommended HP per character: 4000+
+  Kill the two Thieves first. They have low HP and shields, and there is no penalty for it.
+  The boss uses only physical attacks, so Phys. Atk down is the only attack debuff you need. Pair it with HP regen.
+  It lowers your Phys. Atk often, so bring several fire or light elemental attackers for the break.
+  If a tank draws the attacks and debuffs, physical attackers work too.
 
 required_roles:
   - role: debuffer
@@ -114,6 +103,52 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/360268"
+last_updated: 2026-12-31
+mechanics:
+  - name: Intimidating Glare
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - Phys. Def down for 3 turns, applied 3 times to random targets
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Skull Splitter and Gut Gouge
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 'Skull Splitter: strong sword hit, Phys. Atk down for 4 turns'
+      - 'Gut Gouge: fairly strong sword hit, Phys. Atk down for 2 turns'
+    threat_level: high
+    counter_strategy: Attack with fire and light elemental units, or let a tank draw the hits and the debuffs
+  - name: Lifesteal Sword and Lifesteal Rush
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 'Lifesteal Sword: one sword hit on a single target, heals the boss for 60% of the damage'
+      - 'Lifesteal Rush: 2 weaker sword hits on random targets, heals the boss for 90% of the damage'
+    threat_level: medium
+    counter_strategy: Lower the boss's Phys. Atk
+  - name: Spirited Slash and First Strike
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 'Spirited Slash: sword hit, then Phys. Atk up on itself for 3 turns'
+      - 'First Strike: sword hit, then Speed up on itself for 2 turns'
+    threat_level: medium
+    counter_strategy: Lower the boss's Phys. Atk
+  - name: Mow Down
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Fairly weak sword attack on the front row
+    threat_level: low
+    counter_strategy: Keep HP regen running
+display_name_jp: 盗賊メッサラ
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

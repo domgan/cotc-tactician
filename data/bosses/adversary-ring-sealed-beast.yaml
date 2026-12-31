@@ -60,11 +60,66 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  TODO: Add strategy notes for this fight.
+  The stance flips after every break, so change your defence to match it.
+  Single-target stance: let a provoke tank take the hits. All-target stance: heal everyone every turn.
+  If you missed the message, check which buff it has: Phys. Atk up means single-target, Elem. Atk up means all-target.
+  Split shield breakers and damage dealers, so the breakers keep their BP until after the break.
+  A break also stops the countdown. The guide says normal play leaves plenty of time for it.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359892"
+last_updated: 2026-12-31
+mechanics:
+  - name: Single-Target Stance
+    mechanic_type: phase_transition
+    trigger: Turn 1, and the recovery turn of every even-numbered break
+    target: self
+    effects:
+      - Uses only single-target physical attacks while in this stance
+      - Clears its own buffs, then gains permanent Phys. Atk up
+    threat_level: medium
+    counter_strategy: Use a provoke tank to take the single-target hits
+  - name: All-Target Stance
+    mechanic_type: phase_transition
+    trigger: Recovery turn of every odd-numbered break
+    target: self
+    effects:
+      - Uses only front-row fire attacks while in this stance
+      - Clears its own buffs, then gains permanent Elem. Atk up
+    threat_level: high
+    counter_strategy: Heal the whole party every turn
+  - name: Crush
+    mechanic_type: attack
+    trigger: Single-target stance, the turn after it braces itself
+    target: single
+    damage_type: physical
+    effects:
+      - Strong physical hit on one unit
+    threat_level: high
+    counter_strategy: Use a provoke tank; the brace message comes one turn ahead
+  - name: Hellfire of Nothing
+    mechanic_type: attack
+    trigger: All-target stance, the turn after it braces itself
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Strong fire attack on the front row
+    threat_level: high
+    counter_strategy: Keep the whole party's HP up; the brace message comes one turn ahead
+  - name: Countdown to Ruin
+    mechanic_type: ultimate
+    trigger: 4th turn after the battle starts or after a break recovery
+    target: front_row
+    effects:
+      - Puts a 3-count countdown on itself
+      - When it ends, the front row takes damage equal to 100% of remaining HP
+    threat_level: critical
+    counter_strategy: Break the boss before the countdown ends
+display_name_jp: 指輪に封印されし魔物
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The Adversary Log section lists shields only for ranks 1-3 and EX1. The tip that boosted basic attacks clear the
+  shield in 2 turns is for 18 shields (story and rank 1), so it was left out.'

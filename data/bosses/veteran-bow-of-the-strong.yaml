@@ -1,0 +1,65 @@
+id: veteran-bow-of-the-strong
+display_name: Superbow Hunter of the Strong
+display_name_jp: ”超弓の強者狩り”
+content_type: npc_battle
+difficulty: hard
+level: 85
+location: Emberglow east side (エンバーグロウ); map name 飄々とした老人
+shield_count: 14
+weaknesses:
+  weapons:
+    - fan
+  elements:
+    - light
+mechanics:
+  - name: Stagger Shot
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 2 lightning hits on random targets
+      - Can inflict Paralysis for 4 turns
+    threat_level: high
+    counter_strategy: Equip paralysis resistance, or draw the hits with a tank that is immune to Paralysis
+  - name: Wild Power Shot
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 physical hits on random targets
+    threat_level: high
+    counter_strategy: Raise both defenses, or lower its attack if your units are fragile
+  - name: Full Volley
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+    threat_level: medium
+    counter_strategy: Break before it acts
+  - name: Gets Serious
+    mechanic_type: enrage
+    trigger: From the end of turn 15, if it is not broken
+    target: self
+    effects:
+      - Becomes immune to status ailments
+      - Uses Veteran Wave (歴戦の波動) every turn after that for 99999 damage
+    threat_level: critical
+    counter_strategy: Win by turn 15. A break at that point delays it
+recommended_weakness_coverage:
+  - fan
+  - light
+general_strategy: |
+  Remove all 14 shields before it acts on turn 2, then repeat: shave on its recovery turn and break before its next action.
+  Its durability is high, so bring strong fan or light attackers.
+  Raise both Phys. Def and Elem. Def, because it uses both damage types.
+  Prepare for Paralysis. A paralyzed attacker can waste the whole break.
+  A safer plan puts a paralysis-immune merchant tank in front to take the hits, at the cost of some damage.
+common_mistakes:
+  - Relying on supporters for most of the shield damage
+data_confidence: verified
+data_notes: 'Drops the Veteran bow (歴戦 weapon). Names are translations from Japanese, not the GL names. HP is not
+  known. Unclear: On the map this NPC is called 飄々とした老人. The name used here appears in its description and in battle.'
+data_source: https://game8.jp/octopathtraveler-sp/364696; https://game8.jp/octopathtraveler-sp/472454
+last_updated: 2026-12-31

@@ -26,19 +26,16 @@ phases:
         weaknesses:
           elements: [ice, dark]
           weapons: [sword, staff, fan]
-          
       - name: "Thunder Swordmaster's Ring"
         shield_count: 20
         weaknesses:
           elements: [fire, light]
           weapons: [polearm, bow, fan]
-          
       - name: "Huntress' Ring"
         shield_count: 18
         weaknesses:
           elements: [lightning, dark]
           weapons: [dagger, axe, tome]
-          
     notes: "Main boss cannot be attacked. Destroy all rings."
 
   # -------------------------------------------------------------------------
@@ -55,7 +52,6 @@ phases:
           - [axe, tome, ice, wind, light]
           - [staff, fan, fire, lightning, light]
         weakness_change_trigger: "On break recovery"
-        
     notes: "Weakness changes when returning from break"
 
   # -------------------------------------------------------------------------
@@ -69,13 +65,11 @@ phases:
         weaknesses:
           elements: [fire, wind, dark]
           weapons: [polearm, bow]
-          
       - name: "Dancer's Ring"
         shield_count: 18
         weaknesses:
           elements: [ice, lightning]
           weapons: [sword, polearm, tome]
-          
       - name: "Gentleman's Ring"
         shield_count: 22
         weaknesses:
@@ -97,7 +91,6 @@ phases:
           - [dagger, staff, wind, dark]
         weakness_change_trigger: "On break recovery"
         shield_scaling: "38 → 99"
-        
     notes: "Shields increase massively. Must burst."
 
   # -------------------------------------------------------------------------
@@ -119,23 +112,18 @@ required_roles:
   - role: healer
     priority: required
     reason: "Long multi-phase fight"
-    
   - role: tank
     priority: strongly_recommended
     reason: "Survive through 5 phases"
-    
   - role: breaker
     priority: required
     reason: "Many different weakness sets"
-    
   - role: buffer
     priority: required
     reason: "Need max damage for boss phases"
-    
   - role: debuffer
     priority: required
     reason: "Stack debuffs for burst"
-    
   - role: dps
     priority: required
     reason: "Must burst before shield scaling"
@@ -144,28 +132,88 @@ required_roles:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
-  Epic multi-phase story finale with 5 distinct phases.
-  
-  Phase strategy:
-  1. Ring Phase 1: Split damage or focus one ring at a time
-  2. Ring Phase 2: Track weakness changes, high shields (25)
-  3. Ring Phase 3: Similar to phase 1
-  4. Boss Phase 1: CRITICAL - Shields scale 38→99
-     - Must break and burst before scaling
-  5. Boss Phase 2: Final burst with 24 shields
-  
-  Key challenges:
-  - Need diverse weakness coverage
-  - Must track weakness changes on break recovery
-  - Cannot let boss shields reach 99
-  
-  Recommended team:
-  - Characters with multi-element or multi-weapon coverage
-  - Strong single-target DPS for boss phases
+  Five fights in a row. It can take from 30 minutes to more than an hour and a half.
+  Fights 1 to 3 are seven rings that copy earlier story bosses. The boss can only be attacked from fight 4.
+  Fight 4 decides everything: bring it to 30% HP. Break as often as you can above 60% HP so its BP never fills.
+  Below 60% HP it sometimes counters every attack. Do not attack during those turns.
+  At 30% HP it wipes your party. That is scripted and counts as a win. Losing earlier is a real defeat.
+  Fight 5 starts fresh with full healing and permanent buffs from the story characters, and is very hard to lose.
+  Party defense buffs work better than debuffs. The page recommends Rinyuu or Tatloch for this.
+  The Simurgh pet can revive everyone once, but only once across fights 1 to 4.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP - https://game8.jp/octopathtraveler-sp/357327"
-last_updated: 2025-12-21
+data_source: "https://game8.jp/octopathtraveler-sp/512901"
+last_updated: 2026-12-31
+mechanics:
+  - name: Seven rings first
+    mechanic_type: phase_transition
+    trigger: Fights 1 to 3
+    target: self
+    effects:
+      - 'Fight 1: three rings (Auguste, Tytos, Herminia skills). Fight 2: the Scholar King ring. Fight 3: three
+        rings (Ceraphina, Tatloch, Oskha skills)'
+      - The boss itself cannot be attacked until fight 4
+    threat_level: high
+    counter_strategy: In fight 3 defeat Oskha's ring first because it bans swapping, then Ceraphina's ring. 
+      Best is to defeat the last two together
+  - name: Last ring barriers
+    mechanic_type: debuff_party
+    trigger: Fight 3, when only one ring is left
+    target: all
+    effects:
+      - "Ceraphina's ring: a random ailment on the front row every turn"
+      - "Tatloch's ring: takes 10% HP and 3% SP from the front row every turn and heals itself"
+      - "Oskha's ring: disables one skill per stack"
+    threat_level: high
+    counter_strategy: Leave Tatloch's ring for last, its barrier is the easiest to handle
+  - name: Recreation
+    mechanic_type: ultimate
+    trigger: Fight 4, when its BP is full
+    target: front_row
+    effects:
+      - 9999 damage to the front row, then it spends 8 BP
+    threat_level: critical
+    counter_strategy: 'Break it as often as possible: each break removes 4 of its BP'
+  - name: Discard
+    mechanic_type: buff_self
+    trigger: Fight 4, end of any turn in which it is debuffed
+    target: self
+    effects:
+      - Clears all its debuffs
+    threat_level: high
+    counter_strategy: Reapply debuffs every turn before it acts, or use defense buffs on your party
+  - name: Divine Eye
+    mechanic_type: counter
+    trigger: Fight 4, sometimes below 60% HP, for 2 turns
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Counters physical and elemental attacks with an elemental attack on the front row
+    threat_level: high
+    counter_strategy: Hold your attacks while it is active
+  - name: The time has come
+    mechanic_type: phase_transition
+    trigger: Fight 4, end of the turn HP reaches 30%
+    target: self
+    effects:
+      - Maximum shields +61 and 8 actions per turn, with Overkill attacks
+    threat_level: medium
+    counter_strategy: This is a scripted defeat. Reaching it counts as winning fight 4
+hp_thresholds:
+  - hp_percent: 75
+    event: 'Fight 4: second action'
+    behavior_changes: Acts twice per turn
+    actions_per_turn: 2
+  - hp_percent: 50
+    event: 'Fight 4: third action'
+    behavior_changes: Acts 3 times per turn, and later its stat buffs become permanent
+    actions_per_turn: 3
+  - hp_percent: 30
+    event: 'Fight 4: scripted end'
+    behavior_changes: 8 actions per turn with Overkill attacks. Losing here still moves on to fight 5
+    actions_per_turn: 8
+data_notes: Not the same boss as adversary-master-of-all (全てを極めし者). Skill names are translations, not the GL 
+  names.

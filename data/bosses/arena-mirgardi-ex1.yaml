@@ -82,18 +82,18 @@ required_roles:
 # ===========================================================================
 general_strategy: |
   EX1 Mirgardi is similar to Ura but with +2 shields (36 total).
-  
+
   Same core mechanics:
   - BP attack at MAX BP (break every 3 turns!)
   - Death Sentence at HP ≤65%
   - 4-phase weakness cycling
   - Hidden phase at HP ≤35%
-  
+
   EX1 DIFFERENCES:
   - Shield count 36 (vs 34)
   - Slightly higher HP
   - Faster speed
-  
+
   REWARD: ミルガルディの覚醒石 x1
 
 # ===========================================================================
@@ -101,4 +101,48 @@ general_strategy: |
 # ===========================================================================
 data_confidence: verified
 data_source: "Game8 JP - 宿敵の写記"
-last_updated: 2025-12-22
+last_updated: 2026-12-31
+mechanics:
+  - name: "BP Attack (稲穂崩し)"
+    mechanic_type: ultimate
+    trigger: "BP reaches MAX (5)"
+    target: front_row
+    damage_type: physical
+    threat_level: critical
+    counter_strategy: "MUST break within 3 turns to reduce BP by 3. Cannot survive this attack."
+
+  - name: "Death Sentence (朧告死)"
+    mechanic_type: debuff_party
+    trigger: "HP ≤65%, periodically after"
+    target: front_row
+    damage_type: none
+    effects: ["death_sentence_3"]
+    threat_level: critical
+    counter_strategy: "Must break within 3 turns to remove. Forces 3-turn break cycles."
+
+  - name: "4-Phase Weakness Cycling"
+    mechanic_type: phase_transition
+    trigger: "HP 90%, 65%, 35%"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: |
+      Track HP carefully for weakness changes:
+      100-90%: Sword, Axe, Ice
+      90-65%: Polearm, Tome, Ice (cycles on break recovery)
+      65-35%: Axe, Lightning, Light (cycles on break recovery)
+      35-0%: Hidden (cycles between patterns)
+
+  - name: "Shield/Weakness Hidden"
+    mechanic_type: passive
+    trigger: "HP ≤35%"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: "Memorize weakness pattern. Bring flexible team."
+
+# ===========================================================================
+# TEAM REQUIREMENTS
+# ===========================================================================
+data_notes: Mechanics copied from arena-mirgardi-ura (hidden version, which the log ranks are based on); turn 
+  timing can differ, see general_strategy.

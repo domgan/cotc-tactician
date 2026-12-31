@@ -71,20 +71,20 @@ required_roles:
 # ===========================================================================
 general_strategy: |
   EX2 Mirgardi significantly harder than EX1.
-  
+
   EX2 DIFFERENCES:
   - Shield count 38
   - Likely 2 actions per turn
   - Much higher HP
   - Faster speed
-  
+
   CRITICAL: With 2 actions per turn, BP builds faster!
   May need to break more frequently.
-  
+
   Consider using endurance team (Tatloch/Gloria) as noted in
   Game8 recommendations, though EX2 may need more firepower
   than the standard endurance comp provides.
-  
+
   REWARD: ミルガルディの英傑印 x1
 
 # ===========================================================================
@@ -92,4 +92,48 @@ general_strategy: |
 # ===========================================================================
 data_confidence: tested
 data_source: "Game8 JP - 宿敵の写記"
-last_updated: 2025-12-22
+last_updated: 2026-12-31
+mechanics:
+  - name: "BP Attack (稲穂崩し)"
+    mechanic_type: ultimate
+    trigger: "BP reaches MAX (5)"
+    target: front_row
+    damage_type: physical
+    threat_level: critical
+    counter_strategy: "MUST break within 3 turns to reduce BP by 3. Cannot survive this attack."
+
+  - name: "Death Sentence (朧告死)"
+    mechanic_type: debuff_party
+    trigger: "HP ≤65%, periodically after"
+    target: front_row
+    damage_type: none
+    effects: ["death_sentence_3"]
+    threat_level: critical
+    counter_strategy: "Must break within 3 turns to remove. Forces 3-turn break cycles."
+
+  - name: "4-Phase Weakness Cycling"
+    mechanic_type: phase_transition
+    trigger: "HP 90%, 65%, 35%"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: |
+      Track HP carefully for weakness changes:
+      100-90%: Sword, Axe, Ice
+      90-65%: Polearm, Tome, Ice (cycles on break recovery)
+      65-35%: Axe, Lightning, Light (cycles on break recovery)
+      35-0%: Hidden (cycles between patterns)
+
+  - name: "Shield/Weakness Hidden"
+    mechanic_type: passive
+    trigger: "HP ≤35%"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: "Memorize weakness pattern. Bring flexible team."
+
+# ===========================================================================
+# TEAM REQUIREMENTS
+# ===========================================================================
+data_notes: Mechanics copied from arena-mirgardi-ura (hidden version, which the log ranks are based on); turn 
+  timing can differ, see general_strategy.

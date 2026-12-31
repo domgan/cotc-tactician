@@ -42,20 +42,10 @@ weaknesses:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~527x HP.
-  
-  Key changes from base:
-  - Much higher HP (4,214,000)
-  - Higher shield count (30)
-  - Much higher speed (493)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  His attacks are heavy, so do not plan on rushing him unless you have very strong 5-star characters.
+  He uses both physical and lightning attacks. Keep Phys. Atk and Elem. Atk down on him.
+  Heal regularly and keep the party's HP high.
+  Remove his shields with multi-hit attacks.
 
 required_roles:
   - role: debuffer
@@ -81,6 +71,74 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359556"
+last_updated: 2026-12-31
+mechanics:
+  - name: Terror-Releasing Flash
+    mechanic_type: ultimate
+    trigger: The turn after he braces himself
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong sword attack on the front row
+      - Targets with Terror drop to 1 HP and lose the Terror
+    threat_level: critical
+    counter_strategy: Keep the party's HP high with regular healing and keep Phys. Atk down on him
+  - name: Terror-Releasing Blade
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - A target with Terror drops to 1 HP and loses the Terror
+      - No effect on a target without Terror
+    threat_level: high
+    counter_strategy: Heal regularly so a character left at 1 HP recovers
+  - name: Intimidate
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - Terror on random targets, 2 times (4 turns)
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Swift Thunder, Raging Wind
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Lightning attack on the front row
+      - Terror (4 turns)
+    threat_level: high
+    counter_strategy: Keep Elem. Atk down on him and heal regularly
+  - name: Blade of Terror
+    mechanic_type: debuff_party
+    target: single
+    damage_type: physical
+    effects:
+      - Sword attack
+      - Terror (4 turns)
+    threat_level: medium
+    counter_strategy: Keep Phys. Atk down on him
+  - name: Lightning Attacks
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 5 weak lightning hits on random targets
+      - He also has a single-target lightning attack
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on him
+  - name: Sweeping Slash
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Sword attack on the whole front row
+      - He also has single-target physical attacks
+    threat_level: medium
+    counter_strategy: Keep Phys. Atk down on him
+display_name_jp: 緋翼兵団長タイタス
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

@@ -25,16 +25,20 @@ e_def: 118
 
 # HP-based thresholds
 hp_thresholds:
+  - hp_percent: 75
+    event: Pattern change
+    behavior_changes: Adds the 2-hit forced swap and a front row lightning attack
   - hp_percent: 50
-    event: "Enhanced Dance"
-    behavior_changes: "DOUBLE ACTIONS permanent"
+    event: Serious From Here On!
+    behavior_changes: Two actions per turn and Dance of Destruction
     actions_per_turn: 2
   - hp_percent: 25
-    event: "Desperation"
-    behavior_changes: "Locks polearm/axe weakness - ONLY DARK works!"
-    locked_weaknesses: [polearm, axe]
-
-# Auras/Stances
+    event: Flowing War God Stance
+    behavior_changes: Only dark hits a weakness until the next break; several stats up
+    actions_per_turn: 2
+    locked_weaknesses:
+      - polearm
+      - axe
 auras:
   - name: "Weapon Lock"
     trigger: "HP ≤25%"
@@ -64,7 +68,7 @@ enemies:
       Main boss. At HP ≤25%, locks polearm/axe weakness - only DARK works!
       At HP ≤50%, gains double actions (永続).
       Fan-based physical attacker with forced swap mechanics.
-      
+
   - name: "Dazzling Dancer"
     name_jp: "眩い踊子"
     is_main_target: false
@@ -79,7 +83,7 @@ enemies:
     notes: |
       Light-based attacks and E.ATK buffs.
       Uses light resistance debuff.
-      
+
   - name: "Passionate Dancer"
     name_jp: "情熱的な踊子"
     is_main_target: false
@@ -178,41 +182,42 @@ special_mechanics:
     description: |
       Glossom's "Impact" and "Impact Barrage" force swap target to back row.
       Swapped character cannot act on that turn.
-      
+
       COUNTER: Use physical evasion tank (Tressa, Fiore EX).
       Equip Beast summons with physical evasion buff.
-      
+
   - name: "Double Actions (HP ≤50%)"
     description: |
       At HP ≤50%, Glossom permanently gains double actions.
       Combined with buffs, attacks become very dangerous.
-      
+
       COUNTER: Kill adds before pushing Glossom below 50%.
-      
+
   - name: "Weakness Lock (HP ≤25%)"
     description: |
       At HP ≤25%, "Martial God Elegant Stance" locks polearm/axe weakness.
       Only DARK attacks can shave shields until Glossom is broken!
-      
+
       COUNTER: Bring dark multi-hit attackers (Primrose, Ninarana, Zenia).
       Thieves with ignore-weakness shield shave also work.
 
 # ===========================================================================
 # TEAM REQUIREMENTS
 # ===========================================================================
+weaknesses:
+  weapons: [polearm, axe]
+  elements: [dark]
+
 required_roles:
   - role: tank
     priority: required
     reason: "Physical EVASION tank for forced swap attacks"
-    
   - role: healer
     priority: required
     reason: "Auto-regen healer to survive double actions"
-    
   - role: breaker
     priority: required
     reason: "Dark AoE hits all enemies consistently"
-    
   - role: debuffer
     priority: required
     reason: "P.ATK/E.ATK debuffs essential for survival"
@@ -228,24 +233,24 @@ recommended_weakness_coverage:
 # ===========================================================================
 general_strategy: |
   Complex 3-enemy arena fight with forced swap and weakness lock mechanics.
-  
+
   SHARED WEAKNESSES: Dark (consistent!), Axe (locked at 25%)
-  
+
   PHASE 1 (HP 100-50%):
   - Kill adds FIRST before pushing Glossom below 50%
   - Use dark/axe AoE to damage all enemies
   - Maintain P.ATK/E.ATK debuffs on Glossom
-  
+
   PHASE 2 (HP 50-25%):
   - Glossom gains DOUBLE ACTIONS
   - Watch for "Taking Battle Stance" → Destruction Dance
   - Physical evasion tank is crucial
-  
+
   PHASE 3 (HP 25-0%):
   - "Martial God Elegant Stance" LOCKS polearm/axe weakness
   - ONLY DARK can shave shields until break!
   - Burst Glossom down during break window
-  
+
   TANK RECOMMENDATION:
   Use physical EVASION tank (Tressa, Fiore EX) instead of stat tank.
   Forced swap attacks are physical - evasion bypasses them.
@@ -262,5 +267,75 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/373532"
+last_updated: 2026-12-31
+mechanics:
+  - name: Serious From Here On!
+    mechanic_type: phase_transition
+    trigger: Next action after HP is 50% or lower, once
+    target: self
+    effects:
+      - Acts twice per turn from the next turn (permanent)
+    threat_level: high
+    counter_strategy: Defeat both dancers before Glossom reaches 50% HP
+  - name: Flowing War God Stance
+    mechanic_type: phase_transition
+    trigger: HP 25% or lower, first in the pattern loop
+    target: self
+    effects:
+      - Locks the polearm and axe weaknesses until a break, leaving only dark
+      - Phys. Atk, Elem. Atk, Speed and Phys. Def up for 4 turns
+    threat_level: critical
+    counter_strategy: Bring dark multi-hit skills, or thieves who remove shields regardless of weakness
+  - name: Impact
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Fan attack that forces the target to swap with the back row; the swapped unit cannot act
+      - The 2-hit version (衝撃連打) does the same and appears from 75% HP
+    threat_level: high
+    counter_strategy: Use a tank who dodges physical attacks instead of one who absorbs damage
+  - name: Dance of Destruction
+    mechanic_type: ultimate
+    trigger: First action of the turn after it braces (大きく身構えた), between 50% and 25% HP
+    target: random
+    damage_type: physical
+    effects:
+      - 4 fan hits on random targets
+      - Each hit lowers Phys. Def for 2 turns
+    threat_level: high
+    counter_strategy: Give the tank physical dodges before it comes
+  - name: Wild Dance and Thunder Verse
+    mechanic_type: attack
+    target: random
+    effects:
+      - '乱舞: 3 fan hits on random targets'
+      - '天雷の詩: 3 lightning hits on random targets'
+    threat_level: medium
+    counter_strategy: A tank helps, since most attacks are single or random target
+  - name: Roaring Thunder Verse
+    mechanic_type: attack
+    trigger: HP 75% or lower
+    target: front_row
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Lightning attack on the front row
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Warrior's Encouragement
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Atk and Phys. Def up for all enemies for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+common_mistakes:
+  - Relying only on polearm or axe for the last 25%
+  - Using a damage-absorbing tank, who can be forced to swap out
+data_notes: "Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page describes one arena version without a difficulty label, plus Adversary Log ranks. The dancers' shields
+  look swapped between sections: the basic section gives Dazzling 14 and Passionate 12, the Log rank 1 gives 12
+  and 14. The skill 降守の舞踊Ⅱ (fan attack plus Phys. Def down for 3 turns) is written as hitting 敵全体 (the enemy side),
+  which is probably a typo for the player's party, so it is left out of mechanics."

@@ -1,25 +1,16 @@
-# Adversary Log Boss: Ignazio the Hungry Fang EX3
-# SOURCE: Adversary Log New spreadsheet (Solistia Lvl 50)
-#
-# EX3 variant with dodge/HP restore and Fire Res Down mechanics
+# Ignazio the Hungry Fang EX3
+# Mechanics rebuilt 2026-12-31 (see data_notes)
 
 id: adversary-ignazio-the-hungry-fang-ex3
-display_name: "Ignazio the Hungry Fang EX3"
+display_name: Ignazio the Hungry Fang EX3
+display_name_jp: 奇餓の牙イグナツィオ
 content_type: adversary_log
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - Solistia Lvl 50"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
+location: Adversary Log (宿敵の写記) - Solistia Lvl 50
 base_boss_id: adversary-ignazio-the-hungry-fang
 ex_rank: ex3
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
 shield_count: 37
 hp: 3210700
 speed: 470
@@ -27,107 +18,87 @@ p_atk: 1812
 p_def: 343
 e_atk: 1962
 e_def: 351
-
 weaknesses:
-  elements:
-    - fire
-    - wind
-    - dark
   weapons:
-    - polearm
-    - axe
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
-mechanics:
-  - name: "Dodge + HP Restore (Non-Weakness)"
-    mechanic_type: counter
-    trigger: "When hit by non-weakness attack"
-    target: single
-    effects: ["Dodges the attack", "Restores HP"]
-    threat_level: high
-    counter_strategy: "ONLY use attacks that hit weaknesses; no neutral damage!"
-  - name: "10x Physical Poison"
-    mechanic_type: attack
-    trigger: "Regular action"
-    target: single
-    damage_type: physical
-    effects: ["Poison (per hit)"]
-    threat_level: critical
-    counter_strategy: "10 stacks of poison! Cleanse immediately or bring immunity"
-  - name: "Fire Res Down + Self Cleanse + Buff Removal"
-    mechanic_type: debuff_party
-    trigger: "Uses Fire Res Down attack"
-    target: front_row
-    effects: ["Fire Resistance Down", "Cleanses enfeebling effects on self", "Removes augmenting effects from frontrow"]
-    threat_level: high
-    counter_strategy: "Reapply buffs; debuffs cleansed on boss"
-  - name: "Terror"
-    mechanic_type: attack
-    trigger: "Regular action"
-    target: front_row
-    effects: ["Terror for 3 turns"]
-    threat_level: medium
-    counter_strategy: "Terror immunity or cleanse"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  EX3 Ignazio the Hungry Fang - WEAKNESS-ONLY fight.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 3,210,700
-  - Shields: 37
-  - Speed: 470
-  
-  CRITICAL MECHANIC (FROM SPREADSHEET):
-  - If you attack with NON-WEAKNESS, boss DODGES and RESTORES HP!
-  - ONLY use attacks that hit weaknesses (Polearm/Axe/Fire/Wind/Dark)
-  - Any neutral damage is counterproductive
-  - Effect removed on break
-  
-  OTHER MECHANICS:
-  - 10x Physical attack with POISON PER HIT (10 stacks!)
-  - Fire Res Down: Cleanses HIS debuffs + removes YOUR buffs
-  - Terror to frontrow (3 turns)
-  
-  STRATEGY:
-  1. Build team with ONLY weakness-hitting attacks
-  2. No flexible attackers with wrong elements
-  3. Poison immunity or instant cleanse CRITICAL
-  4. Buff timing: reapply after Fire Res Down strips them
-  
-  TEAM BUILDING:
-  - Polearm/Axe physical attackers
-  - Fire/Wind/Dark elemental attackers
-  - AVOID bringing any non-weakness options
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Will be cleansed - reapply during break"
-  - role: healer
-    priority: required
-    reason: "Poison cleanse ESSENTIAL; Terror handling"
-  - role: buffer
-    priority: required
-    reason: "Reapply after Fire Res Down dispel"
-  - role: dps
-    priority: required
-    reason: "MUST hit weaknesses only"
-
-recommended_weakness_coverage:
   - polearm
-  - axe
+  - bow
+  - staff
+  elements:
   - fire
+  - lightning
   - wind
-  - dark
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+mechanics:
+- name: Two actions
+  mechanic_type: passive
+  trigger: Battle start
+  target: self
+  effects:
+  - 2 actions per turn, permanent
+  threat_level: medium
+  counter_strategy: Def up and Atk down.
+- name: Writhing body
+  mechanic_type: buff_self
+  trigger: Break recovery and every turn end after the first break
+  target: self
+  effects:
+  - Locks 4 of his 6 weaknesses until broken
+  threat_level: high
+  counter_strategy: Bring as many of the six weaknesses as you can.
+- name: Spirit Drain
+  mechanic_type: debuff_party
+  trigger: Random
+  target: front_row
+  effects:
+  - Front row loses 3 BP, he gains 2
+  threat_level: high
+  counter_strategy: Keep BP in the back row.
+- name: Fatal Fangs
+  mechanic_type: ultimate
+  trigger: Full BP
+  target: front_row
+  effects:
+  - Huge physical damage
+  - Fatal Sentence (3 turns)
+  - Restores 6 of his shields
+  threat_level: critical
+  counter_strategy: Break him before his BP fills; have a Fatal Sentence cure or finish in 3 turns.
+- name: Ailments
+  mechanic_type: debuff_party
+  trigger: Random
+  target: front_row
+  effects:
+  - Paralysis
+  - Max HP down
+  threat_level: medium
+  counter_strategy: Ailment immunity.
+required_roles:
+- role: dps
+  priority: required
+  reason: Four or more of his weaknesses across the team
+- role: healer
+  priority: required
+  reason: Constant AoE damage
+- role: buffer
+  priority: strongly_recommended
+  reason: Burst during breaks
+- role: debuffer
+  priority: strongly_recommended
+  reason: Atk down and Def down
+recommended_weakness_coverage:
+- polearm
+- bow
+- staff
+- fire
+- lightning
+- wind
+general_strategy: |
+  Wide weakness coverage wins: only 2 of 6 weaknesses stay open after the first break.
+common_mistakes:
+- Building on one or two weaknesses
+data_confidence: theoretical
+data_notes: 'Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). After
+  he recovers from a break, he locks 4 weaknesses at the end of each turn. Mechanics are from Game8 JP, which covers
+  the story fight and lower ranks; EX3 may add more. The earlier mechanics text came from sheet comments and was
+  removed: it claimed that attacks without a weakness are dodged and heal him, which no source supports.'
+data_source: 'Adversary Log New spreadsheet; weaknesses: https://game8.jp/octopathtraveler-sp/561347'
+last_updated: 2026-12-31

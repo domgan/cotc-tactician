@@ -1,101 +1,140 @@
-# Adversary Log Boss: Ryu (120 NPC) EX3
-# SOURCE: Adversary Log New spreadsheet (120 NPCs)
-#
-# 120 NPC - Main boss of NPC Battles line
+# Lv120 NPC: Thrill-seeking Man, North Ryu Sands
+# Rewritten 2026-12-31: the old weaknesses had no source and were wrong. Overworld NPC, not an EX3 log entry; id kept.
 
 id: adversary-120npc-ryu-ex3
-display_name: "Ryu 120 NPC EX3"
-content_type: adversary_log
+display_name: Thrill-seeking Man (Ryu Lv120 NPC)
+display_name_jp: 怒涛の刺激を求める男
+content_type: npc_battle
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - 120 NPCs"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
-ex_rank: ex3
+level: 120
+location: North Ryu Sands, near the Canalbrine side exit; day or night. Side quest unlocks after The Chosen One
+  ch. 5
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
-shield_count: 45
 hp: 8036127
+shield_count: 45
 speed: 438
-p_atk: 1858
 p_def: 508
-e_atk: 1506
 e_def: 400
-
 weaknesses:
-  elements:
-    - fire
-    - ice
-    - wind
-    - light
   weapons:
-    - sword
-    - polearm
-    - staff
-
-# ===========================================================================
-# MECHANICS
-# ===========================================================================
-mechanics:
-  - name: "Successive Strike Resistance"
-    mechanic_type: passive
-    trigger: "Permanent (all 120 NPCs)"
-    target: all
-    effects: ["Multi-hit attacks deal less damage per hit"]
-    threat_level: high
-    counter_strategy: "Use single-hit nukes for damage"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  120 NPC Ryu - High HP encounter with Successive Strike Resistance.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 8,036,127
-  - Shields: 45
-  - Speed: 438
-  
-  SUCCESSIVE STRIKE RESISTANCE applies!
-  - Use single-hit nukes for damage
-  - Multi-hit still useful for shield shave
-  
-  Wide weakness coverage available (7 types).
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Stack debuffs"
-  - role: healer
-    priority: required
-    reason: "Survive"
-  - role: buffer
-    priority: required
-    reason: "Damage stacking"
-  - role: dps
-    priority: required
-    reason: "Single-hit nukes"
-  - role: breaker
-    priority: required
-    reason: "45 shields"
-
-recommended_weakness_coverage:
   - sword
-  - polearm
-  - staff
-  - fire
-  - ice
+  - axe
+  elements:
   - wind
-  - light
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
+weakness_sets:
+- set: A
+  weapons:
+  - sword
+  - axe
+  elements:
+  - wind
+- set: B
+  weapons:
+  - polearm
+  - dagger
+  elements:
+  - fire
+weakness_change_trigger: When he recovers from a break he switches to the other set
+mechanics:
+- name: Give me a thrill (multi-hit reduction)
+  mechanic_type: passive
+  trigger: Battle start, permanent
+  target: self
+  effects:
+  - 2 actions per turn
+  - Each further hit in the same action deals half the damage of the previous one
+  threat_level: critical
+  counter_strategy: Attack with 1-2 very big hits and stack Damage Limit. Use multi-hit skills only for shields.
+- name: Come at me
+  mechanic_type: buff_self
+  trigger: When broken
+  target: self
+  effects:
+  - +100% resistance to everything except his current weaknesses, 2 turns
+  threat_level: high
+  counter_strategy: Burst with damage that hits the active weakness set.
+- name: Changing tastes
+  mechanic_type: phase_transition
+  trigger: Break recovery
+  target: self
+  effects:
+  - Weaknesses switch (Sword/Axe/Wind <-> Polearm/Dagger/Fire)
+  - Removes his debuffs
+  threat_level: high
+  counter_strategy: Bring damage dealers who cover both sets, and reapply debuffs after each break.
+- name: Lifesucker Strike and Vampiric Light Wave
+  mechanic_type: attack
+  trigger: Below about 70% HP
+  target: single
+  effects:
+  - 'Heals him for a multiple of the damage dealt (Game8: 2000% for Lifesucker Strike)'
+  threat_level: high
+  counter_strategy: Plan damage above his listed HP, finish within the break window, and use Atk down or barriers.
+- name: Third action
+  mechanic_type: buff_self
+  trigger: Later in the fight
+  target: self
+  effects:
+  - 3 actions per turn, permanent
+  threat_level: high
+  counter_strategy: Don't drag the fight out.
+- name: Illusionary Light Wave
+  mechanic_type: debuff_party
+  trigger: Below about 30% HP
+  target: random
+  effects:
+  - 3 Light hits, Charm 3 turns
+  threat_level: high
+  counter_strategy: Burst through the last 30%, or wear Charm immunity.
+- name: Master's Wrath
+  mechanic_type: enrage
+  trigger: From turn 15
+  target: all
+  effects:
+  - 999,999 fixed damage to both rows, and he restores shields each turn
+  threat_level: critical
+  counter_strategy: Win within 14 turns.
+turn_limit: 14
+enrage_turn: 15
+enrage_description: 'Master''s Wrath: 999,999 fixed damage'
+required_roles:
+- role: dps
+  priority: required
+  reason: 1-2 hit nukes that cover both weakness sets
+- role: buffer
+  priority: required
+  reason: 'Damage Limit Up: few hits have to carry the damage'
+- role: debuffer
+  priority: strongly_recommended
+  reason: Reapply after each break
+- role: healer
+  priority: required
+  reason: Longer second shield phase
+required_capabilities:
+- Few, very large hits
+- Damage Limit Up
+- Weakness coverage for both sets
+recommended_weakness_coverage:
+- sword
+- axe
+- wind
+- polearm
+- dagger
+- fire
+general_strategy: |
+  Fight at night: the team starts with +5 BP and he starts with Phys./Elem. Def. Down for 3 turns, which stacks with skills.
+  Break, burst with 1-2 big hits, switch to the second weakness set, repeat. Two breaks are typical.
+  Community: he heals a lot, so aim for more damage than his HP (u/Fun-Statistician4996). Pardis III's counter is
+  "a cheat code to this fight" (u/BrickSuccessful4703). Nier can extend one break and skip the second phase (u/zorutoraaku).
+  Game8 cleared with Pardis III and Hikari as damage dealers, because both hit both weakness sets with 2-hit nukes.
+common_mistakes:
+- Multi-hit damage dealers
+- 'Stacking long debuffs before the break: he removes them on recovery'
+- Covering only the first weakness set
 data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+data_notes: 'Stats and skills: NiaDB in-game data. Weakness sets and behavior: Game8 JP (its 6M HP figure is an
+  estimate).'
+data_source: https://meowdb.com/db/octopath-traveler-cotc/enemies/thrill-seeking-man; https://game8.jp/octopathtraveler-sp/604163;
+  https://www.reddit.com/r/OctopathCotC/comments/1r5gr44/
+last_updated: 2026-12-31

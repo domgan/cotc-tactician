@@ -87,20 +87,11 @@ enemies:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~14x HP.
-  
-  Key changes from base:
-  - Much higher HP (6,468,000)
-  - Higher shield count (38)
-  - Much higher speed (383)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  Every break leaves him fewer weaknesses, so stage 4 is the hardest to break. Bring 2-3 units that remove shields without hitting a weakness.
+  In stage 4, time the break for a weakness your damage dealers can use. Break on any weakness only if you must stop the boosted attack.
+  Leave the relics alone unless they drop to half HP or lower, then kill them before they self-destruct.
+  Bargello helps as an NPC with BP, Phys. Atk down and dagger hits, but he ignores your shield plan. Do not leave Oskha at 3 shields or fewer before Bargello acts if you want to delay the break.
+  In the story, Oskha the Trader follows right after. If a relic is left when Oskha falls, restore HP and SP before you kill it.
 
 required_roles:
   - role: debuffer
@@ -127,6 +118,118 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/406837"
+last_updated: 2026-12-31
+mechanics:
+  - name: I Am the One Who Has Nothing
+    mechanic_type: phase_transition
+    trigger: Break recovery, up to 3 times
+    target: self
+    effects:
+      - Changes to a smaller set of weaknesses
+      - Maximum shields drop by 3 each time (28, 25, 22, 19 at Rank 1)
+    threat_level: high
+    counter_strategy: Bring 2-3 units that can remove shields without hitting a weakness
+  - name: Is This What You Want?
+    mechanic_type: other
+    trigger: Break recovery and end of turn while he has only one weakness
+    target: self
+    effects:
+      - Changes his only weakness to dagger, fan, wind or dark
+    threat_level: high
+    counter_strategy: The weakness at the moment of the break stays for the whole break, so break him on one 
+      your damage dealers can hit
+  - name: Don't Get Cocky!!
+    mechanic_type: ultimate
+    trigger: Chance to trigger at the end of the break recovery turn
+    target: all
+    damage_type: physical
+    effects:
+      - Extremely strong physical damage to both rows
+      - The allied NPC Bargello has a chance to cancel it
+    threat_level: critical
+    counter_strategy: No specific counter known
+  - name: Instant Ruin Slash
+    mechanic_type: ultimate
+    trigger: The turn after he asks if you are ready (覚悟は良いか？)
+    target: front_row
+    damage_type: physical
+    effects:
+      - 2 physical hits
+      - Phys. Atk down for 3 turns
+    threat_level: high
+    counter_strategy: Break him during the warning turn if you need to avoid it
+  - name: Come!
+    mechanic_type: other
+    trigger: Start of turn at 75% HP or lower with no relic on the field, except on break recovery
+    target: self
+    effects:
+      - Summons the Gold Beast or the White Beast, with no limit on repeats
+      - While a relic is alive he buffs its Phys. Atk or Elem. Atk at the start of turns
+    threat_level: medium
+    counter_strategy: Ignore the relic, since it is summoned again after it dies
+  - name: Self-Destruct (relics)
+    mechanic_type: attack
+    trigger: Can be used once a relic is at about half HP or lower
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Strong elemental damage, then the relic is gone
+    threat_level: high
+    counter_strategy: Avoid hurting relics by accident. If one drops to half HP, finish it first
+  - name: This Is Too Good for You
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical damage
+      - BP reduced by 5
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Physical Evasion Stance
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Dodges the next 3 physical attacks for certain
+    threat_level: medium
+    counter_strategy: No specific counter known
+hp_thresholds:
+  - hp_percent: 75
+    event: Relic summons begin
+    behavior_changes: Calls a Modified Relic at the start of a turn whenever none is on the field, except on 
+      break recovery
+weakness_sets:
+  - set: Stage 1
+    weaknesses:
+      weapons:
+        - dagger
+        - bow
+        - fan
+      elements:
+        - ice
+        - wind
+        - dark
+  - set: Stage 2 (after 1 break)
+    weaknesses:
+      weapons:
+        - dagger
+        - fan
+      elements:
+        - wind
+        - dark
+  - set: Stage 3 (after 2 breaks)
+    weaknesses:
+      weapons:
+        - dagger
+      elements:
+        - wind
+        - dark
+weakness_change_trigger: On break recovery, up to 3 times. In stage 4 (after 3 breaks) he has one random 
+  weakness out of dagger, fan, wind and dark, which changes on break recovery and at the end of each turn
+display_name_jp: 持たざる者オスカ
+common_mistakes:
+  - Spending actions on relics that are summoned again
+  - Breaking in stage 4 on a weakness your team cannot use for damage
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

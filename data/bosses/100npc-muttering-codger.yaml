@@ -40,52 +40,47 @@ actions:
   - name: "Hit"
     name_jp: "殴る"
     effect: "Physical attack on single target"
-    
   - name: "Gigant Bash"
     name_jp: "ギガントバッシュ"
     effect: "Very powerful physical attack on single target"
     threat_level: high
-    
+
   - name: "Fire Magic II (AoE)"
     name_jp: "火炎魔法(全体)Ⅱ"
     effect: "Fire elemental attack on front row"
-    
   - name: "Ice Magic II (AoE)"
     name_jp: "氷結魔法(全体)Ⅱ"
     effect: "Ice elemental attack on front row"
-    
   - name: "Lightning Magic II (AoE)"
     name_jp: "雷撃魔法(全体)Ⅱ"
     effect: "Lightning elemental attack on front row"
-    
   - name: "Dark Magic II (AoE)"
     name_jp: "暗黒魔法(全体)Ⅱ"
     effect: "Dark elemental attack on front row"
-    
   - name: "Opens Magic Book"
     name_jp: "つぶやく老人は魔法書を開いた！"
     effect: "Boss gains 2 actions per turn"
     trigger: "HP threshold"
     threat_level: medium
-    
+
   - name: "Takes Battle Stance"
     name_jp: "つぶやく老人は大きく身構えた！"
     effect: "Next turn uses Ultimate Magic"
     trigger: "Charge-up"
     threat_level: high
-    
+
   - name: "Ultimate Magic"
     name_jp: "究極魔法"
     effect: "Very powerful non-elemental attack on front row"
     trigger: "After Takes Battle Stance"
     threat_level: extreme
-    
+
   - name: "Gets Serious"
     name_jp: "つぶやく老人は本気を出した！"
     effect: "Grants self permanent status immunity, then uses Overkill attack"
     trigger: "End of turn 14"
     threat_level: extreme
-    
+
   - name: "Strong One's Rage"
     name_jp: "強者の激昂"
     effect: "OVERKILL damage to entire front row (instant death)"
@@ -99,7 +94,7 @@ enrage_turn: 14
 enrage_description: |
   Turn 14: Boss becomes immune to all status ailments (permanent)
   Turn 15+: Uses "Strong One's Rage" - OVERKILL damage to front row
-  
+
   MUST defeat before turn 14 or have revival/protection ready.
 
 # ===========================================================================
@@ -127,20 +122,25 @@ recommended_weakness_coverage:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
+  Keep its attack debuffed for the whole fight, above all once it acts twice per turn.
+  Use party-wide healing over time so turns can go into the 26 shields.
+  Bring two or three units with 4-hit wind or dagger skills.
+  The best timing is to break it above half HP and push it below half during that break, so it only acts once on recovery.
+  Once it is below half HP, aim to finish it in a single break.
+  Use the break turns to refresh healing and debuffs for its recovery turn. About 360 speed is needed to act before it.
+
+  EARLIER NOTES:
   Easiest 100 NPC but has ENRAGE TIMER - must kill before turn 14.
-  
   Key mechanics:
   1. Turn ~7: Opens magic book (2 actions/turn)
   2. "Takes Battle Stance" → next turn = Ultimate Magic (huge damage)
   3. Turn 14: Gets Serious (permanent status immunity)
   4. Turn 15+: OVERKILL damage (instant party wipe)
-  
   Strategy:
   1. Stack buffs/debuffs turns 1-5
   2. Break around turn 6-7
   3. Full burst during break window
   4. If not dead, second break cycle BEFORE turn 14
-  
   Counters:
   - Gigant Bash: Tank with provoke or spread HP
   - Ultimate Magic: Break before it hits, or heal/shield up
@@ -150,5 +150,58 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP + MeowDB"
-last_updated: 2025-12-21
+data_source: "Game8 JP + MeowDB; https://game8.jp/octopathtraveler-sp/369573"
+last_updated: 2026-12-31
+mechanics:
+  - name: Gigant Bash
+    mechanic_type: attack
+    trigger: Turn 2
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong hit that will almost certainly KO its target
+    threat_level: critical
+    counter_strategy: Dodge it with physical evasion, survive it with an endure effect, or plan to revive
+  - name: Row-wide spells (fire, ice, lightning, dark)
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Hits the front row with fire, ice, lightning or dark damage
+      - Two in a row after a break once it acts twice per turn
+    threat_level: high
+    counter_strategy: Keep attack debuffs on it and defense buffs on the party
+  - name: Opens the Spellbook
+    mechanic_type: phase_transition
+    trigger: HP below half
+    target: self
+    effects:
+      - Acts twice per turn
+    threat_level: high
+    counter_strategy: Save BP, ultimates and defense debuffs so the next break finishes the fight
+  - name: Ultimate Magic
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: front_row
+    effects:
+      - Extremely strong non-elemental damage to the front row
+    threat_level: critical
+    counter_strategy: Keep attack debuffs and defense buffs active
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+hp_thresholds:
+  - hp_percent: 50
+    event: Opens the Spellbook
+    behavior_changes: Acts twice per turn
+    actions_per_turn: 2
+common_mistakes:
+  - Letting the attack debuff run out before it recovers from a break
+  - Breaking it below half HP without enough saved BP to finish
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names.'

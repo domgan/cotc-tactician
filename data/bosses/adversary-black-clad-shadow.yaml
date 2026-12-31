@@ -64,11 +64,42 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  - All physical attacks, aura is AOE 2x physical hit, inflict Blind (possibly silence too, but I had Rinyuu active so I don't know)
+  Break it within 4 turns, because its first action inflicts Death Sentence.
+  Its boosted attack causes Blindness, which hurts physical attackers most.
+  In the story, a second boss (神獣クルシェドラ) follows right after. Polearm, axe and light hit weaknesses on both.
+
+  PLAYER NOTES (community spreadsheet, not confirmed):
+  - All its attacks are physical. The aura attack hits everyone twice and inflicts Blindness (possibly Silence too).
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes; https://game8.jp/octopathtraveler-sp/487634"
+last_updated: 2026-12-31
+mechanics:
+  - name: Opening Death Sentence
+    mechanic_type: debuff_party
+    trigger: First action of the fight
+    target: all
+    effects:
+      - An attack that inflicts Death Sentence
+      - The page does not say which units it hits
+    threat_level: critical
+    counter_strategy: Be ready to break the boss within 4 turns
+  - name: Boosted Dagger Attack
+    mechanic_type: ultimate
+    trigger: Boosted (aura) attack
+    target: all
+    damage_type: physical
+    effects:
+      - 2 dagger hits on the whole party
+      - Blindness, which makes physical attacks miss more often
+    threat_level: high
+    counter_strategy: Watch for Blindness on units that rely on physical attacks
+display_name_jp: 黒衣の影
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page covers only the story fight (level 50, 21 shields) and has no Adversary Log section, so log_shields is
+  left out. It has no skill table. Targets are set to all because the format needs a value: the Death Sentence target
+  is not stated, and the boosted attack is only described as hitting everyone (全体), which may mean the front row
+  only.'

@@ -1,25 +1,16 @@
-# Adversary Log Boss: Ignazio of Greed EX3
-# SOURCE: Adversary Log New spreadsheet (Solistia Lvl 50)
-#
-# EX3 variant with dodge/HP restore mechanics
+# Ignazio of Greed EX3
+# Mechanics rebuilt 2026-12-31 (see data_notes)
 
 id: adversary-ignazio-of-greed-ex3
-display_name: "Ignazio of Greed EX3"
+display_name: Ignazio of Greed EX3
+display_name_jp: 強欲のイグナツィオ
 content_type: adversary_log
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - Solistia Lvl 50"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
+location: Adversary Log (宿敵の写記) - Solistia Lvl 50
 base_boss_id: adversary-ignazio-of-greed
 ex_rank: ex3
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
 shield_count: 32
 hp: 3527673
 speed: 494
@@ -27,108 +18,94 @@ p_atk: 1968
 p_def: 325
 e_atk: 2132
 e_def: 332
-
 weaknesses:
-  elements:
-    - fire
-    - ice
-    - light
   weapons:
-    - polearm
-    - bow
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
-mechanics:
-  - name: "Dodge + HP Restore (Non-Weakness)"
-    mechanic_type: counter
-    trigger: "When hit by non-weakness attack"
-    target: single
-    effects: ["Dodges the attack", "Restores HP"]
-    threat_level: high
-    counter_strategy: "ONLY use attacks that hit weaknesses"
-  - name: "Double Action at 3 BP"
-    mechanic_type: buff_self
-    trigger: "When reaching 3 BP"
-    target: all
-    effects: ["Can act twice for one turn"]
-    threat_level: high
-    counter_strategy: "Break before BP reaches 3"
-  - name: "Acedia (Fire Res Down + Dispels)"
-    mechanic_type: debuff_party
-    trigger: "Uses Acedia attack"
-    target: front_row
-    effects: ["Fire Resistance Down", "Dispels enfeebling effects on self", "Removes main augmenting effects from frontrow"]
-    threat_level: high
-    counter_strategy: "Reapply buffs after this attack"
-  - name: "Regen (<50% HP)"
-    mechanic_type: buff_self
-    trigger: "HP <50%"
-    target: all
-    effects: ["Regenerates ~18k HP at end of turn"]
-    threat_level: high
-    counter_strategy: "Need sustained damage to outpace regen"
-
-hp_thresholds:
-  - hp_percent: 50
-    event: "Regen Activation"
-    behavior_changes: "~18k HP regen per turn"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  EX3 Ignazio of Greed - WEAKNESS-ONLY fight with regen.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 3,527,673
-  - Shields: 32
-  - Speed: 494
-  
-  KEY MECHANICS (FROM SPREADSHEET):
-  - Non-weakness attacks: DODGED + HP restored!
-  - At 3 BP: Can act TWICE for one turn
-  - Acedia attack: Fire Res Down + cleanses HIS debuffs + removes YOUR buffs
-  - HP <50%: ~18k regen per turn
-  
-  STRATEGY:
-  1. ONLY use weakness attacks (Polearm/Bow/Fire/Ice/Light)
-  2. Break before BP reaches 3 to prevent double action
-  3. After Acedia: reapply buffs immediately
-  4. Below 50%: need sustained DPS to outpace 18k regen
-  
-  SUSTAINED FIGHT:
-  - Regen at 50% makes this a war of attrition
-  - Don't let fight stall below 50%
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Cleansed by Acedia - reapply during break"
-  - role: healer
-    priority: required
-    reason: "Survive double actions"
-  - role: buffer
-    priority: required
-    reason: "Reapply after Acedia dispel"
-  - role: dps
-    priority: required
-    reason: "MUST hit weaknesses; need sustained damage for regen"
-  - role: breaker
-    priority: required
-    reason: "Break before 3 BP"
-
-recommended_weakness_coverage:
   - polearm
-  - bow
+  - tome
+  elements:
   - fire
+  - lightning
+weakness_sets:
+- set: A
+  weapons:
+  - polearm
+  - tome
+  elements:
+  - fire
+  - lightning
+- set: B
+  weapons:
+  - bow
+  - staff
+  elements:
   - ice
-  - light
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+  - wind
+weakness_change_trigger: When his HP drops
+mechanics:
+- name: Weakness counter
+  mechanic_type: counter
+  trigger: Break recovery until the next break
+  target: single
+  effects:
+  - Counters attacks that hit a weakness, with SP damage
+  threat_level: high
+  counter_strategy: Use attacks that hit no weakness, or break him again fast.
+- name: Second form
+  mechanic_type: phase_transition
+  trigger: 50% HP
+  target: self
+  effects:
+  - 2 actions per turn
+  - Weaknesses change the turn after
+  threat_level: high
+  counter_strategy: Bring both weakness sets.
+- name: Absolute Prison
+  mechanic_type: ultimate
+  trigger: The turn after he announces it
+  target: single
+  effects:
+  - Overkill, once per action
+  threat_level: critical
+  counter_strategy: Have auto-revive or Undying ready.
+- name: Max HP down and Silence
+  mechanic_type: debuff_party
+  trigger: Random
+  target: front_row
+  effects:
+  - Max HP down 3 turns
+  - Silence 3 turns
+  threat_level: medium
+  counter_strategy: Ailment immunity.
+required_roles:
+- role: dps
+  priority: required
+  reason: Both weakness sets
+- role: healer
+  priority: required
+  reason: Constant AoE damage
+- role: buffer
+  priority: strongly_recommended
+  reason: Burst during breaks
+- role: debuffer
+  priority: strongly_recommended
+  reason: Atk down and Def down
+recommended_weakness_coverage:
+- bow
+- fire
+- ice
+- lightning
+- polearm
+- staff
+- tome
+- wind
+general_strategy: |
+  Cover both weakness sets. After each break, watch the weakness counter.
+common_mistakes:
+- Only covering the first weakness set
+data_confidence: theoretical
+data_notes: 'Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). Mechanics
+  are from Game8 JP, which covers the story fight and lower ranks; EX3 may add more. The earlier mechanics text
+  came from sheet comments and was removed: it claimed that attacks without a weakness are dodged and heal him,
+  which no source supports.'
+data_source: 'Adversary Log New spreadsheet; weaknesses: https://game8.jp/octopathtraveler-sp/561347'
+last_updated: 2026-12-31

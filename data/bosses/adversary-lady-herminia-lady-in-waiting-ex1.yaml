@@ -74,16 +74,15 @@ enemies:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~585x HP.
-  
-  Key changes from base:
+  Defeat the Lady in Waiting first. She deals fair damage and heals Lady Herminia when Herminia's HP gets low.
+  Expect to run out of SP. Several apothecaries let you keep removing shields without using skills.
+  Do not try to rush her. Keep Phys. Atk and Elem. Atk down on the enemy and heal regularly so the party's HP stays high.
+
+  EARLIER NOTES (community spreadsheet):
   - Higher HP (2,516,480)
   - Higher shield count (36)
   - Higher speed (387)
   - 2 actions per turn
-  
-  Recommended HP per character: 3000+
-  
   Fight notes:
   - A lot of RNG, but the ad should be 1 breakable with even a mediocre Axe roster if you have Bargello and Sonia. Hayes + Gertrude + Bargello + Sonia can do it.
 
@@ -108,6 +107,70 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359609"
+last_updated: 2026-12-31
+mechanics:
+  - name: Lady in Waiting's Healing Magic
+    mechanic_type: other
+    trigger: When Lady Herminia's HP gets low (no exact value on the page)
+    target: self
+    effects:
+      - The Lady in Waiting heals Lady Herminia
+    threat_level: high
+    counter_strategy: Defeat the Lady in Waiting first
+  - name: What Shall I Do
+    mechanic_type: other
+    target: self
+    effects:
+      - Signals Guarding Powder or Mind Taint Powder on the next turn
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Mind Taint Powder
+    mechanic_type: debuff_party
+    trigger: Possible follow-up to What Shall I Do
+    target: front_row
+    effects:
+      - SP Taint on the whole front row (3 turns), which drains SP at the end of each turn
+    threat_level: high
+    counter_strategy: Bring several apothecaries, who can keep removing shields even with no SP
+  - name: Guarding Powder
+    mechanic_type: buff_self
+    trigger: Possible follow-up to What Shall I Do
+    target: self
+    effects:
+      - Phys. Def up for the whole boss side (3 turns)
+    threat_level: low
+    counter_strategy: No specific counter known
+  - name: Soul-Eating Fan
+    mechanic_type: debuff_party
+    target: single
+    damage_type: physical
+    effects:
+      - Fan attack
+      - SP Taint (2 turns)
+    threat_level: medium
+    counter_strategy: Bring characters who can hit her weaknesses without spending SP
+  - name: Aurora
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Light attack on the whole front row
+      - She also has a single-target light attack and a weaker one that hits random targets 3 times
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on her and heal regularly
+  - name: Whirlwind Slash
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Fan attack on the whole front row
+    threat_level: medium
+    counter_strategy: Keep Phys. Atk down on her and heal regularly
+display_name_jp: 大富豪ヘルミニア
+common_mistakes:
+  - Leaving the Lady in Waiting alive, so she heals Lady Herminia late in the fight
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

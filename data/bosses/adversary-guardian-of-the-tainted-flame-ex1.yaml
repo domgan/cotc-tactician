@@ -42,15 +42,12 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~5x HP.
-  
-  Key changes from base:
-  - Higher HP (1,823,320)
-  - Higher shield count (29)
-  - Higher speed (242)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  Kill order: Wisp of Death, then Wisp of Ruin, then the Guardian.
+  In the story fight each wisp has only about 10,000 HP, so one or two strong attacks are enough.
+  The Wisp of Death matters most. It locks every weakness, and you need a break to remove the Death Sentence.
+  Use instant heals while the Wisp of Death is alive, because it removes timed HP regeneration.
+  Regeneration without a turn limit still works. The page names Rinyuu and Tatloch as units that can give it.
+  Prefer attack and defense debuffs on the enemy over buffs on your party.
 
 required_roles:
   - role: debuffer
@@ -73,6 +70,96 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/398500"
+last_updated: 2026-12-31
+mechanics:
+  - name: The Trial Begins
+    mechanic_type: phase_transition
+    trigger: Start of turn 1, the turn after the Wisp of Ruin is defeated, and the turn after the Guardian 
+      falls to 50% HP or lower
+    target: self
+    effects:
+      - 'Phase 1: summons the Wisp of Ruin'
+      - 'Phase 2: summons the Wisp of Death'
+      - 'Phase 3: summons both, and repeats on each break recovery'
+    threat_level: high
+    counter_strategy: Defeat the wisps as they appear. When both are out, kill the Wisp of Death first
+  - name: Darkness Stirs (Wisp of Death)
+    mechanic_type: passive
+    trigger: The turn the Wisp of Death appears
+    target: self
+    effects:
+      - Locks all of the Guardian's weaknesses until the wisp is defeated
+    threat_level: critical
+    counter_strategy: Kill the Wisp of Death at once. The Guardian cannot be broken before that
+  - name: Trial from the Dark Depths
+    mechanic_type: debuff_party
+    trigger: The turn after the Wisp of Death is summoned
+    target: front_row
+    effects:
+      - Death Sentence with a count of 6
+    threat_level: critical
+    counter_strategy: Breaking the Guardian removes it. Kill the Wisp of Death first to unlock the weaknesses
+  - name: Miasma of Darkness (Wisp of Death)
+    mechanic_type: debuff_party
+    trigger: Every turn while the Wisp of Death is alive
+    target: all
+    effects:
+      - Removes buffs that have a turn limit from both rows, including HP regeneration
+    threat_level: high
+    counter_strategy: Use instant heals, and debuff the enemy instead of buffing. Effects with no turn limit, 
+      such as those from accessories, are not removed
+  - name: Self-Destruct (Wisp of Ruin)
+    mechanic_type: attack
+    trigger: When the Wisp of Ruin's 4-count countdown ends
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Strong fire damage, then the wisp dies
+    threat_level: high
+    counter_strategy: Kill the wisp before the countdown ends
+  - name: Calamity Star
+    mechanic_type: ultimate
+    trigger: The turn after the tainted flame gathers. Below 50% HP it becomes 万禍凶星
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Strong fire damage
+    threat_level: high
+    counter_strategy: The gathering flame is a one-turn warning. Keep attack debuffs active
+  - name: Basic Attacks
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire damage to the front row or one unit
+      - Physical attacks on one unit or the front row
+    threat_level: low
+    counter_strategy: Keep attack debuffs active
+hp_thresholds:
+  - hp_percent: 50
+    event: Both wisps
+    behavior_changes: Summons both wisps at the start of the next turn and again on each break recovery. The 
+      boosted fire attack changes to its second version
+enemies:
+  - name: Guardian of the Tainted Flame EX1
+    name_jp: 穢れし聖火の守護者
+    is_main_target: true
+  - name: Black Wisp of Ruin
+    name_jp: 破滅のブラックウィスプ
+    notes: 'No weaknesses, about 10,000 HP in the story fight. Self-destructs when its 4-count countdown ends. Adversary
+      Log shields: none / 2 / 4, EX1 90.'
+  - name: Black Wisp of Death
+    name_jp: 告死のブラックウィスプ
+    notes: "No weaknesses, about 10,000 HP in the story fight. Locks the Guardian's weaknesses and removes your
+      timed buffs every turn. Adversary Log shields: none / 2 / 4, EX1 90."
+display_name_jp: 穢れし聖火の守護者
+common_mistakes:
+  - Attacking the Guardian while the Wisp of Death locks its weaknesses
+  - Relying on timed buffs or HP regeneration while the Wisp of Death is alive
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

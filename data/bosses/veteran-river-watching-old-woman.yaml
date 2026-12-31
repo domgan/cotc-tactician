@@ -1,0 +1,69 @@
+id: veteran-river-watching-old-woman
+display_name: River-watching Old Woman
+display_name_jp: 川を見守る老婆
+content_type: npc_battle
+difficulty: hard
+level: 85
+location: Clearbrook (クリアブルック)
+shield_count: 14
+weaknesses:
+  weapons:
+    - tome
+  elements:
+    - wind
+mechanics:
+  - name: Godspeed Stance
+    mechanic_type: phase_transition
+    trigger: HP at half or below (yellow gauge)
+    target: self
+    effects:
+      - Acts 3 times per turn from the next turn
+    threat_level: critical
+    counter_strategy: Finish it quickly, or put it to Sleep with a supporter just before the break ends
+  - name: Pressure Point Strike
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong physical hit
+      - Can inflict Paralysis for 3 turns
+    threat_level: high
+    counter_strategy: Use ailment resistance, or a tank that is immune to Paralysis
+  - name: Great Armor Crusher
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+      - Phys. Def down for 4 turns
+    threat_level: high
+    counter_strategy: Break before it acts. Combined with its other attacks it can KO two units in one turn 
+      late in the fight
+  - name: Offense Up
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Atk and Phys. Def up for 4 turns
+    threat_level: medium
+    counter_strategy: Deny its actions with quick breaks
+hp_thresholds:
+  - hp_percent: 50
+    event: Godspeed Stance
+    behavior_changes: Acts 3 times per turn from the next turn
+    actions_per_turn: 3
+recommended_weakness_coverage:
+  - tome
+  - wind
+general_strategy: |
+  Remove all 14 shields before it acts on turn 2. Units with 4-hit wind skills make this much easier.
+  Put wind attackers in the back row and swap them in for the break. Wind deals better damage than tome here.
+  Protect shield breakers from Paralysis, because losing one delays the break.
+  In the second half, a supporter that inflicts Sleep used before the break ends can cancel its 3 actions.
+  Add a healer if you cannot finish within about 6 turns after it reaches half HP.
+common_mistakes:
+  - Relying on supporters for most of the shield damage
+data_confidence: verified
+data_notes: 'Drops the Veteran staff (歴戦 weapon). Names are translations from Japanese, not the GL names. HP is
+  not known. Unclear: The page lists no enrage for this NPC, unlike most of the other veteran pages.'
+data_source: https://game8.jp/octopathtraveler-sp/366102; https://game8.jp/octopathtraveler-sp/472454
+last_updated: 2026-12-31

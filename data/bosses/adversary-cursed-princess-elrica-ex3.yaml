@@ -34,21 +34,11 @@ e_def: 703
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  Key changes from base:
-  - Extreme HP (5,386,015)
-  - Maximum shield count (40)
-  - Very high speed (390)
-  - 3 actions per turn from early fight
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  - May take 50-100+ turns without optimal setup
-  
-  Recommended HP per character: 4000+
+  Keep party-wide HP regeneration active for the whole fight.
+  Wear armor with high Elem. Def. The 5-hit dark attack at 75% HP and the later wind attacks hurt most.
+  Front-row Elem. Def buffs help as well.
+  In the second half, never let attack debuffs (アンチアタック) run out.
+  Paralysis works on her and is an option if you cannot survive the late attacks.
 
 required_roles:
   - role: debuffer
@@ -69,6 +59,142 @@ recommended_weakness_coverage: []  # No weaknesses parsed
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/446644"
+last_updated: 2026-12-31
+mechanics:
+  - name: Laughter of Joy and Despair
+    mechanic_type: enrage
+    trigger: Break recovery
+    target: self
+    effects:
+      - Pain Rage, Phys. Atk and Elem. Atk up, Phys. Def and Elem. Def down
+      - Her weaknesses change to another set; light is in all four sets
+    threat_level: high
+    counter_strategy: Keep attack debuffs active in the second half
+  - name: Shrouded in Black Flame
+    mechanic_type: phase_transition
+    trigger: End of the turn HP reaches about 75%
+    target: self
+    effects:
+      - Shields become 99, and she recovers 5 BP and uses Sword of Darkness at once
+      - At the end of the turn she uses Sword of Darkness, the NPC Alaune cuts her maximum shields to 40
+    threat_level: high
+    counter_strategy: Be at healthy HP with elemental defense ready before crossing 75%
+  - name: Sword of Darkness
+    mechanic_type: ultimate
+    trigger: Right after the 75% HP event
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - 5 dark hits to the front row, then she spends 5 BP
+    threat_level: critical
+    counter_strategy: Wear armor with high Elem. Def and use front-row Elem. Def buffs
+  - name: Know Your Place
+    mechanic_type: ultimate
+    trigger: When her BP is full
+    target: front_row
+    effects:
+      - 2 physical hits plus dark damage to the front row, then she spends 5 BP
+    threat_level: high
+    counter_strategy: Keep attack debuffs and party HP regeneration active
+  - name: Awe and swap lock
+    mechanic_type: debuff_party
+    target: single
+    effects:
+      - 'Flood of Despair: physical damage, SP Taint and a swap ban for 3 turns'
+      - 'Her basic attack inflicts Awe (畏怖) for 4 turns: no boosting and no BP recovery at the end of the turn'
+      - Awe ends only when its turns run out or on a break
+    threat_level: high
+    counter_strategy: A break clears Awe
+  - name: Ribbon of Ruin / Ribbon of the Absolute
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: wind
+    effects:
+      - 'Ribbon of Ruin: strong wind damage and Awe for 3 turns'
+      - 'Ribbon of the Absolute (絶対者のリボン): 3 wind hits'
+    threat_level: high
+    counter_strategy: Use Elem. Def armor and buffs, and never let attack debuffs drop in the second half
+  - name: Her Heart Closes
+    mechanic_type: phase_transition
+    trigger: Break recovery at about 40% HP or below
+    target: self
+    effects:
+      - Hides her shield count and weaknesses
+      - At the end of that turn, Alaune cuts her maximum shields to 20
+    threat_level: high
+    counter_strategy: Light is a weakness in every listed set
+  - name: Bow Before Me
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical damage and SP damage equal to 10% of maximum SP
+      - Awe, swap ban and Bleeding for 4 turns, SP Taint for 3 turns
+    threat_level: critical
+    counter_strategy: Keep attack debuffs up; Paralysis can stop her from acting
+hp_thresholds:
+  - hp_percent: 75
+    event: Shrouded in Black Flame
+    behavior_changes: Shields become 99, she gains 5 BP and uses Sword of Darkness; Alaune then lowers maximum
+      shields to 40
+  - hp_percent: 40
+    event: Her Heart Closes
+    behavior_changes: On break recovery her shields and weaknesses are hidden; Alaune then lowers maximum 
+      shields to 20
+  - hp_percent: 20
+    event: Alaune's Prayer
+    behavior_changes: At the end of the turn Alaune restores 9999 HP, 999 SP and 5 BP to the whole party and 
+      permanently lowers all of Elrica's stats
+weaknesses:
+  weapons:
+    - polearm
+    - bow
+    - fan
+  elements:
+    - lightning
+    - light
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+        - fan
+      elements:
+        - lightning
+        - light
+  - set: B
+    weaknesses:
+      weapons:
+        - axe
+        - tome
+      elements:
+        - ice
+        - wind
+        - light
+  - set: C
+    weaknesses:
+      weapons:
+        - staff
+        - fan
+      elements:
+        - fire
+        - lightning
+        - light
+  - set: D
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - axe
+      elements:
+        - ice
+        - light
+weakness_change_trigger: Break recovery (she also applies a weakness change at battle start)
+display_name_jp: 呪王エリカ
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

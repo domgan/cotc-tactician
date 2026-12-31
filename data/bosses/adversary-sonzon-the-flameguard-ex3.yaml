@@ -1,156 +1,114 @@
-# Adversary Log Boss: Sonzon the Flameguard EX3
-# SOURCE: Adversary Log New spreadsheet (Lvl 75)
-#
-# EX3 variant with HP recovery on break and Fire Res Down mechanics
+# Sonzon the Flameguard EX3
+# Mechanics rebuilt 2026-12-31 (see data_notes)
 
 id: adversary-sonzon-the-flameguard-ex3
-display_name: "Sonzon the Flameguard EX3"
+display_name: Sonzon the Flameguard EX3
+display_name_jp: 聖火守指長ソンゾーン
 content_type: adversary_log
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - Lvl 75"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
+location: Adversary Log (宿敵の写記) - Lvl 75
 base_boss_id: adversary-sonzon-the-flameguard
 ex_rank: ex3
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
-# Multi-enemy encounter
 shield_count: 41
 hp: 8959991
 speed: 363
 p_def: 492
 e_def: 533
-
 enemies:
-  - name: "Sonzon the Flameguard"
-    is_main_target: true
-    hp: 8959991
-    shield_count: 41
-  - name: "Add"
-    hp: 58888
-
+- name: Sonzon the Flameguard
+  is_main_target: true
+  hp: 8959991
+  shield_count: 41
+- name: Add
+  hp: 58888
 weaknesses:
-  elements:
-    - ice
-    - wind
   weapons:
-    - polearm
-    - staff
-    - tome
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
-mechanics:
-  - name: "Break Recovery (First 3 Breaks)"
-    mechanic_type: buff_self
-    trigger: "Recovering from first 3 breaks"
-    target: all
-    effects: ["AoE attack at start of turn", "Fully recovers HP", "Gains 4 extra shields"]
-    threat_level: critical
-    counter_strategy: "Must overkill or burst through HP recovery"
-  - name: "Regen (50% HP)"
-    mechanic_type: buff_self
-    trigger: "HP ≤50%"
-    target: all
-    effects: ["Regenerates 4-5% of Max HP at end of every turn"]
-    threat_level: high
-    counter_strategy: "Need sustained damage output to overcome regen"
-  - name: "Fire Res Down + Buff Dispel"
-    mechanic_type: debuff_party
-    trigger: "AoE Fire Res Down attack"
-    target: front_row
-    effects: ["Fire Resistance Down", "Removes HER debuffs", "Removes frontrow's buffs"]
-    threat_level: high
-    counter_strategy: "Reapply buffs after this attack"
-  - name: "Fatal Sentence"
-    mechanic_type: attack
-    trigger: "Regular action"
-    target: single
-    effects: ["Fatal Sentence (death timer)"]
-    threat_level: critical
-    counter_strategy: "Cleanse or heal through; must break before timer expires"
-  - name: "Sleep/Silence/Can't Switch"
-    mechanic_type: attack
-    trigger: "After second break"
-    target: single
-    effects: ["Sleep", "Silence", "Can't Switch"]
-    threat_level: critical
-    counter_strategy: "Multiple status cleanse needed"
-
-hp_thresholds:
-  - hp_percent: 50
-    event: "Regen Activation"
-    behavior_changes: "4-5% Max HP regen per turn"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  EX3 variant - EXTREME difficulty with HP recovery.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 8,959,991 + add
-  - Shields: 41 (+4 per break)
-  - Speed: 363
-  
-  KEY MECHANICS (FROM SPREADSHEET):
-  - First 3 breaks: AoE + FULL HP RECOVERY + 4 extra shields!
-  - HP ≤50%: Regen 4-5% HP per turn (massive sustain)
-  - Fire Res Down attack: Cleanses HER debuffs AND removes YOUR buffs
-  - Fatal Sentence: ST death timer
-  - After 2nd break: Sleep/Silence/Can't Switch combo!
-  
-  CRITICAL ISSUE:
-  - Boss fully recovers HP on first 3 break recoveries!
-  - Must deal enough damage in break window to push through
-  - After 4th break, normal recovery
-  
-  STRATEGY:
-  1. Stack massive damage for each break window
-  2. Expect HP to fully restore after first 3 breaks
-  3. Keep buffs ready to reapply after Fire Res Down
-  4. Fatal Sentence requires cleanse or fast break
-  5. After 2nd break: bring full status cleanse
-  
-  SUSTAINED FIGHT:
-  - This is a marathon, not a sprint
-  - Regen at 50% means you need constant DPS
-  - Consider whether to speedkill first break or turtle
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Will be cleansed by boss - reapply during break"
-  - role: healer
-    priority: required
-    reason: "Handle Fatal Sentence and status effects"
-  - role: buffer
-    priority: required
-    reason: "Reapply after Fire Res Down dispel"
-  - role: dps
-    priority: required
-    reason: "Need massive burst for break windows"
-  - role: breaker
-    priority: required
-    reason: "41+ shields requires dedicated breaking"
-
-recommended_weakness_coverage:
-  - polearm
-  - staff
-  - tome
+  - sword
+  - axe
+  - bow
+  - fan
+  elements:
   - ice
-  - wind
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Lvl 75)"
-last_updated: 2026-01-04
+  - dark
+mechanics:
+- name: Magic stance
+  mechanic_type: buff_self
+  trigger: Battle start and some later turns
+  target: self
+  effects:
+  - Elem. Atk., Elem. Def. and Speed up
+  - Locks Sword, Fan and Ice; later Sword plus 2 random
+  - Light attacks only
+  threat_level: high
+  counter_strategy: Use Axe, Bow and Dark. Dark is never locked.
+- name: Flawless stance
+  mechanic_type: buff_self
+  trigger: Break recovery and some turn ends
+  target: self
+  effects:
+  - All stats up, 2 actions
+  - Locks Sword plus 1 random
+  - Sword and Light attacks with Silence and Atk down
+  threat_level: high
+  counter_strategy: Break him again quickly.
+- name: Physical stance
+  mechanic_type: counter
+  trigger: Some turn ends
+  target: self
+  effects:
+  - Summons 2 sacred flames
+  - Locks only Sword
+  - Counters elemental attacks and gains 2 BP
+  threat_level: high
+  counter_strategy: Switch to physical attacks. The flames feed his BP a turn later.
+- name: Boost attacks
+  mechanic_type: ultimate
+  trigger: Full BP, which takes only 2-3 turns
+  target: all
+  effects:
+  - 'In the physical stance: a huge Sword attack on both rows'
+  threat_level: critical
+  counter_strategy: Break him before his BP fills, or stack Def up and Atk down.
+- name: Rondo's help (story and lower ranks)
+  mechanic_type: other
+  trigger: When a break is close
+  target: self
+  effects:
+  - Rondo unlocks weaknesses and, if Sonzon is broken at that moment, lowers his maximum shields by 3 (up to 3 times)
+  threat_level: medium
+  counter_strategy: Time breaks with Rondo's aura.
+required_roles:
+- role: dps
+  priority: required
+  reason: Axe, Bow or Dark
+- role: healer
+  priority: required
+  reason: Constant AoE damage
+- role: buffer
+  priority: strongly_recommended
+  reason: Burst during breaks
+- role: debuffer
+  priority: strongly_recommended
+  reason: Atk down and Def down
+recommended_weakness_coverage:
+- sword
+- axe
+- bow
+- fan
+- ice
+- dark
+general_strategy: |
+  Bring at least two of Axe, Bow and Dark. Break often, because his BP fills in 2-3 turns.
+common_mistakes:
+- Elemental attacks into the physical stance's counter
+- A team built on Sword
+data_confidence: theoretical
+data_notes: 'Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). Sword,
+  Fan and Ice are locked at battle start. The two sacred flames are weak to Sword, Ice, Lightning, Wind and Dark.
+  Mechanics are from Game8 JP, which covers the story fight and lower ranks; EX3 may add more. The earlier mechanics
+  text came from sheet comments and was removed: it did not match him, while his real mechanics were filed under
+  Rondo.'
+data_source: 'Adversary Log New spreadsheet; Adversary Log New spreadsheet (Lvl 75); weaknesses: https://game8.jp/octopathtraveler-sp/456548'
+last_updated: 2026-12-31

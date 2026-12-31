@@ -1,106 +1,160 @@
-# Adversary Log Boss: Flamechurch (120 NPC) EX3
-# SOURCE: Adversary Log New spreadsheet (120 NPCs)
-#
-# Massive HP 120 NPC encounter
+# Lv120 NPC: Skilled Sanctum Knight (腕の立つ聖堂騎士) — Senior Knight + Junior Knight, Flamechurch
+# Rewritten 2026-12-29: the old file had wrong weaknesses (Dagger/Axe/Tome/Ice for both) and no gimmick.
+# The id is kept for existing references; this is an overworld NPC fight, not an EX3 log entry.
 
 id: adversary-120npc-flamechurch-ex3
-display_name: "Flamechurch 120 NPC EX3"
-content_type: adversary_log
+display_name: "Skilled Sanctum Knight (Flamechurch Lv120 NPC: Senior + Junior Knight)"
+display_name_jp: "腕の立つ聖堂騎士"
+content_type: npc_battle
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - 120 NPCs"
+level: 120
+location: "Flamechurch, in front of the cathedral (NPC 8), DAYTIME only. Side quest 聖堂騎士たちの悩み, 200 rubies"
 
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
-ex_rank: ex3
-actions_per_turn: 3
+actions_per_turn: 3  # from the community sheet
 provoke_immunity: true
 
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
-# Multi-enemy encounter
-shield_count: 38
+# Top-level stats = Senior Knight (main NPC). Per-knight weaknesses are under enemies.
 hp: 14782185
+shield_count: 38
 speed: 674
+p_def: 772
+e_def: 772
 
 enemies:
-  - name: "Main NPC"
+  - name: "Junior Knight"
+    name_jp: "後輩騎士"
+    is_main_target: false
+    hp: 12649465
+    shield_count: 35
+    speed: 627
+    p_def: 800
+    e_def: 1027
+    weaknesses:
+      weapons: [sword, dagger]
+      elements: []
+    notes: |
+      KILL FIRST. Mostly elemental (Light) attacks plus party buffs. If the Senior dies while she is alive
+      and not broken, she revives him ("Please stand up, sir!") with extra buffs.
+      From turn 4: mild multi-hit reduction (a 10th hit still does about half damage, Game8).
+      At full gauge: 8 Light hits with Terror (cannot spend BP).
+  - name: "Senior Knight"
+    name_jp: "先輩騎士"
     is_main_target: true
     hp: 14782185
     shield_count: 38
-  - name: "Add"
-    hp: 12649465
-    shield_count: 35
-    notes: "Almost as much HP as main!"
+    speed: 674
+    p_def: 772
+    e_def: 772
+    weaknesses:
+      weapons: [polearm]
+      elements: [light]
+    notes: |
+      Mostly physical Sword attacks, Hemorrhage, Atk/Def down. From turn 4: ignores dodge and damage
+      nullification. At full gauge: multi-hit Flamesword, later with Fatal Sentence (2 turns).
 
-weaknesses:
-  elements:
-    - ice
-  weapons:
-    - dagger
-    - axe
-    - tome
-
-# ===========================================================================
-# MECHANICS
-# ===========================================================================
 mechanics:
-  - name: "Successive Strike Resistance"
+  - name: "Crisis Prevention (double-break punishment)"
     mechanic_type: passive
-    trigger: "Permanent (all 120 NPCs)"
+    trigger: "Start of a turn with BOTH knights broken, even if the breaks were one turn apart"
     target: all
-    effects: ["Multi-hit attacks deal less damage per hit"]
-    threat_level: high
-    counter_strategy: "Use single-hit nukes for damage"
+    effects:
+      - "Both take 100% reduced damage (hits show about 1)"
+    threat_level: critical
+    counter_strategy: |
+      Never have both broken when a turn ends. Avoid shaving both evenly: hold AoE shield removal
+      (Rocbouquet EX, Final Emperor EX) until one knight is dead. With only one knight left this is gone.
 
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  120 NPC Flamechurch - MASSIVE HP encounter.
-  
-  EX3 CHARACTERISTICS:
-  - Main HP: 14,782,185
-  - Add HP: 12,649,465 (almost as much as main!)
-  - Total HP: ~27.4 MILLION
-  - Shields: 38/35
-  - Speed: 674
-  
-  This is an extremely high HP fight.
-  
-  SUCCESSIVE STRIKE RESISTANCE applies!
-  - Single-hit nukes essential
-  - Multi-hit for shields only
-  
-  Limited weakness options (Dagger/Axe/Tome/Ice).
+  - name: "Revive"
+    mechanic_type: other
+    trigger: "Senior dies while the Junior is alive and not broken"
+    target: single
+    effects: ["Junior revives him at 20% HP and buffs both"]
+    threat_level: high
+    counter_strategy: "Kill the Junior first."
+
+  - name: "Turn 4 buffs"
+    mechanic_type: buff_self
+    trigger: "Start of turn 4, always (the other knight does it if one is broken)"
+    target: all
+    effects:
+      - "Senior: Sword damage up, ignores dodge and damage nullification (permanent)"
+      - "Junior: reduced multi-hit damage"
+    threat_level: medium
+    counter_strategy: "Use cover, barriers and Undying instead of dodge or block. Prefer few, big hits on the Junior."
+
+  - name: "Master's Wrath"
+    mechanic_type: enrage
+    trigger: "From turn 15"
+    target: all
+    effects: ["999,999 fixed damage to everyone; also shield restore and regen"]
+    threat_level: critical
+    counter_strategy: "Hard limit: win within 14 turns."
+
+  - name: "Full-gauge attacks"
+    mechanic_type: ultimate
+    trigger: "Gauge fills by 1 per turn (max 6); a break lowers it by 4"
+    target: front_row
+    effects:
+      - "Senior: multi-hit Flamesword; Junior: 8 Light hits plus Terror (2 turns)"
+    threat_level: high
+    counter_strategy: "Expect the first around turn 6-7. Have ailment immunity (Rikku's ultimate) and Undying or barriers ready."
+
+turn_limit: 14
+enrage_turn: 15
+enrage_description: "Master's Wrath: 999,999 fixed damage to both rows"
+critical_turns:
+  - turn: 4
+    event: "Permanent buffs on both knights"
+    required_action: "Dodge and block stop working against the Senior"
+  - turn: 6
+    event: "First full-gauge attacks become possible"
+    required_action: "Ailment immunity plus Undying/barrier/cover"
+  - turn: 15
+    event: "Overkill on the whole party"
+    required_action: "Win before this turn"
 
 required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Stack debuffs"
-  - role: healer
-    priority: required
-    reason: "Survive 3 actions"
-  - role: buffer
-    priority: required
-    reason: "Maximum damage stacking needed"
   - role: dps
     priority: required
-    reason: "Single-hit nukes for 27M+ HP"
-  - role: breaker
+    reason: "27.4M HP in 14 turns, with a different weakness on each knight"
+  - role: tank
+    priority: strongly_recommended
+    reason: "Cover tank only: provoke is blocked, the Senior ignores dodge"
+  - role: healer
     priority: required
-    reason: "38+ shields"
+    reason: "Constant heavy damage; automatic healing and Undying save turns"
 
-recommended_weakness_coverage:
-  - dagger
-  - axe
-  - tome
-  - ice
+required_capabilities:
+  - "Damage that works on both weakness sets (Noel after Law of Absorption hits every weapon weakness)"
+  - "Control over which knight breaks"
 
-# ===========================================================================
-# METADATA
-# ===========================================================================
+recommended_weakness_coverage: [sword, dagger, polearm, light]
+
+general_strategy: |
+  Two ways to win (Reddit, Game8 JP):
+  A) Kill them without relying on breaks. u/cockoissant: "using Noel to KO them without breaking is the way
+     to go"; u/BrickSuccessful4703: "Noel can one-shot them" (with strong accessories and buffs).
+  B) Break and burst one at a time. Game8 plans two breaks per knight, 5M+ damage per break.
+  Order: Junior first (Game8 JP). Some players take the Senior first and break or kill the Junior in the
+  same turn (u/sderttreds, u/Spare-College); that needs exact timing.
+  Ally Skill: Timid Ex-Mercenary (Coldcape Lv120 NPC, Dominance 10): 8 uses, all foes -15% P/E.Atk.
+  Clears with few premium accessories are reported, including a JP F2P one using collab units (Final
+  Emperor, Auron, Levina EX2, Pardis III EX, Molrusso EX, Aviete, Yuna, Tidus; Game8 comment 18).
+
+  EXAMPLE TEAM (cleared 2026-12-29 with approach A): 120npc-flamechurch-noel-absorption.
+
+common_mistakes:
+  - "Shaving both knights evenly with AoE, so both break together and take no damage"
+  - "Killing the Senior first while the Junior is up: he comes back"
+  - "Provoke or dodge tanks"
+  - "Passing turn 14"
+
 data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+data_notes: |
+  HP, shields, speed, defenses, weaknesses, turn-15 rule: NiaDB in-game data (senior-knight, junior-knight).
+  Gimmick, turn-4 buffs and kill order: Game8 JP, matching Reddit. Actions per turn: community sheet.
+data_source: |
+  https://meowdb.com/db/octopath-traveler-cotc/enemies/senior-knight; .../enemies/junior-knight;
+  https://game8.jp/octopathtraveler-sp/641816; https://game8.jp/octopathtraveler-sp/540053;
+  Reddit r/OctopathCotC 1y52wq5, 1uaqqtu, 1omwc1r, 1p9lbls
+last_updated: 2026-12-29

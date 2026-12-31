@@ -27,12 +27,13 @@ weaknesses:
 
 hp_thresholds:
   - hp_percent: 85
-    event: "Crow Summon"
-    behavior_changes: "Summons stronger crows"
+    event: Crow Call
+    behavior_changes: Summons two crows and changes pattern
+    actions_per_turn: 2
   - hp_percent: 50
-    event: "Enhanced Pattern"
-    behavior_changes: "Very dangerous attacks"
-
+    event: Body Fighting Art
+    behavior_changes: Weakness locks and counter end; permanent staff damage up and a new pattern
+    actions_per_turn: 3
 auras:
   - name: "Rotating Weakness Lock"
     trigger: "Every turn"
@@ -47,12 +48,12 @@ auras:
 
 general_strategy: |
   EX2 version with ~3x HP.
-  
+
   CRITICAL CHALLENGES:
   - Debuff clear makes sustained damage hard
   - Rotating weakness requires tracking
   - High speed requires tuning
-  
+
   IMPORTANT:
   - 3500+ HP per character
   - Fiore EX Cover almost mandatory
@@ -81,5 +82,109 @@ recommended_weakness_coverage:
   - tome
 
 data_confidence: theoretical
-data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/409368"
+last_updated: 2026-12-31
+mechanics:
+  - name: Body Sealing Art
+    mechanic_type: counter
+    trigger: Turn 1, then at break recovery without using an action
+    target: self
+    effects:
+      - Acts twice per turn from the next turn (permanent)
+      - Locks the polearm and light weaknesses
+      - Hitting a locked weakness gives him 1 extra action next turn
+    threat_level: critical
+    counter_strategy: Attack only the open weakness, or use skills that remove shields regardless of weakness
+  - name: Purge and Shift
+    mechanic_type: buff_self
+    trigger: End of every turn while HP is 50% or higher
+    target: self
+    effects:
+      - Removes his own debuffs
+      - Changes which weaknesses are locked and countered
+    threat_level: high
+    counter_strategy: Check the locks every turn; use defense buffs on the party because debuffs do not last
+  - name: Crow Call
+    mechanic_type: phase_transition
+    trigger: Next action after HP is 85% or lower (break recovery if reached during a break), once
+    target: self
+    effects:
+      - Summons both familiar crows
+    threat_level: high
+    counter_strategy: Stop attacking Yan Long and defeat the crows first with axe or tome
+  - name: Body Fighting Art
+    mechanic_type: enrage
+    trigger: Next action after HP is 50% or lower (break recovery if reached during a break), once
+    target: self
+    effects:
+      - Removes his weakness locks and counter
+      - Permanent staff damage up
+      - Acts three times per turn from the next turn (permanent)
+      - At the end of each turn he still removes his own debuffs (悪祓)
+    threat_level: critical
+    counter_strategy: Besides defense buffs, apply attack debuffs every turn before he acts, using fast 
+      debuffers
+  - name: Rock-Splitting Dragon Staff
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong physical attack on one character
+    threat_level: high
+    counter_strategy: Use defense buffs; Fiore EX can cover the target
+  - name: Cloud Heaven Staff Chain
+    mechanic_type: attack
+    trigger: HP 85% or lower; frequent at 50% or lower
+    target: random
+    damage_type: physical
+    effects:
+      - 3 to 5 staff hits on random targets
+      - Each hit lowers Phys. Def for 2 turns
+    threat_level: high
+    counter_strategy: Keep defense buffs active
+  - name: Ice attacks with Staff Res down
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: ice
+    effects:
+      - '大棍華気氷: ice attack on the front row and Staff Res down for 2 turns, from 85% HP'
+      - '華気氷: 2 ice hits on random targets, each lowering Staff Res for 2 turns'
+    threat_level: medium
+    counter_strategy: Keep defense buffs active
+  - name: Body Tempering Art
+    mechanic_type: buff_self
+    trigger: HP 85% or lower
+    target: self
+    effects:
+      - Recovers about 14000 HP
+      - Phys. Def up for 3 turns
+    threat_level: low
+    counter_strategy: No specific counter known
+enemies:
+  - name: Yan Long EX2
+    name_jp: イェンロン
+    is_main_target: true
+  - name: Familiar Crow Wu
+    name_jp: 使いガラス・ウー
+    weaknesses:
+      weapons:
+        - axe
+        - tome
+      elements: []
+    notes: 'Summoned at 85% HP. Gives Yan Long Phys. Atk and Crit up for 3 turns and uses physical attacks on the
+      front row or one character. Log shields: rank 1-3 10/11/12, EX1 14.'
+  - name: Familiar Crow Xu
+    name_jp: 使いガラス・シゥ
+    weaknesses:
+      weapons:
+        - axe
+        - tome
+      elements: []
+    notes: 'Summoned at 85% HP. Random wind attacks with Speed down or Blindness, and 5000 HP regeneration for Yan
+      Long for 3 turns. Log shields: rank 1-3 9/10/11, EX1 13.'
+common_mistakes:
+  - Hitting a locked weakness, which gives him an extra action
+  - Planning a long fight around attack debuffs applied once
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

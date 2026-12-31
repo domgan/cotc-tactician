@@ -77,21 +77,11 @@ enemies:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  Key changes from base:
-  - Extreme HP (2,610,510)
-  - Maximum shield count (27)
-  - Very high speed (469)
-  - 3 actions per turn from early fight
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  - May take 50-100+ turns without optimal setup
-  
-  Recommended HP per character: 4000+
+  The two aides share no weaknesses. Bring four characters from sword, bow, staff and tome jobs and four from polearm, dagger, axe and fan jobs.
+  Pair one from each group in every front and back slot, so all four columns can deal damage whichever aide is broken.
+  Lower both aides' HP evenly by swapping, and defeat them as close together as possible. Each gets stronger when the other falls.
+  Always finish the Rearguard first. If the Vanguard falls first, the Rearguard heals 9999 HP.
+  The page recommends Paula (ポーラ), who gives HP regen when swapping.
 
 required_roles:
   - role: debuffer
@@ -118,6 +108,65 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/360175"
+last_updated: 2026-12-31
+mechanics:
+  - name: Rearguard's Recovery Treatment
+    mechanic_type: enrage
+    trigger: The Rearguard's next action if the Vanguard is down, from turn 3 onward
+    target: self
+    effects:
+      - The Rearguard heals itself for 9999 HP
+      - Permanent HP regen (111 per turn listed)
+    threat_level: critical
+    counter_strategy: Always defeat the Rearguard before the Vanguard
+  - name: Vanguard's Strengthening Drug
+    mechanic_type: enrage
+    trigger: The Vanguard's next action if the Rearguard is down, from turn 3 onward
+    target: self
+    effects:
+      - Permanent Phys. Atk up for the Vanguard
+    threat_level: medium
+    counter_strategy: Have the Vanguard's HP low already and finish it right after the Rearguard
+  - name: Matchless Thrust
+    mechanic_type: ultimate
+    trigger: The turn after the Vanguard braces itself
+    target: single
+    damage_type: physical
+    effects:
+      - Strong physical attack on one character
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Rearguard's Fire Dragon Breath
+    mechanic_type: ultimate
+    trigger: The turn after the Rearguard braces itself
+    target: single
+    damage_type: elemental
+    element: fire
+    effects:
+      - Strong fire attack on one character
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Vital Thrust
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Fairly strong polearm attack from the Vanguard
+      - The Vanguard also has a weaker 2-hit polearm attack and a plain attack
+    threat_level: low
+    counter_strategy: No specific counter known
+  - name: Rearguard's First Aid
+    mechanic_type: other
+    target: self
+    effects:
+      - The Rearguard heals one enemy (200 HP listed for the story fight)
+    threat_level: low
+    counter_strategy: No specific counter known
+display_name_jp: 側近(前衛)
+common_mistakes:
+  - Defeating the Vanguard first, which triggers the Rearguard's full heal
+  - Focusing on one aide while the other still has high HP
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

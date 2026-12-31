@@ -1,25 +1,15 @@
-# Adversary Log Boss: Cecil the Dreadborn Dark Knight EX3
-# SOURCE: Adversary Log New spreadsheet (Lvl 25)
-#
-# Physical/Elemental resistance cycling
+# Cecil the Dreadborn Dark Knight EX3
+# Mechanics rebuilt 2026-12-31 (see data_notes)
 
 id: adversary-cecil-the-dreadborn-dark-knight-ex3
-display_name: "Cecil the Dreadborn Dark Knight EX3"
+display_name: Cecil the Dreadborn Dark Knight EX3
 content_type: adversary_log
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - Lvl 25"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
+location: Adversary Log (宿敵の写記) - Lvl 25
 base_boss_id: adversary-cecil-the-dreadborn-dark-knight
 ex_rank: ex3
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
 shield_count: 26
 hp: 4998210
 speed: 457
@@ -27,81 +17,66 @@ p_atk: 2670
 p_def: 480
 e_atk: 3151
 e_def: 572
-
 weaknesses:
-  elements:
-    - fire
-    - ice
-    - light
   weapons:
-    - sword
-    - staff
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
-mechanics:
-  - name: "Physical Resistance (Pre-Break)"
-    mechanic_type: buff_self
-    trigger: "Before recovering from first break"
-    target: all
-    effects: ["Physical Resistance Up"]
-    threat_level: medium
-    counter_strategy: "Use elemental attacks before first break"
-  - name: "Elemental Resistance (Post-Break)"
-    mechanic_type: buff_self
-    trigger: "After recovering from first break"
-    target: all
-    effects: ["Elemental Resistance Up (replaces Physical)"]
-    threat_level: medium
-    counter_strategy: "Switch to physical attacks after first break"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  EX3 Cecil the Dreadborn Dark Knight - Resistance switching.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 4,998,210
-  - Shields: 26
-  - Speed: 457
-  
-  KEY MECHANICS (FROM SPREADSHEET):
-  - BEFORE first break: Has Physical Resistance
-  - AFTER first break: Switches to Elemental Resistance
-  
-  STRATEGY:
-  1. Phase 1 (before break): Use ELEMENTAL attacks
-  2. Break the boss
-  3. Phase 2 (after break): Switch to PHYSICAL attacks
-  
-  Bring hybrid teams with both damage types!
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Stack debuffs"
-  - role: healer
-    priority: required
-    reason: "Survive"
-  - role: buffer
-    priority: required
-    reason: "Damage stacking"
-  - role: dps
-    priority: required
-    reason: "Need BOTH physical and elemental damage"
-
-recommended_weakness_coverage:
-  - sword
-  - staff
-  - fire
+  - polearm
+  - bow
+  elements:
   - ice
+  - lightning
   - light
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+mechanics:
+- name: Counter Magic
+  mechanic_type: counter
+  trigger: Battle start and break recovery; removed by a break
+  target: single
+  effects:
+  - Blocks and counters elemental attacks with Tornado, which sets the target's HP to 1
+  threat_level: critical
+  counter_strategy: Use physical attacks until he is broken, then burst with either type.
+- name: Big Bang
+  mechanic_type: ultimate
+  trigger: The action after he powers up, unless broken
+  target: front_row
+  effects:
+  - Very strong non-elemental damage
+  threat_level: critical
+  counter_strategy: Break him before his next action, or use barriers and Undying.
+- name: Second half
+  mechanic_type: phase_transition
+  trigger: Below 50% HP
+  target: all
+  effects:
+  - Adds Bio (Toxin), Flare, Meteor and Black Hole
+  threat_level: high
+  counter_strategy: Save a burst for the last half.
+required_roles:
+- role: dps
+  priority: required
+  reason: Physical breakers (Polearm, Bow) plus any burst
+- role: healer
+  priority: required
+  reason: Constant AoE damage
+- role: buffer
+  priority: strongly_recommended
+  reason: Burst during breaks
+- role: debuffer
+  priority: strongly_recommended
+  reason: Atk down and Def down
+recommended_weakness_coverage:
+- polearm
+- bow
+- ice
+- lightning
+- light
+general_strategy: |
+  Break with Polearm or Bow: elemental attacks trigger Counter Magic. During the break, Ice, Lightning and Light are safe.
+common_mistakes:
+- Elemental attacks before the first break
+data_confidence: theoretical
+data_notes: 'Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). Mechanics
+  are from the fandom wiki and NiaDB (story and Lv100 versions); EX3 may add more. The earlier text advised elemental
+  attacks before the break, the opposite of what Counter Magic allows.'
+data_source: Adversary Log New spreadsheet (stats); https://meowdb.com/db/octopath-traveler-cotc/enemies/cecil-the-dreadborn-dark-knight;
+  https://octopathtraveler.fandom.com/wiki/Cecil_the_Dark_Knight
+last_updated: 2026-12-31

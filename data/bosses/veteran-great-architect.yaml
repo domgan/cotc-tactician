@@ -1,0 +1,67 @@
+id: veteran-great-architect
+display_name: Great Architect
+display_name_jp: 偉大なる建築家
+content_type: npc_battle
+difficulty: hard
+level: 85
+location: Valore main street (ヴァローレ)
+shield_count: 14
+weaknesses:
+  weapons:
+    - staff
+  elements:
+    - dark
+mechanics:
+  - name: Bleeding Sweep
+    mechanic_type: attack
+    trigger: Often on break recovery when it is broken every 2 turns
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+      - Bleeding for 3 turns
+    threat_level: high
+    counter_strategy: Offset the Bleeding with party-wide healing over time
+  - name: Three-way Cleave
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 physical hits on random targets
+      - Dangerous when all 3 land on one unit
+    threat_level: medium
+    counter_strategy: Keep a Phys. Def buff on the front row
+  - name: Full-force Slash
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+    threat_level: medium
+    counter_strategy: Phys. Def buffs and steady healing
+  - name: Gets Serious
+    mechanic_type: enrage
+    trigger: Turn 15, shifted if it is broken at that point
+    target: self
+    effects:
+      - Becomes immune to status ailments
+      - Uses Veteran Wave (歴戦の波動) every turn after that for 99999 damage, enough to wipe 8 living units in 2 
+        turns
+    threat_level: critical
+    counter_strategy: Treat the fight as a turn limit and bring enough damage
+recommended_weakness_coverage:
+  - staff
+  - dark
+general_strategy: |
+  All its attacks are physical, so Phys. Def buffs and healing cover most of the danger.
+  Safer plan: break every 3 turns. The guide saw the bleeding attack much less often this way.
+  Faster plan: break before it acts on turn 2. This needs about 260 speed and at least one unit whose multi-hits work regardless of weakness.
+  With the faster plan, keep healing over time active for the Bleeding on its recovery turn.
+  Put shield breakers in front and strong attackers in back, then swap for the break.
+  Bring supporters that restore SP for the faster plan.
+data_confidence: verified
+data_notes: "Drops the Veteran axe (歴戦 weapon). Names are translations from Japanese, not the GL names. HP is not
+  known. Unclear: The link between 3-turn breaks and fewer bleeding attacks is the guide's own observation, and
+  it says it does not know the reason."
+data_source: https://game8.jp/octopathtraveler-sp/364764; https://game8.jp/octopathtraveler-sp/472454
+last_updated: 2026-12-31

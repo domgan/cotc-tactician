@@ -59,11 +59,81 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  TODO: Add strategy notes for this fight.
+  Break him as fast as you can with weakness attacks. A break removes Death Sentence from the party.
+  In the second half of the fight, attacks off his weaknesses deal 1 damage, so bring several characters who hit them.
+  Keep Phys. Atk and Elem. Atk down on him and heal regularly. His attacks are too heavy to rush him with most teams.
+  In the story, Auguste, the Prince of Thieves follows right after with no chance to change the team. Plan weaknesses for both fights.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359584"
+last_updated: 2026-12-31
+mechanics:
+  - name: Death Sentence
+    mechanic_type: debuff_party
+    target: single
+    effects:
+      - Death Sentence on one character (count 5), who is KO'd when it ends
+      - Breaking him removes it
+    threat_level: high
+    counter_strategy: Break him before the count reaches 0
+  - name: Now for the Finale
+    mechanic_type: ultimate
+    trigger: The turn after he says it is time to lower the curtain
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark attack on the front row
+      - Death Sentence (count 5)
+    threat_level: critical
+    counter_strategy: Keep Elem. Atk down on him and HP high, then break him to clear Death Sentence
+  - name: Off-Weakness Resistance
+    mechanic_type: phase_transition
+    trigger: The turn his HP falls to 45% or below
+    target: self
+    effects:
+      - Permanent resistance to everything that is not a weakness
+      - Attacks off his weaknesses deal 1 damage
+    threat_level: high
+    counter_strategy: Bring several characters who can hit his weaknesses
+  - name: Silencing Meter
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical attack on the front row
+      - Silence (4 turns)
+    threat_level: high
+    counter_strategy: Keep Phys. Atk down on him and heal regularly
+  - name: Meter of the End
+    mechanic_type: debuff_party
+    target: random
+    damage_type: physical
+    effects:
+      - 3 weak physical hits on random targets
+      - The hits inflict Poison, Paralysis and Sleep in turn (4 turns)
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Spreading Passion
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Dark attack on the front row
+      - He also has a single-target dark attack and a plain physical attack
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on him
+hp_thresholds:
+  - hp_percent: 45
+    event: Off-weakness resistance
+    behavior_changes: Gains permanent resistance to everything except his weaknesses, so other attacks deal 1 
+      damage
+display_name_jp: 劇作家アーギュスト
+common_mistakes:
+  - Relying on damage that does not hit his weaknesses, which stops working in the second half
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The skill table puts the resistance at 45% HP or below, while the tips say roughly half. The table value is used.'

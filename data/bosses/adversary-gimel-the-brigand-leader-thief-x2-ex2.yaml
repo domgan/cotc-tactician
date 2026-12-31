@@ -74,20 +74,9 @@ enemies:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~120x HP.
-  
-  Key changes from base:
-  - Much higher HP (2,400,000)
-  - Higher shield count (23)
-  - Much higher speed (401)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  Kill the two Thieves first. This opens the wind and dagger weaknesses, and nothing bad happens for it.
+  When a Thief recovers from a break it uses Magic Steal, so do not plan skills on low-SP units that turn.
+  Silence here blocks one skill at a time. Bring plenty of thieves and hunters so basic attacks can still cut shields.
 
 required_roles:
   - role: debuffer
@@ -113,6 +102,54 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/360309"
+last_updated: 2026-12-31
+mechanics:
+  - name: Hide Behind Subordinates
+    mechanic_type: passive
+    trigger: Battle start
+    target: self
+    effects:
+      - Locks its dagger and wind weaknesses
+      - First Thief killed unlocks wind, second Thief killed unlocks dagger
+    threat_level: medium
+    counter_strategy: Kill both Thieves first
+  - name: Steal Everyone's Skills
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack
+      - Silence for 3 turns
+    threat_level: high
+    counter_strategy: Bring units whose basic attack hits a weakness, so shields still drop under Silence
+  - name: Steal Skill
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical hit with Silence for 3 turns
+      - A second version hits random targets twice, each hit adding Silence for 3 turns
+    threat_level: medium
+    counter_strategy: Use basic attacks on weaknesses while skills are blocked
+  - name: Full-Force Slash
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong physical hit on one unit
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Spinning Slash
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+    threat_level: low
+    counter_strategy: No specific counter known
+display_name_jp: 盗賊の長ギメル
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

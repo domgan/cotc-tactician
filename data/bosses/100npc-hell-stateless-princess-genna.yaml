@@ -34,7 +34,7 @@ enemies:
       Secondary target.
       Lower defenses - easier to damage.
       Kill first or focus main target - depends on strategy.
-      
+
   - name: "Stateless Princess Genna"
     name_jp: "亡国の王女ジェンナ"
     is_main_target: true
@@ -85,29 +85,30 @@ recommended_weakness_coverage:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
+  Two enemies with different weaknesses. Build one row for tome and light and the other for polearm and ice.
+  Defeat Genna first unless you can remove the Wild Eagle very quickly.
+  Break her on the turn after High-speed Staff, before the shield lock goes up.
+  She still moves to 3 actions per turn after recovering, so finish her soon after.
+  Budget about 7 turns, or roughly 2 breaks, for each enemy.
+
+  EARLIER NOTES:
   2-ENEMY Hell NPC encounter (★★★★★☆).
-  
   Enemy breakdown:
   1. Wild Eagle: 803k HP, 18 shields, polearm/ice weak
   2. Genna: 964k HP, 24 shields, tome/light weak
-  
   Key challenges:
   - Total ~1.77M HP across both enemies
   - Different weakness sets
   - Genna is extremely fast (432 speed)
-  
   Strategy options:
-  
   Option A - Focus Genna first:
   - Bring tome/light coverage
   - Ignore Wild Eagle until Genna down
   - Pros: Removes the fast, high-damage threat
-  
   Option B - Kill Wild Eagle first:
   - Polearm/ice coverage to break quickly
   - Easier 18-shield break
   - Reduces incoming damage
-  
   Option C - Break both, AoE burst:
   - Need both weakness types
   - Coordinate double break
@@ -117,5 +118,52 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP + MeowDB"
-last_updated: 2025-12-21
+data_source: "Game8 JP + MeowDB; https://game8.jp/octopathtraveler-sp/456661"
+last_updated: 2026-12-31
+mechanics:
+  - name: Poison Staff into Poison Burst Staff
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Poison Staff (毒撒杖) first poisons the front row for 2 turns
+      - Poison Burst Staff is stronger against a poisoned target and removes the Poison
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Execution Preparation
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Shields drop by at most 1 per action, permanently
+      - Critical damage up, permanently
+      - The party's front row cannot swap for 2 turns
+    threat_level: critical
+    counter_strategy: Break her on the turn after High-speed Staff (高速杖) to avoid it
+  - name: Blast Staff
+    mechanic_type: phase_transition
+    trigger: On break recovery if Execution Preparation was avoided
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong staff attack
+      - Acts 3 times per turn from the next turn
+    threat_level: critical
+    counter_strategy: Defeat her as soon as possible after this
+  - name: Speed-up staff attacks
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong staff attack on the front row
+      - Permanently raises her Speed and Crit each time
+    threat_level: high
+    counter_strategy: Use High-speed Staff as the cue to break her next turn
+weaknesses:
+  weapons:
+    - tome
+  elements:
+    - light
+common_mistakes:
+  - Leaving Genna alone until her shield lock is active
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  Unlike the other level 100 NPC pages, this one lists no turn 14 enrage for either enemy.'

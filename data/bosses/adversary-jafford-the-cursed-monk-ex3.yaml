@@ -1,169 +1,119 @@
-# Adversary Log Boss: Jafford the Cursed Monk EX3
-# SOURCE: Adversary Log New spreadsheet (Solistia Lvl 75)
-#
-# EX3 variant with Ouma mode switching and Priest revival
+# Jafford the Cursed Monk EX3
+# Mechanics rebuilt 2026-12-31 (see data_notes)
 
 id: adversary-jafford-the-cursed-monk-ex3
-display_name: "Jafford the Cursed Monk EX3"
+display_name: Jafford the Cursed Monk EX3
+display_name_jp: 執貌の呪僧ガファウド
 content_type: adversary_log
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - Solistia Lvl 75"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
+location: Adversary Log (宿敵の写記) - Solistia Lvl 75
 base_boss_id: adversary-jafford-the-cursed-monk
 ex_rank: ex3
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
-# Multi-enemy encounter: Jafford + Priest add
 shield_count: 28
 hp: 2311702
 speed: 433
 p_def: 308
 e_def: 334
-
 enemies:
-  - name: "Jafford the Cursed Monk"
-    is_main_target: true
-    hp: 2311702
-    shield_count: 28
-  - name: "Priest Add"
-    hp: 99999
-    shield_count: 9999
-    notes: "Revived at 100% HP if killed while Jafford in Ouma Guardian mode"
-
-weaknesses:
-  elements:
-    - fire
-    - lightning
-  weapons:
-    - polearm
+- name: Jafford the Cursed Monk
+  is_main_target: true
+  hp: 2311702
+  shield_count: 28
+  weaknesses:
+    weapons:
     - bow
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
-mechanics:
-  - name: "Weakness Cycling"
-    mechanic_type: other
-    trigger: "Every two turns (if top add alive)"
-    target: all
-    effects: ["Changes weaknesses"]
-    threat_level: medium
-    counter_strategy: "Track weakness rotation"
-  - name: "Ouma Guardian Mode"
-    mechanic_type: buff_self
-    trigger: "Mode activation"
-    target: all
-    effects: ["Physical and Elemental Resistance Up"]
-    threat_level: high
-    counter_strategy: "Wait for Ouma Strike mode for damage"
-  - name: "Ouma Strike Mode"
-    mechanic_type: buff_self
-    trigger: "Mode swap"
-    target: all
-    effects: ["Resistance buffs removed"]
-    threat_level: low
-    counter_strategy: "This is your damage window!"
-  - name: "Priest Revival"
-    mechanic_type: other
-    trigger: "End of turn (if in Ouma Guardian mode)"
-    target: all
-    effects: ["Revives Priest add at 100% HP"]
-    threat_level: critical
-    counter_strategy: "Kill Priest during Ouma Strike mode, or kill Jafford first"
-  - name: "Full BP (Ouma Guardian): Stillness"
-    mechanic_type: ultimate
-    trigger: "Full BP in Ouma Guardian mode"
-    target: front_row
-    effects: ["Inflicts Stillness (disables a skill)"]
-    threat_level: high
-    counter_strategy: "Break before Full BP if in Guardian mode"
-  - name: "Full BP (Ouma Strike): 3x AoE Light + Charm"
-    mechanic_type: ultimate
-    trigger: "Full BP in Ouma Strike mode"
-    target: all
-    damage_type: elemental
-    element: light
-    effects: ["Charm"]
-    threat_level: critical
-    counter_strategy: "Charm immunity essential; break before Full BP"
-
-auras:
-  - name: "Ouma Guardian"
-    trigger: "Mode cycling"
-    active_indicator: "Defensive stance"
-    counter_effect: "Physical/Elemental Resistance Up; Priest revival at end of turn"
-    removal_condition: "Mode swap to Ouma Strike"
-  - name: "Ouma Strike"
-    trigger: "Mode cycling"
-    active_indicator: "Offensive stance"
-    counter_effect: "Resistance removed - damage window"
-    removal_condition: "Mode swap to Ouma Guardian"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  EX3 variant - EXTREME difficulty with mode switching.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 2,311,702 + Priest add
-  - Shields: 28
-  - Speed: 433
-  
-  KEY MECHANICS (FROM SPREADSHEET):
-  - If top add alive: Weaknesses change every 2 turns
-  - TWO MODES:
-    1. Ouma Guardian: Phys/Ele Resistance Up, revives Priest at end of turn!
-    2. Ouma Strike: Resistance removed - YOUR DAMAGE WINDOW
-  - Full BP (Guardian): Stillness to frontrow (disables skills)
-  - Full BP (Strike): 3x AoE Light + CHARM
-  
-  STRATEGY:
-  1. Track mode switching (Guardian vs Strike)
-  2. Save damage for Ouma Strike mode (no resistance)
-  3. DON'T kill Priest during Guardian mode - it revives at 100%!
-  4. Kill Priest during Strike mode, OR ignore and kill Jafford
-  5. Charm immunity ESSENTIAL for Strike boost attack
-  6. Break before Full BP in both modes
-  
-  PRIEST MANAGEMENT:
-  - Guardian mode: Priest revives at 100% if killed!
-  - Strike mode: Kill Priest during this window
-  - Alternative: Just focus on Jafford
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Attack debuffs (only effective in Strike mode)"
-  - role: healer
-    priority: required
-    reason: "Survive boost attacks"
-  - role: buffer
-    priority: required
-    reason: "Stack damage for Strike mode windows"
-  - role: dps
-    priority: required
-    reason: "Focus fire during Strike mode"
-  - role: tank
-    priority: strongly_recommended
-    reason: "Handle targeted attacks"
-
-recommended_weakness_coverage:
-  - polearm
+    - staff
+    elements:
+    - lightning
+    - wind
+- name: The Undying
+  name_jp: 不死なるモノ
+  weaknesses:
+    weapons:
+    - sword
+    - polearm
+    - axe
+    elements:
+    - fire
+  notes: The stats sheet lists 99,999 HP and 9,999 shields for this enemy at EX3; not confirmed.
+weaknesses:
+  weapons:
   - bow
-  - fire
+  - staff
+  elements:
   - lightning
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Solistia Lvl 75)"
-last_updated: 2026-01-04
+  - wind
+mechanics:
+- name: Three actions
+  mechanic_type: passive
+  trigger: Battle start
+  target: self
+  effects:
+  - 3 actions per turn, permanent
+  threat_level: high
+  counter_strategy: Atk down and Def up from turn 1.
+- name: The Undying
+  mechanic_type: other
+  trigger: Battle start
+  target: all
+  effects:
+  - Summons an undead ally that covers him on turn 1
+  - It lowers BP by 2, charms one unit, or spreads Terror
+  threat_level: high
+  counter_strategy: Break or kill it early.
+- name: Swamp of decay
+  mechanic_type: debuff_party
+  trigger: Every turn end
+  target: all
+  effects:
+  - Toxin on both rows, 2 turns
+  threat_level: high
+  counter_strategy: Regen on both rows or ailment immunity.
+- name: Eternal dream
+  mechanic_type: ultimate
+  trigger: The turn after he starts meditating
+  target: all
+  effects:
+  - Comatose on both rows, 2 turns
+  threat_level: critical
+  counter_strategy: Break him during the meditation, or wear Comatose immunity.
+- name: SP corruption
+  mechanic_type: debuff_party
+  trigger: Most single and random attacks
+  target: random
+  effects:
+  - SP corruption, 3 turns
+  threat_level: medium
+  counter_strategy: SP support.
+required_roles:
+- role: dps
+  priority: required
+  reason: Bow, Staff, Lightning or Wind
+- role: healer
+  priority: required
+  reason: Constant AoE damage
+- role: buffer
+  priority: strongly_recommended
+  reason: Burst during breaks
+- role: debuffer
+  priority: strongly_recommended
+  reason: Atk down and Def down
+recommended_weakness_coverage:
+- bow
+- staff
+- lightning
+- wind
+general_strategy: |
+  Break him when he starts to meditate. Toxin every turn means both rows need healing.
+common_mistakes:
+- Ignoring the meditation turn
+- Healing only the front row
+data_confidence: theoretical
+data_notes: 'Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). His undead
+  summons are weak to Sword, Polearm, Axe and Fire. Mechanics are from Game8 JP, which covers the story fight and
+  lower ranks; EX3 may add more. The earlier mechanics text came from sheet comments and was removed: it described
+  Blood Pact Bishop Jafford.'
+data_source: 'Adversary Log New spreadsheet; Adversary Log New spreadsheet (Solistia Lvl 75); weaknesses: https://game8.jp/octopathtraveler-sp/602118'
+last_updated: 2026-12-31

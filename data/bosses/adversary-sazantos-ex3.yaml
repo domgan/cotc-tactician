@@ -42,52 +42,66 @@ weaknesses:
 # MECHANICS (from Adversary Log New spreadsheet comments)
 # ===========================================================================
 mechanics:
-  - name: "Battle Start Debuff"
-    mechanic_type: debuff_party
-    trigger: "Battle start"
-    target: all
-    effects: ["Atk/Def/MAtk/MDef/Crit/Speed Down to all allies"]
+  - name: Magic Retaliation Stance
+    mechanic_type: counter
+    trigger: Battle start, then at the end of the turn after the physical stance. If a break comes first, on 
+      break recovery
+    target: self
+    damage_type: elemental
+    element: fire
+    effects:
+      - Counters elemental attacks with a strong fire hit and Fire resistance down for 3 turns
+      - Replaces the physical stance
     threat_level: high
-    counter_strategy: "Sazantos (ally) removes debuffs at end of turn 3!"
-  - name: "Sazantos Ally Support"
-    mechanic_type: other
-    trigger: "End of turn 3"
-    target: all
-    effects: ["Removes debuffs", "Fully heals HP and SP", "Starts acting at end of following turns"]
-    threat_level: low
-    counter_strategy: "Wait for turn 3 - Sazantos ally saves you!"
-  - name: "Initial Buff"
-    mechanic_type: buff_self
-    trigger: "Battle start"
-    target: all
-    effects: ["Def/MDef Up for 4 turns", "1x ST attack next action"]
-    threat_level: medium
-    counter_strategy: "Survive first few turns with healing"
-  - name: "1x AoE Sword Blindness"
-    mechanic_type: attack
-    trigger: "Regular action"
-    target: all
+    counter_strategy: Cut shields with polearm, axe and staff
+  - name: Physical Retaliation Stance
+    mechanic_type: counter
+    trigger: End of turn 1, then at the end of the turn after the magic stance. If a break comes first, on 
+      break recovery
+    target: self
     damage_type: physical
-    effects: ["Blindness"]
-    threat_level: medium
-    counter_strategy: "Cleanse"
-  - name: "1x AoE Dark Sleep"
-    mechanic_type: attack
-    trigger: "Regular action"
+    effects:
+      - Counters physical attacks with a strong sword hit and Fire resistance down for 3 turns
+      - Replaces the magic stance
+    threat_level: high
+    counter_strategy: Cut shields with ice and dark
+  - name: Embers of Retreating Flame
+    mechanic_type: debuff_party
     target: all
     damage_type: elemental
-    element: dark
-    effects: ["Sleep"]
-    threat_level: high
-    counter_strategy: "Sleep immunity or cleanse"
-  - name: "Weakness Lock (60% HP)"
-    mechanic_type: buff_self
-    trigger: "HP ≤60%"
-    target: all
-    effects: ["Locks ALL weaknesses except one random weakness"]
-    threat_level: critical
-    counter_strategy: "Identify which weakness remains open; may need flexible team"
-
+    element: fire
+    effects:
+      - Fire attack on the whole party
+      - Fire resistance down for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Flame Slashes
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire attack on the front row
+      - Single-target versions hit once or twice
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Armor Break
+    mechanic_type: debuff_party
+    target: single
+    damage_type: physical
+    effects:
+      - Sword hit
+      - Phys. Def down for 3 turns
+    threat_level: low
+    counter_strategy: No specific counter known
+  - name: Consecutive Slashes
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 2 sword hits on one unit
+    threat_level: low
+    counter_strategy: No specific counter known
 hp_thresholds:
   - hp_percent: 60
     event: "Weakness Lock"
@@ -97,36 +111,11 @@ hp_thresholds:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 2,242,594
-  - Shields: 22
-  - Speed: 312
-  
-  UNIQUE MECHANIC (FROM SPREADSHEET):
-  - Battle start: Boss debuffs ALL your allies (all stats down)
-  - HOWEVER: At end of turn 3, ally Sazantos removes all debuffs, 
-    fully heals HP/SP, and starts acting at end of following turns!
-  - Just survive the first 3 turns!
-  
-  KEY MECHANICS:
-  - Def/MDef Up for 4 turns at battle start
-  - AoE Sword (Blindness), AoE Dark (Sleep)
-  - HP ≤60%: Locks ALL weaknesses except ONE RANDOM weakness
-  
-  STRATEGY:
-  1. Survive turns 1-3 (defensive stance, heal through initial damage)
-  2. Turn 3: Sazantos ally saves you with full heal + debuff cleanse
-  3. After 60% HP: Adapt to random remaining weakness
-  4. Bring flexible weakness coverage or single-element focus
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  
-  Recommended HP per character: 4000+
+  The counter stance flips every turn. Turn 1 punishes elemental attacks, turn 2 punishes physical ones, and so on.
+  In the magic stance attack with polearm, axe and staff. In the physical stance attack with ice and dark.
+  Set up the party so all four columns can do both. The guide rates placement above unit choice.
+  Skills that cut shields without a weakness can also trigger the counter, so match them to the stance.
+  It has no aura or boosted attack, so avoiding the counters is most of the fight.
 
   COMMUNITY NOTES (Reddit, unverified):
   - Hardest EX3 per u/Spare-College — must break in 4 turns, kill within 1 break window
@@ -136,6 +125,7 @@ general_strategy: |
     DQ accessory -20% enemy speed). Source:
     https://www.reddit.com/r/OctopathCotC/comments/1r5df51/rainbow_team_setup_guide_for_u/
     https://www.reddit.com/r/OctopathCotC/comments/1nm3zuk/and_all_ex3_is_done/
+  It is not certain whether these notes mean this fight or Sazantos & Signa (adversary-sazantos-signa-ex3).
 
 required_roles:
   - role: debuffer
@@ -161,6 +151,9 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359947"
+last_updated: 2026-12-31
+display_name_jp: サザントス
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

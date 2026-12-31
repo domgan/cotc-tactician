@@ -34,20 +34,11 @@ e_def: 422
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~17x HP.
-  
-  Key changes from base:
-  - Much higher HP (3,130,400)
-  - Higher shield count (33)
-  - Much higher speed (376)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  Bring as many light multi-hit units as you can. Light is a weakness in every set, and the guide wants at least 4 such units.
+  Between 75% and 25% HP, attack only with weaknesses while the barrier is up.
+  Max shields grow by 3 every third break, so aim to finish within about 8 breaks.
+  If things look bad near 25% HP, keep attacking. The event there revives and heals the whole party.
+  After the event, always break the aura attack, or the front row drops to 1 HP.
 
 required_roles:
   - role: debuffer
@@ -68,6 +59,156 @@ recommended_weakness_coverage: []  # No weaknesses parsed
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359672"
+last_updated: 2026-12-31
+mechanics:
+  - name: Absolute One's Perfect Barrier
+    mechanic_type: counter
+    trigger: End of a break recovery turn while HP is between 75% and 25%
+    target: self
+    effects:
+      - Counters every attack that does not hit a weakness, until the next break
+      - The counter adds Poison, Paralysis, Sleep, Bleeding, Silence, Weakening (衰弱) and Awe for 3 turns
+      - Skills that cut shields without a weakness do not work while it is up
+    threat_level: critical
+    counter_strategy: Hit only weaknesses, except right after a break recovery before the barrier is back
+  - name: Divine Impact
+    mechanic_type: ultimate
+    trigger: The turn after ominous power overflows from the ring; used after the 25% HP event
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Sets the HP of the whole front row to 1
+      - Cannot be countered
+    threat_level: critical
+    counter_strategy: Break the boss before it fires
+  - name: Blazing Evil Eye
+    mechanic_type: enrage
+    trigger: The turn its HP drops to 50% or less, or the break recovery turn if that happens during a break
+    target: front_row
+    effects:
+      - 'Boss: permanent Phys. Atk, Phys. Def, Elem. Atk and Elem. Def up'
+      - 'Front row: permanent Phys. Def, Elem. Def, Speed and Crit down'
+    threat_level: high
+    counter_strategy: Push to 25% HP, where Princess Alaune removes the boss's defence buffs
+  - name: Ring Glow
+    mechanic_type: phase_transition
+    trigger: Break recovery
+    target: self
+    effects:
+      - Changes its weaknesses
+      - Every third break also raises max shields by 3, with no message
+    threat_level: high
+    counter_strategy: Check max shields at each break recovery and finish within about 8 breaks
+  - name: Submit to Me
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical attack
+      - Phys. Atk down, Elem. Atk down and Awe for 3 turns
+    threat_level: high
+    counter_strategy: Princess Alaune can clear Awe from the front row
+  - name: Crushing Attacks with Awe
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Front-row elemental attack with Awe for 3 turns
+      - Single-target physical versions add Awe for 3-4 turns, one of them also SP Taint
+      - Awe blocks boosting and end-of-turn BP recovery until a break or until it runs out
+    threat_level: high
+    counter_strategy: Princess Alaune can clear Awe from the front row
+  - name: Divine Blow
+    mechanic_type: attack
+    target: single
+    damage_type: elemental
+    effects:
+      - Sets one unit's HP to 1
+      - Cannot be countered
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Princess Alaune's Support
+    mechanic_type: other
+    trigger: Battle start, then at the end of each turn
+    target: all
+    effects:
+      - 'Helps your side: at the start it revives and heals everyone (9999 HP, 999 SP)'
+      - 'Each turn she uses one support skill: cure ailments and Awe, restore SP, buff the front row, or heal with
+        regen'
+    threat_level: low
+    counter_strategy: Count on her for Awe removal and extra healing
+hp_thresholds:
+  - hp_percent: 75
+    event: Perfect Barrier begins
+    behavior_changes: From 75% to 25% HP, raises a counter against non-weakness attacks at the end of each 
+      break recovery turn
+  - hp_percent: 50
+    event: Blazing Evil Eye
+    behavior_changes: Permanent attack and defence buffs on itself, permanent Phys. Def, Elem. Def, Speed and 
+      Crit down on the front row
+  - hp_percent: 25
+    event: Princess Alaune's special event
+    behavior_changes: She revives and fully heals the party, gives 5 BP, and removes the boss's Phys. Def up, 
+      Elem. Def up and non-weakness counter. The boss then starts using Divine Impact
+weaknesses:
+  weapons:
+    - sword
+    - dagger
+    - staff
+  elements:
+    - ice
+    - light
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - staff
+      elements:
+        - ice
+        - light
+  - set: B
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+        - tome
+      elements:
+        - fire
+        - light
+  - set: C
+    weaknesses:
+      weapons:
+        - axe
+        - fan
+      elements:
+        - ice
+        - wind
+        - light
+  - set: D
+    weaknesses:
+      weapons:
+        - sword
+        - bow
+      elements:
+        - fire
+        - lightning
+        - light
+  - set: E
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - staff
+      elements:
+        - wind
+        - light
+weakness_change_trigger: When it recovers from a break
+display_name_jp: 全てを極めし者
+common_mistakes:
+  - Using skills that cut shields without a weakness while the barrier is up
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

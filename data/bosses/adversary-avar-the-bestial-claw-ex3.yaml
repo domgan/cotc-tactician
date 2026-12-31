@@ -1,25 +1,16 @@
-# Adversary Log Boss: Avar the Bestial Claw EX3
-# SOURCE: Adversary Log New spreadsheet (Solistia Lvl 75)
-#
-# EX3 variant with massive shields and unique 60%/50% HP mechanics
+# Avar the Bestial Claw EX3
+# Mechanics rebuilt 2026-12-31 (see data_notes)
 
 id: adversary-avar-the-bestial-claw-ex3
-display_name: "Avar the Bestial Claw EX3"
+display_name: Avar the Bestial Claw EX3
+display_name_jp: 獣躙の騎爪アヴァル
 content_type: adversary_log
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - Solistia Lvl 75"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
+location: Adversary Log (宿敵の写記) - Solistia Lvl 75
 base_boss_id: adversary-avar-the-bestial-claw
 ex_rank: ex3
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
 shield_count: 38
 hp: 4749879
 speed: 441
@@ -27,125 +18,77 @@ p_atk: 1903
 p_def: 505
 e_atk: 1662
 e_def: 529
-
 weaknesses:
-  elements:
-    - fire
-    - dark
   weapons:
-    - sword
-    - polearm
-    - axe
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
-mechanics:
-  - name: "Priority Attack"
-    mechanic_type: attack
-    trigger: "Has an attack that grants priority"
-    target: single
-    effects: ["Gains priority for next turn"]
-    threat_level: medium
-    counter_strategy: "Be aware of speed changes"
-  - name: "6x RT Attack"
-    mechanic_type: attack
-    trigger: "Regular action"
-    target: random
-    damage_type: physical
-    threat_level: high
-    counter_strategy: "High damage spread"
-  - name: "Post-Break Counter"
-    mechanic_type: counter
-    trigger: "After recovering from break (6 turns duration)"
-    target: single
-    effects: ["Counters attacks", "Reduces BP by 2 per counter"]
-    threat_level: critical
-    counter_strategy: "Minimize attacks during counter phase OR break again"
-  - name: "99 Shields (60% HP)"
-    mechanic_type: buff_self
-    trigger: "HP ≤60%"
-    target: all
-    effects: ["Sets shield count to 99"]
-    threat_level: critical
-    counter_strategy: "THIS IS A TRAP - push to 50% HP instead"
-  - name: "Boost Mode (50% HP)"
-    mechanic_type: buff_self
-    trigger: "HP ≤50%"
-    target: all
-    effects: ["Enters Boost Mode", "1x Sword AoE", "Deals 99,999 damage to HIMSELF", "Reduces shields to 9"]
-    threat_level: high
-    counter_strategy: "Push to 50% to reset shields from 99 to 9!"
-
-hp_thresholds:
-  - hp_percent: 60
-    event: "99 Shield Trap"
-    behavior_changes: "Sets shields to 99 - UNBREAKABLE"
-  - hp_percent: 50
-    event: "Boost Mode Self-Damage"
-    behavior_changes: "Sword AoE, 99,999 self-damage, shields reduced to 9"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  EX3 variant - EXTREME difficulty with shield trap mechanic.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 4,749,879
-  - Shields: 38 (becomes 99 at 60%, then 9 at 50%!)
-  - Speed: 441
-  
-  KEY MECHANICS (FROM SPREADSHEET):
-  - Has priority-granting attack + 6x RT attack
-  - After break recovery: 6-turn COUNTER that reduces BP by 2!
-  - HP ≤60%: Shields become 99 (UNBREAKABLE!)
-  - HP ≤50%: Boost Mode - AoE, deals 99,999 to HIMSELF, shields → 9
-  
-  THE 60% HP TRAP:
-  - If you trigger 60% but not 50%, shields become 99
-  - This is essentially unbreakable
-  - SOLUTION: Push straight from above 60% to below 50%!
-  - Don't let fight stall between 60-50%
-  
-  POST-BREAK COUNTER:
-  - Lasts 6 turns after break recovery
-  - Each counter reduces YOUR BP by 2
-  - Either wait it out or break again
-  
-  STRATEGY:
-  1. First phase: Normal breaking and damage
-  2. When approaching 60% HP: BURST THROUGH to 50%
-  3. At 50%: Boss hurts himself, shields drop to 9
-  4. After break: Be careful of 6-turn counter phase
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Stack attack debuffs"
-  - role: healer
-    priority: required
-    reason: "Survive 6x RT and AoE attacks"
-  - role: buffer
-    priority: required
-    reason: "Need burst to push 60%→50%"
-  - role: dps
-    priority: required
-    reason: "CRITICAL burst damage for HP threshold skip"
-  - role: breaker
-    priority: required
-    reason: "38 shields initial, then 9 after 50%"
-
-recommended_weakness_coverage:
   - sword
-  - polearm
-  - axe
-  - fire
-  - dark
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+  elements: []
+mechanics:
+- name: Fair and square
+  mechanic_type: counter
+  trigger: Battle start and break recovery
+  target: self
+  effects:
+  - Counters physical attacks
+  - Ignores dodge and nullification
+  - Gives himself Staff, Fan, Lightning and Dark weaknesses (7 uses each)
+  threat_level: critical
+  counter_strategy: 'Elemental attacks avoid the counter: use Lightning and Dark while their weaknesses last.'
+- name: Break dispel
+  mechanic_type: debuff_party
+  trigger: When broken
+  target: all
+  effects:
+  - Removes Atk and Def buffs from both rows (damage up, potency up, regen and barriers stay)
+  threat_level: high
+  counter_strategy: Use damage up and potency up for the break, or rebuff after it.
+- name: Hell Heaven Strike
+  mechanic_type: ultimate
+  trigger: Countdown 5, set whenever none is running
+  target: single
+  effects:
+  - Overkill on one unit
+  threat_level: critical
+  counter_strategy: Have a revive or auto-revive ready every 5 turns.
+- name: More actions
+  mechanic_type: buff_self
+  trigger: 'Below about 90% HP: 2 actions. Below about 60%: 3'
+  target: self
+  effects:
+  - Extra actions
+  threat_level: high
+  counter_strategy: Burst through the thresholds.
+- name: Forced switches
+  mechanic_type: attack
+  trigger: Random; stronger at full BP
+  target: front_row
+  effects:
+  - Physical hits, forced row switch, Fire hits and burning
+  threat_level: high
+  counter_strategy: Keep both rows healed.
+required_roles:
+- role: dps
+  priority: required
+  reason: Sword, plus Lightning or Dark while granted
+- role: healer
+  priority: required
+  reason: Constant AoE damage
+- role: buffer
+  priority: strongly_recommended
+  reason: Burst during breaks
+- role: debuffer
+  priority: strongly_recommended
+  reason: Atk down and Def down
+recommended_weakness_coverage:
+- sword
+general_strategy: |
+  Break with Lightning, Dark, Staff or Fan while the granted weaknesses last. Only Sword is permanent.
+common_mistakes:
+- Physical attacks into the counter
+- 'Relying on Atk buffs during the break: they are removed'
+data_confidence: theoretical
+data_notes: 'Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). Only Sword
+  is permanent. At battle start he gives himself Staff, Fan, Lightning and Dark weaknesses (7 uses each). Mechanics
+  are from Game8 JP, which covers the story fight and lower ranks; EX3 may add more. The earlier mechanics text
+  came from sheet comments and was removed: it described a different boss (99 shields, 99,999 self damage).'
+data_source: 'Adversary Log New spreadsheet; weaknesses: https://game8.jp/octopathtraveler-sp/364590'
+last_updated: 2026-12-31

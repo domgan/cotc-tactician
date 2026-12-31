@@ -26,25 +26,27 @@ weaknesses:
     - bow
 
 hp_thresholds:
-  - hp_percent: 75
-    event: "Stage 2 Robots"
-    behavior_changes: "Higher HP robots"
-  - hp_percent: 50
-    event: "Stage 3 Robots"
-    behavior_changes: "Stronger Red/Blue pair"
+  - hp_percent: 85
+    event: Stage 2 machines
+    behavior_changes: Summons III (covers Largo) and IV (heals all enemies)
+  - hp_percent: 65
+    event: Stage 3 machines
+    behavior_changes: Summons V (covers Largo) and VI (heals all enemies); Largo switches to Thunder Crossbow
+  - hp_percent: 45
+    event: Stage 4 machines
+    behavior_changes: Summons Crimson (covers Largo) and Azure (heals all enemies)
   - hp_percent: 25
-    event: "Stage 4 + TRIPLE ACTIONS"
-    behavior_changes: "TRIPLE ACTIONS extremely dangerous"
+    event: Largo's Boost Shoes
+    behavior_changes: Three actions per turn and permanent Speed up; happens earlier if Crimson or Azure falls
     actions_per_turn: 3
-
 general_strategy: |
   EX2 version with ~3x HP.
-  
+
   KEY CHALLENGES:
   - Robots have much higher HP
   - Triple action phase very dangerous
   - Long fight with many stages
-  
+
   CRITICAL:
   - 3500+ HP per character
   - Consider killing Red/Blue last
@@ -72,5 +74,182 @@ recommended_weakness_coverage:
   - staff
 
 data_confidence: theoretical
-data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/420192"
+last_updated: 2026-12-31
+mechanics:
+  - name: Cover (machines)
+    mechanic_type: other
+    trigger: Machines I, III, V and Crimson when they appear; Azure after Crimson falls
+    target: self
+    effects:
+      - The machine takes attacks aimed at Largo (permanent, inactive while it is broken)
+    threat_level: high
+    counter_strategy: Deal with the machines first and damage Largo while none is covering
+  - name: New inventions
+    mechanic_type: phase_transition
+    trigger: End of the turn in which Largo is at 85%, 65% or 45% HP or lower (end of the break recovery turn 
+      if reached during a break)
+    target: self
+    effects:
+      - '85%: machines III and IV'
+      - '65%: machines V and VI'
+      - '45%: Crimson and Azure'
+    threat_level: high
+    counter_strategy: Clear each pair before pushing Largo to the next stage
+  - name: Thunder Crossbow
+    mechanic_type: ultimate
+    trigger: The turn after Largo braces (大きく身構えた), under 65% HP
+    target: single
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Extremely strong lightning attack on one character
+      - Paralysis for 3 turns
+    threat_level: critical
+    counter_strategy: Use a tank with elemental dodge, granted by a pet or by Hammy just before it
+  - name: Largo's Boost Shoes
+    mechanic_type: enrage
+    trigger: Next action after Crimson or Azure falls, or Largo is at 25% HP or lower, once
+    target: self
+    effects:
+      - Acts three times per turn from the next turn (permanent)
+      - Permanent Speed up
+    threat_level: critical
+    counter_strategy: Bring Crimson and Azure both to very low HP, then defeat them in the same turn
+  - name: Explosive Crossbow
+    mechanic_type: attack
+    trigger: The turn after Largo braces, at 65% HP or higher; also in the three-action pattern
+    target: random
+    damage_type: elemental
+    element: fire
+    effects:
+      - 3 fire hits on random targets
+      - Each hit inflicts Bleeding for 3 turns
+    threat_level: high
+    counter_strategy: Use a tank with elemental dodge
+  - name: Great Invention Plum Lance
+    mechanic_type: attack
+    trigger: HP 65% or lower
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong polearm attack on one character
+      - Largo recovers 10 SP
+    threat_level: high
+    counter_strategy: Keep the Phys. Atk debuff at 30%
+  - name: Front row attacks
+    mechanic_type: attack
+    target: front_row
+    effects:
+      - 'ぶん回し and ぶんぶん回し: 2 polearm hits on the front row'
+      - '火の精霊石 and its (特大) version: fire attack on the front row'
+    threat_level: high
+    counter_strategy: Keep Phys. Atk and Elem. Atk debuffs at 30% and every character at 3000 HP or more
+  - name: Grape Shower (machines IV, VI and Azure)
+    mechanic_type: other
+    target: self
+    effects:
+      - Heals all enemies by about 16000 (IV), 23000 (VI) or 26000 (Azure) HP
+    threat_level: medium
+    counter_strategy: In stages 2 and 3, defeat the healer first
+enemies:
+  - name: Largo EX2
+    name_jp: ラルゴ
+    is_main_target: true
+  - name: Magitek Machine (Largo Type) I
+    name_jp: 魔導機(ラルゴ型)Ⅰ
+    weaknesses:
+      weapons:
+        - sword
+        - staff
+      elements:
+        - ice
+        - lightning
+        - wind
+    notes: 'Stage 1 (start). Covers Largo; physical attacks. Log shields: rank 1-3 17/19/21, EX1 23.'
+  - name: Magitek Machine (Largo Type) II
+    name_jp: 魔導機(ラルゴ型)Ⅱ
+    weaknesses:
+      weapons:
+        - sword
+        - bow
+        - fan
+      elements:
+        - ice
+        - lightning
+    notes: 'Stage 1 (start). Fire attacks on the front row or one character. Log shields: rank 1-3 15/17/19, EX1
+      21.'
+  - name: Magitek Machine (Largo Type) III
+    name_jp: 魔導機(ラルゴ型)Ⅲ
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - staff
+      elements:
+        - lightning
+        - wind
+    notes: 'Stage 2 (85% HP). Covers Largo, raises Phys. Atk of all enemies; physical attacks on the front row.
+      Log shields: rank 1-3 17/19/21, EX1 23.'
+  - name: Magitek Machine (Largo Type) IV
+    name_jp: 魔導機(ラルゴ型)Ⅳ
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+        - fan
+      elements:
+        - lightning
+        - wind
+    notes: 'Stage 2 (85% HP). Heals all enemies by about 16000 HP, raises their Elem. Atk; dark attacks on the front
+      row. Log shields: rank 1-3 16/18/20, EX1 22.'
+  - name: Magitek Machine (Largo Type) V
+    name_jp: 魔導機(ラルゴ型)Ⅴ
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+      elements:
+        - lightning
+        - wind
+    notes: 'Stage 3 (65% HP). Covers Largo, raises Phys. Atk of all enemies; physical attacks. Log shields: rank
+      1-3 18/20/22, EX1 24.'
+  - name: Magitek Machine (Largo Type) VI
+    name_jp: 魔導機(ラルゴ型)Ⅵ
+    weaknesses:
+      weapons:
+        - polearm
+        - fan
+      elements:
+        - ice
+        - wind
+    notes: 'Stage 3 (65% HP). Heals all enemies by about 23000 HP, raises their Elem. Atk; dark attacks. Log shields:
+      rank 1-3 16/18/20, EX1 22.'
+  - name: Magitek Machine (Largo Type) Crimson
+    name_jp: 魔導機(ラルゴ型)・紅
+    weaknesses:
+      weapons:
+        - sword
+        - staff
+      elements:
+        - ice
+        - lightning
+    notes: 'Stage 4 (45% HP). Covers Largo, raises Phys. Atk and Phys. Def of all enemies, strong front row attack,
+      and repairs itself (about 11000 HP and 7 shields). Log shields: rank 1-3 18/20/22, EX1 24.'
+  - name: Magitek Machine (Largo Type) Azure
+    name_jp: 魔導機(ラルゴ型)・蒼
+    weaknesses:
+      weapons:
+        - sword
+        - polearm
+        - bow
+      elements:
+        - wind
+    notes: 'Stage 4 (45% HP). Heals all enemies by about 26000 HP, raises their Elem. Atk and Elem. Def; lightning
+      attacks. Covers Largo once Crimson falls. Log shields: rank 1-3 16/18/20, EX1 22.'
+common_mistakes:
+  - Killing only one of Crimson and Azure, which gives Largo three actions while the other covers him
+  - Pushing Largo from above 65% to 25% HP or lower without finishing him; he gets three actions while 
+    machines still cover him
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

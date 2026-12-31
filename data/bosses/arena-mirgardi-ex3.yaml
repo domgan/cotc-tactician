@@ -77,28 +77,28 @@ required_roles:
 # ===========================================================================
 general_strategy: |
   EX3 Mirgardi is the ultimate challenge.
-  
+
   EX3 CHARACTERISTICS:
   - Shield count ~40+
   - Massive HP pool
   - 2-3 actions per turn
   - Very high speed
-  
+
   This fight requires:
   1. Optimized team with full buff/debuff stacking
   2. Multi-phase weakness coverage
   3. Ability to break every 3 turns with 40 shields
   4. High DPS to clear before enrage
-  
+
   Game8 notes: Standard endurance comp insufficient.
   Replace Cyrus/Signa with higher damage dealers.
-  
+
   SPEED CLEAR RECOMMENDED:
   - Use Primrose EX + Richard for buffs
   - Solon for potency up
   - Stack damage multipliers
   - Break and burst before BP attack
-  
+
   REWARD: 言の葉「継承者」 x1
 
   COMMUNITY NOTES (Reddit, unverified):
@@ -112,6 +112,50 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: theoretical
-data_notes: "2026-10-31: speed/p_def/e_atk held the sheet row's P.Def/E.Atk/Crit (890/2864/620); corrected to 619/890/2864."
+data_notes: "2026-10-31: speed/p_def/e_atk held the sheet row's P.Def/E.Atk/Crit (890/2864/620); corrected to 619/890/2864.
+  Mechanics copied from arena-mirgardi-ura (hidden version, which the log ranks are based on); turn timing can differ,
+  see general_strategy."
 data_source: "Game8 JP - 宿敵の写記"
-last_updated: 2025-12-22
+last_updated: 2026-12-31
+mechanics:
+  - name: "BP Attack (稲穂崩し)"
+    mechanic_type: ultimate
+    trigger: "BP reaches MAX (5)"
+    target: front_row
+    damage_type: physical
+    threat_level: critical
+    counter_strategy: "MUST break within 3 turns to reduce BP by 3. Cannot survive this attack."
+
+  - name: "Death Sentence (朧告死)"
+    mechanic_type: debuff_party
+    trigger: "HP ≤65%, periodically after"
+    target: front_row
+    damage_type: none
+    effects: ["death_sentence_3"]
+    threat_level: critical
+    counter_strategy: "Must break within 3 turns to remove. Forces 3-turn break cycles."
+
+  - name: "4-Phase Weakness Cycling"
+    mechanic_type: phase_transition
+    trigger: "HP 90%, 65%, 35%"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: |
+      Track HP carefully for weakness changes:
+      100-90%: Sword, Axe, Ice
+      90-65%: Polearm, Tome, Ice (cycles on break recovery)
+      65-35%: Axe, Lightning, Light (cycles on break recovery)
+      35-0%: Hidden (cycles between patterns)
+
+  - name: "Shield/Weakness Hidden"
+    mechanic_type: passive
+    trigger: "HP ≤35%"
+    target: all
+    damage_type: none
+    threat_level: high
+    counter_strategy: "Memorize weakness pattern. Bring flexible team."
+
+# ===========================================================================
+# TEAM REQUIREMENTS
+# ===========================================================================

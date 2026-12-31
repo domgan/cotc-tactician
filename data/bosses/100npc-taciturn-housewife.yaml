@@ -39,7 +39,7 @@ phases:
     description: "Initial phase"
     shield_count: 19
     speed: 401
-    
+
   - phase: 2
     description: "Enraged phase"
     shield_count: 30
@@ -68,14 +68,17 @@ recommended_weakness_coverage:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
+  Swap rows every turn from turn 1 to work around Silence.
+  Equip two different multi-hit skills on shield breakers, since Silence only locks one skill at a time.
+  Treat the first break as the main damage window and stack buffs and debuffs for it.
+  After that its shields go to 30 and there is little time to set up a second break.
+  Keep healing over time running. The guide finds that enough for 5-star units.
+
+  EARLIER NOTES:
   Medium difficulty 100 NPC with scaling mechanics.
-  
   Key points:
-  - Shields increase from 19 → 30 during battle
-  - Speed increases from 401 → 521
   - 20% status immunity
   - Sword/lightning weakness
-  
   Strategy:
   1. Try to break quickly before shields increase
   2. Stack buffs early
@@ -85,5 +88,55 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "MeowDB"
-last_updated: 2025-12-21
+data_source: "MeowDB; https://game8.jp/octopathtraveler-sp/447569"
+last_updated: 2026-12-31
+mechanics:
+  - name: Silencing attacks
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Dagger attack on the front row with Silence for 4 turns
+      - A second skill (サイレントツイスト) hits random targets twice with Silence for 3 turns
+      - Silence locks one random skill
+    threat_level: high
+    counter_strategy: Swap rows every turn so you can see which skill is locked before choosing actions
+  - name: Now You've Done It
+    mechanic_type: phase_transition
+    trigger: After the first break
+    target: self
+    effects:
+      - Maximum shields rise from 19 to 30 permanently
+    threat_level: high
+    counter_strategy: Deal most of its HP during the first break
+  - name: Invitation to Death
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong dagger attack
+      - Death Sentence for 3 turns
+    threat_level: critical
+    counter_strategy: Break it before this attack comes out
+  - name: Antlion
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Extremely strong dagger attack
+      - Lowers dagger resistance for 4 turns
+    threat_level: high
+    counter_strategy: Keep healing over time active
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+common_mistakes:
+  - Holding back in the first break
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names.'

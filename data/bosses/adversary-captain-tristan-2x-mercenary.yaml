@@ -92,13 +92,61 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  - Entire fight can be completely dodged with any phys sidestep, but will need to quickly take out at least 1 ad for that to be sustainable
-    - Otherwise, Aedelgard + 30% Passive P. Def Up + 0 Active Down + a lot of HP should be sufficient
-  - With careful play, Aedelgard + Sidestep Pet + Hammy lets you hold out long enough to nuke down the ads, from which point you can't lose
+  Defeat the two mercenaries first. They have low HP, and removing them cuts the number of enemy attacks.
+  Once they are down, Tristan uses Skull Splitter about every 5 turns, so aim to break him within 5 turns.
+  Bring at least two characters who hit his weaknesses. In the story fight (8 shields) their basic attacks alone can break him in 4 turns.
+  If the break will not come in time, move the character with the Phys. Def down to the back row before Skull Splitter lands.
+
+  PLAYER NOTES (community spreadsheet, not confirmed):
+  - Any physical sidestep dodges the whole fight, but defeat at least one mercenary quickly to keep it up.
+  - Otherwise Aedelgard with 30% passive Phys. Def, 30% Atk down on the enemy and a lot of HP should be enough.
+  - Aedelgard, a sidestep pet and Hammy can hold long enough to defeat the mercenaries.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes; https://game8.jp/octopathtraveler-sp/359744"
+last_updated: 2026-12-31
+mechanics:
+  - name: Intimidating Glare
+    mechanic_type: debuff_party
+    trigger: About every 5 turns once the mercenaries are down
+    target: single
+    effects:
+      - Phys. Def down on one character (2 turns)
+      - Marks that character for Skull Splitter on the next turn
+    threat_level: high
+    counter_strategy: Break him before the next turn, or move the marked character to the back row
+  - name: Skull Splitter
+    mechanic_type: ultimate
+    trigger: The turn after Intimidating Glare
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong sword attack on the character who received the Phys. Def down
+    threat_level: critical
+    counter_strategy: Break him to cancel it. If you cannot, swap the marked character out so someone without 
+      the debuff takes the hit
+  - name: Weapon Break
+    mechanic_type: debuff_party
+    target: single
+    damage_type: physical
+    effects:
+      - Sword attack
+      - Phys. Atk down (4 turns)
+    threat_level: low
+    counter_strategy: No specific counter known
+  - name: Full-Force Slash
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong sword attack
+      - He also has a plain single-target physical attack
+    threat_level: medium
+    counter_strategy: Defeat the mercenaries first so the party takes fewer attacks per turn
+display_name_jp: 兵長トリスタン
+common_mistakes:
+  - Leaving the character marked with Phys. Def down in the front row when Skull Splitter lands
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names.'

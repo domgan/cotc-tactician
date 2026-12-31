@@ -60,19 +60,67 @@ recommended_weakness_coverage:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
-  Hell/Limbo NPC (★★★★☆).
-  
-  Key points:
-  - Over 1M HP (1,012,572)
-  - Sword/lightning weakness
-  - 24 shields
-  - Lower E.DEF than P.DEF (199 vs 214)
-  
-  Lightning damage slightly more effective due to lower E.DEF.
+  Two enemies with different weaknesses. Build one row for sword and lightning and the other for polearm and dark.
+  Defeat the dual wielder first, because its attacks are stronger.
+  Budget about 7 turns, or roughly 2 breaks, for each enemy.
+  Random-target dark spells are less reliable here because there are two targets.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "MeowDB"
-last_updated: 2025-12-21
+data_source: "MeowDB; https://game8.jp/octopathtraveler-sp/447876"
+last_updated: 2026-12-31
+mechanics:
+  - name: Double Crack
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 2 dagger hits on one unit
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Ripper Assault
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Dagger attack on the front row
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: HP and SP theft
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Dagger hit that heals itself
+      - A second skill (マジックスティール) steals SP instead
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Wrath of the Strong (from the dual wielder)
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - The page lists this for the dual wielder, which also becomes permanently immune to status ailments
+    threat_level: critical
+    counter_strategy: Defeat the dual wielder first and finish both within the turn limit
+enemies:
+  - name: Hardy Dagger Wielder
+    name_jp: 戦い続ける短剣使い
+    is_main_target: true
+  - name: Hardy Dual Wielder
+    name_jp: 戦い続ける双剣使い
+    shield_count: 24
+    weaknesses:
+      weapons:
+        - polearm
+      elements:
+        - dark
+    notes: The more dangerous of the two. Hits random targets 2 to 6 times and removes BP, follows up after 
+      each action with Bleeding, and uses a multi-hit aura attack the turn after it braces itself. After its 
+      form change it is faster and can force a unit to the back row.
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The turn 14 enrage is listed only for the dual wielder. The page does not say whether the dagger wielder enrages
+  too.'

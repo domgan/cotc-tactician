@@ -38,7 +38,7 @@ actions:
     effect: "At battle start: Grants permanent status immunity to self"
     trigger: "Battle start"
     threat_level: high
-    
+
   - name: "Dark Counter Stance"
     name_jp: "闇属性反撃の構え"
     effect: |
@@ -47,7 +47,7 @@ actions:
       powerful physical attack and recovers 3 BP.
     trigger: "Turn 1, odd turn break recovery"
     threat_level: extreme
-    
+
   - name: "Dagger Counter Stance"
     name_jp: "短剣攻撃反撃の構え"
     effect: |
@@ -56,28 +56,28 @@ actions:
       powerful physical attack and recovers 50,000 HP.
     trigger: "Even turn break recovery"
     threat_level: extreme
-    
+
   - name: "Knock Down"
     name_jp: "叩き伏せる"
     effect: |
       Powerful physical attack on single target.
       Inflicts "Swap Prohibition" for 2 turns (cannot swap front/back).
     threat_level: high
-    
+
   - name: "Blowing Double Fists"
     name_jp: "ぶっ飛ばし両拳"
     effect: |
       2 powerful physical attacks on random targets.
       Each hit forces swap with back row (swapped unit cannot act).
     threat_level: high
-    
+
   - name: "Thunder Sword Slash - Bind"
     name_jp: "雷剣斬り・縛"
     effect: |
       Powerful lightning attack on single target.
       Inflicts "Swap Prohibition" for 2 turns.
     threat_level: medium
-    
+
   - name: "Wild Thunder Sword Slash - Numb"
     name_jp: "乱れ雷剣斬り・痺"
     effect: |
@@ -96,19 +96,19 @@ special_mechanics:
       break recovery turn:
       - ODD turn recovery: Dark Counter (3 turns) - DO NOT USE DARK
       - EVEN turn recovery: Dagger Counter (3 turns) - DO NOT USE DAGGER
-      
+
       Counter effects:
       - Dark Counter: Physical attack + boss gains 3 BP
       - Dagger Counter: Physical attack + boss heals 50,000 HP
-      
+
       STRATEGY: Time your breaks to control which counter is active!
-      
+
   - name: "Swap Manipulation"
     description: |
       Many attacks force swap or prevent swapping.
       - "Knock Down" and "Thunder Sword Slash" prevent swapping
       - "Blowing Double Fists" forces back row swap
-      
+
       Prepare for disrupted formations!
 
 # ===========================================================================
@@ -118,23 +118,18 @@ required_roles:
   - role: healer
     priority: required
     reason: "Hardest content, needs constant healing"
-    
   - role: tank
     priority: required
     reason: "Physical attacks are dangerous"
-    
   - role: breaker
     priority: required
     reason: "24 shields, avoid counter types"
-    
   - role: buffer
     priority: required
     reason: "Need maximum buffs"
-    
   - role: debuffer
     priority: required
     reason: "Need maximum debuffs"
-    
   - role: dps
     priority: required
     reason: "High damage output required"
@@ -143,25 +138,27 @@ required_roles:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
+  Its HP is estimated at close to 4 million, so plan about 1.4 to 1.5 million damage in each of 3 breaks and gear for attack.
+  The turn you break it decides the next counter: odd turns give the dark counter, even turns the dagger counter.
+  To keep the same counter each cycle, break it on the third turn after recovery.
+  Use only one damage type for shields. Mixed attackers are fine during the break itself.
+  Attacks that only treat dark as a weakness, and non-dagger skills that ignore weakness, do not trigger the counters.
+  Taunts fail because it is immune to status ailments from the start. Use a unit that covers allies if you want a tank.
+
+  EARLIER NOTES:
   HARDEST 100 NPC (★★★★★★) - Complex counter mechanics.
-  
   KEY MECHANIC: Counter Rotation
   - ODD turn break recovery → Dark Counter (3 turns)
   - EVEN turn break recovery → Dagger Counter (3 turns)
-  
-  CRITICAL: 
   - Do NOT use Dark attacks when Dark Counter is active
   - Do NOT use Dagger attacks when Dagger Counter is active
   - Counter triggers heal boss 50k HP or give boss 3 BP!
-  
   Status Effects:
   - Boss has PERMANENT status immunity from turn 1
   - Boss can inflict Paralysis and Swap Prohibition
-  
   Formation Disruption:
   - Several attacks force swaps or prevent swapping
   - Plan for chaotic formations
-  
   Recommended approach:
   1. Track break timing (odd vs even turn)
   2. Avoid dark/dagger based on active counter
@@ -173,4 +170,73 @@ general_strategy: |
 # ===========================================================================
 data_confidence: verified
 data_source: "Game8 JP - https://game8.jp/octopathtraveler-sp/491645"
-last_updated: 2025-12-21
+last_updated: 2026-12-31
+mechanics:
+  - name: Dark Counter Stance
+    mechanic_type: counter
+    trigger: Turn 1, and on recovery from a break on an odd turn
+    target: self
+    damage_type: physical
+    effects:
+      - For 3 turns, dark attacks are answered with a strong physical hit
+      - Each counter restores 3 of its BP
+    threat_level: high
+    counter_strategy: Remove shields with dagger, or break on even turns if your team is dark
+  - name: Dagger Counter Stance
+    mechanic_type: counter
+    trigger: Recovery from a break on an even turn
+    target: self
+    damage_type: physical
+    effects:
+      - For 3 turns, dagger attacks are answered with a strong physical hit
+      - Each counter heals it for 50000 HP
+    threat_level: high
+    counter_strategy: Remove shields with dark, or break on odd turns if your team is dagger
+  - name: Growing Radiance
+    mechanic_type: buff_self
+    trigger: Break recovery
+    target: self
+    effects:
+      - Phys. Def and Elem. Def up
+      - Regains 4 shields automatically
+      - Lasts until the next break
+    threat_level: high
+    counter_strategy: Remove 27 shields over the first two turns after recovery and 5 more on the third
+  - name: Knock Away
+    mechanic_type: attack
+    trigger: Break recovery
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical attack
+      - Forces the front row to swap, and units swapped this way cannot act
+    threat_level: high
+    counter_strategy: Give the front row physical evasion before it recovers
+  - name: Earthshaking Blow
+    mechanic_type: ultimate
+    trigger: Its BP is full
+    target: front_row
+    damage_type: physical
+    effects:
+      - Extremely strong physical attack
+      - Front row cannot swap for 2 turns
+      - Costs it 4 BP
+    threat_level: critical
+    counter_strategy: No specific counter known
+  - name: Divine Soldier's Wave
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+    threat_level: critical
+    counter_strategy: Win before turn 15
+weaknesses:
+  weapons:
+    - dagger
+  elements:
+    - dark
+common_mistakes:
+  - Bringing a taunt tank
+  - Breaking on a turn that gives the counter against your own shield breakers
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names.'

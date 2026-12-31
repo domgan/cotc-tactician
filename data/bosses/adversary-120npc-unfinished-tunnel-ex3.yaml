@@ -1,123 +1,227 @@
-# Adversary Log Boss: Unfinished Tunnel (120 NPC) EX3
-# SOURCE: Adversary Log New spreadsheet (120 NPCs)
-#
-# HIGHEST HP 120 NPC - 36 MILLION HP main boss!
+# Lv120 NPC: Ouma Researcher (逢魔を研究する老学者), Unfinished Tunnel
+# Rewritten 2026-12-29: the old file had wrong weaknesses (Dagger/Ice/Lightning/Wind/Light/Dark) and no gimmick.
+# The id is kept for existing references; this is an overworld NPC fight, not an EX3 log entry.
 
 id: adversary-120npc-unfinished-tunnel-ex3
-display_name: "Unfinished Tunnel 120 NPC EX3"
-content_type: adversary_log
+display_name: "Ouma Researcher (Unfinished Tunnel Lv120 NPC)"
+display_name_jp: "逢魔を研究する老学者"
+content_type: npc_battle
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - 120 NPCs"
+level: 120
+location: "Unfinished Tunnel (Wildlands). Joins as an ally once beaten"
 
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
-ex_rank: ex3
-actions_per_turn: 3
+actions_per_turn: 2  # with 2 monsters absorbed; 1-6 depending on absorptions
 provoke_immunity: true
 
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
-# Multi-enemy encounter - HIGHEST HP IN GAME
-shield_count: 45
+# In-game base stats. Battle starts at 54,000,000 HP and 70 shields (+50% HP buff).
 hp: 36000000
+shield_count: 45
 speed: 1000
+p_def: 808
+e_def: 808
+
+weaknesses:
+  weapons: [axe, bow, fan]
+  elements: [ice, lightning, light]
 
 enemies:
-  - name: "Main NPC"
+  - name: "Ouma Researcher"
+    name_jp: "逢魔を研究する老学者"
     is_main_target: true
     hp: 36000000
     shield_count: 45
     speed: 1000
-  - name: "Add 1"
-    hp: 952450
-  - name: "Add 2"
-    hp: 729300
-  - name: "Add 3"
-    hp: 759000
-  - name: "Add 4"
-    hp: 991150
+    p_def: 808
+    e_def: 808
+    weaknesses:
+      weapons: [axe, bow, fan]
+      elements: [ice, lightning, light]
+  - name: "Mountain Ape of Night"
+    name_jp: "逢夜の山のウォータン"
+    hp: 800000
+    shield_count: 20
+    weaknesses:
+      weapons: [bow, tome]
+      elements: [lightning, light]
+    notes: "Wave 1. Absorbed at the end of turn 2 if untouched. Killed: locks his Bow, Tome. Absorbed: his fire attack also forces a row switch."
+  - name: "Desert Ape IV of Night"
+    name_jp: "逢夜の砂漠のウォータンⅣ"
+    hp: 800000
+    shield_count: 20
+    weaknesses:
+      weapons: [axe, tome]
+      elements: [ice, light]
+    notes: "Wave 1. Absorbed at the end of turn 3 if untouched. Killed: locks his Axe, Tome. Absorbed: his fire attack also forces a row switch."
+  - name: "Mountain Apeking of Night"
+    name_jp: "逢夜の山の大ウォータン"
+    hp: 1000000
+    shield_count: 24
+    weaknesses:
+      weapons: [sword, bow, fan]
+      elements: [light]
+    notes: "Wave 1. Absorbed at the end of turn 4 if untouched. Killed: locks his Sword, Bow. Absorbed: his lightning attack also drains SP."
+  - name: "Desert Apeking I of Night"
+    name_jp: "逢夜の砂漠の大ウォータンⅠ"
+    hp: 1000000
+    shield_count: 23
+    weaknesses:
+      weapons: [axe, fan]
+      elements: [wind, light]
+    notes: "Wave 1. Absorbed at the end of turn 5 if untouched. Killed: locks his Axe, Wind. Absorbed: his lightning attack also drains SP."
+  - name: "Frostwing Serpent of Night"
+    name_jp: "逢夜の雪蛇鳥"
+    hp: 1000000
+    shield_count: 23
+    weaknesses:
+      weapons: [bow, fan]
+      elements: [fire, lightning]
+    notes: "Wave 2. Absorbed at about 50% HP or less. Killed: locks his Fan, Fire. Absorbed: his ice AoE also puts the team to sleep."
+  - name: "Giant Sheep of Night"
+    name_jp: "逢夜のオオヒツジ"
+    hp: 1000000
+    shield_count: 25
+    weaknesses:
+      weapons: [bow]
+      elements: [ice, lightning, dark]
+    notes: "Wave 2. Absorbed at about 50% HP or less. Killed: locks his Ice, Dark. Absorbed: his Twilight Mist: all resistances down 50%."
+  - name: "Devourer of Nightdreams"
+    name_jp: "逢夜の夢喰らい"
+    hp: 1500000
+    shield_count: 28
+    weaknesses:
+      weapons: [dagger, bow]
+      elements: [lightning, light]
+    notes: "Wave 2. KEEP ALIVE at 50% HP or less so he absorbs it. Killed: locks his Dagger, Light. Absorbed: his dark AoE also inflicts Comatose."
+  - name: "Manymaws the Tormentor"
+    name_jp: "逢虐なデッドモウル"
+    hp: 2000000
+    shield_count: 27
+    weaknesses:
+      weapons: [axe, staff, fan]
+      elements: [ice, light]
+    notes: "Wave 3. KEEP ALIVE at 25% HP or less so he absorbs it. Killed: locks his Staff, Light. Absorbed: his Debilitating Mist: all stats down 50%, Toxin."
+  - name: "Ancient Divine Soldier of Night"
+    name_jp: "逢夜の古代神兵"
+    hp: 2000000
+    shield_count: 33
+    weaknesses:
+      weapons: [polearm, axe, fan]
+      elements: [ice, lightning]
+    notes: "Wave 3. KILL. Hits that are not a weakness heal it (player test, GL, 2026-12-30; Game8 says they are nullified). Killed: locks his Polearm, Lightning. Absorbed: his light attack also locks physical and elemental attacks."
 
-weaknesses:
-  elements:
-    - ice
-    - lightning
-    - wind
-    - light
-    - dark
-  weapons:
-    - dagger
-
-# ===========================================================================
-# MECHANICS
-# ===========================================================================
 mechanics:
-  - name: "Successive Strike Resistance"
+  - name: "Kill or feed (the core gimmick)"
     mechanic_type: passive
-    trigger: "Permanent (all 120 NPCs)"
-    target: all
-    effects: ["Multi-hit attacks deal less damage per hit"]
-    threat_level: high
-    counter_strategy: "Use single-hit nukes for damage"
+    trigger: "Each of the 9 monsters is either killed by you or absorbed by him"
+    target: self
+    effects:
+      - "Killed: about -3.6M max HP, -5 shields, and 2 weaknesses locked (fixed per monster)"
+      - "Absorbed: his defenses weaken, but he gains attack power, stronger skills and more actions"
+      - "Killed/absorbed -> HP, shields, actions, max shields removed per action, multi-hit damage cut, resistance (Game8 estimates):"
+      - "9/0: 22M, 25, 1, 2, 90%, 100% (nearly immune)"
+      - "8/1: 25.5M, 30, 2, 3, 75%, 90%"
+      - "7/2: 29M, 35, 2, 4, 60%, 75% (used by the no-break clears)"
+      - "6/3: 32.5M, 40, 3, 5, 45%, 60%"
+      - "5/4: 36M, 45, 3, 6, 30%, 45%"
+      - "4/5: 40M, 50, 4, 7, 15%, 30%"
+      - "3/6: 43.5M, 55, 4, 8, 0%, 15%"
+      - "2/7: 47M, 60, 5, 9, 0%, 0%"
+    threat_level: critical
+    counter_strategy: |
+      Kill 7, feed 2: the Devourer of Nightdreams and Manymaws the Tormentor. They are the only two that lock
+      Light when killed, so Light stays open.
 
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  120 NPC Unfinished Tunnel - THE ULTIMATE HP CHECK.
-  
-  EX3 CHARACTERISTICS:
-  - Main HP: 36,000,000 (THIRTY-SIX MILLION!)
-  - 4 adds with ~700k-1M HP each
-  - Total HP: ~39 MILLION
-  - Shields: 45
-  - Speed: 1000 (!!)
-  
-  THIS IS THE HIGHEST HP BOSS IN THE ADVERSARY LOG.
-  
-  Speed 1000 is EXTREME - most characters cannot outspeed.
-  
-  SUCCESSIVE STRIKE RESISTANCE applies!
-  - Single-hit nukes MANDATORY
-  - Must maximize ALL damage categories
-  - Full Solon + Primrose EX + all buffs
-  
-  Wide elemental weakness options (5 elements + Dagger).
-  
-  REQUIREMENTS:
-  - Absolute maximum damage optimization
-  - Speed tuning for 1000+ boss speed
-  - Likely multi-break marathon
+  - name: "Full recovery every turn"
+    mechanic_type: buff_self
+    trigger: "Every turn"
+    target: self
+    effects:
+      - "Restores all HP and shields; also clears his debuffs at the start of a turn (seen in clear videos)"
+    threat_level: critical
+    counter_strategy: "All damage must land in one turn. Cast buffs the turn before; debuffs only help on the same turn."
+
+  - name: "Forced one-break fight"
+    mechanic_type: enrage
+    trigger: "He recovers from a break"
+    target: all
+    effects: ["Prepares an overkill attack on everyone"]
+    threat_level: critical
+    counter_strategy: "Do not break him unless you can kill him in that break."
+
+  - name: "Master's Wrath"
+    mechanic_type: enrage
+    trigger: "Around turn 15, like the other Lv120 NPCs"
+    target: all
+    effects: ["999,999 fixed damage; players also report he becomes invulnerable"]
+    threat_level: critical
+    counter_strategy: "Win within 14 turns."
+
+  - name: "Dark comatose AoE (after absorbing the Devourer)"
+    mechanic_type: debuff_party
+    trigger: "Random"
+    target: all
+    effects: ["3 Dark hits on everyone, Comatose for 3 turns"]
+    threat_level: high
+    counter_strategy: "Comatose-proof accessories on the damage dealers; Shana's Max Boost Rehabilitate cures it."
+
+  - name: "Debilitating Mist (Manymaws, then him after absorbing it)"
+    mechanic_type: debuff_party
+    trigger: "Random"
+    target: all
+    effects: ["All stats down 50% and Toxin for 3 turns"]
+    threat_level: high
+    counter_strategy: "Devout Cleric ally skill restores stats. It also slows you, so do not rely on tight speed order."
+
+turn_limit: 14
+enrage_turn: 15
+enrage_description: "Master's Wrath: 999,999 fixed damage"
 
 required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Stack ALL debuffs"
-  - role: healer
-    priority: required
-    reason: "Survive 3 actions at 1000 speed"
-  - role: buffer
-    priority: required
-    reason: "Every damage category MAXED"
   - role: dps
     priority: required
-    reason: "36M HP requires absolute best DPS"
-  - role: breaker
+    reason: "29M in a single turn against a 60% multi-hit cut"
+  - role: buffer
     priority: required
-    reason: "45 shields"
+    reason: "Buffs and gauges must peak on the same turn"
+  - role: healer
+    priority: strongly_recommended
+    reason: "Several turns of AoE and ailments while setting up"
 
-recommended_weakness_coverage:
-  - dagger
-  - ice
-  - lightning
-  - wind
-  - light
-  - dark
+required_capabilities:
+  - "AoE damage that can be controlled: kill some monsters, leave others at low HP"
+  - "Few, very large hits (or attacks that ignore damage reductions)"
 
-# ===========================================================================
-# METADATA
-# ===========================================================================
+recommended_weakness_coverage: [light, bow, lightning]
+
+general_strategy: |
+  A) NO BREAK (recommended). Kill 7 monsters, feed 2, then deal 29M in one turn. Two 4-turn clears on video,
+     both "free accessories only" and without luck: a Taiwanese run (Bahamut, 夜行人, 2026-12-13) and a JP run
+     (2026-06-28, also no awakenings and no allies). Shared core: Noel, Levina EX2, Yuna, Final Empress,
+     Rocbouquet, Aviete, Mydia EX. Turn-4 damage read from the Taiwanese video: Noel 8.58M + 3.51M (the multi-hit cut
+     hits his second attack), Empress EX about 1.4M per hit x6, Yuna's Anima 3.06M over 4 hits.
+  B) BREAK (cheat sheet by u/AgilePersonality2058, after Cats73): Noel, Billy, Richard EX, Levina EX2, Final
+     Empress, Aviete, 6★ Hammy, Rocbouquet. Hammy's traps and frostbite remove shields between turns.
+     Needs luck on turn 4; players report 10-20 tries.
+  Wave HP does the sorting: AoE that deals 1.0-1.4M to each wave 2 monster kills the two 1M ones and leaves the
+  1.5M Devourer under 50%.
+  Follow-ups can kill a monster you want to keep; one clear switched Auron's counter and Levina's follow-up off.
+
+  EXAMPLE TEAM (not cleared yet): 120npc-ouma-researcher-no-break.
+
+common_mistakes:
+  - "Killing all nine monsters: he becomes nearly immune"
+  - "Killing the Devourer or Manymaws: Light gets locked"
+  - "Spreading damage over several turns: he heals to full every turn"
+  - "Breaking him without enough damage to finish"
+
 data_confidence: verified
-data_source: "Adversary Log New spreadsheet"
-last_updated: 2026-01-04
+data_notes: |
+  Stats and skills: NiaDB in-game data (matches the community sheet). Monster table, thresholds and scaling: Game8 JP
+  (HP marked as estimates; one commenter reports the Devourer also locks Sword). GL monster names: MarillFan's video.
+  The 29,000,000 HP at 7 killed / 2 absorbed is visible in the Taiwanese clear and matches Game8's table.
+data_source: |
+  https://meowdb.com/db/octopath-traveler-cotc/enemies/ouma-researcher; https://game8.jp/octopathtraveler-sp/682223;
+  https://forum.gamer.com.tw/C.php?bsn=36225&snA=3932; https://www.youtube.com/watch?v=m_x5J5-7tA8;
+  https://www.youtube.com/watch?v=FMl6v6IkGsY; https://www.youtube.com/watch?v=9z4NVP6dIGU;
+  Reddit r/OctopathCotC 1y240qg, 1varp6v, 1td1pz6, 1vxcemo, 1qrt1ie
+last_updated: 2026-12-30

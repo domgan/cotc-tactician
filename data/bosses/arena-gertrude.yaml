@@ -19,19 +19,17 @@ provoke_immunity: true  # IMMUNE to provoke - must use Cover (Fiore EX)
 # HP-based thresholds for behavior changes
 hp_thresholds:
   - hp_percent: 75
-    event: "Combat Drug (2nd)"
-    behavior_changes: "Shield max +3 (9→12)"
+    event: Battle Drug (2nd)
+    behavior_changes: Maximum shields up by 3 and a new pattern
     actions_per_turn: 2
   - hp_percent: 50
-    event: "Combat Drug (3rd)"
-    behavior_changes: "Pattern change, starts using Heal Slash"
+    event: Battle Drug (3rd)
+    behavior_changes: New pattern that includes Heal Slash
     actions_per_turn: 2
   - hp_percent: 33
-    event: "Combat Drug (4th)"
-    behavior_changes: "TRIPLE ACTIONS permanent, spam phase"
+    event: Battle Drug (4th)
+    behavior_changes: New pattern with repeated Trident Split and Heal Slash
     actions_per_turn: 3
-
-# Auras/Stances
 auras:
   - name: "Multi-Hit Shield Lock"
     trigger: "Battle start / Break recovery"
@@ -144,33 +142,33 @@ special_mechanics:
     description: |
       Gertrude ALWAYS has Multi-Hit Shield Lock active!
       Each character can only shave MAX 2 shields per action.
-      
+
       Multi-hit attacks are USELESS for shield shaving!
       Use single-hit high-power attacks instead.
-      
+
       EXCEPTIONS:
       - Continuous attacks (Herminia, Solon) can add +1 more
       - Effects that trigger separately from the attack
-      
+
   - name: "Shield Increase Skip"
     description: |
       If you push Gertrude from >75% HP to <50% HP in one break,
       the 2nd Combat Drug (shield +3) is SKIPPED!
-      
+
       This keeps shields at 9 instead of 12.
-      
+
   - name: "Triple Actions (HP ≤33%)"
     description: |
       At HP ≤33%, Gertrude gains TRIPLE ACTIONS.
       Spams "Triple Bisection" and "Heal Slash" repeatedly.
-      
+
       COUNTER: Use instant healing, not just auto-regen.
-      
+
   - name: "Provoke Immune"
     description: |
       Gertrude is IMMUNE to all status ailments including PROVOKE!
       Normal provoke tanks DO NOT WORK.
-      
+
       EXCEPTION: Fiore EX's "Cover" ability works (not provoke).
 
 # ===========================================================================
@@ -180,11 +178,9 @@ required_roles:
   - role: debuffer
     priority: required
     reason: "Stack attack debuffs on turn 1 (Gertrude doesn't attack)"
-    
   - role: healer
     priority: required
     reason: "Instant healing needed at HP <33%"
-    
   - role: dps
     priority: required
     reason: "Single-hit high-power attacks (NOT multi-hit!)"
@@ -199,24 +195,24 @@ recommended_weakness_coverage:
 # ===========================================================================
 general_strategy: |
   Single enemy with MULTI-HIT SHIELD LOCK - unique mechanic!
-  
+
   EQUIPMENT: P.DEF gear (almost all attacks are physical)
-  
+
   KEY RULES:
   1. Multi-hit attacks are USELESS - use single-hit skills!
   2. Provoke tanks DON'T WORK (provoke immune)
   3. Stack debuffs on turn 1 (free turn, no attack)
   4. Use instant healing at HP <33%
-  
+
   SHIELD SKIP TRICK:
   Push from >75% to <50% in one break to skip shield increase!
-  
+
   BEST STRATEGY:
   - Turn 1: Stack 30% P.ATK debuff (free turn!)
   - Use single-hit dagger/bow/fire attacks
   - Continuous attackers (Herminia, Solon) get +1 bonus shield shave
   - At HP <33%: Use instant healing + burst finish
-  
+
   FIORE EX OPTION:
   Fiore EX's "Cover" ability (not provoke) DOES work!
   Can complete-block attacks with proper timing.
@@ -230,5 +226,82 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/391040"
+last_updated: 2026-12-31
+mechanics:
+  - name: Strong Guard
+    mechanic_type: passive
+    trigger: Battle start and every break recovery
+    target: self
+    effects:
+      - 'Multi-hit shield lock: one action cannot remove 2 or more shields (until a break)'
+    threat_level: critical
+    counter_strategy: Use strong single hits or hits with debuffs; damage-over-time style attacks (継続攻撃) that 
+      hit a weakness remove 1 extra shield
+  - name: Battle Drug (1st)
+    mechanic_type: buff_self
+    trigger: Turn 1
+    target: self
+    effects:
+      - Permanent Phys. Atk and Speed up
+      - Acts twice per turn from the next turn (permanent)
+    threat_level: high
+    counter_strategy: She does not attack on turn 1, so use it to apply attack debuffs up to the maximum
+  - name: Battle Drug (2nd)
+    mechanic_type: phase_transition
+    trigger: The turn in which HP is 75% or lower
+    target: self
+    effects:
+      - Maximum shields up by 3
+    threat_level: high
+    counter_strategy: Go from above 75% HP to 50% or lower in one burst to skip it
+  - name: Battle Drug (4th)
+    mechanic_type: enrage
+    trigger: The turn in which HP is 33% or lower
+    target: self
+    effects:
+      - Acts three times per turn from the next turn (permanent)
+      - Changes pattern
+    threat_level: critical
+    counter_strategy: Add instant heals; healing over time alone is not enough
+  - name: Heal Slash
+    mechanic_type: attack
+    trigger: HP 50% or lower; repeated at 33% or lower
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong axe attack on the front row
+      - She recovers about 29000 HP
+    threat_level: high
+    counter_strategy: Keep attack debuffs active and use instant heals
+  - name: Ursus Guillotine
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong axe attack on one character
+    threat_level: high
+    counter_strategy: Keep attack debuffs active; Fiore EX can cover the target
+  - name: Trident Split
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 axe hits on random targets
+    threat_level: high
+    counter_strategy: Keep attack debuffs active; it is repeated at 33% HP or lower
+  - name: Attacks with Speed down
+    mechanic_type: attack
+    target: single
+    effects:
+      - '闇重衝: dark attack and Speed down for 3 turns'
+      - 'グランドクリーヴ: strong axe attack and Speed down for 3 turns, from 75% HP'
+    threat_level: medium
+    counter_strategy: No specific counter known
+common_mistakes:
+  - Bringing multi-hit skills to remove shields
+  - Bringing a Provoke tank
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page describes one arena version without a difficulty label, plus Adversary Log ranks. The Log lists EX1 twice:
+  12 to 15 and then 14 to 17. The second is probably EX2 but is not labelled so; log_shields uses the first. log_shields
+  is the starting value; every rank gains 3 at 75% HP (rank 1 12, rank 2 13, rank 3 14, EX1 15).'

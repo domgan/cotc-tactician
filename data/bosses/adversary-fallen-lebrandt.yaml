@@ -59,11 +59,87 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  TODO: Add strategy notes for this fight.
+  After a break recovery, attack only with weaknesses for 6 turns to avoid counters that take 2 BP.
+  At about 60% HP his shields go to 99. Do not force it; get ready to endure.
+  Before Flash of the Dead Retainer, put HP regeneration on the whole party and lower his Phys. Atk.
+  Paralysis works on him and can cancel that attack.
+  After it, he has only 9 shields and can be broken again and again.
+  In the story, Cursed Princess Elrica follows without a rest, so heal up while he is broken.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/446645"
+last_updated: 2026-12-31
+mechanics:
+  - name: Scream of Grief
+    mechanic_type: counter
+    trigger: Break recovery
+    target: self
+    effects:
+      - Pain Rage, Phys. Atk up and Phys. Def down for 6 turns
+      - For the same 6 turns he counters attacks that do not hit a weakness, dealing physical damage and 
+        removing 2 BP
+    threat_level: high
+    counter_strategy: Hit weaknesses only. Avoid skills that cut shields without matching a weakness. Skills 
+      that can hit several weaknesses are safe if one matches
+  - name: Immovable Stance
+    mechanic_type: phase_transition
+    trigger: End of the turn HP reaches about 60%, if he is not broken
+    target: self
+    effects:
+      - Sets his shields to 99, so a break is practically impossible
+    threat_level: high
+    counter_strategy: Stop forcing damage and set up defenses for the next 2 to 3 turns
+  - name: Flash of the Dead Retainer
+    mechanic_type: ultimate
+    trigger: The turn after the aura message (我が、主の……ために……), which comes 1 to 2 turns after Immovable Stance
+    target: all
+    damage_type: physical
+    effects:
+      - Extremely strong sword damage to the front and back rows
+      - He then takes 99999 damage himself
+    threat_level: critical
+    counter_strategy: Put HP regeneration on both rows and lower his Phys. Atk beforehand. Paralysis can make 
+      the attack fail
+  - name: Writhing in Pain
+    mechanic_type: phase_transition
+    trigger: Right after Flash of the Dead Retainer
+    target: self
+    effects:
+      - Sets his shields to 9
+    threat_level: low
+    counter_strategy: Break him repeatedly and finish the fight
+  - name: Radiance of the Dead Retainer
+    mechanic_type: ultimate
+    trigger: The turn after the message 主は……私が、守る……
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Strong light damage to the front row
+    threat_level: medium
+    counter_strategy: Much easier to take than Flash of the Dead Retainer
+  - name: Regular sword attacks
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - 'Horizontal Slash: sword damage to the front row'
+      - Wild Slashes (乱れ斬り) hits random targets 3 times, and Six Wild Strikes (乱れ六連) hits them 6 times weakly
+      - Vanguard Blade (先陣の太刀) hits one target and makes him act quickly on the next turn
+    threat_level: medium
+    counter_strategy: Keep his Phys. Atk lowered
+hp_thresholds:
+  - hp_percent: 60
+    event: Immovable Stance
+    behavior_changes: Shields become 99, then a full-party aura attack follows within a few turns, after which
+      shields drop to 9
+display_name_jp: 亡者レブラント
+common_mistakes:
+  - Using shield-cutting skills that do not match a weakness while his counter is active
+  - Trying to break through 99 shields instead of preparing for the full-party attack
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  log_shields holds the starting value only. The Adversary Log section lists 33, then 99, then 9 for Rank 1 to 3
+  and the same chain for EX1.'

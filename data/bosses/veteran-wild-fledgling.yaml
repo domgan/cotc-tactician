@@ -1,0 +1,68 @@
+id: veteran-wild-fledgling
+display_name: Wild Fledgling
+display_name_jp: ”荒雛”
+content_type: npc_battle
+difficulty: hard
+level: 85
+location: Shepherds Rock castle plaza (シェパードロック); map name 元剣士の看板娘
+shield_count: 14
+weaknesses:
+  weapons:
+    - polearm
+  elements:
+    - ice
+mechanics:
+  - name: Physical Counter Stance
+    mechanic_type: counter
+    trigger: Often on break recovery. The guide saw it after the first and third breaks
+    target: self
+    damage_type: physical
+    effects:
+      - For 4 turns, physical attacks are answered with a strong physical hit (燕返し) on the attacker
+      - Ends early if it is broken
+    threat_level: high
+    counter_strategy: Use only ice or other elemental attacks until it ends, and break it to remove the stance
+  - name: Collapse Charge
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical hit that can KO its target
+      - Phys. Def down for 2 turns
+    threat_level: high
+    counter_strategy: Break before it acts
+  - name: Straight-line Slash
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+    threat_level: medium
+    counter_strategy: Break before it acts
+  - name: Gets Serious
+    mechanic_type: enrage
+    trigger: Turn 15 or later, if it is not broken
+    target: self
+    effects:
+      - Becomes immune to status ailments
+      - Uses Veteran Wave (歴戦の波動) every turn after that for 99999 damage
+    threat_level: critical
+    counter_strategy: Win before then
+recommended_weakness_coverage:
+  - polearm
+  - ice
+general_strategy: |
+  Remove all 14 shields before it acts on turn 2, using at least two units with 3-hit polearm or ice skills.
+  Its speed is estimated at about 260, and most polearm merchants are too slow to act first.
+  Do not rely on polearm alone. Bring ice multi-hits for the turns when its physical counter is up.
+  It is very durable, so save strong polearm and ice attacks for the break.
+  Supporters that restore SP help, since the best breakers are often also the attackers.
+  The counter seems tied to certain turns, turn 4 among them, so breaking on turn 3 instead of turn 2 is an option.
+common_mistakes:
+  - Using polearm attacks right after it recovers from a break
+data_confidence: verified
+data_notes: "Drops the Veteran sword (歴戦 weapon). Names are translations from Japanese, not the GL names. HP is
+  not known. Unclear: The guide infers the counter's timing from its own runs. On the map this NPC is called 元剣士の看板娘,
+  and ”荒雛” is its name in battle."
+data_source: https://game8.jp/octopathtraveler-sp/367896; https://game8.jp/octopathtraveler-sp/472454
+last_updated: 2026-12-31

@@ -25,18 +25,16 @@ e_def: 118
 
 # HP-based thresholds
 hp_thresholds:
+  - hp_percent: 75
+    event: Pattern change
+    behavior_changes: Adds Sever
   - hp_percent: 50
-    event: "Pursuit Mode"
-    behavior_changes: "Gains pursuit attacks (追撃) after every action"
-    actions_per_turn: 1  # Still 1 action but with pursuits
+    event: Two-Blade Stance
+    behavior_changes: Follows up after its actions; adds a random lightning attack and a 2-hit front row 
+      attack
   - hp_percent: 25
-    event: "Slashing Rock Form"
-    behavior_changes: "Increased pursuit damage + Speed buff"
-    actions_per_turn: 1
-
-# ===========================================================================
-# MULTI-ENEMY ENCOUNTER (3 enemies)
-# ===========================================================================
+    event: Rock-Cutting Form
+    behavior_changes: Stronger follow-ups, Speed up, repeated Sever and a paralyzing front row attack
 enemies:
   - name: "Ri'tu"
     name_jp: "リトゥ"
@@ -52,7 +50,7 @@ enemies:
       Main boss. Dagger-based physical attacker.
       At HP ≤50%: Gains pursuit attacks (追撃) after every action.
       At HP ≤25%: "Slashing Rock Form" - increased pursuit damage + speed buff.
-      
+
   - name: "Carefree Dancer"
     name_jp: "奔放な踊子"
     is_main_target: false
@@ -68,7 +66,7 @@ enemies:
     notes: |
       P.ATK and CRIT buffs on enemies.
       Fan physical attacks.
-      
+
   - name: "Steadfast Swordsman"
     name_jp: "堅実な剣士"
     is_main_target: false
@@ -149,45 +147,46 @@ special_mechanics:
     description: |
       Steadfast Swordsman uses "Guardian Stance" to protect Ri'tu.
       While active, attacks on Ri'tu are redirected to the Swordsman.
-      
+
       COUNTER: Kill Steadfast Swordsman FIRST!
-      
+
   - name: "Pursuit Attack (HP ≤50%)"
     description: |
       At HP ≤50%, Ri'tu gains "Dual Blade Stance":
       - After every action, pursues last target with additional attack
       - AoE pursuit hits random target
       - Permanent effect
-      
+
       COUNTER: Use stat-based tank (not evasion for multi-hit).
       Auto-regen healing is essential.
-      
+
   - name: "Slashing Rock Form (HP ≤25%)"
     description: |
       At HP ≤25%, "Slashing Rock Form" activates:
       - Pursuit attack damage significantly increases
       - Permanent speed buff
       - Spams "Severing" (絶) - extremely powerful single attacks
-      
+
       COUNTER: Evasion tank CAN work for single-hit "Severing".
       Burst Ri'tu down during break window.
 
 # ===========================================================================
 # TEAM REQUIREMENTS
 # ===========================================================================
+weaknesses:
+  weapons: []
+  elements: [fire, wind, light]
+
 required_roles:
   - role: tank
     priority: required
     reason: "Stat-based tank for multi-hits; evasion works for Severing spam"
-    
   - role: healer
     priority: required
     reason: "Auto-regen essential for pursuit attacks"
-    
   - role: breaker
     priority: required
     reason: "Wind AoE hits all enemies consistently"
-    
   - role: debuffer
     priority: required
     reason: "P.ATK debuffs reduce dangerous physical attacks"
@@ -203,31 +202,31 @@ recommended_weakness_coverage:
 # ===========================================================================
 general_strategy: |
   Complex 3-enemy arena fight with pursuit attack mechanics.
-  
+
   EQUIPMENT: Equip P.DEF gear! Almost all attacks are physical.
-  
+
   SHARED WEAKNESS: Wind (hits all 3 enemies)
-  
+
   KILL ORDER:
   1. Steadfast Swordsman FIRST (protects Ri'tu with Guardian Stance)
   2. Carefree Dancer second (P.ATK/CRIT buffs are dangerous)
   3. Ri'tu last
-  
+
   PHASE 1 (HP 100-50%):
   - Use wind AoE to shave all shields
   - Kill adds in order above
   - Stat-based tank recommended (2-5 hit attacks)
-  
+
   PHASE 2 (HP 50-25%):
   - "Dual Blade Stance" - pursuit attacks after every action
   - Much more damage incoming
   - Keep P.ATK debuffs and auto-regen active
-  
+
   PHASE 3 (HP 25-0%):
   - "Slashing Rock Form" - increased pursuit damage + speed
   - "Severing" spam (single powerful hits) - evasion works here
   - Burst Ri'tu down during break window
-  
+
   TANK RECOMMENDATION:
   Use stat-based tank for multi-hit phase (H'aanit EX, Gilderoy).
   Evasion tank can work for "Severing" spam at low HP.
@@ -245,5 +244,84 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/386171"
+last_updated: 2026-12-31
+mechanics:
+  - name: Guardian Stance (Steadfast Swordsman)
+    mechanic_type: other
+    trigger: Turn 1 of the swordsman's loop, lasts 4 turns
+    target: self
+    effects:
+      - The swordsman takes damage in Ri Tu's place
+      - Raises the swordsman's Phys. Def
+    threat_level: high
+    counter_strategy: Defeat the swordsman first
+  - name: Two-Blade Stance
+    mechanic_type: phase_transition
+    trigger: The turn in which HP is 50% or lower, once
+    target: self
+    effects:
+      - 'Permanent: after acting, follows up on the last target hit (random after a front row attack)'
+    threat_level: high
+    counter_strategy: Keep a tank drawing the attacks, with healing over time
+  - name: Rock-Cutting Form
+    mechanic_type: enrage
+    trigger: The turn in which HP is 25% or lower, once
+    target: self
+    effects:
+      - Follow-up attacks become stronger (permanent)
+      - Permanent Speed up
+    threat_level: high
+    counter_strategy: Keep the tank's Provoke or dodges and healing over time active
+  - name: Sever
+    mechanic_type: attack
+    trigger: In the 75% to 50% pattern, then three in a row at 25% or lower
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong single dagger hit
+    threat_level: critical
+    counter_strategy: It is one hit, so a dodge tank can avoid it; watch for the follow-up
+  - name: Twin Flash Blades
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 2 to 5 dagger hits on random targets
+    threat_level: high
+    counter_strategy: Prefer a tank who absorbs damage; dodges work only if you have enough of them
+  - name: Thunder God Flash
+    mechanic_type: attack
+    trigger: HP 25% or lower
+    target: front_row
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Lightning attack on the front row
+      - Paralysis for 3 turns
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Roar
+    mechanic_type: attack
+    trigger: In the 50% to 25% pattern
+    target: random
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 3 lightning hits on random targets
+      - Each hit lowers Phys. Def for 2 turns
+    threat_level: medium
+    counter_strategy: Draw it with a tank
+  - name: Foot Pin
+    mechanic_type: debuff_party
+    trigger: In every pattern above 25% HP
+    target: front_row
+    effects:
+      - Speed down for 5 turns
+    threat_level: low
+    counter_strategy: No specific counter known
+common_mistakes:
+  - Attacking Ri Tu while the swordsman is covering
+  - Relying on a few dodges against Twin Flash Blades
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page describes one arena version without a difficulty label, plus Adversary Log ranks. No contradictions found.'

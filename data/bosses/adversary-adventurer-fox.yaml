@@ -81,6 +81,10 @@ rank_variants:
 # ===========================================================================
 # TEAM REQUIREMENTS
 # ===========================================================================
+weaknesses:
+  weapons: [sword, dagger]
+  elements: [lightning, light]
+
 required_roles:
   - role: breaker
     priority: required
@@ -96,26 +100,37 @@ required_roles:
 
 general_strategy: |
   Unique fight with Fox providing RNG-based support to Adventurer.
-  
+
   KEY INSIGHT: Fox's Dispel does NOT remove:
   - Richard's "Damage Up" buff
   - Bargello's "Damage Up" buff
   - Regen effects
-  
+
   STRATEGIES (best to worst):
   1. One-break kill - burst down Adventurer in first break
   2. Continuous breaking - keep Adventurer broken, use Sonia for SP
   3. Deal with Fox RNG - row swap on key turns
-  
+
   WEAKNESSES:
   - Adventurer: Sword, Dagger, Lightning, Light
   - Fox: Cannot be broken (0 shields)
-  
+
   Fox has very low HP but high speed. Can be ignored or killed for safety.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
+data_confidence: community_unverified # community sheet only; weaknesses and mechanics not cross-checked
 data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+last_updated: 2026-12-31
+mechanics:
+  - name: Fox's Dispel
+    mechanic_type: debuff_party
+    trigger: Random
+    target: all
+    effects:
+      - Removes party buffs
+      - Does not remove Regen or the 'Damage Up' buffs of Richard and Bargello
+    threat_level: high
+    counter_strategy: Win in one break, keep the Adventurer broken, or swap rows on key turns
+data_notes: The only known mechanic comes from player notes in the community spreadsheet.

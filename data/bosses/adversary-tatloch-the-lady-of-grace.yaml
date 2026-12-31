@@ -67,14 +67,109 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  - Continuous ~9696 HP regen when unbroken, probably higher for A3 characters
-  - Continuous 10% HP and 3% SP sap on front row
-  - Otherwise doesn't seem all that bad once you solve the initial phys dmg reduction problem
-  - Ironically EX H'aanit doesn't work as a tank, because she's too likely to dodge the hits that would un charm her. Sucks, because she compresses a lot of useful things for this fight
+  She deals no direct attack damage on turn 1. Use it for Phys. Atk and Elem. Atk down and HP regeneration, plus defense buffs or shield damage if you can.
+  The barrier drains HP and SP every turn except while she is broken, so plan recovery for both.
+  Stop every boosted attack with a break. Below about 35% HP this decides the fight.
+  Avoid Paralysis. It can shift the timing of her boosted attack and make it come without the usual warning.
+  In the Adversary Log she acts 3 times per turn from the start, and in EX she has no sword weakness.
+
+  PLAYER NOTES (community spreadsheet, not confirmed):
+  - She regenerates about 9696 HP per turn while not broken, and drains 10% HP and 3% SP from the front row every turn.
+  - Not too bad once you solve the early physical damage reduction.
+  - EX H'aanit is a poor tank here: she dodges the hits that would end Charm.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) Fight Notes; https://game8.jp/octopathtraveler-sp/411726"
+last_updated: 2026-12-31
+mechanics:
+  - name: Life-Draining Barrier
+    mechanic_type: debuff_party
+    trigger: Turn 1 and break recovery, then takes effect at the end of every turn until she is broken
+    target: front_row
+    effects:
+      - Each front row unit loses 10% of its maximum HP and 3% of its maximum SP
+      - Tatloch heals for 600% of the total HP and SP taken
+    threat_level: high
+    counter_strategy: Keep HP regeneration active, use SP regeneration accessories and add instant heals when 
+      needed. A break removes the barrier
+  - name: You Are All My Captives!
+    mechanic_type: ultimate
+    trigger: The turn after she says 妾の目を見よ……, from about 35% HP
+    target: all
+    effects:
+      - Charm on both rows for 2 turns
+    threat_level: critical
+    counter_strategy: Break her before it goes off. The page treats one hit as a near-certain loss
+  - name: Dancing Princess's Delight
+    mechanic_type: ultimate
+    trigger: The turn after she says ねじ伏せてやろう……！, used for all of her actions
+    target: random
+    damage_type: physical
+    effects:
+      - 7-10 weak physical hits per action, close to 30 in total with 3 actions
+      - Each hit adds Poison for 1 turn
+    threat_level: critical
+    counter_strategy: Always stop it with a break. It comes about once every 4 turns below 50% HP
+  - name: It's Not Over Yet!
+    mechanic_type: enrage
+    trigger: End of the turn in which she falls to 50% HP or lower
+    target: self
+    effects:
+      - Acts 3 times per turn permanently, up from 2
+    threat_level: high
+    counter_strategy: Keep attack debuffs and HP regeneration active without gaps
+  - name: Charm Skills
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Charm on the whole front row for 3 turns
+      - A second skill (虜となれ) charms random targets twice for 2 turns
+      - Charmed units attack one of their own allies when they act
+    threat_level: critical
+    counter_strategy: Swap charmed units to the back row and react turn by turn. A weaponless tank does not 
+      solve this fight
+  - name: Become Part of Me!
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong physical damage and SP damage
+      - Tatloch restores HP
+    threat_level: high
+    counter_strategy: Keep attack debuffs active
+  - name: Ring, Give Me More Power!
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Atk and Elem. Atk up for 3 turns
+    threat_level: medium
+    counter_strategy: Keep attack debuffs active
+  - name: Lure of the Abyss
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Dark damage
+      - Speed down for 3 turns
+    threat_level: medium
+    counter_strategy: Keep attack debuffs active
+hp_thresholds:
+  - hp_percent: 50
+    event: Third action
+    behavior_changes: Acts 3 times per turn and starts using boosted attacks about once every 4 turns
+    actions_per_turn: 3
+  - hp_percent: 35
+    event: Boosted attack changes
+    behavior_changes: From about this point the boosted attack charms both rows
+display_name_jp: 舞踏姫タトゥロック
+common_mistakes:
+  - Letting the Charm boosted attack through below about 35% HP
+  - Using Paralysis and losing track of when the boosted attack comes
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page spells her name 舞踏姫 in the story part and 舞踊姫 in the Adversary Log part. The change from 2 to 3 actions
+  at 50% HP applies to the story fight; the log version always has 3. In EX the weaknesses are polearm, tome, ice
+  and lightning.'

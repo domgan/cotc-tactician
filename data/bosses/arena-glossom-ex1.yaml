@@ -26,15 +26,20 @@ weaknesses:
     - axe
 
 hp_thresholds:
+  - hp_percent: 75
+    event: Pattern change
+    behavior_changes: Adds the 2-hit forced swap and a front row lightning attack
   - hp_percent: 50
-    event: "Enhanced Dance"
-    behavior_changes: "DOUBLE ACTIONS permanent"
+    event: Serious From Here On!
+    behavior_changes: Two actions per turn and Dance of Destruction
     actions_per_turn: 2
   - hp_percent: 25
-    event: "Desperation"
-    behavior_changes: "Locks polearm/axe - ONLY DARK works"
-    locked_weaknesses: [polearm, axe]
-
+    event: Flowing War God Stance
+    behavior_changes: Only dark hits a weakness until the next break; several stats up
+    actions_per_turn: 2
+    locked_weaknesses:
+      - polearm
+      - axe
 auras:
   - name: "Weapon Lock"
     trigger: "HP ≤25%"
@@ -45,12 +50,12 @@ auras:
 
 general_strategy: |
   EX1 version with ~2x HP.
-  
+
   Key changes:
   - Higher HP and shields
   - Faster enemies
   - Same weakness lock at 25%
-  
+
   IMPORTANT:
   - Bring DARK damage for final phase
   - Polearm/axe only work above 25% HP
@@ -73,5 +78,98 @@ recommended_weakness_coverage:
   - axe
 
 data_confidence: theoretical
-data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/373532"
+last_updated: 2026-12-31
+mechanics:
+  - name: Serious From Here On!
+    mechanic_type: phase_transition
+    trigger: Next action after HP is 50% or lower, once
+    target: self
+    effects:
+      - Acts twice per turn from the next turn (permanent)
+    threat_level: high
+    counter_strategy: Defeat both dancers before Glossom reaches 50% HP
+  - name: Flowing War God Stance
+    mechanic_type: phase_transition
+    trigger: HP 25% or lower, first in the pattern loop
+    target: self
+    effects:
+      - Locks the polearm and axe weaknesses until a break, leaving only dark
+      - Phys. Atk, Elem. Atk, Speed and Phys. Def up for 4 turns
+    threat_level: critical
+    counter_strategy: Bring dark multi-hit skills, or thieves who remove shields regardless of weakness
+  - name: Impact
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Fan attack that forces the target to swap with the back row; the swapped unit cannot act
+      - The 2-hit version (衝撃連打) does the same and appears from 75% HP
+    threat_level: high
+    counter_strategy: Use a tank who dodges physical attacks instead of one who absorbs damage
+  - name: Dance of Destruction
+    mechanic_type: ultimate
+    trigger: First action of the turn after it braces (大きく身構えた), between 50% and 25% HP
+    target: random
+    damage_type: physical
+    effects:
+      - 4 fan hits on random targets
+      - Each hit lowers Phys. Def for 2 turns
+    threat_level: high
+    counter_strategy: Give the tank physical dodges before it comes
+  - name: Wild Dance and Thunder Verse
+    mechanic_type: attack
+    target: random
+    effects:
+      - '乱舞: 3 fan hits on random targets'
+      - '天雷の詩: 3 lightning hits on random targets'
+    threat_level: medium
+    counter_strategy: A tank helps, since most attacks are single or random target
+  - name: Roaring Thunder Verse
+    mechanic_type: attack
+    trigger: HP 75% or lower
+    target: front_row
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Lightning attack on the front row
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Warrior's Encouragement
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Atk and Phys. Def up for all enemies for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+enemies:
+  - name: Glossom EX1
+    name_jp: グロッサム
+    is_main_target: true
+  - name: Dazzling Dancer
+    name_jp: 眩い踊子
+    weaknesses:
+      weapons:
+        - sword
+        - axe
+      elements:
+        - wind
+        - dark
+    notes: 'Light attacks on one character or the front row, Light Res down on the front row, and Elem. Atk up for
+      all enemies. Log shields: rank 1-3 12/14/16, EX1-3 19/21/23.'
+  - name: Passionate Dancer
+    name_jp: 情熱的な踊子
+    weaknesses:
+      weapons:
+        - sword
+        - axe
+      elements:
+        - wind
+        - dark
+    notes: 'Fan attacks on one character or the front row, plus Speed up and Crit up for all enemies. Log shields:
+      rank 1-3 14/16/18, EX1-3 21/23/25.'
+common_mistakes:
+  - Relying only on polearm or axe for the last 25%
+  - Using a damage-absorbing tank, who can be forced to swap out
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

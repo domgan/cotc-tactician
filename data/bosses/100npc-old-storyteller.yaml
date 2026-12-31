@@ -49,19 +49,68 @@ recommended_weakness_coverage:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
-  Second easiest 100 NPC (★★).
-  
-  Key points:
-  - 23 shields with fan/light weakness
-  - Highest speed among easy NPCs (387)
-  - Low HP (332k) - easy to burst
-  - No status immunity
-  
-  Good for testing fan/light focused teams.
+  Its first two turns are fixed: Terror on turn 1 and Sleep on turn 2, with no damage.
+  Bring a tank in after its turn 2 action so the taunt is not wasted and the tank avoids both ailments.
+  Expect it to act first. A unit with 383 speed was too slow and one with 525 was fast enough.
+  Keep attack debuffs up all fight and bring a revive for bad luck on the random hits.
+  Late in the fight, use multi-hit fan or light skills and strong attackers so it gets fewer turns.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "MeowDB"
-last_updated: 2025-12-21
+data_source: "MeowDB; https://game8.jp/octopathtraveler-sp/372571"
+last_updated: 2026-12-31
+mechanics:
+  - name: Truth of the Legend
+    mechanic_type: debuff_party
+    trigger: Turn 1, then again later
+    target: front_row
+    effects:
+      - Terror for 4 turns
+    threat_level: high
+    counter_strategy: Start attackers that need to boost in the back row
+  - name: Lullaby of the Legend
+    mechanic_type: debuff_party
+    trigger: Turn 2, then again later
+    target: front_row
+    effects:
+      - Sleep for 4 turns
+      - Sleeping units cannot act, and you cannot swap to a sleeping unit
+    threat_level: high
+    counter_strategy: Have a party-wide ailment cure ready right after its turn 2 action, and give the healer 
+      sleep resistance
+  - name: Legend rain volleys
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - Bow attacks on random targets
+      - The hit count goes up as its HP drops, to 5 to 7 hits at the end
+    threat_level: high
+    counter_strategy: Keep its attack debuffed and party defense up, or draw the hits with a tank
+  - name: Thunderstorm of the Legend
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: random
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 5 lightning hits on random targets
+      - Each hit inflicts Paralysis for 3 turns
+    threat_level: high
+    counter_strategy: Prepare paralysis resistance or a cure
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+common_mistakes:
+  - Starting boosted attackers in the front row on turns 1 and 2
+data_notes: "Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The skill table gives 3 to 6 hits for the first rain skill (伝承の慈雨), while the tips say 3 to 5. The drop and support
+  table on this page is labelled with another NPC's name (つぶやく老人), so it was not used."

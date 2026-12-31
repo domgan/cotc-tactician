@@ -67,7 +67,7 @@ enrage_turn: 15
 enrage_description: |
   Turn 15: Boss uses "Getting Serious" (status immunity, permanent)
   Turn 16+: Uses "Veteran Wave" every turn (99,999 damage = death)
-  
+
   MUST defeat before turn 15!
 
 # ===========================================================================
@@ -99,18 +99,18 @@ recommended_weakness_coverage:
 # ===========================================================================
 general_strategy: |
   Veteran NPC for Veteran Fan (BT Fan base weapon).
-  
+
   Key mechanics:
   - Charming Dance: AoE stat debuffs - counters your buffs!
   - Crimson Dance: Fire damage + fire res down
   - Turn 15: Enrage (99,999 damage per turn)
-  
+
   Recommended strategy (from Game8):
   - Break on turn 2 before enemy acts
   - Thieves are good even off-weakness for guaranteed shield shave
   - Ice characters or axe characters for breaking
   - Apothecaries have low speed, consider using thieves/ice mages
-  
+
   This is a farmable boss for BT weapon materials!
 
 # ===========================================================================
@@ -118,4 +118,43 @@ general_strategy: |
 # ===========================================================================
 data_confidence: verified
 data_source: "Game8 JP - https://game8.jp/octopathtraveler-sp/367950"
-last_updated: 2025-12-21
+last_updated: 2026-12-31
+mechanics:
+  - name: Crimson Dance
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire damage to the front row, over 1000 even on sturdy units
+      - Fire resistance down for 3 turns
+    threat_level: high
+    counter_strategy: Break before it can follow up with its fire spell
+  - name: Fire Magic IV
+    mechanic_type: attack
+    target: single
+    damage_type: elemental
+    element: fire
+    effects:
+      - Strong fire damage to one unit, over 2000 while fire resistance is lowered
+    threat_level: high
+    counter_strategy: Limit its actions with breaks
+  - name: Enchanting Dance
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Phys. Atk, Phys. Def, Elem. Atk and Elem. Def down for 4 turns
+    threat_level: high
+    counter_strategy: Keep attackers and shield breakers in separate rows so one use does not hurt both jobs
+  - name: Gets Serious
+    mechanic_type: enrage
+    trigger: Turn 15
+    target: self
+    effects:
+      - Becomes immune to status ailments
+      - Uses Veteran Wave (歴戦の波動) every turn after that for 99999 damage
+    threat_level: critical
+    counter_strategy: Win before turn 15
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The guide saw Enchanting Dance on turn 7, after the second break, in one run, but its farming section says it
+  can also come on turn 1.'

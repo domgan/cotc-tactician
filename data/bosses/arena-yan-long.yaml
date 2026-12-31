@@ -25,15 +25,13 @@ e_def: 159
 # HP-based thresholds
 hp_thresholds:
   - hp_percent: 85
-    event: "Crow Summon"
-    behavior_changes: "Summons Wu and Xiu crows"
-    actions_per_turn: 1
+    event: Crow Call
+    behavior_changes: Summons two crows and changes pattern
+    actions_per_turn: 2
   - hp_percent: 50
-    event: "Enhanced Pattern"
-    behavior_changes: "More dangerous attack pattern"
-    actions_per_turn: 1
-
-# Auras/Stances
+    event: Body Fighting Art
+    behavior_changes: Weakness locks and counter end; permanent staff damage up and a new pattern
+    actions_per_turn: 3
 auras:
   - name: "Rotating Weakness Lock"
     trigger: "Every turn"
@@ -70,7 +68,7 @@ enemies:
       ROTATES weakness lock every turn!
       CLEARS all debuffs every turn!
       Provoke IMMUNE.
-      
+
   - name: "Crow Servant Wu"
     name_jp: "使いガラス・ウー"
     is_main_target: false
@@ -82,7 +80,7 @@ enemies:
         - tome
     notes: |
       Summoned at HP ≤85%. Buffs Yan Long P.ATK/Crit.
-      
+
   - name: "Crow Servant Xiu"
     name_jp: "使いガラス・シゥ"
     is_main_target: false
@@ -193,65 +191,66 @@ special_mechanics:
     description: |
       Yan Long LOCKS 2 of 3 weaknesses every turn!
       Rotation: Sword → Polearm → Light → Sword...
-      
+
       Turn 1: Only SWORD works
       Turn 2: Only POLEARM works
       Turn 3: Only LIGHT works
       (Repeats)
-      
+
       Bring characters with sword, polearm, AND light attacks!
       Or use ignore-weakness shield shave (thieves).
-      
+
   - name: "Weakness Counter"
     description: |
       Hitting a LOCKED weakness triggers counter!
       Counter: Yan Long gets +1 action next turn (3 actions!)
-      
+
       Track the rotation carefully!
-      
+
   - name: "Debuff Clear Every Turn"
     description: |
       "Evil Purge: Turn" clears ALL debuffs at end of every turn!
-      
+
       Attack debuffs are USELESS for sustained damage reduction.
-      
+
       COUNTER:
       - Use DEFENSE BUFFS on party instead!
       - At HP <50%: Speed-tuned debuffer can apply START of turn
         (debuff applies, then Yan Long acts, then cleared at end)
-      
+
   - name: "Triple Actions (HP ≤50%)"
     description: |
       At HP ≤50%, "Fighting Body Technique" activates:
       - Triple actions (permanent)
       - Staff damage buff (permanent)
       - BUT weakness lock/counter is removed!
-      
+
       Defense buffs + attack debuffs (speed-tuned) needed to survive.
-      
+
   - name: "Provoke Immune"
     description: |
       Yan Long is IMMUNE to all status ailments including provoke!
       Normal tanks don't work.
-      
+
       EXCEPTION: Fiore EX's "Cover" ability works.
 
 # ===========================================================================
 # TEAM REQUIREMENTS
 # ===========================================================================
+weaknesses:
+  weapons: [sword, polearm]
+  elements: [light]
+
 required_roles:
   - role: buffer
     priority: required
     reason: "Defense buffs - debuffs get cleared!"
-    
   - role: healer
     priority: required
     reason: "Auto-regen + instant healing for triple action phase"
-    
   - role: breaker
     priority: required
     reason: "Sword/polearm/light for Yan Long, axe/tome for crows"
-    
   - role: debuffer
     priority: required
     reason: "Speed-tuned for HP <50% phase"
@@ -268,26 +267,26 @@ recommended_weakness_coverage:
 # ===========================================================================
 general_strategy: |
   Complex arena fight with rotating weakness lock and debuff clear.
-  
+
   EQUIPMENT: P.DEF gear (mostly physical attacks)
-  
+
   PROVOKE IMMUNE! (Fiore EX Cover works)
-  
+
   KEY MECHANICS:
   1. Weakness rotates every turn: Sword → Polearm → Light
   2. Debuffs cleared every turn - use DEFENSE BUFFS instead!
   3. Hitting locked weakness = +1 enemy action!
   4. At HP ≤50%: Triple actions but no weakness lock
-  
+
   CROW HANDLING:
   - Kill crows FIRST (they buff/heal Yan Long)
   - Crows weak to AXE/TOME only
   - Cecily, Tatloch, Zenia for axe AoE
-  
+
   ONE-BREAK KILL OPTION:
   If you can kill Yan Long before HP 85%, crows never spawn!
   Requires very specific high-damage setup.
-  
+
   STANDARD APPROACH:
   1. Phase 1: Break Yan Long, push HP to trigger crows
   2. Kill crows with axe/tome attackers
@@ -306,5 +305,89 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/409368"
+last_updated: 2026-12-31
+mechanics:
+  - name: Body Sealing Art
+    mechanic_type: counter
+    trigger: Turn 1, then at break recovery without using an action
+    target: self
+    effects:
+      - Acts twice per turn from the next turn (permanent)
+      - Locks the polearm and light weaknesses
+      - Hitting a locked weakness gives him 1 extra action next turn
+    threat_level: critical
+    counter_strategy: Attack only the open weakness, or use skills that remove shields regardless of weakness
+  - name: Purge and Shift
+    mechanic_type: buff_self
+    trigger: End of every turn while HP is 50% or higher
+    target: self
+    effects:
+      - Removes his own debuffs
+      - Changes which weaknesses are locked and countered
+    threat_level: high
+    counter_strategy: Check the locks every turn; use defense buffs on the party because debuffs do not last
+  - name: Crow Call
+    mechanic_type: phase_transition
+    trigger: Next action after HP is 85% or lower (break recovery if reached during a break), once
+    target: self
+    effects:
+      - Summons both familiar crows
+    threat_level: high
+    counter_strategy: Stop attacking Yan Long and defeat the crows first with axe or tome
+  - name: Body Fighting Art
+    mechanic_type: enrage
+    trigger: Next action after HP is 50% or lower (break recovery if reached during a break), once
+    target: self
+    effects:
+      - Removes his weakness locks and counter
+      - Permanent staff damage up
+      - Acts three times per turn from the next turn (permanent)
+      - At the end of each turn he still removes his own debuffs (悪祓)
+    threat_level: critical
+    counter_strategy: Besides defense buffs, apply attack debuffs every turn before he acts, using fast 
+      debuffers
+  - name: Rock-Splitting Dragon Staff
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong physical attack on one character
+    threat_level: high
+    counter_strategy: Use defense buffs; Fiore EX can cover the target
+  - name: Cloud Heaven Staff Chain
+    mechanic_type: attack
+    trigger: HP 85% or lower; frequent at 50% or lower
+    target: random
+    damage_type: physical
+    effects:
+      - 3 to 5 staff hits on random targets
+      - Each hit lowers Phys. Def for 2 turns
+    threat_level: high
+    counter_strategy: Keep defense buffs active
+  - name: Ice attacks with Staff Res down
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: ice
+    effects:
+      - '大棍華気氷: ice attack on the front row and Staff Res down for 2 turns, from 85% HP'
+      - '華気氷: 2 ice hits on random targets, each lowering Staff Res for 2 turns'
+    threat_level: medium
+    counter_strategy: Keep defense buffs active
+  - name: Body Tempering Art
+    mechanic_type: buff_self
+    trigger: HP 85% or lower
+    target: self
+    effects:
+      - Recovers about 14000 HP
+      - Phys. Def up for 3 turns
+    threat_level: low
+    counter_strategy: No specific counter known
+common_mistakes:
+  - Hitting a locked weakness, which gives him an extra action
+  - Planning a long fight around attack debuffs applied once
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page describes one arena version without a difficulty label, plus Adversary Log ranks 1-3 and EX1 only. It
+  says the locked weaknesses change every turn but gives only the first lock (polearm and light), not the later
+  ones, so weakness_sets is left out.'

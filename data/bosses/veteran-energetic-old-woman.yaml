@@ -1,0 +1,66 @@
+id: veteran-energetic-old-woman
+display_name: Energetic Old Woman
+display_name_jp: 精力的な老婆
+content_type: npc_battle
+difficulty: hard
+level: 85
+location: Rippletide (リプルタイド)
+shield_count: 14
+weaknesses:
+  weapons:
+    - bow
+  elements:
+    - fire
+mechanics:
+  - name: Godspeed Stance
+    mechanic_type: phase_transition
+    trigger: HP below half
+    target: self
+    effects:
+      - Acts 3 times per turn
+    threat_level: critical
+    counter_strategy: Break it before it acts, and save buffs and debuffs to finish the second half fast
+  - name: Offense Up
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Atk and Phys. Def up for 3 turns
+    threat_level: medium
+    counter_strategy: Deny its actions with quick breaks
+  - name: Wild Thrusts
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 physical hits on random targets
+    threat_level: medium
+    counter_strategy: About 350 Phys. Def and 2000 HP survives all 3 hits. A Phys. Def buff helps on its 
+      recovery turn
+  - name: Vital Thrust
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong physical hit on one unit
+    threat_level: medium
+    counter_strategy: Use a Phys. Def buff before it recovers from a break
+hp_thresholds:
+  - hp_percent: 50
+    event: Godspeed Stance
+    behavior_changes: Acts 3 times per turn
+    actions_per_turn: 3
+recommended_weakness_coverage:
+  - bow
+  - fire
+general_strategy: |
+  Remove all 14 shields within 2 turns, breaking before it acts on turn 2.
+  Bring at least one breaker faster than it. The guide estimates its speed at about 260.
+  Use bow or fire skills with 3 or more hits. Many units have them.
+  Split shield breakers and attackers between rows unless your 5-star attackers can do both jobs.
+  Stack attack buffs and defense debuffs so the second half ends quickly.
+  SP runs short, so bring several supporters that restore it.
+data_confidence: verified
+data_notes: 'Drops the Veteran polearm (歴戦 weapon). Names are translations from Japanese, not the GL names. HP is
+  not known. Unclear: The page lists no enrage for this NPC, unlike most of the other veteran pages.'
+data_source: https://game8.jp/octopathtraveler-sp/364558; https://game8.jp/octopathtraveler-sp/472454
+last_updated: 2026-12-31

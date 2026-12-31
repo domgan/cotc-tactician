@@ -42,21 +42,10 @@ weaknesses:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
-  Key changes from base:
-  - Extreme HP (5,131,350)
-  - Maximum shield count (40)
-  - Very high speed (558)
-  - 3 actions per turn from early fight
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
-  - Fiore EX Cover or dodge tank essential
-  - May take 50-100+ turns without optimal setup
-  
-  Recommended HP per character: 4000+
+  The approach is the same as for Commander Tytos: lower his attack, heal regularly and break with multi-hit attacks.
+  His barrier cancels BP recovery, so BP is hard to use. A break returns up to 3 drained BP, so save big damage for the break.
+  He inflicts Terror and then drops the target to 1 HP. Heal that character before the next attack.
+  When he takes the interception stance, stop attacking until it ends.
 
 required_roles:
   - role: debuffer
@@ -82,6 +71,83 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359556"
+last_updated: 2026-12-31
+mechanics:
+  - name: Barrier of Energy Absorption
+    mechanic_type: debuff_party
+    trigger: Start of the fight
+    target: front_row
+    effects:
+      - Drains 1 BP from each front-row character at the end of the turn, cancelling BP recovery
+      - Moving to the back row removes it, moving to the front row applies it
+      - A break removes it and returns the drained BP (up to 3)
+    threat_level: high
+    counter_strategy: Remove shields with multi-hit attacks instead of BP, then spend the returned BP during 
+      break
+  - name: Terror-Releasing Blade
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - A target with Terror drops to 1 HP and loses the Terror
+      - No effect on a target without Terror
+    threat_level: critical
+    counter_strategy: Heal the target right away, before the next attack
+  - name: Thunderblade's Lament
+    mechanic_type: ultimate
+    trigger: The turn after he braces himself, or after the absorbed energy overflows
+    target: front_row
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Strong lightning attack on the front row
+      - Targets with Terror drop to 1 HP and lose the Terror
+    threat_level: critical
+    counter_strategy: Heal right away if anyone is left at 1 HP
+  - name: Release Absorbed Energy
+    mechanic_type: ultimate
+    trigger: Possible follow-up the turn after the absorbed energy overflows
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Strong elemental attack on the front row
+      - Uses up 40 of his BP
+    threat_level: high
+    counter_strategy: Keep Elem. Atk down on him and keep the party's HP high
+  - name: Physical and Magic Interception Stance
+    mechanic_type: counter
+    trigger: Used rarely
+    target: self
+    effects:
+      - Nullifies physical and elemental attacks (3 turns)
+      - Counters with Blade of Terror, a strong physical hit that inflicts Terror
+    threat_level: high
+    counter_strategy: Stop attacking until the stance ends
+  - name: Oppression
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical attack on the front row
+      - Terror (3 turns)
+      - Blade of Terror does the same to one target for 4 turns
+    threat_level: high
+    counter_strategy: Be ready to heal, since Terror sets up the drop to 1 HP
+  - name: Lightning Attacks
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 2 lightning hits on the front row
+      - He also has lightning attacks that hit random targets 2 or 5 times
+    threat_level: medium
+    counter_strategy: Keep Elem. Atk down on him
+display_name_jp: 雷剣将タイタス
+common_mistakes:
+  - Attacking into the interception stance
+  - Leaving a character at 1 HP after Terror-Releasing Blade
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

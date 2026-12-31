@@ -74,15 +74,10 @@ enemies:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~37x HP.
-  
-  Key changes from base:
-  - Higher HP (1,867,197)
-  - Higher shield count (16)
-  - Higher speed (260)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  You cannot hit any weakness until a subordinate dies. The first kill opens sword, fan and lightning, the second axe and dark.
+  Subordinates come back after a while and lock everything again, so use the open window.
+  With high levels and many sword or lightning units, kill one subordinate, then the boss, then the other one.
+  Killing both strengthens the boss and adds a heavy front-row attack. Heal before attacking if HP is low, even during a break.
 
 required_roles:
   - role: debuffer
@@ -105,6 +100,65 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359175"
+last_updated: 2026-12-31
+mechanics:
+  - name: Defensive Formation
+    mechanic_type: passive
+    trigger: Battle start
+    target: self
+    effects:
+      - Locks all of its weaknesses
+      - First subordinate killed unlocks sword, fan and lightning
+      - Second subordinate killed unlocks axe and dark
+    threat_level: high
+    counter_strategy: Kill at least one subordinate to open weaknesses
+  - name: Subordinates Return
+    mechanic_type: other
+    trigger: Some time after a subordinate is killed
+    target: self
+    effects:
+      - Subordinates revive at 100% HP
+      - Locks all of the boss's weaknesses again
+    threat_level: high
+    counter_strategy: With strong sword or lightning units, kill one subordinate, then the boss, then the 
+      other subordinate
+  - name: Unleashed Power
+    mechanic_type: enrage
+    trigger: Next action after both subordinates are dead
+    target: self
+    effects:
+      - Permanent Phys. Atk, Phys. Def and Speed up
+      - Recovers 2 shields and raises max shields by 2
+    threat_level: high
+    counter_strategy: Leave one subordinate alive if your sword or lightning damage is enough
+  - name: Mighty Storm Spear
+    mechanic_type: attack
+    trigger: After Unleashed Power
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong polearm attack, about 800-1000 damage to each front-row unit in the story version
+    threat_level: critical
+    counter_strategy: If HP is low, heal first, even while the boss is broken
+  - name: Storm Spear
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Polearm attack on the front row
+    threat_level: medium
+    counter_strategy: Keep the front row healed
+  - name: Mighty Spear and Double Mighty Spear
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 'Mighty Spear: one fairly strong polearm hit'
+      - 'Double Mighty Spear: 2 fairly weak polearm hits'
+    threat_level: medium
+    counter_strategy: No specific counter known
+display_name_jp: 将軍クラウザー
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

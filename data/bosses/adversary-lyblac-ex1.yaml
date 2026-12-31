@@ -41,15 +41,12 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~8x HP.
-  
-  Key changes from base:
-  - Higher HP (3,645,019)
-  - Higher shield count (36)
-  - Higher speed (319)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  Survive the first 3 turns with attack debuffs and healing. Sazantos then heals HP and SP and clears the debuffs.
+  His turn 3 heal does not revive, so revive anyone lost in the earlier Ceraphina fight before it happens.
+  Prepare for Blindness and Sleep.
+  Below 50% HP, break often and keep debuffs and healing going. Move through 50% to 33% quickly.
+  After the 33% event, break her as soon as possible to stop Distortion.
+  Wind attackers are recommended because Ceraphina, fought just before, shares that weakness.
 
 required_roles:
   - role: debuffer
@@ -71,6 +68,95 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/417818"
+last_updated: 2026-12-31
+mechanics:
+  - name: Cursed Eye
+    mechanic_type: debuff_party
+    trigger: Battle start
+    target: all
+    effects:
+      - Permanently lowers Phys. Atk, Phys. Def, Elem. Atk, Elem. Def, Speed and Crit of the whole party
+      - The NPC Sazantos removes it at the end of turn 3 with Blue Flame
+    threat_level: high
+    counter_strategy: Stall with attack debuffs and healing until the end of turn 3
+  - name: Misty Blade / Shadow Wave
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - 'Misty Blade: sword damage and Blindness for 3 turns'
+      - 'Shadow Wave (シャドウウェーブ): dark damage and Sleep for 3 turns'
+    threat_level: high
+    counter_strategy: Bring ailment cures or Sleep immunity, and rely less on physical attacks because of 
+      Blindness
+  - name: Deceleration / Mass Deceleration
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Dark damage to the front row and 2 BP lost
+      - The basic version (デセレーション) does the same to a single target
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: I Shall Engulf You
+    mechanic_type: phase_transition
+    trigger: End of the turn HP falls to 50% or below, and again right after 'Lord Galdera...'
+    target: self
+    effects:
+      - Acts 3 times per turn from the next turn
+      - Blessing of the Black Flame (黒呪炎の加護) also gives permanent Phys. Def and Elem. Def up at 50% HP
+    threat_level: high
+    counter_strategy: Push through the 50% to 33% HP range as fast as possible
+  - name: Barrier of the Dark God / Soul Heal
+    mechanic_type: buff_self
+    trigger: Barrier at the end of a turn; the guide lists both skills as joining after 50% HP
+    target: self
+    effects:
+      - Barrier locks 3 of her weaknesses until she is broken
+      - Soul Heal (ソウルヒール) restores her shields to maximum
+    threat_level: high
+    counter_strategy: Do not try to hold shields at a chosen number; break often
+  - name: The Black Flame Gathers
+    mechanic_type: phase_transition
+    trigger: End of the turn she uses Accelerate (アクセラレート), at 33% HP or below
+    target: self
+    effects:
+      - Maximum shields rise by 66 and refill, and all her stats go up permanently
+      - A fatal blow (致命撃) then hits the whole party
+      - Sazantos answers by cutting her shields to 3 and her actions to 1 per turn
+      - He then revives and heals everyone, restores SP and 5 BP, clears ailments and debuffs, and grants a 
+        permanent 5 BP recovery boost
+      - Sazantos stops acting after this
+    threat_level: critical
+    counter_strategy: Use the 3 shields and the BP refill to break her at once
+  - name: Distortion
+    mechanic_type: ultimate
+    trigger: The turn after the 33% HP event, and the turn after 'Lord Galdera...' (ガルデラ様……)
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark damage, 5 BP lost and Sleep for 3 turns
+      - All stats down for 3 turns
+      - After 'Lord Galdera...' every action of the turn is Distortion
+    threat_level: critical
+    counter_strategy: Break her before the charged turn; the guide treats stopping it as mandatory
+hp_thresholds:
+  - hp_percent: 50
+    event: Three actions
+    behavior_changes: Permanent defense buffs, 3 actions from the next turn, Soul Heal and weakness locks join
+      her actions
+    actions_per_turn: 3
+  - hp_percent: 33
+    event: Black flame event
+    behavior_changes: Speed up, shields +66, all stats up and a fatal party hit; Sazantos then sets her 
+      shields to 3, cuts her to 1 action and fully restores the party
+    actions_per_turn: 1
+display_name_jp: 魔女リブラック
+common_mistakes:
+  - Expecting Blue Flame at the end of turn 3 to revive fallen allies
+  - Letting her reach a charged Distortion turn after the 33% event
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

@@ -38,19 +38,19 @@ status_immunity: "20%"
 phases:
   - phase: 1
     shield_count: 22
-    
+
   - phase: 2
     shield_count: 24
-    
+
   - phase: 3
     shield_count: 27
-    
+
   - phase: 4
     shield_count: 32
-    
+
   - phase: 5
     shield_count: 34
-    
+
   - phase: 6
     shield_count: 35
     notes: "Maximum shields"
@@ -83,14 +83,17 @@ recommended_weakness_coverage:
 # STRATEGY
 # ===========================================================================
 general_strategy: |
+  Bring strong axe and ice attackers. The guide advises waiting if you do not have them.
+  Plan each action around winning within 3 breaks, because 32 shields are very hard to clear inside the turn limit.
+  Keep healing over time up at all times, since a big wind attack comes about every 2 turns.
+  After the second break it acts twice per turn, so add debuffs if you cannot break it quickly.
+
+  EARLIER NOTES:
   Notable for progressive shield scaling mechanic.
-  
   Key points:
-  - Shields increase: 22→24→27→32→34→35
   - Equal P.DEF/E.DEF (269/269)
   - Axe/ice weakness
   - 20% status immunity
-  
   Strategy:
   1. Break FAST before shields scale
   2. Aim for one-cycle kill if possible
@@ -101,5 +104,55 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "MeowDB"
-last_updated: 2025-12-21
+data_source: "MeowDB; https://game8.jp/octopathtraveler-sp/454850"
+last_updated: 2026-12-31
+mechanics:
+  - name: Stage Makeup
+    mechanic_type: buff_self
+    trigger: Every break recovery
+    target: self
+    effects:
+      - Shields start at 22 and rise to 24, 27, 32, 34, then 35
+    threat_level: high
+    counter_strategy: Plan to win within 3 breaks, before shields reach 32
+  - name: Wind poems
+    mechanic_type: ultimate
+    trigger: The turn after it announces its performance, about every 2 turns
+    target: front_row
+    damage_type: elemental
+    element: wind
+    effects:
+      - Wind damage and SP damage to the front row
+      - Gives itself HP regeneration for 5 turns
+      - Gets stronger with each break recovery, and the stronger versions also inflict weakening (衰弱) for 5 
+        turns
+    threat_level: high
+    counter_strategy: Never let healing over time lapse
+  - name: Actress's Resolve
+    mechanic_type: phase_transition
+    trigger: After recovering from the second break
+    target: self
+    effects:
+      - Acts twice per turn from the next turn
+      - HP regeneration for 5 turns
+    threat_level: high
+    counter_strategy: Add attack debuffs, or a tank to absorb the random hits
+  - name: Fan gestures
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong fan attack with SP damage
+      - Other gestures hit random targets 2 or 3 times
+    threat_level: medium
+    counter_strategy: A tank prevents accidents from the random versions
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names.'

@@ -41,20 +41,11 @@ weaknesses:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~8x HP.
-  
-  Key changes from base:
-  - Much higher HP (3,652,166)
-  - Higher shield count (29)
-  - Much higher speed (342)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  Most of his attacks are physical. Bring at least two Phys. Atk debuffers and hold the debuff at 30%, since 15% may not be enough later.
+  From about 85% HP he becomes immune and summons two memories. Kill only the Memory of Hatred.
+  Avoid multi-target and random attacks while the memories are out.
+  At about 45% HP he moves to 3 actions with much higher defense. Keep attack debuffs and healing active.
+  If you cannot deal enough damage in that phase, use a tank-based team.
 
 required_roles:
   - role: debuffer
@@ -79,6 +70,107 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/438416"
+last_updated: 2026-12-31
+mechanics:
+  - name: Invincible Lion
+    mechanic_type: phase_transition
+    trigger: 'Between about 85% and 45% HP: at the end of a break recovery turn, or at the end of a turn when both
+      memories are gone'
+    target: self
+    effects:
+      - Permanent immunity to physical and elemental damage
+      - Summons the Memory of Love and the Memory of Hatred right after
+      - The immunity is removed at the end of a turn in which only the Memory of Love is alive
+    threat_level: critical
+    counter_strategy: Kill only the Memory of Hatred; one or two basic attacks are enough
+  - name: Rage at the Loss of Love
+    mechanic_type: enrage
+    trigger: On his action between about 85% and 45% HP, if the Memory of Love is gone
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical damage to the front row
+    threat_level: critical
+    counter_strategy: Never defeat the Memory of Love; use single-target attacks while the memories are out
+  - name: Lion's Stance
+    mechanic_type: phase_transition
+    trigger: End of the turn HP reaches about 45%
+    target: self
+    effects:
+      - All stats up permanently, with a very large defense increase
+      - Acts 3 times per turn from the next turn
+      - He no longer summons the memories
+    threat_level: critical
+    counter_strategy: Hold with attack debuffs and healing; a tank helps if your damage is too low to finish 
+      quickly
+  - name: Scream of Grief
+    mechanic_type: enrage
+    trigger: Break recovery
+    target: self
+    effects:
+      - Pain Rage, Phys. Atk up and Phys. Def down for 3 turns
+    threat_level: high
+    counter_strategy: Keep Phys. Atk down at 30%
+  - name: Onrushing Greatsword
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical damage and a forced swap with the back row; swapped units cannot act
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Slumbering Greatsword
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical damage and Sleep for 3 turns
+    threat_level: medium
+    counter_strategy: Raise ailment resistance on the unit you cannot afford to lose to Sleep
+  - name: Rampaging Slash / Thunder Slash
+    mechanic_type: attack
+    target: random
+    effects:
+      - 'Rampaging Slash: 3 physical hits, each lowering Phys. Atk and Elem. Atk for 2 turns'
+      - 'Thunder Slash (雷鳴斬): 3 lightning hits'
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Mighty Arm Sword / Supreme Sword
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 'Mighty Arm Sword: physical damage, then raises his own Phys. Atk and Elem. Atk for 5 turns'
+      - 'Supreme Sword (剛絶剣): strong physical damage'
+    threat_level: high
+    counter_strategy: Keep Phys. Atk down at 30%
+hp_thresholds:
+  - hp_percent: 85
+    event: Memories phase
+    behavior_changes: Becomes immune to all damage and summons the Memory of Love and the Memory of Hatred; 
+      can repeat until about 45% HP
+  - hp_percent: 45
+    event: Lion's Stance
+    behavior_changes: All stats up permanently, 3 actions per turn, no more memories
+    actions_per_turn: 3
+enemies:
+  - name: Fallen Mahrez EX2
+    name_jp: 亡者マフレズ
+    is_main_target: true
+  - name: Memory of Love
+    name_jp: 愛の追憶
+    notes: Does nothing on its turn. If it is the only memory alive at the end of a turn, it removes Mahrez's 
+      immunity to all damage. Never kill it.
+  - name: Memory of Hatred
+    name_jp: 憎悪の追憶
+    notes: About 1000 HP. If both memories are alive at the end of a turn, it inflicts Terror on the front row
+      for 2 turns. If it is the only one left, it destroys itself. Kill this one.
+display_name_jp: 亡者マフレズ
+common_mistakes:
+  - Killing the Memory of Love, which triggers a strong front-row attack
+  - Using random or area attacks while the memories are present
+  - Holding only a 15% Phys. Atk debuff in the second half
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

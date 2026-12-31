@@ -33,19 +33,17 @@ level: 120
 # HP-based thresholds
 hp_thresholds:
   - hp_percent: 75
-    event: "Combat Drug (2nd)"
-    behavior_changes: "Shield max increases significantly"
+    event: Battle Drug (2nd)
+    behavior_changes: Maximum shields up by 3 and a new pattern
     actions_per_turn: 2
   - hp_percent: 50
-    event: "Combat Drug (3rd)"
-    behavior_changes: "Heal Slash spam begins"
+    event: Battle Drug (3rd)
+    behavior_changes: New pattern that includes Heal Slash
     actions_per_turn: 2
   - hp_percent: 33
-    event: "Combat Drug (4th)"
-    behavior_changes: "TRIPLE ACTIONS permanent - extremely dangerous"
+    event: Battle Drug (4th)
+    behavior_changes: New pattern with repeated Trident Split and Heal Slash
     actions_per_turn: 3
-
-# Auras (same mechanic, more punishing)
 auras:
   - name: "Multi-Hit Shield Lock"
     trigger: "Battle start / Break recovery"
@@ -66,13 +64,13 @@ weaknesses:
 # ===========================================================================
 general_strategy: |
   EXTREME difficulty - endgame content requiring meta units.
-  
+
   EX3 SPECIFIC CHALLENGES:
   - HP estimated at 50-80 million
   - Very high speed (500+ likely)
   - Triple actions at HP <33% with massive damage
   - Heal Slash recovers significant HP
-  
+
   REQUIRED APPROACH:
   1. SPEEDKILL (recommended):
      - Stack ALL 5 damage categories multiplicatively
@@ -85,7 +83,7 @@ general_strategy: |
      - Fiore EX Cover is almost mandatory
      - 4000+ HP on all characters
      - 50-100+ turns expected
-  
+
   CRITICAL REQUIREMENTS:
   - Fiore EX for Cover (provoke doesn't work!)
   - 4000+ HP per character minimum
@@ -126,6 +124,81 @@ recommended_weakness_coverage:
 # METADATA
 # ===========================================================================
 data_confidence: theoretical
-data_notes: "2026-10-31: speed/p_def/e_atk held the sheet row's P.Def/E.Atk/Crit (819/4054/522); corrected to 455/819/4054."
-data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-22
+data_notes: "2026-10-31: speed/p_def/e_atk held the sheet row's P.Def/E.Atk/Crit (819/4054/522); corrected to 455/819/4054.
+  Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks have more
+  HP and shields, usually act more often, and may add skills that are not listed here."
+data_source: "Game8 JP - Adversary Log; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/391040"
+last_updated: 2026-12-31
+mechanics:
+  - name: Strong Guard
+    mechanic_type: passive
+    trigger: Battle start and every break recovery
+    target: self
+    effects:
+      - 'Multi-hit shield lock: one action cannot remove 2 or more shields (until a break)'
+    threat_level: critical
+    counter_strategy: Use strong single hits or hits with debuffs; damage-over-time style attacks (継続攻撃) that 
+      hit a weakness remove 1 extra shield
+  - name: Battle Drug (1st)
+    mechanic_type: buff_self
+    trigger: Turn 1
+    target: self
+    effects:
+      - Permanent Phys. Atk and Speed up
+      - Acts twice per turn from the next turn (permanent)
+    threat_level: high
+    counter_strategy: She does not attack on turn 1, so use it to apply attack debuffs up to the maximum
+  - name: Battle Drug (2nd)
+    mechanic_type: phase_transition
+    trigger: The turn in which HP is 75% or lower
+    target: self
+    effects:
+      - Maximum shields up by 3
+    threat_level: high
+    counter_strategy: Go from above 75% HP to 50% or lower in one burst to skip it
+  - name: Battle Drug (4th)
+    mechanic_type: enrage
+    trigger: The turn in which HP is 33% or lower
+    target: self
+    effects:
+      - Acts three times per turn from the next turn (permanent)
+      - Changes pattern
+    threat_level: critical
+    counter_strategy: Add instant heals; healing over time alone is not enough
+  - name: Heal Slash
+    mechanic_type: attack
+    trigger: HP 50% or lower; repeated at 33% or lower
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong axe attack on the front row
+      - She recovers about 29000 HP
+    threat_level: high
+    counter_strategy: Keep attack debuffs active and use instant heals
+  - name: Ursus Guillotine
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong axe attack on one character
+    threat_level: high
+    counter_strategy: Keep attack debuffs active; Fiore EX can cover the target
+  - name: Trident Split
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 axe hits on random targets
+    threat_level: high
+    counter_strategy: Keep attack debuffs active; it is repeated at 33% HP or lower
+  - name: Attacks with Speed down
+    mechanic_type: attack
+    target: single
+    effects:
+      - '闇重衝: dark attack and Speed down for 3 turns'
+      - 'グランドクリーヴ: strong axe attack and Speed down for 3 turns, from 75% HP'
+    threat_level: medium
+    counter_strategy: No specific counter known
+common_mistakes:
+  - Bringing multi-hit skills to remove shields
+  - Bringing a Provoke tank

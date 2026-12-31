@@ -41,15 +41,10 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~533x HP.
-  
-  Key changes from base:
-  - Higher HP (3,800,475)
-  - Higher shield count (26)
-  - Higher speed (518)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  All of her attacks are physical, so a Phys. Atk down debuff makes the whole fight easier.
+  Bring at least one character who can apply Phys. Atk down.
+  When her HP gets low she uses Quick Stance and acts twice per turn for a while.
+  Break her as soon as possible after Quick Stance to take pressure off the party.
 
 required_roles:
   - role: debuffer
@@ -71,6 +66,52 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359755"
+last_updated: 2026-12-31
+mechanics:
+  - name: Quick Stance
+    mechanic_type: buff_self
+    trigger: When her HP gets low (no exact value on the page)
+    target: self
+    effects:
+      - Acts twice per turn from the next turn (3 turns)
+    threat_level: high
+    counter_strategy: Make breaking her the top priority as soon as she uses it
+  - name: Paralyzing Stab
+    mechanic_type: debuff_party
+    target: single
+    damage_type: physical
+    effects:
+      - Dagger attack
+      - Paralysis (3 turns)
+    threat_level: medium
+    counter_strategy: Keep Phys. Atk down on her to reduce the damage
+  - name: Storm Thrust
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Dagger attack on the whole front row
+    threat_level: medium
+    counter_strategy: Keep Phys. Atk down on her
+  - name: Dancing Thrust
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 dagger hits on random targets
+    threat_level: medium
+    counter_strategy: Keep Phys. Atk down on her
+  - name: Consecutive Thrusts
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 2 dagger hits on one character
+      - She also has a plain single-target physical attack
+    threat_level: low
+    counter_strategy: Keep Phys. Atk down on her
+display_name_jp: ソニア
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

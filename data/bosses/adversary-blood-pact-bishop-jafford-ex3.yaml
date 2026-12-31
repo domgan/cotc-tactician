@@ -1,157 +1,157 @@
-# Adversary Log Boss: Blood Pact Bishop Jafford EX3
-# SOURCE: Adversary Log New spreadsheet (Solistia Lvl 75)
-#
-# EX3 variant with Terror and HP reduction mechanics
+# Blood Pact Bishop Jafford EX3
+# Mechanics rebuilt 2026-12-31 (see data_notes)
 
 id: adversary-blood-pact-bishop-jafford-ex3
-display_name: "Blood Pact Bishop Jafford EX3"
+display_name: Blood Pact Bishop Jafford EX3
+display_name_jp: 血盟司教ガファウド
 content_type: adversary_log
 difficulty: extreme
-location: "Adversary Log (宿敵の写記) - Solistia Lvl 75"
-
-# ===========================================================================
-# EX VARIANT INFO
-# ===========================================================================
+location: Adversary Log (宿敵の写記) - Solistia Lvl 75
 base_boss_id: adversary-blood-pact-bishop-jafford
 ex_rank: ex3
 actions_per_turn: 2
 provoke_immunity: true
-
-# ===========================================================================
-# STATS (EX3 - from Adversary Log New spreadsheet)
-# ===========================================================================
-# Multi-enemy encounter: Jafford + 2 adds
 shield_count: 38
 hp: 2568559
 speed: 452
 p_def: 344
 e_def: 373
-
 enemies:
-  - name: "Blood Pact Bishop Jafford"
-    is_main_target: true
-    hp: 2568559
-    shield_count: 38
-  - name: "Add 1"
-    hp: 499222
-  - name: "Add 2"
-    hp: 582313
-
+- name: Blood Pact Bishop Jafford
+  is_main_target: true
+  hp: 2568559
+  shield_count: 38
+- name: Add 1
+  hp: 499222
+- name: Add 2
+  hp: 582313
 weaknesses:
-  elements:
-    - fire
-    - light
   weapons:
-    - dagger
-    - bow
-
-# ===========================================================================
-# MECHANICS (from Adversary Log New spreadsheet comments)
-# ===========================================================================
-mechanics:
-  - name: "Initial Terror"
-    mechanic_type: debuff_party
-    trigger: "First action"
-    target: random
-    effects: ["Inflicts Terror to 2 random targets"]
-    threat_level: high
-    counter_strategy: "Terror immunity or cleanse"
-  - name: "Terror HP Reduction"
-    mechanic_type: attack
-    trigger: "When someone has Terror (sometimes)"
-    target: single
-    effects: ["Reduces HP to 1", "Removes Terror ailment"]
-    threat_level: critical
-    counter_strategy: "Cleanse Terror IMMEDIATELY or heal after HP reduction"
-  - name: "Post-Break Zone (First Break)"
-    mechanic_type: other
-    trigger: "First action after first break"
-    target: all
-    effects: ["Creates zone: switching to backrow deals damage", "Inflicts Terror to frontrow"]
-    threat_level: high
-    counter_strategy: "Don't swap rows; cleanse Terror"
-  - name: "Full BP (Pre-Second Break): Sword AoE"
-    mechanic_type: ultimate
-    trigger: "Full BP (before second break)"
-    target: all
-    damage_type: physical
-    effects: ["Removes Terror from targets"]
-    threat_level: medium
-    counter_strategy: "Actually removes Terror - might be helpful"
-  - name: "Full BP (Post-Second Break): AoE Thunder -3 BP"
-    mechanic_type: ultimate
-    trigger: "Full BP (after second break)"
-    target: all
-    damage_type: elemental
-    element: lightning
-    effects: ["Reduces 3 BP"]
-    threat_level: high
-    counter_strategy: "BP preservation essential in later phases"
-
-hp_thresholds:
-  - hp_percent: 100
-    event: "Initial Terror"
-    behavior_changes: "Inflicts Terror to 2 random targets"
-  - hp_percent: 75
-    event: "First Break Zone"
-    behavior_changes: "After first break: backrow swap damage zone + Terror to frontrow"
-
-# ===========================================================================
-# STRATEGY
-# ===========================================================================
-general_strategy: |
-  EX3 variant - EXTREME difficulty with Terror mechanics.
-  
-  EX3 CHARACTERISTICS:
-  - HP: 2,568,559 (main) + 2 adds
-  - Shields: 38
-  - Speed: 452
-  
-  KEY MECHANICS (FROM SPREADSHEET):
-  - First action: Terror to 2 random targets
-  - WHEN TERRORIZED: Sometimes reduces HP to 1 and removes Terror
-  - After first break: Creates zone (backrow swap = damage) + Terror frontrow
-  - Full BP (pre-2nd break): Sword AoE that REMOVES Terror
-  - Full BP (post-2nd break): Thunder AoE with -3 BP
-  
-  TERROR MANAGEMENT:
-  - Cleanse Terror immediately or expect HP reduction to 1
-  - Don't let Terror linger - it triggers HP=1 attack
-  - Ironically, Full BP attack removes Terror (but damages)
-  
-  STRATEGY:
-  1. Bring Terror immunity or instant cleanse
-  2. Be ready to heal from 1 HP
-  3. After first break: DON'T swap rows (zone damage)
-  4. Stay in frontrow after first break
-  5. Manage BP drain in later phases
-
-required_roles:
-  - role: debuffer
-    priority: required
-    reason: "Stack attack debuffs"
-  - role: healer
-    priority: required
-    reason: "CRITICAL: Must heal from 1 HP instantly"
-  - role: buffer
-    priority: required
-    reason: "Damage stacking"
-  - role: dps
-    priority: required
-    reason: "Fire/Light/Dagger/Bow coverage"
-  - role: tank
-    priority: strongly_recommended
-    reason: "Absorb Terror targeting"
-
-recommended_weakness_coverage:
-  - dagger
+  - axe
+  - staff
+  elements:
+  - ice
+weakness_sets:
+- set: A
+  weapons:
+  - axe
+  - staff
+  elements:
+  - ice
+- set: B
+  weapons:
+  - polearm
   - bow
+  elements:
+  - lightning
+- set: C
+  weapons:
+  - dagger
+  elements:
   - fire
-  - light
-
-# ===========================================================================
-# METADATA
-# ===========================================================================
-data_confidence: verified
-data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Solistia Lvl 75)"
-last_updated: 2026-01-04
+  - dark
+weakness_change_trigger: Every 2 turns
+mechanics:
+- name: Ouma protection
+  mechanic_type: buff_self
+  trigger: Battle start
+  target: self
+  effects:
+  - Damage that hits no weakness is reduced to 1
+  threat_level: critical
+  counter_strategy: Hit weaknesses until the priest's countdown removes it.
+- name: Changing weaknesses
+  mechanic_type: phase_transition
+  trigger: End of even turns while the assistant is alive
+  target: self
+  effects:
+  - Switches to the next weakness set
+  threat_level: high
+  counter_strategy: Kill the assistant to fix his weaknesses, or cover all three sets.
+- name: Hidden information
+  mechanic_type: debuff_party
+  trigger: End of odd turns while the assistant is alive
+  target: all
+  effects:
+  - Hides weaknesses and shields for a turn
+  threat_level: low
+  counter_strategy: Track the sets yourself.
+- name: Priest revival
+  mechanic_type: other
+  trigger: End of a turn in which the priest died, while Ouma protection is active
+  target: all
+  effects:
+  - The priest returns at full HP
+  threat_level: high
+  counter_strategy: Don't focus the priest early.
+- name: Priest's countdown (6)
+  mechanic_type: phase_transition
+  trigger: Starts at the end of turn 1
+  target: self
+  effects:
+  - Ends Ouma protection; he then uses an attack that forces row switches
+  threat_level: high
+  counter_strategy: Plan the burst around turn 7.
+- name: Doctrine's Divine Light
+  mechanic_type: ultimate
+  trigger: Full BP
+  target: front_row
+  effects:
+  - 3 Light hits
+  - Charm 2 turns
+  threat_level: critical
+  counter_strategy: Break him first or wear Charm immunity.
+- name: Frenzy
+  mechanic_type: buff_self
+  trigger: Low HP
+  target: self
+  effects:
+  - 3 actions per turn
+  - Ignores dodge
+  threat_level: high
+  counter_strategy: Finish quickly.
+- name: Special ailments
+  mechanic_type: debuff_party
+  trigger: Random
+  target: random
+  effects:
+  - Comatose
+  - Stillness
+  - Charm
+  threat_level: high
+  counter_strategy: Normal ailment immunity does not stop these.
+required_roles:
+- role: dps
+  priority: required
+  reason: At least two of the three weakness sets
+- role: healer
+  priority: required
+  reason: Constant AoE damage
+- role: buffer
+  priority: strongly_recommended
+  reason: Burst during breaks
+- role: debuffer
+  priority: strongly_recommended
+  reason: Atk down and Def down
+recommended_weakness_coverage:
+- axe
+- bow
+- dagger
+- dark
+- fire
+- ice
+- lightning
+- polearm
+- staff
+general_strategy: |
+  Kill the assistant first to stop the weakness changes, survive until the priest's countdown ends, then burst.
+common_mistakes:
+- Attacks without a weakness early on
+- Killing the priest while the protection is up
+data_confidence: theoretical
+data_notes: 'Weaknesses corrected 2026-12-31: the previous list had no source (the stats sheet has none). Two followers
+  fight with him: priest (Polearm, Dagger, Wind, Dark) and assistant (Sword, Staff, Ice, Light). Mechanics are from
+  Game8 JP, which covers the story fight and lower ranks; EX3 may add more. The earlier mechanics text came from
+  sheet comments and was removed: it did not match him, while his real mechanics were filed under the Cursed Monk.'
+data_source: 'Adversary Log New spreadsheet; Adversary Log New spreadsheet (Solistia Lvl 75); weaknesses: https://game8.jp/octopathtraveler-sp/587884'
+last_updated: 2026-12-31

@@ -42,15 +42,10 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~25x HP.
-  
-  Key changes from base:
-  - Higher HP (1,277,216)
-  - Higher shield count (28)
-  - Higher speed (331)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  Two enemies appear, although the Adversary Log lists only the circle blade emissary.
+  Bring both down evenly and finish them on the same turn. A lone survivor restores 4 shields and revives its partner on the next turn.
+  Both are weak to axe and ice, so several units with multi-hit axe or ice attacks on all enemies work best.
+  While Numbing Trap is active, do not hit the staff emissary with anything outside its weaknesses.
 
 required_roles:
   - role: debuffer
@@ -73,6 +68,89 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/364210"
+last_updated: 2026-12-31
+mechanics:
+  - name: Secret Art of Revival (both emissaries)
+    mechanic_type: other
+    trigger: End of the turn in which the survivor prays, unless the survivor is broken
+    target: single
+    effects:
+      - Revives the fallen emissary with 50% of its maximum HP
+    threat_level: critical
+    counter_strategy: Defeat both on the same turn. Breaking the survivor stops one revival, but it tries 
+      again after recovery
+  - name: Suspicious Movement (both emissaries)
+    mechanic_type: buff_self
+    trigger: End of the turn in which the other emissary falls
+    target: self
+    effects:
+      - The survivor restores 4 of its own shields
+      - It starts the revival on the next turn
+    threat_level: high
+    counter_strategy: Lower both HP bars evenly so neither is left alone
+  - name: Numbing Trap (staff emissary)
+    mechanic_type: counter
+    trigger: When the staff emissary is hit by a non-weakness attack within 3 turns
+    target: single
+    effects:
+      - The attacker is Paralyzed for 3 turns
+      - Also triggers on dagger and wind skills that remove shields without hitting a weakness
+    threat_level: high
+    counter_strategy: Use only weakness attacks against it while the trap is active
+  - name: Trampling Blade
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical damage
+      - Forces a swap with the back row, and swapped units cannot act
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Returning Ring Blade
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical damage to one unit
+      - A second single-target hit follows when a 1-count countdown ends
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Battle Cry (staff emissary)
+    mechanic_type: buff_self
+    target: all
+    effects:
+      - Phys. Atk up for the whole enemy side for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Front Row Sweeps (both emissaries)
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Each emissary has a physical attack on the whole front row
+    threat_level: medium
+    counter_strategy: No specific counter known
+enemies:
+  - name: Foreign Emmisary (Circle Blade) EX1
+    name_jp: 異国の使者(円刃)
+    is_main_target: true
+  - name: Foreign Emissary (Staff)
+    name_jp: 異国の使者(杖)
+    weaknesses:
+      weapons:
+        - polearm
+        - axe
+        - bow
+      elements:
+        - ice
+        - dark
+    notes: "Raises the enemy side's Phys. Atk, sets a Paralysis counter against non-weakness hits, and revives the
+      circle blade emissary. Adversary Log shields: 11 / 13 / 15, EX1 32."
+display_name_jp: 異国の使者(円刃)
+common_mistakes:
+  - Killing one emissary while the other still has a lot of HP
+  - Using dagger or wind skills that remove shields off-weakness into Numbing Trap
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

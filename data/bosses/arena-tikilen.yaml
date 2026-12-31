@@ -26,19 +26,14 @@ e_def: 116
 # HP-based thresholds for Tikilen
 hp_thresholds:
   - hp_percent: 80
-    event: "Pattern A → B"
-    behavior_changes: "Changes attack pattern"
-    actions_per_turn: 1
+    event: Pattern change
+    behavior_changes: Adds Speed up, Rest and Wind Kill
   - hp_percent: 60
-    event: "Pattern B → C"
-    behavior_changes: "Changes attack pattern"
-    actions_per_turn: 1
+    event: Pattern change
+    behavior_changes: Starts bracing for Sword Storm Dance
   - hp_percent: 40
-    event: "Last Stand (背水の陣)"
-    behavior_changes: "Shields 25→7, ONLY CRITS can shave shields!"
-    actions_per_turn: 1
-
-# Auras/Stances
+    event: Last Stand
+    behavior_changes: Only critical hits work until the next break; maximum shields drop by 18
 auras:
   - name: "Last Stand (背水の陣)"
     trigger: "HP ≤40%"
@@ -71,7 +66,7 @@ enemies:
       Main boss. Shield reduces 25→7 at 40% HP (背水の陣).
       During 背水の陣: Only CRITICAL hits can shave shields!
       Breaking removes 背水の陣 effect.
-      
+
   - name: "Skilled Mercenary"
     name_jp: "凄腕の傭兵"
     is_main_target: false
@@ -87,7 +82,7 @@ enemies:
       Heals Tikilen's shields (Shield Repair) when Tikilen is at 1-6 shields.
       Uses Physical Counter stance - avoid physical attacks that turn!
       Can cast AoE regen on all enemies.
-      
+
   - name: "Veteran Mercenary"
     name_jp: "手練れの傭兵"
     is_main_target: false
@@ -203,28 +198,28 @@ special_mechanics:
       - ONLY CRITICAL HITS can shave shields!
       - Effect is permanent until Tikilen is broken
       - After break, shields return to 25
-      
+
       COUNTER STRATEGIES:
       1. Bring high-CRIT hunters (Scarecrow, Jilmeira, Herminia)
       2. Use guaranteed crit skills (Haanit, Zenia)
       3. Use Sonia's "White Grape" for guaranteed crit buff
       4. Use Beast summons with crit buff (Linde)
-      
+
   - name: "Physical Counter Stance"
     description: |
       Both mercenaries use Physical Counter Stance.
       When active, physical attacks trigger a powerful sword counter!
-      
+
       COUNTER: Use elemental attacks when counter is active.
       Track turn patterns to avoid using physical during counter turns.
-      
+
   - name: "Shield Repair"
     description: |
       Skilled Mercenary heals Tikilen's shields by 3 when Tikilen is at 1-6 shields.
       Does NOT activate during Last Stand effect.
-      
+
       COUNTER: Kill Skilled Mercenary first, or burst Tikilen during break.
-      
+
   - name: "HP-Based Behavior Pattern"
     description: |
       Tikilen's action pattern changes based on HP thresholds:
@@ -232,29 +227,29 @@ special_mechanics:
       - 80-60%: Pattern B  
       - 60-40%: Pattern C
       - 40-0%: Pattern D (Last Stand active)
-      
+
       Pattern changes mid-turn if HP crosses threshold!
 
 # ===========================================================================
 # TEAM REQUIREMENTS
 # ===========================================================================
+weaknesses:
+  weapons: [bow, fan]
+  elements: [light]
+
 required_roles:
   - role: tank
     priority: required
     reason: "Most attacks are single/random target - tank can absorb"
-    
   - role: healer
     priority: required
     reason: "Long fight, need sustained healing"
-    
   - role: breaker
     priority: required
     reason: "Bow/light AoE hits for all 3 enemies"
-    
   - role: debuffer
     priority: required
     reason: "Must maintain 30% P.ATK/E.ATK debuffs on Tikilen"
-    
   - role: dps
     priority: required
     reason: "Need crit-capable DPS for Last Stand phase"
@@ -270,9 +265,9 @@ recommended_weakness_coverage:
 # ===========================================================================
 general_strategy: |
   Complex 3-enemy arena fight with unique mechanics.
-  
+
   SHARED WEAKNESSES: Bow, Light (hit all 3 enemies!)
-  
+
   KEY MECHANICS:
   1. Last Stand (背水の陣) at 40% HP:
      - Shields 25→7, but ONLY CRITS can shave!
@@ -286,14 +281,14 @@ general_strategy: |
   3. Shield Repair:
      - Skilled Mercenary heals Tikilen's shields when low
      - Consider killing Skilled Mercenary first
-  
+
   RECOMMENDED APPROACH:
   1. Stack P.ATK/E.ATK debuffs (30%) on Tikilen
   2. Use bow/light AoE multi-hits to break all enemies
   3. Avoid physical when counter stance is active
   4. Prepare guaranteed crit for Last Stand phase
   5. Tank absorbs random/single attacks
-  
+
   TEAM COMP PRIORITIES:
   - Auto-regen healer (Rinyuu, Primrose EX)
   - Tank (Gilderoy, Devin)
@@ -315,5 +310,81 @@ general_strategy: |
 # METADATA
 # ===========================================================================
 data_confidence: verified
-data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-21
+data_source: "Game8 JP; Community Spreadsheet (Wigglytuff) - Lv. 75~; https://game8.jp/octopathtraveler-sp/371120"
+last_updated: 2026-12-31
+mechanics:
+  - name: Last Stand
+    mechanic_type: phase_transition
+    trigger: The turn in which its HP is 40% or lower, once
+    target: self
+    effects:
+      - Attacks that are not critical have no effect and do not remove shields (until a break)
+      - Maximum shields drop by 18, for example 25 to 7
+      - The 18 shields come back at break recovery
+    threat_level: critical
+    counter_strategy: Bring high Crit hunters who hit its weaknesses, guaranteed-critical bow or fan skills, 
+      or someone who grants guaranteed criticals
+  - name: Shield Repair (Expert Mercenary)
+    mechanic_type: other
+    trigger: The Expert Mercenary acts while Tikilen has 1 to 6 shields
+    target: self
+    effects:
+      - Restores 3 of Tikilen's shields
+      - Not used during Last Stand
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Sword Storm Dance
+    mechanic_type: ultimate
+    trigger: The turn after it braces (大きく身構えた), at 60% HP or lower
+    target: random
+    damage_type: elemental
+    element: wind
+    effects:
+      - 4 strong wind hits on random targets
+    threat_level: high
+    counter_strategy: Use a tank and keep the Elem. Atk debuff up
+  - name: Physical Counter Stance (mercenaries)
+    mechanic_type: counter
+    trigger: Turns 2 and 4 of each mercenary's loop, lasts 1 turn
+    target: single
+    damage_type: physical
+    effects:
+      - Counters physical attacks with a strong sword attack on the attacker
+    threat_level: high
+    counter_strategy: Do not use physical area attacks on those turns; use light attacks instead
+  - name: Wind Kill
+    mechanic_type: attack
+    trigger: In the patterns between 80% and 40% HP
+    target: single
+    damage_type: elemental
+    element: wind
+    effects:
+      - Extremely strong wind attack on one character
+    threat_level: high
+    counter_strategy: Use a tank and keep the Elem. Atk debuff up
+  - name: Front row attacks
+    mechanic_type: attack
+    target: front_row
+    effects:
+      - '連風刃: 2 wind hits on the front row'
+      - '一閃: sword attack on the front row'
+    threat_level: medium
+    counter_strategy: Read the fixed pattern and use an instant heal on these turns
+  - name: Rest
+    mechanic_type: buff_self
+    trigger: In the 80% to 60% pattern and below 40%
+    target: self
+    effects:
+      - Recovers its own HP
+      - Skipped if it is broken on that turn
+    threat_level: medium
+    counter_strategy: Break it on the turn it would rest
+common_mistakes:
+  - Entering the 40% phase without a way to land critical hits
+  - Using physical area attacks into the mercenaries' counter stance
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page describes one arena version without a difficulty label, plus Adversary Log ranks. log_shields is the
+  starting value; during Last Stand each rank is 18 lower (rank 1 7, rank 2 9, rank 3 11, EX1 14, EX2 16, EX3 18).
+  In the Adversary Log version, a break recovery without Last Stand can wrongly raise maximum shields by 18 (EX1:
+  50), and Last Stand then only lowers them to the starting value (EX1: 32). The page thinks this is a bug and does
+  not know the trigger.'

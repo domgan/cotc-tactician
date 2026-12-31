@@ -41,20 +41,14 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~34x HP.
-  
-  Key changes from base:
-  - Higher HP (3,060,521)
-  - Higher shield count (39)
-  - Higher speed (426)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
-  
-  Fight notes:
-  - Gains permanent 30k hp/turn regen at around 50% health or below
-  - Probably won't be doing this until my spear DPS is good enough to 1 break from 50% (2,295,390) HP, no real point in doing this otherwise since relatively easy fight to understand
-  - Action pattern and actions don't seem to change based on HP%?
+  Build the party so that everyone who may attack hits a weakness.
+  Bring at least an Elem. Atk debuff so that Zeta Flare is always survivable.
+  Healing over time with Fire Res up helps, but the listed characters who have it do not hit a weakness, so do not let them attack.
+  Keep an instant heal ready for Fatal Disease.
+  With Sarisa, use the 2-hit fire skill Backdraft for shields instead of Burst Step.
+
+  PLAYER NOTES (community spreadsheet, not confirmed):
+  - At about 50% HP and below it gains permanent regeneration of 30k HP per turn. The player's plan was a single break from 50% HP.
 
 required_roles:
   - role: debuffer
@@ -76,6 +70,86 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/519073"
+last_updated: 2026-12-31
+mechanics:
+  - name: Off-Weakness Recovery Stance
+    mechanic_type: passive
+    trigger: Battle start and the start of the break recovery turn
+    target: self
+    effects:
+      - Nullifies attacks that do not hit a weakness (permanent, removed by a break)
+      - Recovers HP when hit by an attack that does not hit a weakness
+    threat_level: critical
+    counter_strategy: Only attack with characters who hit polearm, tome, fire or lightning
+  - name: Zeta Flare
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire attack on the whole front row; this is the main attack
+    threat_level: high
+    counter_strategy: Keep an Elem. Atk debuff on the boss; use healing over time that includes Fire Res up if
+      you have it
+  - name: Acedia
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Fire Res down for 5 turns
+      - Removes Phys. Atk, Phys. Def, Elem. Atk and Elem. Def buffs from the front row
+      - Removes the same four types of debuff from the boss
+    threat_level: high
+    counter_strategy: Expect it together with Zeta Flare on the double action turn and keep HP high
+  - name: Brave
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Acts twice on the next turn
+      - Spends all BP (at least 3)
+    threat_level: high
+    counter_strategy: Prepare for Acedia plus Zeta Flare on the next turn
+  - name: Fatal Disease
+    mechanic_type: attack
+    target: single
+    effects:
+      - Sets one character's HP to 1
+    threat_level: high
+    counter_strategy: Use an instant heal right away; healing over time alone often does not refill the target
+      before the next Zeta Flare
+  - name: I Am Invincible!
+    mechanic_type: buff_self
+    trigger: End of the turn in which HP is 50% or lower (end of the break recovery turn if reached during a 
+      break)
+    target: self
+    effects:
+      - Permanent HP regeneration
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Heavy Slaughter
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 10 fairly weak hits on random targets
+      - Each hit inflicts Poison for 2 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Dark Abyss
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Inflicts Terror for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+hp_thresholds:
+  - hp_percent: 50
+    event: I Am Invincible!
+    behavior_changes: Gains permanent HP regeneration at the end of the turn
+display_name_jp: エアリー
+common_mistakes:
+  - Attacking with a character who does not hit a weakness, which heals the boss
+  - Relying only on healing over time after Fatal Disease
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

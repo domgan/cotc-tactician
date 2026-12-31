@@ -65,25 +65,25 @@ weaknesses:
 # ===========================================================================
 general_strategy: |
   EX1 variant with ~4.7x HP from base.
-  
+
   Key changes from base:
   - Higher HP (2,516,732 Adventurer, 45,942 Fox)
   - Higher shield count (26)
   - Higher speed (309 Adventurer, 431 Fox)
   - 2 actions per turn
-  
+
   KEY INSIGHT: Fox's Dispel does NOT remove:
   - Richard's "Damage Up" buff
   - Bargello's "Damage Up" buff
   - Regen effects
-  
+
   STRATEGIES (best to worst):
   1. One-break kill - burst down Adventurer in first break
   2. Continuous breaking - keep Adventurer broken, use Sonia for SP
   3. Deal with Fox RNG - row swap on key turns
-  
+
   Fox has 0 shields - CANNOT BE BROKEN!
-  
+
   Recommended HP per character: 3000+
 
 required_roles:
@@ -109,6 +109,17 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
+data_confidence: community_unverified # community sheet only; weaknesses and mechanics not cross-checked
 data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-23
+last_updated: 2026-12-31
+mechanics:
+  - name: Fox's Dispel
+    mechanic_type: debuff_party
+    trigger: Random
+    target: all
+    effects:
+      - Removes party buffs
+      - Does not remove Regen or the 'Damage Up' buffs of Richard and Bargello
+    threat_level: high
+    counter_strategy: Win in one break, keep the Adventurer broken, or swap rows on key turns
+data_notes: The only known mechanic comes from player notes in the community spreadsheet.

@@ -34,15 +34,12 @@ e_def: 321
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~14x HP.
-  
-  Key changes from base:
-  - Higher HP (2,049,600)
-  - Higher shield count (30)
-  - Higher speed (333)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  In the log it acts twice per turn from the start, so attack debuffs and healing matter from turn 1.
+  Below 75% HP, check the stance each turn: use elements against the physical stance and weapons against the magic stance.
+  Coercive Pressure slows your units, so keep an eye on the turn order.
+  Heal at once when Divine Blow drops a unit to 1 HP.
+  Below 25% HP it loses one action. Recover there, then push for the finish.
+  Light is a weakness in all five sets.
 
 required_roles:
   - role: debuffer
@@ -60,6 +57,158 @@ recommended_weakness_coverage: []  # No weaknesses parsed
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359672"
+last_updated: 2026-12-31
+mechanics:
+  - name: Offering of Lust
+    mechanic_type: buff_self
+    trigger: 'Battle start. Story: only if Edoras Defenders were left alive. Log: it always starts with 2 actions
+      and more shields'
+    target: self
+    effects:
+      - Acts twice per turn
+      - Max shields up by 5
+      - Permanent HP regen (story text)
+    threat_level: high
+    counter_strategy: Keep attack debuffs and healing up from the first turn
+  - name: Physical Retaliation Stance
+    mechanic_type: counter
+    trigger: End of turn at 75% HP or less, after at least one break; alternates with the magic stance
+    target: self
+    damage_type: physical
+    effects:
+      - Counters physical attacks with a physical hit and recovers 3 shields
+      - Lasts until a break or until the magic stance replaces it
+    threat_level: high
+    counter_strategy: Attack with elements while it is up
+  - name: Magic Retaliation Stance
+    mechanic_type: counter
+    trigger: End of turn at 75% HP or less, after at least one break; alternates with the physical stance
+    target: self
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Counters elemental attacks with a lightning hit and Paralysis for 3 turns
+      - Lasts until a break or until the physical stance replaces it
+    threat_level: high
+    counter_strategy: Attack with weapons while it is up
+  - name: Bow Before Me
+    mechanic_type: ultimate
+    trigger: The turn after ominous power overflows from the ring
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical attack plus SP damage of 15% of max SP
+      - Awe, swap block and Bleeding for 4 turns
+      - SP Taint for 3 turns (15% of max SP)
+    threat_level: critical
+    counter_strategy: Break the boss before it fires
+  - name: Divine Blow
+    mechanic_type: attack
+    trigger: Rare, with no warning
+    target: single
+    damage_type: elemental
+    effects:
+      - Sets one unit's HP to 1
+      - Cannot be countered
+    threat_level: high
+    counter_strategy: Heal the unit right away
+  - name: Coercive Pressure
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Elemental attack with Awe and Speed down for 4 turns
+      - Awe blocks boosting and end-of-turn BP recovery until a break or until it runs out
+    threat_level: high
+    counter_strategy: Recheck the turn order after it, since your units become slower
+  - name: Absolute One's Fury
+    mechanic_type: enrage
+    trigger: Next action after HP drops to 50% or less; skipped if Offering of Lust was used
+    target: self
+    effects:
+      - Acts twice per turn from the next turn, permanently
+    threat_level: high
+    counter_strategy: Keep attack debuffs and healing up
+  - name: Overflowing Magic
+    mechanic_type: phase_transition
+    trigger: Next action after HP drops to 25% or less
+    target: self
+    effects:
+      - Permanent Phys. Atk and Elem. Atk up
+      - One fewer action per turn from the next turn, permanently
+    threat_level: medium
+    counter_strategy: Use the calmer turns to recover, then finish it
+hp_thresholds:
+  - hp_percent: 75
+    event: Retaliation stances begin
+    behavior_changes: After at least one break, alternates between physical and elemental counters at the end 
+      of each turn
+  - hp_percent: 50
+    event: Absolute One's Fury
+    behavior_changes: Acts twice per turn from the next turn. Skipped if it already acts twice through 
+      Offering of Lust
+    actions_per_turn: 2
+  - hp_percent: 25
+    event: Overflowing Magic
+    behavior_changes: Phys. Atk and Elem. Atk up, but one fewer action per turn from the next turn
+    actions_per_turn: 1
+weaknesses:
+  weapons:
+    - sword
+    - dagger
+    - staff
+  elements:
+    - ice
+    - light
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - staff
+      elements:
+        - ice
+        - light
+  - set: B
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+        - tome
+      elements:
+        - fire
+        - light
+  - set: C
+    weaknesses:
+      weapons:
+        - dagger
+        - axe
+        - fan
+      elements:
+        - ice
+        - light
+  - set: D
+    weaknesses:
+      weapons:
+        - dagger
+        - bow
+        - staff
+      elements:
+        - lightning
+        - light
+  - set: E
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - staff
+      elements:
+        - wind
+        - light
+weakness_change_trigger: When it recovers from a break
+display_name_jp: 碩学王パーディス
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

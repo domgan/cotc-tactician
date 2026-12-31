@@ -59,11 +59,97 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  TODO: Add strategy notes for this fight.
+  Count her physical evasions as extra shields: 9 at the start and 4 after each break.
+  Nearly all her first-half attacks hit one target, so a provoking tank makes healing easy. A merchant tank fits because of the polearm weakness.
+  Lightning and dark get locked after a break recovery, so do not rely on them alone.
+  Once she is past half HP, keep attack debuffs and HP regeneration up at all times.
+  Binding Majesty paralyzes the front row and can upset your plan. Swap or cure.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/444598"
+last_updated: 2026-12-31
+mechanics:
+  - name: Physical Evasion Stance
+    mechanic_type: buff_self
+    trigger: Start of turn 1, and again on break recovery
+    target: self
+    effects:
+      - 'Always evades physical attacks: 9 times at the start, 4 times after each break recovery'
+      - In practice this adds to the hits needed for a break with physical weaknesses
+    threat_level: high
+    counter_strategy: Plan for about 31 shields on the first break and 26 on later ones when using physical 
+      attacks (story version, 22 shields)
+  - name: Trembling with Rage
+    mechanic_type: enrage
+    trigger: Break recovery
+    target: self
+    effects:
+      - Pain Rage, Phys. Atk and Elem. Atk up, Elem. Def down for 4 turns
+    threat_level: high
+    counter_strategy: Keep attack debuffs active
+  - name: Stern Stance
+    mechanic_type: buff_self
+    trigger: End of the break recovery turn
+    target: self
+    effects:
+      - Locks her lightning and dark weaknesses, leaving polearm, axe and tome
+    threat_level: high
+    counter_strategy: Bring polearm, axe or tome attackers so shields can still be removed
+  - name: Single-target sword and light skills
+    mechanic_type: attack
+    target: single
+    effects:
+      - 'Elegant Sword: 2 physical hits and Blindness for 3 turns'
+      - 'Dream Sword (夢幻の剣): physical damage and Sleep for 3 turns'
+      - 'Brilliant Light (燦然の光): 2 light hits and Blindness for 3 turns'
+      - 'O Wicked Heart (心、悪しき者よ): strong physical damage and Bleeding for 3 turns'
+    threat_level: medium
+    counter_strategy: Draw them with a provoking tank in the first half; a merchant tank also hits the polearm
+      weakness
+  - name: Blessing of the Black Flame
+    mechanic_type: phase_transition
+    trigger: HP at about 40% or below
+    target: self
+    effects:
+      - Permanent Phys. Atk, Phys. Def, Elem. Atk, Elem. Def and Crit up
+      - She uses front-row attacks far more often from here
+    threat_level: critical
+    counter_strategy: Have attack debuffs and HP regeneration running from half HP onward
+  - name: Binding Majesty
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Strong light damage and Paralysis for 3 turns
+    threat_level: high
+    counter_strategy: Swap paralyzed units out, or bring an ailment cure
+  - name: Sword of Light
+    mechanic_type: ultimate
+    trigger: The turn after the message that she looks sorrowful (亡者エリカは憂いを浮かべた……)
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - 5 light hits to the front row
+    threat_level: critical
+    counter_strategy: Use the warning turn to refresh attack debuffs and HP regeneration
+  - name: Walk with a Righteous Heart / Matchless Song
+    mechanic_type: attack
+    target: front_row
+    effects:
+      - 'Walk with a Righteous Heart: strong physical damage'
+      - 'Matchless Song (絶佳絶唱): 2 light hits'
+    threat_level: high
+    counter_strategy: Keep attack debuffs and HP regeneration active in the second half
+hp_thresholds:
+  - hp_percent: 40
+    event: Blessing of the Black Flame
+    behavior_changes: Permanent attack, defense and Crit buffs, and many more front-row attacks
+display_name_jp: 亡者エリカ
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The page does not say when the lightning and dark locks are lifted, for example whether a break clears them. The
+  black flame phase is listed at about 40% HP in the table, while the tips tell you to prepare from half HP.'

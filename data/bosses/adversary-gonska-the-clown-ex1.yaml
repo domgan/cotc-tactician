@@ -34,15 +34,10 @@ e_def: 136
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~58x HP.
-  
-  Key changes from base:
-  - Higher HP (3,879,930)
-  - Higher shield count (27)
-  - Higher speed (365)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  The weaknesses rotate between three sets, but dagger, ice and light are in all of them. Bring multi-hit units for those.
+  When Blessing of Protection goes up, break fast. It restores 4 shields a turn and the aura attack tends to follow.
+  Most of its strong attacks are dark, so dark resistance helps. The guide names Soleil and Alaune, who also have light multi-hits.
+  For the story version the guide asks for level 51+ units with level 51 weapons and armor.
 
 required_roles:
   - role: debuffer
@@ -60,6 +55,101 @@ recommended_weakness_coverage: []  # No weaknesses parsed
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359065"
+last_updated: 2026-12-31
+mechanics:
+  - name: Regroup
+    mechanic_type: phase_transition
+    trigger: Break recovery
+    target: self
+    effects:
+      - Changes its weaknesses
+      - Elem. Atk up until the next break
+      - Max shields up by 4 the first time and by 2 the second time
+    threat_level: high
+    counter_strategy: Build shield damage on dagger, ice and light, which are weak points in all three sets
+  - name: Blessing of Protection
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Recovers 4 shields at the end of each turn for 3 turns
+    threat_level: high
+    counter_strategy: Break quickly with many multi-hit attacks; the aura attack often follows
+  - name: Energy Release
+    mechanic_type: ultimate
+    trigger: The turn after the message that absorbed energy is overflowing
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Strong elemental attack on the front row
+    threat_level: critical
+    counter_strategy: Break the boss before it fires
+  - name: Energy Drain
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Elemental attack that removes 3 BP from each target
+      - The boss recovers 3 BP
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Great Dark Magic
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark attack on the front row, with a weaker version as well
+    threat_level: high
+    counter_strategy: Use dark resistance up and healing over time
+  - name: Bewitch and Bewilder
+    mechanic_type: debuff_party
+    target: single
+    damage_type: elemental
+    element: dark
+    effects:
+      - 'Bewitch: dark attack on one unit that blocks row swaps for 3 turns'
+      - 'Bewilder: 2 dark hits on random targets with the same swap block'
+    threat_level: medium
+    counter_strategy: Use dark resistance up to soften the hits
+weaknesses:
+  weapons:
+    - dagger
+    - bow
+    - staff
+  elements:
+    - ice
+    - light
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - dagger
+        - bow
+        - staff
+      elements:
+        - ice
+        - light
+  - set: B
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - axe
+      elements:
+        - ice
+        - light
+  - set: C
+    weaknesses:
+      weapons:
+        - polearm
+        - dagger
+        - staff
+      elements:
+        - ice
+        - light
+weakness_change_trigger: When it recovers from a break
+display_name_jp: 道化師ゴンスカ
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

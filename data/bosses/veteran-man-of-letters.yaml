@@ -1,0 +1,71 @@
+id: veteran-man-of-letters
+display_name: Man Who Mastered Books
+display_name_jp: 書物を究めた男
+content_type: npc_battle
+difficulty: hard
+level: 85
+location: Theatropolis library (シアトポリス)
+shield_count: 14
+weaknesses:
+  weapons:
+    - dagger
+  elements:
+    - wind
+mechanics:
+  - name: 'Secret Art: Triple Continental History'
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 3 strong hits on one unit
+      - Can KO its target even with high Phys. Def
+    threat_level: critical
+    counter_strategy: Break it every 2 turns so it rarely gets to use this, or answer with physical evasion or
+      an endure effect
+  - name: Wisdom of Books
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Atk and Elem. Atk up, permanently
+    threat_level: medium
+    counter_strategy: Finish the fight quickly
+  - name: Magic Counter Stance
+    mechanic_type: counter
+    trigger: HP below half, seen on break recovery
+    target: all
+    damage_type: elemental
+    effects:
+      - For 4 turns, elemental attacks are answered with a 3-hit elemental attack on the party
+    threat_level: high
+    counter_strategy: Switch to dagger attacks for shields and do not open with an elemental attack after a 
+      break
+  - name: Gets Serious
+    mechanic_type: enrage
+    target: self
+    effects:
+      - Clears its own status ailments
+      - Deals maximum damage at the end of the turn, an instant KO
+    threat_level: critical
+    counter_strategy: Win early, and keep dagger multi-hit units for late breaks
+hp_thresholds:
+  - hp_percent: 50
+    event: Second half begins
+    behavior_changes: Starts using the magic counter and aura attacks
+recommended_weakness_coverage:
+  - dagger
+  - wind
+general_strategy: |
+  Break it before it acts on turn 2 and repeat that cycle to keep the 3-hit art from coming out.
+  Many units have dagger or wind multi-hits. Keep enough dagger units for the second half, when wind triggers the counter.
+  Breaking on turn 1 is possible but not advised, since it does not reduce the number of enemy actions.
+  Bring supporters that restore SP, because the fast plan burns through it.
+  All its normal attacks are physical, so favour Phys. Def on armor.
+  Defense debuffs before the break add a lot of damage.
+common_mistakes:
+  - Using elemental attacks right after a break in the second half
+data_confidence: verified
+data_notes: 'Drops the Veteran tome (歴戦 weapon). Names are translations from Japanese, not the GL names. HP is not
+  known. Unclear: The page does not give a turn number for the final instant-KO move. It only says that counters
+  and aura attacks start below half HP.'
+data_source: https://game8.jp/octopathtraveler-sp/364158; https://game8.jp/octopathtraveler-sp/472454
+last_updated: 2026-12-31

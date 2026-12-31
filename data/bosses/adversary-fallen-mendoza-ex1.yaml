@@ -42,15 +42,11 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~4x HP.
-  
-  Key changes from base:
-  - Higher HP (4,047,202)
-  - Higher shield count (38)
-  - Higher speed (436)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  After each break recovery he gains a multi-hit shield lock and starts a 3-turn countdown to a huge fire attack.
+  In the first half you can break him before it lands.
+  In the second half he has 14 shields in this state, so stopping it is very hard. Plan to survive it.
+  Keep attack debuffs active. Elem. Def and fire resistance also help.
+  Counters that hit a weakness, or Solon's 火槍隊・投槍, can still stop the countdown.
 
 required_roles:
   - role: debuffer
@@ -73,6 +69,80 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/522337"
+last_updated: 2026-12-31
+mechanics:
+  - name: Roar of Anguish
+    mechanic_type: enrage
+    trigger: Break recovery
+    target: self
+    effects:
+      - Pain Rage and Phys. Atk up for 3 turns
+      - Multi-hit shield lock (対多段シールドロック) for 3 turns
+      - 'Maximum shields drop by 16 until the next break: 10 shields at first, 14 after the 60% HP trigger'
+    threat_level: high
+    counter_strategy: In the first half, break him again before his countdown ends
+  - name: Healing counter
+    mechanic_type: counter
+    trigger: Break recovery, for 3 turns
+    target: self
+    effects:
+      - Counters physical and elemental attacks by healing himself for about 4100 HP
+      - The heal rises to about 6000 after 'None Shall Pass'
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Spear Thrown to the Sky
+    mechanic_type: other
+    trigger: Used after break recovery
+    target: self
+    effects:
+      - Starts a countdown of 3; when it ends he uses Blazing Spear Throw
+    threat_level: high
+    counter_strategy: Break him in time in the first half. In the second half, counters that hit a weakness or
+      Solon's 火槍隊・投槍 can still stop it
+  - name: Blazing Spear Throw
+    mechanic_type: ultimate
+    trigger: Countdown of 3 ends
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Extremely strong fire damage to the front row
+    threat_level: critical
+    counter_strategy: Keep attack debuffs up and add Elem. Def or fire resistance
+  - name: None Shall Pass
+    mechanic_type: phase_transition
+    trigger: End of the turn HP falls to 60% or below
+    target: self
+    effects:
+      - Permanent Phys. Def and Elem. Def up
+      - Maximum shields rise by 4
+    threat_level: high
+    counter_strategy: Expect the countdown attack to land from here and prepare defenses for it
+  - name: Paralyzing Thrust
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Polearm damage and Paralysis for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Regular spear attacks
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - 'Great Charge: polearm damage to the front row'
+      - 'Wild Vital Thrusts (乱れ急所突き): 3 polearm hits on random targets'
+      - 'Consecutive Thrusts (連続突き): 2 hits on one target; Peerless Thrust (無双突き): one strong hit on one target'
+    threat_level: medium
+    counter_strategy: Keep attack debuffs active
+hp_thresholds:
+  - hp_percent: 60
+    event: None Shall Pass
+    behavior_changes: Permanent defense buffs, maximum shields +4 and a stronger healing counter, which makes 
+      the countdown attack very hard to stop
+display_name_jp: 亡者メンドーサ
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

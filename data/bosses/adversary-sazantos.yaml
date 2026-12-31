@@ -59,11 +59,80 @@ required_roles:
     reason: "Deal damage during break windows"
 
 general_strategy: |
-  TODO: Add strategy notes for this fight.
+  The counter stance flips every turn. Turn 1 punishes elemental attacks, turn 2 punishes physical ones, and so on.
+  In the magic stance attack with polearm, axe and staff. In the physical stance attack with ice and dark.
+  Set up the party so all four columns can do both. The guide rates placement above unit choice.
+  Skills that cut shields without a weakness can also trigger the counter, so match them to the stance.
+  It has no aura or boosted attack, so avoiding the counters is most of the fight.
 
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-22
+data_confidence: verified
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359947"
+last_updated: 2026-12-31
+mechanics:
+  - name: Magic Retaliation Stance
+    mechanic_type: counter
+    trigger: Battle start, then at the end of the turn after the physical stance. If a break comes first, on 
+      break recovery
+    target: self
+    damage_type: elemental
+    element: fire
+    effects:
+      - Counters elemental attacks with a strong fire hit and Fire resistance down for 3 turns
+      - Replaces the physical stance
+    threat_level: high
+    counter_strategy: Cut shields with polearm, axe and staff
+  - name: Physical Retaliation Stance
+    mechanic_type: counter
+    trigger: End of turn 1, then at the end of the turn after the magic stance. If a break comes first, on 
+      break recovery
+    target: self
+    damage_type: physical
+    effects:
+      - Counters physical attacks with a strong sword hit and Fire resistance down for 3 turns
+      - Replaces the magic stance
+    threat_level: high
+    counter_strategy: Cut shields with ice and dark
+  - name: Embers of Retreating Flame
+    mechanic_type: debuff_party
+    target: all
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire attack on the whole party
+      - Fire resistance down for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Flame Slashes
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: fire
+    effects:
+      - Fire attack on the front row
+      - Single-target versions hit once or twice
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Armor Break
+    mechanic_type: debuff_party
+    target: single
+    damage_type: physical
+    effects:
+      - Sword hit
+      - Phys. Def down for 3 turns
+    threat_level: low
+    counter_strategy: No specific counter known
+  - name: Consecutive Slashes
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 2 sword hits on one unit
+    threat_level: low
+    counter_strategy: No specific counter known
+display_name_jp: サザントス
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. Unclear:
+  The Adversary Log section lists shields only for ranks 1-3 and EX1. The remark that the fight is easy for anyone
+  who has beaten Pardis III is about the story version.'

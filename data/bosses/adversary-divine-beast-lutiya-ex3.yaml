@@ -5,6 +5,7 @@
 
 id: adversary-divine-beast-lutiya-ex3
 display_name: "Divine Beast Lutiya EX3"
+display_name_jp: "神獣ルティーヤー・盗賊猫メロウ"
 content_type: adversary_log
 difficulty: extreme
 location: "Adversary Log (宿敵の写記) - Lvl 75"
@@ -35,6 +36,10 @@ enemies:
   - name: "Enemy 2"
     hp: 2622651
     shield_count: 34
+
+weaknesses:
+  weapons: [sword, polearm, axe]
+  elements: [fire, lightning, wind]
 
 # ===========================================================================
 # MECHANICS (from Adversary Log New spreadsheet comments)
@@ -97,11 +102,7 @@ required_roles:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_notes: >-
-  2026-10-31: hp, speed and the three-enemy roster held Hammy EX3's block (1503810 / 535; adds
-  2543050 and 2398041), the neighbouring block in the Lvl 75 sheet; corrected from the Divine
-  Beast Lutiya EX3 block (two enemies). The sheet numbers the second enemy without naming it.
-  The mechanics text came from sheet comments and could not be re-checked against the CSV.
-data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Lvl 75)"
-last_updated: 2026-01-04
+data_confidence: incomplete  # weaknesses sourced; mechanics still thin
+data_notes: "Weaknesses added 2026-12-31. At most 3 shields can be removed per action (from battle start and after each break). Fights together with a thief cat (34 shields; Polearm, Staff, Fire, Light). 2026-10-31: hp, speed and roster corrected; they had held Hammy EX3's block. Mechanics text came from sheet comments and is unconfirmed."
+data_source: "Adversary Log New spreadsheet; Adversary Log New spreadsheet (Lvl 75); weaknesses: https://game8.jp/octopathtraveler-sp/637890"
+last_updated: 2026-12-31

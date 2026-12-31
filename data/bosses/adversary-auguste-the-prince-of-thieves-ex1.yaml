@@ -42,15 +42,11 @@ weaknesses:
 # STRATEGY (EX1 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX1 variant with ~135x HP.
-  
-  Key changes from base:
-  - Higher HP (2,152,138)
-  - Higher shield count (30)
-  - Higher speed (376)
-  - 2 actions per turn
-  
-  Recommended HP per character: 3000+
+  Swap front and back in every column each turn. Without swaps the Death Sentence count runs out and the fight is lost.
+  After each break he takes one of three weakness sets at random. Check the new set before attacking.
+  After the first break, attacks off his weaknesses deal 1 damage, so skills that remove shields regardless of weakness are only a stopgap.
+  Arrange the team so at least three characters across both rows can remove shields for any of the three sets.
+  In the story he follows right after Auguste, the Playwright with no team change, so set this up before the first fight.
 
 required_roles:
   - role: debuffer
@@ -73,6 +69,117 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/359584"
+last_updated: 2026-12-31
+mechanics:
+  - name: Barrier of the Death Beat
+    mechanic_type: debuff_party
+    trigger: Turn 1 and the turn he recovers from a break
+    target: front_row
+    effects:
+      - Death Sentence on the front row (count 4)
+      - Moving to the back row removes it
+      - A character moving to the front takes over the count, but it does not go down at the end of that turn
+    threat_level: critical
+    counter_strategy: Swap front and back in every column each turn, from turn 1 if possible
+  - name: Prince's Hatred
+    mechanic_type: ultimate
+    trigger: The turn after a wave of death surges from him
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark attack on the front row
+      - Death Sentence (count 3) with the same swap rules as the barrier
+    threat_level: critical
+    counter_strategy: Keep swapping rows every turn so the count does not go down
+  - name: Powerless Shifting Stance
+    mechanic_type: phase_transition
+    trigger: Break recovery
+    target: self
+    effects:
+      - Changes his weaknesses to one of three sets
+      - Attacks off his weaknesses deal 1 damage until the next break
+    threat_level: high
+    counter_strategy: Check the new weaknesses after every break and attack only with those
+  - name: Darkness Nesting in the Heart
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Dark attack on the front row
+      - Phys. Def and Elem. Def down (4 turns)
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Silencing Octet
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Silence on the front row (4 turns)
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Poison Breath
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Elemental attack on the front row
+      - Poison (4 turns)
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Meter of the End
+    mechanic_type: debuff_party
+    target: random
+    damage_type: physical
+    effects:
+      - 3 weak physical hits on random targets
+      - The hits inflict Poison, Paralysis and Sleep in turn (4 turns)
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Passion Attacks
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: dark
+    effects:
+      - 3 dark hits on random targets
+      - He also has a dark attack on the whole front row and a plain physical attack
+    threat_level: medium
+    counter_strategy: No specific counter known
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - sword
+        - polearm
+        - bow
+      elements:
+        - ice
+        - wind
+  - set: B
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+        - tome
+      elements:
+        - fire
+        - lightning
+  - set: C
+    weaknesses:
+      weapons:
+        - polearm
+        - staff
+        - fan
+      elements:
+        - ice
+        - dark
+weakness_change_trigger: When he recovers from a break. The new set is random and can be the same one again
+display_name_jp: 盗公子アーギュスト
+common_mistakes:
+  - Leaving the same characters in the front row while Death Sentence counts down
+  - Relying on skills that remove shields off-weakness, which leaves you without damage
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

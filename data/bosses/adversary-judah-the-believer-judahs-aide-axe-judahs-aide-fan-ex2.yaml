@@ -87,20 +87,12 @@ enemies:
 # STRATEGY (EX2 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX2 variant with ~18x HP.
-  
-  Key changes from base:
-  - Much higher HP (3,283,776)
-  - Higher shield count (28)
-  - Much higher speed (365)
-  - 2 actions per turn
-  
-  CRITICAL:
-  - Stack all 5 damage multiplier categories
-  - Speed tuning required for debuffers
-  - Consider dodge tank (H'aanit EX, Canary)
-  
-  Recommended HP per character: 3500+
+  Kill order: fan aide, then axe aide, then Judah.
+  Place your units so that each aide falls within 2 turns, before its prayer resolves.
+  The fan aide starts praying at the end of turn 1. The axe aide does the same once the fan aide is down.
+  After both aides fall, wind and dark are locked until a break, so use his physical weaknesses.
+  All three enemies share the dark weakness. With plenty of multi-hit dark attacks on all enemies you can take them down together.
+  Against Judah, keep attack debuffs and HP regeneration up.
 
 required_roles:
   - role: debuffer
@@ -126,6 +118,80 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: incomplete
-data_source: "Community Spreadsheet (Wigglytuff)"
-last_updated: 2025-12-23
+data_confidence: theoretical
+data_source: "Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/388831"
+last_updated: 2026-12-31
+mechanics:
+  - name: Offered a Prayer (both aides)
+    mechanic_type: buff_self
+    trigger: Used by an aide, resolves when its 2-count countdown ends
+    target: all
+    effects:
+      - Permanent buff for the whole enemy side, a different stat each time
+      - 'Fan aide: Elem. Atk, then Elem. Def, then Crit'
+      - 'Axe aide: Phys. Atk, then Phys. Def, then Speed'
+    threat_level: high
+    counter_strategy: Defeat each aide within 2 turns so its prayer never resolves. Fan aide first
+  - name: Lord, Grant Me Strength (aide defeated)
+    mechanic_type: phase_transition
+    trigger: End of the turn in which an aide is defeated, and again on break recovery
+    target: self
+    effects:
+      - 'Axe aide defeated: Phys. Atk, Phys. Def and Speed up, wind weakness locked'
+      - 'Fan aide defeated: Elem. Atk, Elem. Def and Crit up, dark weakness locked'
+      - A break removes the locks, but they return on break recovery
+    threat_level: high
+    counter_strategy: With both aides down, remove Judah's shields with dagger, bow and staff
+  - name: Burn in Hell!
+    mechanic_type: ultimate
+    trigger: Possible follow-up the turn after Judah looks up to the heavens
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Strong light damage
+      - Silence and weakening (衰弱) for 3 turns
+    threat_level: high
+    counter_strategy: The skyward gaze is a one-turn warning. Keep attack debuffs and HP regeneration active
+  - name: Let Me Grant You Salvation!
+    mechanic_type: buff_self
+    trigger: Other possible follow-up the turn after Judah looks up to the heavens
+    target: self
+    effects:
+      - Restores all of his shields
+      - Restores about 1700 HP
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Silencing and Weakening Sheep Skills
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Silence or weakening (衰弱) on the front row for 4 turns
+      - Other versions deal 3 random light hits, each adding Silence or weakening for 2 turns
+    threat_level: high
+    counter_strategy: Swap often, or bring a unit that cures or prevents status ailments
+  - name: Lament for Salvation
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Light damage
+      - Restores about 1200 HP to the whole enemy side
+    threat_level: medium
+    counter_strategy: Keep attack debuffs active
+  - name: Judgment on Repentance
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: light
+    effects:
+      - 5 light hits on random targets
+    threat_level: medium
+    counter_strategy: Keep attack debuffs and HP regeneration active
+display_name_jp: 信徒ジュダ
+common_mistakes:
+  - Leaving the aides alive long enough to stack permanent buffs
+  - Relying on wind or dark against Judah after the aides are defeated
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'

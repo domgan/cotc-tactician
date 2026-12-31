@@ -66,27 +66,27 @@ weaknesses:
 # ===========================================================================
 general_strategy: |
   EX3 variant - MAXIMUM DIFFICULTY.
-  
+
   Key changes from base:
   - Extreme HP (4,530,117 Adventurer, 82,695 Fox)
   - Very high speed (370 Adventurer, 517 Fox!)
   - 3 actions per turn from early fight
-  
+
   CRITICAL:
   - Either speedkill (Solon + Primrose EX) or full turtle
   - Stack all buff/debuff categories to 30%
   - Fiore EX Cover or dodge tank essential
   - Fox is EXTREMELY fast (517) and will act first!
-  
+
   KEY INSIGHT: Fox's Dispel does NOT remove:
   - Richard's "Damage Up" buff
   - Bargello's "Damage Up" buff
   - Regen effects
-  
+
   BEST STRATEGY:
   One-break kill with full Solon + Primrose EX setup.
   Use Richard/Bargello for buffs that survive dispel.
-  
+
   Recommended HP per character: 4000+
 
 required_roles:
@@ -118,6 +118,17 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
+data_confidence: community_unverified # community sheet only; weaknesses and mechanics not cross-checked
 data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 75~"
-last_updated: 2025-12-23
+last_updated: 2026-12-31
+mechanics:
+  - name: Fox's Dispel
+    mechanic_type: debuff_party
+    trigger: Random
+    target: all
+    effects:
+      - Removes party buffs
+      - Does not remove Regen or the 'Damage Up' buffs of Richard and Bargello
+    threat_level: high
+    counter_strategy: Win in one break, keep the Adventurer broken, or swap rows on key turns
+data_notes: The only known mechanic comes from player notes in the community spreadsheet.

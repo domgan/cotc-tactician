@@ -110,3 +110,17 @@ def test_tank_type_implies_tank_role(data):
         if c.tank_type and c.tank_type.value != "none" and "tank" not in {r.value for r in c.roles}
     ]
     assert not mismatched
+
+
+def test_boss_weaknesses_have_a_source(data):
+    """The 'Adversary Log New' stats sheet has no weaknesses, so it can't be their only source."""
+    _, bosses, _ = data
+    sheet_only = [
+        b.id
+        for b in bosses.values()
+        if b.weaknesses
+        and (b.weaknesses.weapons or b.weaknesses.elements)
+        and "Adversary Log New" in (b.data_source or "")
+        and "http" not in b.data_source
+    ]
+    assert not sheet_only

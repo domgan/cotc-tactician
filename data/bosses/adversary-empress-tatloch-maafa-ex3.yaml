@@ -74,30 +74,28 @@ weaknesses:
 # STRATEGY (EX3 SPECIFIC)
 # ===========================================================================
 general_strategy: |
-  EX3 variant - MAXIMUM DIFFICULTY.
-  
+  Kill Ma'afa first. It covers Tatloch for the whole fight, and Tatloch alone is much less dangerous.
+  Bring Ma'afa to about 40% HP, then finish it in one burst so it never gets its second action.
+  Move charmed units to the back row and wait it out. Normal ailment cures do not work on this Charm.
+  The Aerial Ring (エリアルリング) and the Magic Stone Ring (魔石の指輪) block it completely. Put one on a unit that must act, such as your healer.
+  Charm picks random targets, so a tank without a weapon also helps to a degree.
+  In the Adversary Log, two Ga Roha guard captains appear after Ma'afa falls.
+
+  EARLIER NOTES (community spreadsheet):
   DUAL BOSS FIGHT:
   - Tatloch: 3,905,601 HP, 32 shields
   - Maa'fa: 4,791,573 HP, 28 shields (~5M HP!)
-  
-  CRITICAL:
-  - Either speedkill (Solon + Primrose EX) or full turtle
-  - Stack all buff/debuff categories to 30%
   - Fiore EX Cover or dodge tank essential
   - Maa'fa's 2-action phase at 25% HP (~1.2M) is very dangerous
   - Rosters without Leon and/or A2 unlikely to skip Maa'fa's 2-action phase
-  
   PHASE 1: Both bosses alive
   - Tatloch drains 99,999 HP from Maa'fa each turn
   - Focus on Maa'fa first - has ~5M HP!
   - Maa'fa gains regen at ~50% HP, 2 actions at ~1.2M HP
-  
   BOSS WEAKNESSES:
   - Tatloch: Polearm, Axe, Staff, Lightning
   - Maa'fa: Axe, Bow, Staff, Fire, Ice
   - Shared: Axe, Staff (hit both!)
-  
-  Recommended HP per character: 4000+
 
 required_roles:
   - role: healer
@@ -128,6 +126,91 @@ recommended_weakness_coverage:
 # ===========================================================================
 # METADATA
 # ===========================================================================
-data_confidence: verified
-data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 50~"
-last_updated: 2025-12-23
+data_confidence: theoretical # community sheet only; weaknesses and mechanics not cross-checked
+data_source: "Community Spreadsheet (Wigglytuff); Community Spreadsheet (Wigglytuff) - Lv. 50~; https://game8.jp/octopathtraveler-sp/411726"
+last_updated: 2026-12-31
+mechanics:
+  - name: Ma'afa Protects Its Master
+    mechanic_type: passive
+    trigger: Start of turn 1
+    target: self
+    effects:
+      - Ma'afa covers Tatloch permanently
+      - Attacks reach Tatloch only while Ma'afa is broken or defeated
+    threat_level: high
+    counter_strategy: Defeat Ma'afa first and as fast as possible
+  - name: You May Feast
+    mechanic_type: enrage
+    trigger: End of the turn in which Ma'afa falls to 30% HP or lower
+    target: single
+    effects:
+      - Ma'afa acts twice per turn permanently
+    threat_level: high
+    counter_strategy: When Ma'afa has about 40% HP left, burst it down in one go
+  - name: Become My Captive
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - 2 hits on random targets, each inflicting Charm for 2 turns
+      - Charmed units attack one of their own allies instead of using their skill
+      - Normal status ailment cures and immunity do not work on it
+    threat_level: critical
+    counter_strategy: Move charmed units to the back row until it wears off. Give your healer an accessory 
+      that blocks this Charm
+  - name: Wild Violence (Ma'afa)
+    mechanic_type: ultimate
+    trigger: The turn after Ma'afa starts to growl, used for all of its actions
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong physical damage
+      - Severe Bleeding for 5 turns
+    threat_level: critical
+    counter_strategy: No specific counter known
+  - name: Prostrating Fan Quake
+    mechanic_type: ultimate
+    trigger: The turn after she says これならどうじゃ？
+    target: front_row
+    damage_type: physical
+    effects:
+      - 2 strong fan hits
+      - Speed down for 5 turns
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Triple Gale Dance
+    mechanic_type: ultimate
+    trigger: The turn after she says そろそろ本気じゃ！
+    target: front_row
+    damage_type: elemental
+    element: wind
+    effects:
+      - 3 wind hits
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Life-Draining Bite and Natural Healing (Ma'afa)
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical damage that heals Ma'afa for 500% of the damage dealt
+      - Ma'afa can also give itself HP regeneration for 6 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: I'll Take Some of Your Strength
+    mechanic_type: buff_self
+    trigger: End of every turn
+    target: self
+    effects:
+      - Damages Ma'afa and gives Tatloch 1 BP
+    threat_level: low
+    counter_strategy: No specific counter known
+hp_thresholds:
+  - hp_percent: 30
+    event: Ma'afa (not Tatloch) at 30% HP
+    behavior_changes: Ma'afa acts twice per turn permanently from the next turn
+display_name_jp: 女帝タトゥロック
+common_mistakes:
+  - Letting charmed units stay in front and hit their own allies
+  - Leaving Ma'afa just under 30% HP
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'
