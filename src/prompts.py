@@ -5,6 +5,8 @@ The system prompt enforces data-only reasoning.
 The LLM is treated as ignorant of COTC game knowledge.
 """
 
+from .models import AccessoryPick
+
 SYSTEM_PROMPT = """# COTC Team Composition Analyst
 
 You are a reasoning engine for team composition. You have NO knowledge of the game "Octopath Traveler: Champions of the Continent" beyond what is provided in each query.
@@ -323,6 +325,16 @@ def format_similar_bosses(bosses: list) -> str:
     return "\n".join(lines)
 
 
+def _format_pick(item_id: str, pick: AccessoryPick) -> str:
+    """One accessory pick as 'id (alts: a, b) — reason'."""
+    text = item_id
+    if pick.alternatives:
+        text += f" (alts: {', '.join(pick.alternatives)})"
+    if pick.reason:
+        text += f" — {pick.reason}"
+    return text
+
+
 def format_proven_teams(teams: list) -> str:
     """Format proven teams for the prompt."""
     if not teams:
@@ -342,6 +354,11 @@ def format_proven_teams(teams: list) -> str:
             lines.append(f"    Role: {slot.role_in_team.value}")
             lines.append(f"    Required: {slot.is_required}")
             lines.append(f"    Key Skills: {slot.key_skills_used}")
+            if slot.accessories:
+                picks = [_format_pick(p.accessory_id, p) for p in slot.accessories]
+                lines.append(f"    Accessories: {'; '.join(picks)}")
+            if slot.accessory_requirements:
+                lines.append(f"    Accessory Notes: {slot.accessory_requirements}")
             if slot.substitutes:
                 lines.append(f"    Substitutes: {slot.substitutes}")
 

@@ -7,11 +7,12 @@ All retrieved data is human-curated - the LLM does NOT participate in retrieval.
 
 import logging
 import re
-from collections.abc import Iterator
+import unicodedata
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 
-from .data_loader import DataLoader
-from .models import Boss, Character, Role, Team
+from .data_loader import CatalogT, DataLoader
+from .models import Accessory, Boss, Character, Role, Team
 from .vector_store import VectorStore
 
 logger = logging.getLogger(__name__)
@@ -50,6 +51,44 @@ def _compile_term(term: str) -> re.Pattern[str]:
         return re.compile(term, re.IGNORECASE)
     except re.error:
         return re.compile(re.escape(term), re.IGNORECASE)
+
+
+def _normalize_name_key(value: str) -> str:
+    """Letters and digits only, lowercase, accents dropped ("Hägen" -> "hagen")."""
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", value).lower())
+
+
+def _match_by_name(items: dict[str, CatalogT], query: str) -> list[CatalogT]:
+    """Items matching a query by ID, else by exact name/alias, else by partial name/alias."""
+    if item := items.get(query.lower()):
+        return [item]
+
+    key = _normalize_name_key(query)
+    if not key:
+        return []
+    keys = {i.id: [_normalize_name_key(n) for n in (i.name, *i.aliases)] for i in items.values()}
+    exact = [i for i in items.values() if key in keys[i.id]]
+    return exact or [i for i in items.values() if any(key in k for k in keys[i.id])]
+
+
+def _search_catalog(
+    items: Iterable[CatalogT], terms: list[str], match_all: bool = False
+) -> list[CatalogT]:
+    """Items whose name, aliases or effect match any (or all) of the regex terms."""
+    patterns = [_compile_term(t) for t in terms if t.strip()]
+    if not patterns:
+        return []
+    combine = all if match_all else any
+    return [
+        item
+        for item in items
+        if combine(
+            p.search(" ".join([item.name, *item.aliases, item.effect or ""])) for p in patterns
+        )
+    ]
+
+
+_A4_OWNER_QUERY_RE = re.compile(r"^(.*?)(?:'s|’s)?\s+a4(?:\s+accessory)?$", re.IGNORECASE)
 
 
 def _kit_entries(character: Character) -> Iterator[dict]:
@@ -114,6 +153,8 @@ class RetrievalService:
         self._characters_cache: dict[str, Character] = {}
         self._bosses_cache: dict[str, Boss] = {}
         self._teams_cache: dict[str, Team] = {}
+        self._accessories_cache: dict[str, Accessory] = {}
+        self._a4_by_owner: dict[str, list[Accessory]] = {}
 
         self._indexed = False
         self._fingerprint: str | None = None
@@ -136,9 +177,16 @@ class RetrievalService:
             return self.vector_store.get_collection_stats()
 
         characters, bosses, teams = self.data_loader.load_all()
+        accessories = self.data_loader.load_accessories()
         self._characters_cache = {c.id: c for c in characters}
         self._bosses_cache = {b.id: b for b in bosses}
         self._teams_cache = {t.id: t for t in teams}
+        self._accessories_cache = {a.id: a for a in accessories}
+        a4_by_owner: dict[str, list[Accessory]] = {}
+        for acc in accessories:
+            if acc.owner_character_id:
+                a4_by_owner.setdefault(acc.owner_character_id, []).append(acc)
+        self._a4_by_owner = a4_by_owner
 
         if force_reindex or self.vector_store.get_data_fingerprint() != fingerprint:
             self.vector_store.clear_all()
@@ -525,6 +573,73 @@ class RetrievalService:
                 results.append((char, matches))
         results.sort(key=lambda item: strength_sort_key(item[0]))
         return results
+
+    # =========================================================================
+    # ACCESSORY RETRIEVAL
+    # =========================================================================
+
+    def _ensure_accessories_loaded(self) -> None:
+        if not self._indexed:
+            self.initialize()
+
+    def get_a4_for_character(self, character_id: str) -> Accessory | None:
+        """Return the primary (non-JP-only) A4 accessory for a character, if any."""
+        self._ensure_accessories_loaded()
+        candidates = self._a4_by_owner.get(character_id, [])
+        if not candidates:
+            return None
+        for acc in candidates:
+            if acc.server is None:
+                return acc
+        return candidates[0]
+
+    def accessory_count(self) -> int:
+        """Return total number of loaded accessories."""
+        self._ensure_accessories_loaded()
+        return len(self._accessories_cache)
+
+    def find_accessories(self, query: str) -> list[Accessory]:
+        """
+        Resolve an accessory by exact ID, exact name/alias, owner A4 shorthand
+        (e.g. "Bargello's A4", "bargello a4"), or case-insensitive substring.
+
+        Returns all matching candidates when a name is ambiguous.
+        """
+        self._ensure_accessories_loaded()
+        # Owner shorthand: "Bargello's A4", "bargello a4", "Xerc A4"
+        if owner_match := _A4_OWNER_QUERY_RE.match(query.strip()):
+            owner_key = _normalize_name_key(owner_match.group(1))
+            owner_hits = [
+                acc
+                for cid, char in self._characters_cache.items()
+                if owner_key in (_normalize_name_key(cid), _normalize_name_key(char.display_name))
+                for acc in self._a4_by_owner.get(cid, [])
+            ]
+            if owner_hits:
+                return owner_hits
+        return _match_by_name(self._accessories_cache, query.strip())
+
+    def search_accessories(
+        self,
+        terms: list[str],
+        *,
+        match_all: bool = False,
+        kind: str = "all",
+    ) -> list[Accessory]:
+        """
+        Regex search over accessory effect text, name, and aliases.
+
+        Args:
+            terms: Case-insensitive regexes.
+            match_all: Require every term to match.
+            kind: "a4", "general", or "all".
+        """
+        self._ensure_accessories_loaded()
+        pool = self._accessories_cache.values()
+        kind = kind.lower().strip()
+        if kind in ("a4", "general"):
+            pool = [a for a in pool if (a.owner_character_id is not None) == (kind == "a4")]
+        return _search_catalog(pool, terms, match_all)
 
     # =========================================================================
     # TEAM RETRIEVAL

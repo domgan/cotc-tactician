@@ -136,3 +136,32 @@ def test_boss_weaknesses_have_a_source(data):
         and "http" not in b.data_source
     ]
     assert not sheet_only
+
+
+def test_accessories_integrity(data):
+    """Accessory IDs are unique, A4 owners exist, and team picks/alternatives exist."""
+    characters, _, teams = data
+    accessories = DataLoader(DATA_DIR).load_accessories()
+    assert accessories, "Expected non-empty accessory catalogue"
+
+    ids = [a.id for a in accessories]
+    assert len(ids) == len(set(ids)), "Duplicate accessory IDs in catalog.yaml"
+    acc_ids = set(ids)
+
+    missing_owners = [
+        (a.id, a.owner_character_id)
+        for a in accessories
+        if a.owner_character_id and a.owner_character_id not in characters
+    ]
+    assert not missing_owners
+
+    bad_team_picks = []
+    for team in teams.values():
+        for slot in [*team.front_line, *team.back_line]:
+            for pick in slot.accessories:
+                if pick.accessory_id not in acc_ids:
+                    bad_team_picks.append((team.id, slot.character_id, pick.accessory_id))
+                for alt in pick.alternatives:
+                    if alt not in acc_ids:
+                        bad_team_picks.append((team.id, slot.character_id, f"alt:{alt}"))
+    assert not bad_team_picks

@@ -343,6 +343,28 @@ class A4Accessory(BaseModel):
     passive_effect: str
 
 
+class Accessory(BaseModel):
+    """Equippable accessory from data/accessories/catalog.yaml."""
+
+    id: str
+    name: str
+    level: int = 1
+    stats: dict[str, int] = Field(default_factory=dict)
+    effect: str | None = None
+    owner_character_id: str | None = None  # set = A4 accessory
+    a4_tier: str | None = None
+    server: str | None = None  # "jp" for JP-only variants
+    aliases: list[str] = Field(default_factory=list)
+
+
+class AccessoryPick(BaseModel):
+    """Structured accessory recommendation on a team slot."""
+
+    accessory_id: str
+    alternatives: list[str] = Field(default_factory=list)
+    reason: str | None = None
+
+
 class UniqueMechanic(BaseModel):
     """Character-specific mechanic (stances, stacks, etc.)."""
 
@@ -832,6 +854,7 @@ class TeamSlot(BaseModel):
     substitutes: list[str] = Field(default_factory=list)
     substitute_notes: str | None = None
     key_skills_used: list[str] = Field(default_factory=list)
+    accessories: list[AccessoryPick] = Field(default_factory=list)
     accessory_requirements: list[str] = Field(default_factory=list)
     awakening_required: int = Field(default=0, ge=0, le=4)
 

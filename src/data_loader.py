@@ -13,11 +13,12 @@ from typing import TypeVar
 import yaml
 from pydantic import ValidationError
 
-from .models import Boss, Character, Team
+from .models import Accessory, Boss, Character, Team
 
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T", Character, Boss, Team)
+CatalogT = TypeVar("CatalogT", bound=Accessory)
 
 
 class DataLoader:
@@ -223,6 +224,32 @@ class DataLoader:
             self.load_bosses(),
             self.load_teams(),
         )
+
+    def _load_catalog(self, kind: str, model_class: type[CatalogT]) -> list[CatalogT]:
+        """Load data/<kind>/catalog.yaml, one file holding a list of items under <kind>."""
+        catalog_path = self.data_dir / kind / "catalog.yaml"
+        if not catalog_path.is_file():
+            return []
+
+        try:
+            data = self._load_yaml_file(catalog_path)
+        except yaml.YAMLError as e:
+            logger.error(f"YAML parse error in {catalog_path}:\n{e}")
+            return []
+
+        items: list[CatalogT] = []
+        for raw in data.get(kind) or []:
+            try:
+                items.append(model_class.model_validate(raw))
+            except ValidationError as e:
+                logger.error(f"Validation error in {catalog_path}:\n{e}")
+
+        logger.info(f"Loaded {len(items)} {kind}")
+        return items
+
+    def load_accessories(self) -> list[Accessory]:
+        """Load the accessory catalogue."""
+        return self._load_catalog("accessories", Accessory)
 
     def load_character_by_id(self, character_id: str) -> Character | None:
         """

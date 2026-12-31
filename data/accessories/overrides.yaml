@@ -1,0 +1,58 @@
+# Hand-edited overrides for scripts/import_accessories_from_csv.py.
+# Never overwritten by the importer.
+
+# Exact CSV names to exclude (untranslated promo/test items, etc.)
+exclude_names:
+  - "PV用AC_必殺技ゲージMAX"
+
+# Owner name overrides when the CSV's A4 owner label doesn't match a character display_name.
+owner_overrides:
+  "Fallen Swordsman":
+    character_id: warrior-of-black-corrosion
+  "Xerc (JP)":
+    character_id: xerc
+    server: jp
+
+# Explicit IDs for same-name accessories (matched by name + stats_exact / effect_contains).
+id_overrides:
+  - name: "Magic Sphere"
+    stats_exact: "EATK40"
+    id: "magic-sphere"
+  - name: "Magic Sphere"
+    stats_exact: "EATK40EDEF40SP40"
+    id: "magic-sphere-edef-sp"
+  - name: "A2 Plug-in Chip"
+    effect_contains: "automatic HP recovery"
+    id: "a2-plug-in-chip-hp"
+  - name: "A2 Plug-in Chip"
+    effect_contains: "automatic SP recovery"
+    id: "a2-plug-in-chip-sp"
+  - name: "Memorial Pendant"
+    effect_contains: "resisting poison"
+    id: "memorial-pendant-poison"
+  - name: "Memorial Pendant"
+    effect_contains: "celebration day"
+    id: "memorial-pendant-celebration"
+  - name: "Pod 042"
+    effect_contains: "automatic SP recovery"
+    id: "pod-042-sp"
+  - name: "Pod 042"
+    effect_contains: "Raise sword damage"
+    id: "pod-042-sword"
+  - name: "Pod 153"
+    effect_contains: "Raise lightning damage"
+    id: "pod-153-lightning"
+  - name: "Pod 153"
+    effect_contains: "Raise polearm damage"
+    id: "pod-153-polearm"
+
+# Community shorthand aliases keyed by accessory ID.
+aliases:
+  adventurers-pack:
+    - "120 Adventurer Pack artifact"
+  sunny-sandals:
+    - "Sunny Sandal"
+  brilliant-tacticians-medal:
+    - "Brilliant Tactician Medal"
+  kurtz-syndicate-badge:
+    - "Curts Syndicate Badge"

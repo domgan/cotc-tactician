@@ -185,9 +185,40 @@ def plan_team_character_entry(char: Any, roster: Any = None) -> dict:
     return entry
 
 
+def accessory_to_dict(acc: Any, roster: Any = None) -> dict:
+    """Convert an Accessory model to a JSON-friendly dict.
+
+    A4 accessories include `owned: true/false` when a roster is configured
+    (awakening >= 4 on the owner). General accessories never carry `owned`.
+    """
+    result: dict[str, Any] = {
+        "id": acc.id,
+        "name": acc.name,
+        "level": acc.level,
+        "stats": acc.stats,
+    }
+    if acc.effect is not None:
+        result["effect"] = acc.effect
+    if acc.owner_character_id is not None:
+        result["owner_character_id"] = acc.owner_character_id
+        if roster is not None and roster.characters:
+            entry = roster.characters.get(acc.owner_character_id)
+            result["owned"] = bool(entry and entry.awakening >= 4)
+    if acc.a4_tier is not None:
+        result["a4_tier"] = acc.a4_tier
+    if acc.server is not None:
+        result["server"] = acc.server
+    if acc.aliases:
+        result["aliases"] = acc.aliases
+    return result
+
+
+_A4_TIER_ORDER = {"SS": 0, "S": 1, "A": 2, "B": 3}
+
+
 def team_slot_to_dict(slot: Any) -> dict:
     """Convert a TeamSlot to a JSON-friendly dict."""
-    return {
+    result: dict[str, Any] = {
         "position": slot.position,
         "character_id": slot.character_id,
         "role_in_team": slot.role_in_team.value,
@@ -195,6 +226,13 @@ def team_slot_to_dict(slot: Any) -> dict:
         "substitutes": slot.substitutes,
         "key_skills_used": slot.key_skills_used,
     }
+    if slot.accessories:
+        result["accessories"] = [
+            pick.model_dump(mode="json", exclude_none=True) for pick in slot.accessories
+        ]
+    if slot.accessory_requirements:
+        result["accessory_requirements"] = slot.accessory_requirements
+    return result
 
 
 def team_to_dict(team: Any) -> dict:
@@ -297,6 +335,12 @@ def get_character(character_id: str) -> dict | str:
         return f"Character '{character_id}' not found."
 
     result = character_to_dict(char)
+    a4_catalog = retrieval.get_a4_for_character(character_id)
+    if a4_catalog is not None:
+        if isinstance(result.get("a4_accessory"), dict):
+            result["a4_accessory"]["accessory_id"] = a4_catalog.id
+        else:
+            result["a4_accessory_id"] = a4_catalog.id
     result["community_notes_available"] = count_character_notes(get_data_dir(), character_id)
     investment = roster_entry_for_character(roster, character_id)
     if investment:
@@ -499,10 +543,93 @@ def get_database_stats() -> dict:
     Get statistics about the COTC database.
 
     Returns:
-        Dictionary with counts of characters, bosses, and teams indexed.
+        Dictionary with counts of characters, bosses, teams and accessories.
     """
     retrieval = get_retrieval()
-    return retrieval.vector_store.get_collection_stats()
+    stats = retrieval.vector_store.get_collection_stats()
+    stats["accessories"] = retrieval.accessory_count()
+    return stats
+
+
+# =============================================================================
+# ACCESSORY TOOLS
+# =============================================================================
+
+
+@mcp.tool()
+def search_accessories(
+    terms: list[str],
+    match_all: bool = False,
+    kind: str = "all",
+    limit: int = 15,
+) -> dict:
+    """
+    Search accessories by effect text, name, or alias (case-insensitive regex).
+
+    Use this to find accessories for a needed effect (e.g. "(Damage|Dmg\\.) Limit", "Comatose",
+    "automatic SP", "follow-up", "Extend duration", "lower.*Dark Res") and to find
+    alternatives when a player does not own a recommended item.
+
+    Ownership: A4 accessories include `owned: true/false` derived from the saved roster
+    (awakening 4 on the owner). General (non-A4) accessories have no ownership field —
+    recommend them with alternatives and leave checking/obtaining them to the player.
+
+    Args:
+        terms: Case-insensitive regexes matched against effect, name, and aliases.
+        match_all: Require every term to match the same accessory (default: False).
+        kind: "a4", "general", or "all" (default: "all").
+        limit: Maximum number of results (default: 15).
+
+    Returns:
+        roster_applied, count, results (owned A4s and general items first, then unowned A4s).
+    """
+    retrieval, filter_ids, roster = resolve_pool(None)
+    found = retrieval.search_accessories(terms, match_all=match_all, kind=kind)
+    has_roster = roster is not None and bool(roster.characters)
+
+    def sort_key(acc: Any) -> tuple[int, int, str]:
+        if acc.owner_character_id is not None and has_roster:
+            entry = roster.characters.get(acc.owner_character_id)
+            is_owned = bool(entry and entry.awakening >= 4)
+            group = 0 if is_owned else 2
+        else:
+            group = 1
+        tier_rank = _A4_TIER_ORDER.get(acc.a4_tier or "", 99)
+        return (group, tier_rank, acc.name)
+
+    found.sort(key=sort_key)
+    return {
+        "roster_applied": filter_ids is not None,
+        "count": len(found),
+        "results": [accessory_to_dict(a, roster) for a in found[:limit]],
+    }
+
+
+@mcp.tool()
+def get_accessory(query: str) -> dict | str:
+    """
+    Look up an accessory by ID, name, alias, or owner shorthand (e.g. "Bargello's A4").
+
+    Returns the accessory details when one matches, or all candidates when a name
+    is ambiguous. A4 accessories include `owned` when a roster is saved; general
+    accessories carry no ownership field.
+
+    Args:
+        query: Accessory ID, name, alias, or "<Character>'s A4".
+
+    Returns:
+        Accessory dict, {count, matches} if ambiguous, or error message if not found.
+    """
+    retrieval, _, roster = resolve_pool(None)
+    matches = retrieval.find_accessories(query)
+    if not matches:
+        return f"Accessory '{query}' not found."
+    if len(matches) == 1:
+        return accessory_to_dict(matches[0], roster)
+    return {
+        "count": len(matches),
+        "matches": [accessory_to_dict(a, roster) for a in matches],
+    }
 
 
 # =============================================================================

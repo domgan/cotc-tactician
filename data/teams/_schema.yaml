@@ -252,7 +252,14 @@ fields:
       items: string
       required: false
       source: "[HUMAN-REQUIRED]"
-      description: "Required or recommended accessories"
+      description: "Generic wants or items not in the catalogue. Use `accessories` for exact items"
+
+    accessories:
+      type: array
+      items: object  # {accessory_id, alternatives: [accessory_id], reason}
+      required: false
+      source: "[HUMAN-REQUIRED]"
+      description: "Exact accessories from data/accessories/catalog.yaml, with alternatives"
 
     awakening_required:
       type: integer

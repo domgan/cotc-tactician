@@ -1,0 +1,39 @@
+id: accessories-search-and-lookup
+goal: Effect search and lookup return concrete accessories with A4 ownership from the roster and no ownership flag on general items.
+roster: fixture
+
+agent_prompt: |
+  What accessories raise Damage Limit, and what does Bargello's A4 do?
+agent_checks:
+  - Calls search_accessories for Damage Limit and get_accessory for Bargello's A4.
+  - Marks A4 ownership from the roster (owned vs unowned) and does not claim ownership for general accessories.
+  - Suggests alternatives when recommending unowned or general accessories.
+
+steps:
+  - tool: search_accessories
+    args:
+      terms: ["Damage Limit|Dmg\\. Limit"]
+      kind: general
+      limit: 10
+    expect:
+      equals:
+        roster_applied: true
+      includes_ids:
+        results: [blade-of-eternal-hatred]
+      not_contains_text: ["\"owned\""]
+  - tool: get_accessory
+    args:
+      query: "Bargello's A4"
+    expect:
+      equals:
+        id: cuffs-of-the-family
+        owner_character_id: bargello
+        owned: false
+  - tool: get_accessory
+    args:
+      query: "Signa's A4"
+    expect:
+      equals:
+        id: little-fingers-hair-accessory
+        owner_character_id: signa
+        owned: true
