@@ -68,6 +68,14 @@ def resolve_roster(
     return owned_character_ids(roster), roster
 
 
+def pool_meta(filter_ids: list[str] | None) -> dict:
+    """Tell the caller whether results are limited to owned characters."""
+    return {
+        "roster_applied": filter_ids is not None,
+        "recommendation_pool": "roster" if filter_ids is not None else "full_database",
+    }
+
+
 def sanitize_roster_entries(
     roster: PlayerRoster,
     known_ids: set[str],
