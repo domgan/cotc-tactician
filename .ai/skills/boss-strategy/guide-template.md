@@ -32,6 +32,9 @@ Why it works (3-4 bullets). Substitutes (one line).
 ### Skill loadouts
 | Unit | Slot 1 | Slot 2 | Slot 3 |
 
+### Gear
+| Unit | Weapon | Accessories | Pet | Easier alternatives |
+
 ## How to play
 One section per turn/phase: ### Turn N: <goal>, then | Unit | Action | with the action in bold.
 Blockquote (>) warnings for the mistake that loses the run.

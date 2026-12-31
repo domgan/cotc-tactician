@@ -68,11 +68,26 @@ in `general_strategy` with attribution; never in kit fields.
 - Count follow-up attacks in shield math: list providers in the chosen front row
   (`search_skill_effects` pattern `follow-up|pursuit`) and apply `data/reference/follow_up_attacks.yaml`
   (once per action, who attacks, row rules, counters).
+- Job towers: only `allowed_jobs` can enter and `required_character_ids` must be in the party. `plan_team_for_boss`
+  applies both; check them yourself when picking units another way.
+
+### Gear
+
+Choose gear after the skills, to fill what the kits leave open (survival, SP, Damage Limit, speed).
+
+- Weapons: `plan_team_for_boss` returns `enemy_realm`, which says whether Hell or Hallow soul weapons fit. Then
+  `search_weapons` by type and `get_weapon` for tiers and soul slots. For Fortune weapons and soul choice, call
+  `get_soul_weapon_guide`: their listed attack is without souls.
+- Accessories: `search_accessories` by effect. `owned` is known only for A4 accessories.
+- Pets: `search_keepers` with `ready_by_turn` set to the turn the plan needs the effect.
+- The roster does not track weapons, general accessories or pets. Name a best pick and an easier alternative for each
+  important slot, and never write as if the player owns them.
 
 ## 5. Team YAML and guide
 
 - Team: `data/teams/<boss-id>-<strategy>.yaml` with `boss_id`, `requirements`, swap columns in a header comment,
-  `key_skills_used`, `speed_order`, `buff_stacking`, phase-based `turn_plan`, `verified: false`,
+  `key_skills_used`, exact items in `weapons` / `accessories` / `keepers` (generic wants in
+  `accessory_requirements`), `speed_order`, `buff_stacking`, phase-based `turn_plan`, `verified: false`,
   `data_confidence: theoretical`.
 - Guide: follow [guide-template.md](guide-template.md). Tables for turns and loadouts; bold the
   action; plain language; a "To verify in game" checklist for every unconfirmed assumption.
