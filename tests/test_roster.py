@@ -17,6 +17,7 @@ from src.roster import (
     load_roster,
     load_roster_with_meta,
     owned_character_ids,
+    rank_teams,
     remove_roster_characters,
     resolve_roster,
     roster_entry_for_character,
@@ -341,3 +342,18 @@ def test_save_keeps_symlink_and_leaves_no_temporary_file(tmp_path: Path) -> None
     assert link.is_symlink()
     assert "noel" in real.read_text(encoding="utf-8")
     assert sorted(p.name for p in tmp_path.iterdir()) == ["link.yaml", "real.yaml"]
+
+
+def test_rank_teams_puts_playable_teams_first(crickari_team: Team) -> None:
+    solo = crickari_team.model_copy(
+        update={"id": "solo", "front_line": crickari_team.front_line[:1], "back_line": []}
+    )
+    leader = solo.front_line[0].character_id
+    roster = PlayerRoster(characters={leader: RosterEntry(awakening=4)})
+
+    ranked = rank_teams([crickari_team, solo], roster)
+    assert [(team.id, score["feasibility"]) for team, score in ranked] == [
+        ("solo", "full"),
+        (crickari_team.id, "partial"),
+    ]
+    assert rank_teams([crickari_team, solo], None) == [(crickari_team, None), (solo, None)]

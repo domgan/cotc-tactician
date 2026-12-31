@@ -340,40 +340,15 @@ def sort_teams_by_roster_feasibility(scored: list[dict[str, Any]]) -> list[dict[
     )
 
 
-def teams_for_roster(
-    teams: list[Team],
-    roster: PlayerRoster | None,
-    team_to_dict_fn,
-) -> dict[str, Any]:
-    """Build roster-aware proven team payload for MCP."""
+def rank_teams(
+    teams: list[Team], roster: PlayerRoster | None
+) -> list[tuple[Team, dict[str, Any] | None]]:
+    """Teams with their feasibility, most playable first. Without a roster: given order, None."""
     if roster is None or not roster.characters:
-        return {
-            "roster_applied": False,
-            "teams": [team_to_dict_fn(t) for t in teams],
-            "teams_for_my_roster": [],
-        }
-
-    scored = [score_team_feasibility(t, roster) for t in teams]
-    sorted_scores = sort_teams_by_roster_feasibility(scored)
-    team_by_id = {t.id: t for t in teams}
-
-    enriched = []
-    for score in sorted_scores:
-        team = team_by_id[score["team_id"]]
-        entry = team_to_dict_fn(team)
-        entry["roster_feasibility"] = score
-        enriched.append(entry)
-
-    feasible = [e for e in enriched if e["roster_feasibility"]["feasibility"] == "full"]
-    partial = [e for e in enriched if e["roster_feasibility"]["feasibility"] == "partial"]
-
-    return {
-        "roster_applied": True,
-        "teams": [team_to_dict_fn(t) for t in teams],
-        "teams_for_my_roster": enriched,
-        "feasible_proven_teams": feasible,
-        "partial_proven_teams": partial,
-    }
+        return [(team, None) for team in teams]
+    by_id = {t.id: t for t in teams}
+    scores = sort_teams_by_roster_feasibility([score_team_feasibility(t, roster) for t in teams])
+    return [(by_id[score["team_id"]], score) for score in scores]
 
 
 def upsert_roster_characters(

@@ -2,8 +2,8 @@
 
 from ..paths import get_data_dir
 from ..planning import buff_coverage, plan_team
-from ..roster import score_team_feasibility, teams_for_roster
-from ..serializers import team_to_dict
+from ..roster import rank_teams, score_team_feasibility
+from ..serializers import team_summary
 from ..team_guide import load_team_building_guide
 from .app import get_retrieval, mcp, resolve_pool
 
@@ -46,7 +46,8 @@ def plan_team_for_boss(
     skill_loadout_guidance. Check roster_applied before using recommendations — when
     false, recommended_* lists the entire character database, not owned units.
     For Global players skip units with gl_released=false (JP only so far; null = unknown).
-    Prioritize proven_teams when non-empty. Recommendations are ranked by JP tier.
+    Prioritize proven_teams when non-empty: they are summaries, most playable first with a
+    roster, and get_team returns a chosen team in full. Recommendations are ranked by JP tier.
     Many characters lack curated roles: fill role/effect needs (Def down, Damage
     Limit, taunt, BP) with search_skill_effects over the same pool.
     Do not invent characters to fill empty weakness or role slots.
@@ -75,16 +76,19 @@ def get_proven_teams(boss_id: str) -> dict | str:
     """
     Get human-curated proven team compositions for a specific boss.
 
-    Returns team summaries (front/back line, roles, skill loadouts, requirements).
-    Call get_team for one team's turn plan, substitute notes and risks. Prefer these over inferred comps when present.
+    Returns short summaries for choosing a team: members, strategy, requirements, verified.
+    Call get_team for the chosen team's roles, skills, accessories, keepers, turn plan,
+    substitutes and risks. Prefer these over inferred comps when present.
     Includes universal teams (scope "universal") whose applies_to matches the boss's
-    content type, after boss-specific ones (scope "boss").
+    content type, besides boss-specific ones (scope "boss").
 
     Args:
         boss_id: The boss's unique ID (e.g., "arena-tikilen").
 
     Returns:
-        Dictionary with boss_id, count, and teams list; or error if boss not found.
+        boss_id, roster_applied, count, teams; or error if boss not found. With a saved roster,
+        teams are sorted by roster_feasibility (missing units, owned substitutions,
+        investment gaps), most playable first. Otherwise boss-specific teams come first.
     """
     retrieval, _, roster = resolve_pool(None)
 
@@ -92,12 +96,12 @@ def get_proven_teams(boss_id: str) -> dict | str:
     if boss is None:
         return f"Boss '{boss_id}' not found."
 
-    teams = retrieval.get_teams_for_planning(boss)
-    roster_payload = teams_for_roster(teams, roster, team_to_dict)
+    ranked = rank_teams(retrieval.get_teams_for_planning(boss), roster)
     return {
         "boss_id": boss_id,
-        "count": len(teams),
-        **roster_payload,
+        "roster_applied": roster is not None,
+        "count": len(ranked),
+        "teams": [team_summary(team, feasibility) for team, feasibility in ranked],
     }
 
 

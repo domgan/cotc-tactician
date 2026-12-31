@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from .models import Accessory, Boss, Character, Keeper, PlayerRoster, Team, TeamSlot, Weaknesses
+from .models import Accessory, Boss, Character, Keeper, PlayerRoster, Team, Weaknesses
 from .roster import roster_entry_for_character
 
 
@@ -113,29 +113,6 @@ def accessory_to_dict(acc: Accessory, roster: PlayerRoster | None = None) -> dic
     return result
 
 
-def team_slot_to_dict(slot: TeamSlot) -> dict:
-    """Convert a TeamSlot to a JSON-friendly dict."""
-    result: dict[str, Any] = {
-        "position": slot.position,
-        "character_id": slot.character_id,
-        "role_in_team": slot.role_in_team.value,
-        "is_required": slot.is_required,
-        "substitutes": slot.substitutes,
-        "key_skills_used": slot.key_skills_used,
-    }
-    if slot.accessories:
-        result["accessories"] = [
-            pick.model_dump(mode="json", exclude_none=True) for pick in slot.accessories
-        ]
-    if slot.accessory_requirements:
-        result["accessory_requirements"] = slot.accessory_requirements
-    if slot.keepers:
-        result["keepers"] = [
-            pick.model_dump(mode="json", exclude_none=True) for pick in slot.keepers
-        ]
-    return result
-
-
 def keeper_to_dict(keeper: Keeper) -> dict:
     """Convert a Keeper to a JSON-friendly dict; says so when the source lists no effect."""
     result = keeper.model_dump(mode="json", exclude_none=True, exclude_defaults=True)
@@ -144,38 +121,34 @@ def keeper_to_dict(keeper: Keeper) -> dict:
     return result
 
 
-def team_to_dict(team: Team) -> dict:
-    """Convert a Team model to a JSON-friendly dict for MCP output."""
-    result = {
+def team_summary(team: Team, feasibility: dict | None = None) -> dict:
+    """What an agent needs to choose a team. get_team returns the rest."""
+    summary = {
         "id": team.id,
         "name": team.name,
         "scope": "boss" if team.boss_id else "universal",
-        "boss_id": team.boss_id,
         "strategy_type": team.strategy_type.value,
         "investment_level": team.investment_level.value,
-        "front_line": [team_slot_to_dict(s) for s in team.front_line],
-        "back_line": [team_slot_to_dict(s) for s in team.back_line],
-        "why_it_works": team.why_it_works,
-        "key_synergies": team.key_synergies,
+        "target_ex_rank": team.target_ex_rank.value if team.target_ex_rank else None,
+        "front_line": [slot.character_id for slot in team.front_line],
+        "back_line": [slot.character_id for slot in team.back_line],
+        "requirements": team.requirements,
         "verified": team.verified,
         "data_confidence": team.data_confidence.value,
-        "requirements": team.requirements,
         "clear_time": team.clear_time,
         "has_turn_plan": bool(team.turn_plan),
     }
-    if team.target_ex_rank:
-        result["target_ex_rank"] = team.target_ex_rank.value
-    if team.survival_strategy:
-        result["survival_strategy"] = team.survival_strategy.value
-    if team.minimum_hp_recommended is not None:
-        result["minimum_hp_recommended"] = team.minimum_hp_recommended
-    if team.buff_category_coverage:
-        result["buff_category_coverage"] = team.buff_category_coverage.model_dump(exclude_none=True)
-    if team.applies_to:
-        result["applies_to"] = [c.value for c in team.applies_to]
-    if team.unresolved_character_ids:
-        result["unresolved_character_ids"] = team.unresolved_character_ids
-    return result
+    if feasibility:
+        summary["roster_feasibility"] = {
+            "feasibility": feasibility["feasibility"],
+            "owned_count": feasibility["owned_count"],
+            "missing": [m["character_id"] for m in feasibility["missing_characters"]],
+            "substitutions": {
+                s["missing"]: s["use_instead"] for s in feasibility["suggested_substitutions"]
+            },
+            "investment_gaps": feasibility["investment_gaps"],
+        }
+    return summary
 
 
 def weaknesses_to_dict(weaknesses: Weaknesses | None) -> dict | None:

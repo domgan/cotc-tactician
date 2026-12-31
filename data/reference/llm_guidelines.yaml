@@ -63,8 +63,9 @@ core_principles:
       and suggest the user run `cotc-tactician roster-ui` to set their roster.
       Never recommend characters outside the saved roster unless the user explicitly
       asks for a wishlist or future-pull comparison (pass available_characters to override).
-      When roster is applied, use teams_for_my_roster / feasible_proven_teams from
-      get_proven_teams or plan_team_for_boss — prefer full-feasibility comps first.
+      When roster is applied, proven teams from get_proven_teams or plan_team_for_boss are
+      sorted by roster_feasibility — prefer full-feasibility comps first. The lists are
+      summaries: call get_team for the chosen team's roles, skills, gear and turn plan.
       Flag investment_gaps when the user's awakening/AU/ult is below team slot requirements.
 
   - name: "Effect-Level Search"
@@ -182,7 +183,7 @@ skill_loadout_rules:
     - "Skills in the same upgrade line (more hits / higher power, same weapon+element pattern) count as ONE slot choice"
     - "When character data lists many attack variants, pick the highest tier the roster likely owns; note lower tiers under alternatives only"
     - "Back-row burst characters often run 1-2 actives + save BP for ult — empty slots are valid"
-    - "Reference proven team key_skills_used when available — those are intentional loadouts, not full kits"
+    - "Reference proven team key_skills_used (from get_team) when available — those are intentional loadouts, not full kits"
     - "Overcharge (player has it on every unit from ultimate Lv10): plan ultimates at 200% gauge. Support ultimates use Backsurge (cast from the back row while the paired front-row ally still acts); damaging ultimates use Superburst (about 1.5x damage). See progression_systems.yaml special_skill.overcharge"
     - "Turn plans: put support-ultimate units in the back row and fire them by Backsurge on the turn their partner also needs to act; use 200% gauge fills (e.g. Levina EX2 2★ at Max Boost) to ready Superbursts for the break"
   upgrade_line_signals:

@@ -81,6 +81,8 @@ def check_expectations(data: Any, expect: dict) -> list[str]:
         values = select(data, path)
         if len(values) != 1 or not isinstance(values[0], int | float) or values[0] < minimum:
             failures.append(f"min_value {path}: expected a number >= {minimum}, got {values!r}")
+    if (limit := expect.get("max_chars")) and len(text) > limit:
+        failures.append(f"max_chars: expected <= {limit}, got {len(text)}")
     for needle in expect.get("contains_text") or []:
         if needle not in text:
             failures.append(f"contains_text: {needle!r} not found")

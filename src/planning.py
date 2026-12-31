@@ -2,8 +2,8 @@
 
 from .models import Boss, Character, ContentType, ExRank, PlayerRoster, RolePriority
 from .retrieval import RetrievalService
-from .roster import pool_meta, roster_path, teams_for_roster
-from .serializers import plan_team_character_entry, team_to_dict
+from .roster import pool_meta, rank_teams, roster_path
+from .serializers import plan_team_character_entry, team_summary
 
 PICKS_PER_NEED = 5
 HIGH_SHIELD_COUNT = 35
@@ -24,7 +24,6 @@ def plan_team(
     """
     weaknesses = retrieval.get_boss_weaknesses(boss)
     pool_ids = retrieval.eligible_character_ids(boss, owned_ids)
-    roster_teams = teams_for_roster(retrieval.get_teams_for_planning(boss), roster, team_to_dict)
 
     by_weakness = {
         weakness: [
@@ -74,10 +73,10 @@ def plan_team(
             {"role": rr.role.value, "priority": rr.priority, "reason": rr.reason}
             for rr in boss.required_roles
         ],
-        "proven_teams": roster_teams["teams"],
-        "teams_for_my_roster": roster_teams.get("teams_for_my_roster", []),
-        "feasible_proven_teams": roster_teams.get("feasible_proven_teams", []),
-        "partial_proven_teams": roster_teams.get("partial_proven_teams", []),
+        "proven_teams": [
+            team_summary(team, feasibility)
+            for team, feasibility in rank_teams(retrieval.get_teams_for_planning(boss), roster)
+        ],
         **pool_meta(owned_ids),
         "recommended_characters": by_weakness,
         "recommended_by_role": by_role,

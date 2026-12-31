@@ -11,12 +11,17 @@ from src.models import (
     DebuffCategories,
     Difficulty,
     ExRank,
+    InvestmentLevel,
     Job,
     PlayerRoster,
     Role,
     RolePriority,
     RoleRequirement,
     RosterEntry,
+    StrategyType,
+    Team,
+    TeamRole,
+    TeamSlot,
     Weaknesses,
 )
 from src.planning import buff_coverage, plan_team, tactical_notes
@@ -92,6 +97,49 @@ def test_plan_respects_entry_rules(retrieval):
     plan = plan_team(retrieval, boss, ["archer"], None, {})
     assert plan["coverage_gaps"] == ["light", "bow"]
     assert plan["required_characters"] == [{"id": "cleric", "owned": False}]
+
+
+def test_plan_lists_each_team_once_with_what_the_player_is_missing(retrieval):
+    def slot(position: int, character_id: str, substitutes: list[str]) -> TeamSlot:
+        return TeamSlot(
+            position=position,
+            character_id=character_id,
+            role_in_team=TeamRole.PRIMARY_DPS,
+            is_required=True,
+            substitutes=substitutes,
+            awakening_required=3,
+        )
+
+    team = Team(
+        id="duo",
+        name="Duo",
+        boss_id="x",
+        strategy_type=StrategyType.BURST,
+        investment_level=InvestmentLevel.LOW,
+        front_line=[slot(1, "stranger", ["archer"])],
+        back_line=[slot(5, "cleric", [])],
+        why_it_works="-",
+        key_synergies=[],
+    )
+    retrieval._teams_cache = {team.id: team}
+    roster = PlayerRoster(characters={"archer": RosterEntry(awakening=2)})
+
+    (summary,) = plan_team(retrieval, BOSS, ["archer"], roster, {})["proven_teams"]
+    assert (summary["front_line"], summary["back_line"]) == (["stranger"], ["cleric"])
+    assert summary["roster_feasibility"] == {
+        "feasibility": "partial",
+        "owned_count": 1,
+        "missing": ["cleric"],
+        "substitutions": {"stranger": "archer"},
+        "investment_gaps": [
+            {
+                "position": 1,
+                "character_id": "archer",
+                "required_awakening": 3,
+                "actual_awakening": 2,
+            }
+        ],
+    }
 
 
 @pytest.mark.parametrize(

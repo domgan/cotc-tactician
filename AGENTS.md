@@ -38,7 +38,9 @@ cotc-tactician/
 │   ├── team_guide.py       # Builds get_team_building_guide from data/reference YAML
 │   ├── community_notes.py  # Search over data/reference/community
 │   ├── serializers.py      # JSON shapes the MCP tools return
-│   ├── mcp_server.py       # MCP server for Cursor/Claude integration
+│   ├── planning.py         # Team planning and buff coverage (no MCP code)
+│   ├── mcp_server.py       # MCP server startup and logging
+│   ├── mcp_tools/          # MCP tools by topic; app.py holds the server object and data access
 │   └── main.py             # CLI entry point
 ├── config/
 │   └── roster.example.yaml # Example player roster template
@@ -316,7 +318,7 @@ Primary UX: `cotc-tactician roster-ui` (FastAPI + static HTML in `src/roster_ui/
 Builds the dict returned by `get_team_building_guide` from `llm_guidelines.yaml` (party structure, role
 priorities, **skill_loadout_guidance**, common mistakes) and `ex_mechanics.yaml` (EX scaling). Read on every call.
 
-### 8. MCP Server (`src/mcp_server.py`)
+### 8. MCP Server (`src/mcp_server.py`, `src/mcp_tools/`)
 
 Alternative interface using Model Context Protocol (MCP) for Cursor/Claude integration.
 Instead of using paid LLM APIs, you can use Claude in Cursor as the reasoning engine.
@@ -355,7 +357,7 @@ cotc-tactician mcp-serve
 | `list_by_tier` | Characters by tier rating (S+, S, A, etc.); roster-default |
 | `list_by_role` | Exact match on curated `roles` (many are still empty); roster-default |
 | `find_tanks_by_type` | Curated `tank_type`; roster-default |
-| `get_proven_teams` | Example team summaries incl. `requirements`; roster feasibility when configured |
+| `get_proven_teams` | Short team summaries (members, `requirements`), most playable first when a roster is configured |
 | `get_team` | One example team in full: turn plan, buff stacking, substitute notes, risks |
 | `list_all_character_ids` | List all available character IDs |
 | `get_database_stats` | Get indexed entity counts |
@@ -400,7 +402,7 @@ When recommending loadouts:
 - Assign **one skill per slot**, each with a distinct job (break, heal, buff, debuff, utility)
 - **Never** list multiple upgrade tiers of the same line as equipped (e.g. Swift Stab + Quad Shredder)
 - Use `investment.battle_skill_slots` from roster or `get_character` — do not assume 4 for everyone
-- Prefer proven team `key_skills_used` when present (intentional loadouts, not full kits)
+- Prefer proven team `key_skills_used` (from `get_team`) when present (intentional loadouts, not full kits)
 - See `skill_loadout_guidance` in `get_team_building_guide` / `plan_team_for_boss` output
 
 Compose pipeline `OUTPUT_SCHEMA` uses `equipped_skills` (slot assignments), not flat skill lists.
@@ -412,13 +414,15 @@ Each scenario has two halves:
   which spawns `python -m src.mcp_server` over stdio with the fixture roster
   (`tests/mcp_scenarios/roster.yaml`, or no roster when `roster: none`). Assertions:
   `equals`, `includes_ids`, `excludes_ids`, `ids_owned`, `min_items`, `min_value`, `contains_text`,
-  `not_contains_text` (dotted paths, `*` fans out). Run: `uv run pytest tests/test_mcp_scenarios.py`.
+  `not_contains_text`, `max_chars` (dotted paths, `*` fans out). Run: `uv run pytest tests/test_mcp_scenarios.py`.
 - `agent_prompt` + `agent_checks`: for an agent driving the **live** `cotc-tactician` MCP in
   Cursor against the user's real roster. The agent sends each prompt to itself (tool calls
   only, no file reads of data/), then grades its own transcript against every
   `agent_checks` line and reports pass/fail per check with the tool output it relied on.
 
-When adding a tool or changing a contract, add or update a scenario.
+When adding a tool or changing a contract, add or update a scenario. Put tools in the matching `src/mcp_tools/`
+module and logic outside it. Lists return summaries and a `get_*` tool returns the details: replies fill the agent's
+context, so check their size.
 
 **How it works:**
 1. Claude in Cursor calls these tools to retrieve game data
