@@ -1,0 +1,94 @@
+id: tower-cleric-f5-ex2
+display_name: Trial High Cleric (Cleric Tower 5F EX2)
+display_name_jp: 試煉の大神官（EX2）
+content_type: tower
+difficulty: extreme
+location: Cleric tower (試練の塔), floor 5 EX2
+base_boss_id: tower-cleric-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - cleric
+required_character_ids:
+  - yan-long
+actions_per_turn: 2
+shield_count: 32
+weaknesses:
+  weapons:
+    - bow
+    - staff
+  elements:
+    - fire
+    - dark
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - bow
+        - staff
+      elements:
+        - fire
+        - dark
+  - set: B
+    weaknesses:
+      weapons: []
+      elements:
+        - ice
+        - lightning
+        - wind
+        - light
+weakness_change_trigger: Every break recovery
+mechanics:
+  - name: Changing weaknesses
+    mechanic_type: phase_transition
+    trigger: Start of the turn after each break recovery
+    target: self
+    effects:
+      - Switches between bow/staff/fire/dark and ice/lightning/wind/light. Shield strength changes too
+    threat_level: critical
+    counter_strategy: Set up the two rows so a row swap covers each set
+  - name: Double action after a break
+    mechanic_type: passive
+    trigger: Break recovery
+    target: front_row
+    effects:
+      - Takes both actions first, with no chance to heal in between. This can wipe the front row
+    threat_level: critical
+    counter_strategy: Cast damage reduction during the break, or prepare auto-revive
+  - name: Full BP attacks
+    mechanic_type: ultimate
+    trigger: When his BP is full
+    target: front_row
+    effects:
+      - 'Ruinous Blows: 2 physical hits on random targets'
+      - 'Wave of Lost Will: 2 elemental hits, all attack and defense stats down for 3 turns'
+    threat_level: critical
+    counter_strategy: Break him before his BP fills
+  - name: Triple hits
+    mechanic_type: attack
+    target: front_row
+    effects:
+      - 3 hits on the front row or on random targets, physical or elemental, twice per turn
+    threat_level: high
+    counter_strategy: Heal instantly between his two actions
+  - name: Draining attacks
+    mechanic_type: debuff_party
+    target: all
+    effects:
+      - Maximum HP down for the whole party
+      - BP -1 or -2 per hit, SP damage, severe poison
+    threat_level: high
+    counter_strategy: Keep several healers and barrier users
+general_strategy: |
+  Yan Long must be in the party. Relisha is a good partner to make use of him.
+  Prepare for both weakness sets, ideally one per row, so you can swap rows after each break.
+  He hits very hard twice per turn. Buffs, debuffs and barriers are not enough: heal instantly between his two actions.
+  After recovering from a break he acts twice before you. During the break, cast damage reduction
+  (Ophilia, Gloria or Promme), set up auto-revive, or keep a reviver in the back row.
+  S-Odio cuts shields well and can revive everyone. Temenos heals and cuts shields.
+common_mistakes:
+  - Ending a break without damage reduction or a reviver ready
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. The page calls Yan Long 
+  mandatory without quoting the entry rule.
+data_source: https://game8.jp/octopathtraveler-sp/639421
+last_updated: 2026-12-31

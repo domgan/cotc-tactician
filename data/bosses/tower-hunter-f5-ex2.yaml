@@ -1,0 +1,120 @@
+id: tower-hunter-f5-ex2
+display_name: Trial Great Hunter (Hunter Tower 5F EX2)
+display_name_jp: 試煉の大狩人（EX2）
+content_type: tower
+difficulty: extreme
+location: Hunter tower (試練の塔), floor 5 EX2
+base_boss_id: tower-hunter-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - hunter
+required_character_ids:
+  - yunnie
+shield_count: 26
+weaknesses:
+  weapons:
+    - sword
+    - axe
+    - bow
+    - staff
+  elements:
+    - fire
+enemies:
+  - name: Trial Great Hunter
+    name_jp: 試煉の大狩人（EX2）
+    is_main_target: true
+    shield_count: 26
+    weaknesses:
+      weapons:
+        - sword
+        - axe
+        - bow
+        - staff
+      elements:
+        - fire
+  - name: Apprentice (lower)
+    name_jp: 試煉の大狩人の弟子（下）
+    shield_count: 12
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+      elements:
+        - fire
+        - lightning
+        - wind
+    notes: Later 9 shields and sword, axe, ice, wind, light, dark.
+  - name: Apprentice (upper)
+    name_jp: 試煉の大狩人の弟子（上）
+    shield_count: 12
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+      elements:
+        - fire
+        - lightning
+        - wind
+    notes: Later 10 shields and sword, polearm, fire, lightning, light, dark.
+mechanics:
+  - name: Endless apprentices
+    mechanic_type: other
+    trigger: After they fall
+    target: self
+    effects:
+      - Defeated apprentices come back without limit, with weaknesses that depend on the hunter's HP
+    threat_level: high
+    counter_strategy: Break the hunter in one turn, every time. Then the apprentices do not come back
+  - name: Full focus
+    mechanic_type: phase_transition
+    target: self
+    effects:
+      - Only critical hits work for 2 turns
+      - 'Next turn: 3 actions with 5 blinding arrows, an extremely strong single shot and guaranteed crits'
+    threat_level: critical
+    counter_strategy: Break before the triple turn, or use guaranteed crits
+  - name: Utmost focus
+    mechanic_type: ultimate
+    target: front_row
+    damage_type: physical
+    effects:
+      - Like Full focus, plus a multi-hit shield lock for 2 turns
+      - 'Next turn: 3 hits on the front row with severe bleeding, and an extremely strong single shot'
+    threat_level: critical
+    counter_strategy: Break before it starts
+  - name: Unleashed power
+    mechanic_type: enrage
+    trigger: Start of the turn after HP falls to 30% or lower
+    target: self
+    effects:
+      - All stats, all resistances and bow damage up, and 2 actions per turn, permanently
+    threat_level: critical
+    counter_strategy: Save your burst for the last 30%
+  - name: Bow and lightning support
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - Bow resistance down for 2 to 3 turns
+      - 'Apprentices: 3 lightning hits, each with Paralysis for 2 turns, and Phys. Atk up for all enemies'
+    threat_level: high
+    counter_strategy: Bring a tank, since most attacks hit one or random targets
+hp_thresholds:
+  - hp_percent: 30
+    event: Unleashed power
+    behavior_changes: All stats and resistances up, 2 actions per turn
+    actions_per_turn: 2
+general_strategy: |
+  Yunnie must be in the party, and Hammy must be recruited. Yunnie starts with 30% Phys. Atk, Elem. Atk and Crit,
+  so use her as an attacker.
+  Aim to remove all 26 shields in one turn, every time. Then the apprentices do not come back.
+  Hujheb's bow follow-ups, Herminia's repeated hits and Kilns' counters all help with that.
+  Chloe is close to a must, as almost the only healer among hunters.
+  Most attacks hit single or random targets, so Kilns as a tank with Camilla behind him makes it easier.
+  Protect the tank from Blindness.
+common_mistakes:
+  - Spending attacks on the apprentices
+  - Entering without Yunnie
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/591378
+last_updated: 2026-12-31

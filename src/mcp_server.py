@@ -29,7 +29,7 @@ from pydantic import ValidationError
 
 from .community_notes import count_character_notes
 from .community_notes import search_community_notes as search_community_notes_in
-from .models import ExRank, RolePriority, RosterEntry
+from .models import ContentType, ExRank, RolePriority, RosterEntry
 from .retrieval import RetrievalService, _normalize_weakness, strength_sort_key
 from .roster import (
     import_roster_yaml,
@@ -604,11 +604,22 @@ def get_boss(boss_id: str) -> dict | str:
         "content_type": boss.content_type,
         "difficulty": boss.difficulty.value if boss.difficulty else None,
         "shield_count": boss.shield_count,
+        "shield_scaling": boss.shield_scaling,
+        "hp": boss.hp,
+        "speed": boss.speed,
+        "actions_per_turn": boss.actions_per_turn,
+        "turn_limit": boss.turn_limit,
+        "weakness_sets": boss.weakness_sets,
+        "weakness_change_trigger": boss.weakness_change_trigger,
+        "hp_thresholds": [h.model_dump(exclude_defaults=True) for h in boss.hp_thresholds],
+        "common_mistakes": boss.common_mistakes,
         "required_roles": [
             {"role": rr.role.value, "priority": rr.priority, "reason": rr.reason}
             for rr in (boss.required_roles or [])
         ],
         "required_capabilities": boss.required_capabilities,
+        "allowed_jobs": [j.value for j in boss.allowed_jobs],
+        "required_character_ids": boss.required_character_ids,
         "general_strategy": boss.general_strategy,
         "data_confidence": boss.data_confidence.value,
         "data_notes": boss.data_notes,
@@ -655,7 +666,11 @@ def get_boss(boss_id: str) -> dict | str:
             {
                 "name": m.name,
                 "type": m.mechanic_type,
+                "trigger": m.trigger,
                 "target": m.target,
+                "damage_type": m.damage_type,
+                "element": m.element.value if m.element else None,
+                "effects": m.effects,
                 "threat_level": m.threat_level,
                 "counter_strategy": m.counter_strategy,
             }
@@ -780,6 +795,7 @@ def plan_team_for_boss(
     Many characters lack curated roles: fill role/effect needs (Def down, Damage
     Limit, taunt, BP) with search_skill_effects over the same pool.
     Do not invent characters to fill empty weakness or role slots.
+    Job towers: boss.allowed_jobs limits the whole party; required_characters must be in it.
 
     Args:
         boss_id: The boss to plan for.
@@ -800,6 +816,7 @@ def plan_team_for_boss(
         available_characters, known_ids=known_character_ids(retrieval)
     )
     weaknesses = retrieval.get_boss_weaknesses(boss)
+    pool_ids = retrieval.eligible_character_ids(boss, roster_ids)
 
     teams = retrieval.get_teams_for_planning(boss)
     roster_teams = teams_for_roster(teams, roster, team_to_dict)
@@ -824,7 +841,12 @@ def plan_team_for_boss(
             "ex_rank": boss.ex_rank.value if boss.ex_rank else None,
             "actions_per_turn": boss.actions_per_turn,
             "provoke_immunity": boss.provoke_immunity,
+            "allowed_jobs": [j.value for j in boss.allowed_jobs],
         },
+        "required_characters": [
+            {"id": cid, "owned": None if roster_ids is None else cid in roster_ids}
+            for cid in boss.required_character_ids
+        ],
         "required_roles": [
             {"role": rr.role.value, "priority": rr.priority, "reason": rr.reason}
             for rr in (boss.required_roles or [])
@@ -856,7 +878,12 @@ def plan_team_for_boss(
         )
 
     # Add EX-specific notes
-    if boss.ex_rank and boss.ex_rank != ExRank.BASE:
+    if boss.allowed_jobs:
+        jobs = "/".join(j.value for j in boss.allowed_jobs)
+        result["tactical_notes"].append(
+            f"Only {jobs} units may enter. All recommendations are already limited to them."
+        )
+    if boss.ex_rank and boss.ex_rank != ExRank.BASE and boss.content_type != ContentType.TOWER:
         result["tactical_notes"].append(
             f"{boss.ex_rank.value.upper()} fight - provoke likely immune, use dodge/cover tank"
         )
@@ -874,25 +901,23 @@ def plan_team_for_boss(
         if boss.shield_count >= 20:
             result["tactical_notes"].append("Plan for 2+ break cycles unless very strong team")
 
-    for weakness in weaknesses[:4]:
+    for weakness in weaknesses:
         chars = retrieval.find_characters_by_weakness(
             weakness,
-            character_ids=roster_ids,
+            character_ids=pool_ids,
             limit=5,
         )
         result["recommended_characters"][weakness] = [
             plan_team_character_entry(c, roster) for c in chars
         ]
 
-    result["coverage_gaps"] = [
-        w for w in weaknesses[:4] if not result["recommended_characters"].get(w)
-    ]
+    result["coverage_gaps"] = [w for w in weaknesses if not result["recommended_characters"].get(w)]
 
     for rr in boss.required_roles or []:
         role = rr.role.value
         chars = retrieval.find_characters_by_role_exact(
             role,
-            character_ids=roster_ids,
+            character_ids=pool_ids,
             limit=5,
         )
         result["recommended_by_role"][role] = [plan_team_character_entry(c, roster) for c in chars]

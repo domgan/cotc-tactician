@@ -1,0 +1,116 @@
+id: tower-thief-f5-ex2
+display_name: Trial Great Thief (Thief Tower 5F EX2)
+display_name_jp: 試煉の大盗賊（EX2）
+content_type: tower
+difficulty: extreme
+location: Thief tower (試練の塔), floor 5 EX2
+base_boss_id: tower-thief-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - thief
+actions_per_turn: 2
+shield_count: 27
+shield_scaling: 27 → 29 → 31 → 33 → 35 → 37
+weaknesses:
+  weapons:
+    - dagger
+    - axe
+  elements:
+    - fire
+    - lightning
+    - wind
+    - dark
+enemies:
+  - name: Trial Great Thief
+    name_jp: 試煉の大盗賊（EX2）
+    is_main_target: true
+    shield_count: 27
+    weaknesses:
+      weapons:
+        - dagger
+        - axe
+      elements:
+        - fire
+        - lightning
+        - wind
+        - dark
+    notes: Axe, fire and wind start locked.
+  - name: Henchman
+    name_jp: 試煉の大盗賊の子分
+    shield_count: 16
+    weaknesses:
+      weapons:
+        - dagger
+        - tome
+      elements:
+        - ice
+        - lightning
+        - wind
+        - light
+    notes: Dagger starts locked.
+mechanics:
+  - name: More actions
+    mechanic_type: enrage
+    trigger: After the henchman falls, or when the thief's HP gauge turns red
+    target: self
+    effects:
+      - 3 actions per turn
+      - After the henchman falls, new attacks add Allure (魅惑) or seal physical attacks for 2 turns
+    threat_level: critical
+    counter_strategy: Defeat the thief first and skip the red gauge with one big burst
+  - name: Quintuple Edge
+    mechanic_type: ultimate
+    trigger: When his BP is full
+    target: random
+    damage_type: physical
+    effects:
+      - 5 extremely strong dagger hits, then he spends 5 BP
+    threat_level: critical
+    counter_strategy: Break him in time, or dodge it with a provoking evasion unit
+  - name: Regained footing
+    mechanic_type: phase_transition
+    trigger: Every break recovery
+    target: self
+    effects:
+      - Phys. Atk, Crit, Speed and dagger resistance up for 4 turns
+      - Locks dagger, three other weaknesses, or both
+    threat_level: critical
+    counter_strategy: Bring many skills that cut shields without a weakness
+  - name: Shield support (henchman)
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - At most 3 shields per action can be removed from the thief for 4 turns; breaking the henchman ends it
+      - Maximum shields +2, also when the thief recovers from a break
+      - Restores 5 shields the turn after he braces himself
+    threat_level: high
+    counter_strategy: Break the henchman along the way, but do not defeat him first
+  - name: Ailment daggers
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Weakening, Paralysis or Silence for 2 turns
+      - Comes as single, random (2 to 3 hits) and front row versions
+    threat_level: high
+    counter_strategy: Bring ailment protection. Fill all four skill slots so Silence matters less
+hp_thresholds:
+  - hp_percent: 25
+    event: Red gauge
+    behavior_changes: 3 actions per turn (the page says red gauge, not an exact number)
+    actions_per_turn: 3
+general_strategy: |
+  Defeat the thief first. If the henchman falls first, the thief acts 3 times per turn with nasty new effects.
+  He also gets 3 actions when his HP gauge turns red, so save your damage to skip that part.
+  He may lock his dagger weakness after each break. Bring skills that cut shields without a weakness,
+  or daggers that also hit wind or dark.
+  Bring Sarisa or Kurtz for healing, with a high Elem. Atk dagger.
+  A2 (provoke) or Adelle (evasion plus a provoke accessory) can handle Quintuple Edge.
+common_mistakes:
+  - Defeating the henchman first without the damage to finish quickly
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. Four other job towers 
+  require their arena champion for EX2. This page does not say so, but its clear team includes Ri Tu, so check
+  the entry screen.
+data_source: https://game8.jp/octopathtraveler-sp/604250
+last_updated: 2026-12-31

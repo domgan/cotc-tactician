@@ -297,9 +297,12 @@ class RetrievalService:
         query = " ".join(query_parts) if query_parts else "DPS character"
 
         # Semantic search
+        if boss.allowed_jobs:
+            available_character_ids = self.eligible_character_ids(boss, available_character_ids)
         results = self.vector_store.search_characters(
             query=query,
-            n_results=n_results * 2,  # Get extra to filter
+            # Get extra to filter; one job is a small slice, so rank everyone
+            n_results=len(self.character_pool()) if boss.allowed_jobs else n_results * 2,
         )
 
         # Filter by availability if specified
@@ -308,7 +311,9 @@ class RetrievalService:
             char_id = result["id"]
 
             # Skip if not in available list
-            if available_character_ids and char_id not in available_character_ids:
+            if (
+                available_character_ids or boss.allowed_jobs
+            ) and char_id not in available_character_ids:
                 continue
 
             char = self.get_character_by_id(char_id)
@@ -476,6 +481,14 @@ class RetrievalService:
             self._characters_cache[cid] for cid in character_ids if cid in self._characters_cache
         ]
 
+    def eligible_character_ids(
+        self, boss: Boss, character_ids: list[str] | None = None
+    ) -> list[str] | None:
+        """Narrow the pool to the jobs a boss allows; unchanged when any job may enter."""
+        if not boss.allowed_jobs:
+            return character_ids
+        return [c.id for c in self.character_pool(character_ids) if c.job in boss.allowed_jobs]
+
     def search_kit_effects(
         self,
         terms: list[str],
@@ -560,7 +573,7 @@ class RetrievalService:
         """
         Universal teams (no boss_id) whose applies_to covers this boss's content type.
 
-        Teams targeting the boss's EX rank come first.
+        Teams targeting the boss's EX rank come first. Job towers only get teams that may enter.
         """
         if not self._teams_cache:
             self.initialize()
@@ -569,6 +582,13 @@ class RetrievalService:
             for t in self._teams_cache.values()
             if t.boss_id is None and boss.content_type in t.applies_to
         ]
+        if boss.allowed_jobs:
+            eligible = set(self.eligible_character_ids(boss))
+            teams = [
+                t
+                for t in teams
+                if all(s.character_id in eligible for s in t.front_line + t.back_line)
+            ]
         teams.sort(key=lambda t: (t.target_ex_rank != boss.ex_rank, t.name))
         return teams
 

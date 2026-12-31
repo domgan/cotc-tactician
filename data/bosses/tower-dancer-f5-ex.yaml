@@ -1,0 +1,102 @@
+id: tower-dancer-f5-ex
+display_name: Trial Great Dancer (Dancer Tower 5F EX)
+display_name_jp: 試煉の大踊子
+content_type: tower
+difficulty: very_hard
+location: Dancer tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - dancer
+shield_count: 32
+weaknesses:
+  weapons:
+    - fan
+  elements:
+    - ice
+    - lightning
+    - dark
+enemies:
+  - name: Trial Great Dancer
+    name_jp: 試煉の大踊子
+    is_main_target: true
+    shield_count: 32
+    weaknesses:
+      weapons:
+        - fan
+      elements:
+        - ice
+        - lightning
+        - dark
+  - name: Apprentice 1
+    name_jp: 試煉の大踊子の弟子
+    shield_count: 12
+    weaknesses:
+      weapons:
+        - fan
+      elements:
+        - fire
+        - lightning
+        - wind
+        - dark
+  - name: Apprentice 2
+    name_jp: 試煉の大踊子の弟子
+    shield_count: 12
+    weaknesses:
+      weapons:
+        - fan
+      elements:
+        - lightning
+        - wind
+        - light
+        - dark
+    notes: The apprentices raise enemy Phys. Atk and Elem. Atk for 5 turns.
+mechanics:
+  - name: Dance of the Departing Traveler
+    mechanic_type: ultimate
+    trigger: The turn after the dancer braces for it
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong fan attack that removes buffs, including HP regeneration, from everyone it hits
+    threat_level: high
+    counter_strategy: Break in time, or move buffed units to the back row
+  - name: Alluring dance
+    mechanic_type: debuff_party
+    trigger: When the HP gauge is red
+    target: random
+    effects:
+      - 'Charm on up to 3 units for 3 turns: they attack an ally when they act'
+    threat_level: high
+    counter_strategy: It cannot be cured or blocked. Swap charmed units to the back row
+  - name: Resistance dances
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - 'Fan version: 3 hits, then Phys. Atk and physical resistance up'
+      - 'Wind version: 3 hits, then Elem. Atk and elemental resistance up'
+      - Each one ends the other
+    threat_level: medium
+    counter_strategy: Switch to the damage type that is not resisted
+  - name: Defense-lowering dances
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - 4 fan or wind hits that lower Phys. Def or Elem. Def for 3 turns
+    threat_level: medium
+    counter_strategy: Keep attack debuffs and healing up
+hp_thresholds:
+  - hp_percent: 25
+    event: Alluring dance
+    behavior_changes: Starts to charm up to 3 units (red gauge)
+general_strategy: |
+  Damage is moderate. Paula's front row heal on each swap is usually enough, so keep swapping. She is close to a must.
+  Defeat the apprentices first. Nothing bad happens when they fall.
+  Fan, lightning, wind and dark hit both apprentices. Area skills with those can defeat them together.
+  Primrose hits every enemy's weakness with dark, and Harley hits both apprentices with wind. Tithi is good too.
+  After the aura attack, renew regeneration on units that were hit.
+common_mistakes:
+  - Letting charmed units act
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/470181
+last_updated: 2026-12-31

@@ -19,7 +19,7 @@ A local-first prototype combining human-editable game knowledge, vector-based se
 
 ## Features
 
-- **Human-Editable Data**: All game knowledge stored in YAML files (290+ characters, 320 bosses, example teams with turn plans)
+- **Human-Editable Data**: All game knowledge stored in YAML files (290+ characters, 330+ bosses, example teams with turn plans)
 - **Semantic Search**: Vector database for finding relevant characters/bosses/teams
 - **MCP Server**: Use Claude in Cursor as your reasoning engine (no API costs!) - 23 tools
 - **EX Fight Support**: Full schema for Adversary Log mechanics (EX1/EX2/EX3 variants)

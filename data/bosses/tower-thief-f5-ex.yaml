@@ -1,0 +1,107 @@
+id: tower-thief-f5-ex
+display_name: Trial Great Thief (Thief Tower 5F EX)
+display_name_jp: 試煉の大盗賊
+content_type: tower
+difficulty: very_hard
+location: Thief tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - thief
+actions_per_turn: 2
+shield_count: 25
+shield_scaling: 25 → 28 → 31 → 34 → 37 → 40
+weaknesses:
+  weapons:
+    - dagger
+    - axe
+  elements:
+    - fire
+    - wind
+    - dark
+enemies:
+  - name: Trial Great Thief
+    name_jp: 試煉の大盗賊
+    is_main_target: true
+    shield_count: 25
+    weaknesses:
+      weapons:
+        - dagger
+        - axe
+      elements:
+        - fire
+        - wind
+        - dark
+  - name: Apprentice
+    name_jp: 試煉の大盗賊の弟子
+    shield_count: 15
+    weaknesses:
+      weapons:
+        - sword
+        - dagger
+      elements:
+        - ice
+        - lightning
+        - light
+    notes: Can grow to 30 shields. Also lowers Phys. Atk, Phys. Def and Speed of the front row.
+mechanics:
+  - name: Shield reinforcement (apprentice)
+    mechanic_type: buff_self
+    trigger: Every 3rd turn
+    target: self
+    effects:
+      - The thief's maximum shields rise by 3 (up to 40) and 3 are restored
+    threat_level: critical
+    counter_strategy: Break within 2 turns every time so the apprentice never gets to use it
+  - name: Strong Guard (apprentice)
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Only 1 shield can be removed from the thief per attack, for 4 turns
+    threat_level: high
+    counter_strategy: Defeat the apprentice first
+  - name: More actions
+    mechanic_type: enrage
+    trigger: End of the turn the apprentice falls
+    target: self
+    effects:
+      - The thief goes from 2 to 3 actions per turn
+    threat_level: high
+    counter_strategy: Keep Phys. Atk down at 30% before you defeat the apprentice
+  - name: Regained footing
+    mechanic_type: phase_transition
+    trigger: Break recovery once the apprentice is down
+    target: self
+    effects:
+      - Phys. Atk, Crit, Speed and dagger resistance up for 4 turns
+      - Locks either dagger or three other weaknesses
+    threat_level: high
+    counter_strategy: Bring skills that cut shields without a weakness, or axe, wind and dark hits
+  - name: Jaguar Bite
+    mechanic_type: ultimate
+    trigger: The turn after he braces himself
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong dagger hit, used with all 3 attacks of the turn
+    threat_level: critical
+    counter_strategy: Break him on the aura turn
+  - name: Ailment daggers
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Weakening, Paralysis or Silence for 2 turns
+      - Comes as single, random (2 to 3 hits) and front row versions
+    threat_level: high
+    counter_strategy: Bring ailment protection. Fill all four skill slots so Silence matters less
+general_strategy: |
+  Stack two attack debuffs on turn 1. The thief acts twice per turn from the start and thieves heal poorly.
+  Defeat the apprentice first, within about 3 breaks, and break within 2 turns each time.
+  After that the thief may lock his dagger weakness, so line up four units who can cut shields without it.
+  HP-draining skills (Therion, Viola, Nicola), Sarisa and HP regeneration accessories are your healing.
+  Without strong 5-star thieves: ignore the apprentice and defeat the thief first. It is safer but takes about twice as long.
+  Save A2's Berserker Mode until the apprentice is down.
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/480094
+last_updated: 2026-12-31

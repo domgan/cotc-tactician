@@ -351,7 +351,7 @@ cotc-tactician mcp-serve
 | `list_all_character_ids` | List all available character IDs |
 | `get_database_stats` | Get indexed entity counts |
 | `search_bosses` | Search for bosses by description |
-| `get_boss` | Get full boss details (mechanics, weaknesses, strategy) |
+| `get_boss` | Get full boss details (mechanics with triggers and effects, weakness sets, HP thresholds, entry rules, strategy) |
 | `list_all_boss_ids` | List all available boss IDs |
 | `plan_team_for_boss` | Team planning: proven_teams, weakness/role picks, `skill_loadout_guidance` |
 | `get_my_roster` | Get saved roster — **call before personalized planning** |
@@ -702,6 +702,10 @@ general_strategy: |
   - Fiore EX Cover or dodge tank essential
   Recommended HP per character: 4000+
 ```
+
+**Job towers** (`content_type: tower`, ids `tower-<job>-f5-ex` / `-ex2`): set `allowed_jobs`, and
+`required_character_ids` when a character must be in the party to enter. The planner then limits every
+recommendation and universal team to those jobs.
 
 **Aura Mechanics:**
 ```yaml

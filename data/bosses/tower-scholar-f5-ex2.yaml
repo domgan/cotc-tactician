@@ -1,0 +1,111 @@
+id: tower-scholar-f5-ex2
+display_name: Trial Great Scholar (Scholar Tower 5F EX2)
+display_name_jp: 試煉の大学者（EX2）
+content_type: tower
+difficulty: extreme
+location: Scholar tower (試練の塔), floor 5 EX2
+base_boss_id: tower-scholar-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - scholar
+required_character_ids:
+  - varkyn
+actions_per_turn: 2
+shield_count: 24
+weaknesses:
+  weapons: []
+  elements:
+    - fire
+    - wind
+    - dark
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons: []
+      elements:
+        - fire
+        - wind
+        - dark
+  - set: B
+    weaknesses:
+      weapons: []
+      elements:
+        - ice
+        - lightning
+        - light
+  - set: C
+    weaknesses:
+      weapons: []
+      elements:
+        - fire
+        - ice
+        - lightning
+        - wind
+        - light
+        - dark
+weakness_change_trigger: Break recovery, or when all uses of the current weaknesses are spent
+mechanics:
+  - name: Don't hit people with books!
+    mechanic_type: counter
+    trigger: When hit by a physical tome attack
+    target: self
+    effects:
+      - Locks its weaknesses, fills its BP and makes it immune to ailments
+    threat_level: critical
+    counter_strategy: Never use physical tome attacks, except for the hit that breaks it
+  - name: Limited weaknesses
+    mechanic_type: passive
+    trigger: Battle start, break recovery, or when all counts reach 0
+    target: self
+    effects:
+      - Each weak element works only 6 times (5 in the later phase), then the next set appears
+      - 'Each new set also adds one counter per element and for tome: elemental damage and Silence for 2 turns'
+    threat_level: critical
+    counter_strategy: Cut shields with skills that ignore weaknesses or with Shock, and keep weakness uses for
+      the break
+  - name: Freezing Corruption
+    mechanic_type: ultimate
+    trigger: When its BP is full
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Elemental damage and SP Taint for 2 turns
+    threat_level: high
+    counter_strategy: Break before its BP fills
+  - name: Secret of the Great Scholar
+    mechanic_type: enrage
+    trigger: First break recovery or used-up set at 50% HP or lower
+    target: self
+    effects:
+      - 3 actions per turn. All six elements become weaknesses, with one counter each
+    threat_level: critical
+    counter_strategy: Finish quickly once all six elements are open
+  - name: SP pressure
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - Maximum SP down at the start, weakening (doubles SP costs), SP damage, and a swap ban for 2 turns
+    threat_level: high
+    counter_strategy: Keep your main attackers in the back row until the break
+hp_thresholds:
+  - hp_percent: 50
+    event: Secret of the Great Scholar
+    behavior_changes: 3 actions per turn and all six elements as weaknesses
+    actions_per_turn: 3
+general_strategy: |
+  Varkyn must be in the party. He also lowers light resistance.
+  Never use physical tome attacks except for the breaking hit. This is the opposite of the EX version.
+  Each weak element only works a few times. Break while some uses are left, then hit them with strong single-hit skills.
+  Cut shields with Shock or skills that ignore weaknesses: Levina, Nivelle and Osvald.
+  Lightning multi-hits from Cyrus or Isla speed up a Shock team.
+  Bring party healing from Alaune or Ophilia EX. Solon's 100% potency goes well with big single hits.
+  Keep main attackers in the back row so weakening does not make their skills too expensive.
+common_mistakes:
+  - Using physical tome attacks
+  - Using up all weakness uses before the break
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. Tome is also listed as a 
+  weakness icon, but is left out here because hitting it triggers the lock. The page calls Varkyn mandatory 
+  without quoting the entry rule.
+data_source: https://game8.jp/octopathtraveler-sp/639422
+last_updated: 2026-12-31

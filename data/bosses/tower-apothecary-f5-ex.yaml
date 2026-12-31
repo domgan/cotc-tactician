@@ -1,0 +1,108 @@
+id: tower-apothecary-f5-ex
+display_name: Trial Great Apothecary (Apothecary Tower 5F EX)
+display_name_jp: 試煉の大薬師
+content_type: tower
+difficulty: very_hard
+location: Apothecary tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - apothecary
+shield_count: 29
+weaknesses:
+  weapons:
+    - axe
+  elements:
+    - wind
+    - light
+    - dark
+enemies:
+  - name: Trial Great Apothecary
+    name_jp: 試煉の大薬師
+    is_main_target: true
+    shield_count: 29
+    weaknesses:
+      weapons:
+        - axe
+      elements:
+        - wind
+        - light
+        - dark
+  - name: Apprentice
+    name_jp: 試煉の大薬師の弟子
+    shield_count: 16
+    weaknesses:
+      weapons: []
+      elements:
+        - fire
+        - ice
+        - lightning
+        - wind
+        - light
+        - dark
+    notes: Casts Unhealthy every turn. Raises enemy Elem. Atk and Elem. Def on turn 1 and on break recovery.
+mechanics:
+  - name: Unhealthy (不健全化)
+    mechanic_type: debuff_party
+    trigger: End of every turn
+    target: all
+    effects:
+      - Removes HP regeneration and ailment immunity from the whole party
+    threat_level: critical
+    counter_strategy: Use instant healing. Regeneration from passives and equipment is not removed
+  - name: Ailment powders
+    mechanic_type: debuff_party
+    target: random
+    damage_type: elemental
+    effects:
+      - 2 elemental hits with severe poison, Terror or Paralysis for 2 turns
+    threat_level: high
+    counter_strategy: Bring ailment cures and poison resistance. Two severe poison hits on one unit cost over 
+      3000 HP
+  - name: Death sentence
+    mechanic_type: debuff_party
+    target: single
+    effects:
+      - One unit falls when the 3-turn countdown ends
+    threat_level: high
+    counter_strategy: Break the apothecary. Cures and ailment protection do not help
+  - name: Vitality reducer
+    mechanic_type: debuff_party
+    trigger: Start of the turn after the apprentice falls
+    target: all
+    effects:
+      - Maximum HP of the whole party halved, permanently
+    threat_level: critical
+    counter_strategy: Be ready to finish quickly once the apprentice is down
+  - name: Concentration medicine
+    mechanic_type: buff_self
+    trigger: After the apprentice falls, or once the boss is at yellow HP
+    target: self
+    effects:
+      - Permanent Elem. Atk and Elem. Def up, and 6 shields restored regularly
+    threat_level: high
+    counter_strategy: Break in one turn with big multi-hits
+  - name: Spinning Poison Blade
+    mechanic_type: ultimate
+    trigger: The turn after he braces himself
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong axe attack with severe poison for 3 turns. He acts late that turn
+    threat_level: critical
+    counter_strategy: Break him on the aura turn
+hp_thresholds:
+  - hp_percent: 50
+    event: Concentration medicine
+    behavior_changes: Elemental buffs and regular shield recovery (yellow gauge)
+general_strategy: |
+  The apprentice has no axe weakness, so bring elemental attackers with multi-hit skills. Zenia is the best fit.
+  Soleil and Lumis also work, and Alfyn can help cut shields.
+  Regeneration skills are removed every turn while the apprentice is active. Heal with instant skills.
+  Protect against severe poison above all.
+  Many apothecaries support the unit in front of them, so plan the front and back pairs.
+common_mistakes:
+  - Relying on regeneration skills
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/460453
+last_updated: 2026-12-31

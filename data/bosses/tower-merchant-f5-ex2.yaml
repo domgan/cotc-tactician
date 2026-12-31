@@ -1,0 +1,126 @@
+id: tower-merchant-f5-ex2
+display_name: Trial Great Merchants (Merchant Tower 5F EX2)
+display_name_jp: 試煉の大商人（EX2）
+content_type: tower
+difficulty: extreme
+location: Merchant tower (試練の塔), floor 5 EX2
+base_boss_id: tower-merchant-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - merchant
+shield_count: 33
+weaknesses:
+  weapons:
+    - polearm
+  elements:
+    - fire
+    - ice
+    - lightning
+    - wind
+enemies:
+  - name: Elder brother
+    name_jp: 試煉の大商人(兄)
+    is_main_target: true
+    shield_count: 33
+    weaknesses:
+      weapons:
+        - polearm
+      elements:
+        - fire
+        - ice
+        - lightning
+        - wind
+  - name: Younger brother
+    name_jp: 試煉の大商人(弟)
+    shield_count: 26
+    weaknesses:
+      weapons:
+        - polearm
+        - axe
+      elements:
+        - fire
+        - lightning
+        - wind
+        - light
+    notes: 2 or 3 weaknesses stay locked until the elder is broken.
+mechanics:
+  - name: Guarding his brother
+    mechanic_type: passive
+    trigger: Battle start and every break recovery, until the elder is broken
+    target: self
+    effects:
+      - Locks the younger's polearm and fire at the start, later 2 or 3 random weaknesses
+      - Reduces the younger's damage taken from multi-hit attacks
+    threat_level: critical
+    counter_strategy: Break both brothers on the same turn
+  - name: Revival treasure
+    mechanic_type: other
+    trigger: When the other brother is down
+    target: self
+    effects:
+      - Revives the fallen brother with about 25% HP. The number of uses seems limited
+    threat_level: critical
+    counter_strategy: Defeat both on the same turn
+  - name: Triple Ruin
+    mechanic_type: ultimate
+    trigger: When the elder's BP is full
+    target: single
+    damage_type: physical
+    effects:
+      - 3 strong hits on one unit, then he spends 5 BP
+    threat_level: critical
+    counter_strategy: Break him before his BP fills
+  - name: Silence is Golden
+    mechanic_type: ultimate
+    trigger: When the younger's BP is full
+    target: random
+    damage_type: physical
+    effects:
+      - 4 hits, each with Silence for 3 turns, then he spends 6 BP
+    threat_level: high
+    counter_strategy: Break him before his BP fills
+  - name: Shield lock from the younger
+    mechanic_type: buff_self
+    trigger: The turn after the elder reaches about 50% HP, and on later break recoveries
+    target: self
+    effects:
+      - At most 4 shields can be removed from the elder per action, until the younger is broken
+    threat_level: high
+    counter_strategy: Cut both shield bars together
+  - name: Provoke reactions
+    mechanic_type: counter
+    trigger: While provoked
+    target: single
+    damage_type: physical
+    effects:
+      - 'Elder: 5 hits on one unit'
+      - 'Younger: clears the provoke and raises his attack for 3 turns'
+    threat_level: high
+    counter_strategy: Avoid provoking
+  - name: Revenge
+    mechanic_type: enrage
+    trigger: End of the turn the other brother falls
+    target: self
+    effects:
+      - 2 actions per turn and all attack and defense stats up, permanently
+    threat_level: critical
+    counter_strategy: Lower both HP bars evenly and defeat both on the same turn
+hp_thresholds:
+  - hp_percent: 50
+    event: Shield lock
+    behavior_changes: The younger limits shield loss on the elder to 4 per action
+general_strategy: |
+  Cut both shield bars together, break both on the same turn and damage both evenly.
+  There is no time to alternate as in the EX version, because both brothers have BP gauges.
+  Defeat both on the same turn. Otherwise the fallen one is revived with about 25% HP.
+  Few merchants heal. Partitio is the best pick, as he heals while attacking with a polearm.
+  9S, Millard EX and Cardona also work with a high Elem. Atk weapon.
+  SP gets tight late in the fight, so bring SP recovery accessories.
+common_mistakes:
+  - Defeating the brothers on different turns
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. Four other job towers 
+  require their arena champion for EX2. This page does not say so, but its clear team includes Largo, so check
+  the entry screen.
+data_source: https://game8.jp/octopathtraveler-sp/614021
+last_updated: 2026-12-31

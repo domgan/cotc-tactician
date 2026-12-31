@@ -1,0 +1,132 @@
+id: tower-apothecary-f5-ex2
+display_name: Trial Great Apothecary (Apothecary Tower 5F EX2)
+display_name_jp: 試煉の大薬師（EX2）
+content_type: tower
+difficulty: extreme
+location: Apothecary tower (試練の塔), floor 5 EX2
+base_boss_id: tower-apothecary-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - apothecary
+required_character_ids:
+  - gertrude
+shield_count: 33
+weaknesses:
+  weapons:
+    - axe
+  elements:
+    - fire
+    - wind
+    - dark
+enemies:
+  - name: Trial Great Apothecary
+    name_jp: 試煉の大薬師（EX2）
+    is_main_target: true
+    shield_count: 33
+    weaknesses:
+      weapons:
+        - axe
+      elements:
+        - fire
+        - wind
+        - dark
+    notes: Also casts Unhealthy himself.
+  - name: New apprentice
+    name_jp: 試煉の大薬師の新弟子
+    shield_count: 17
+    weaknesses:
+      weapons: []
+      elements:
+        - ice
+        - lightning
+        - wind
+        - light
+        - dark
+    notes: Lowers Phys. Def and Elem. Def of the front row.
+  - name: Apprentice
+    name_jp: 試煉の大薬師の弟子
+    shield_count: 16
+    weaknesses:
+      weapons:
+        - tome
+      elements:
+        - fire
+        - ice
+        - lightning
+        - light
+    notes: Casts Unhealthy. Raises enemy Elem. Atk and Elem. Def.
+mechanics:
+  - name: Unhealthy (不健全化)
+    mechanic_type: debuff_party
+    trigger: End of every turn
+    target: all
+    effects:
+      - Removes HP regeneration and ailment immunity from the whole party
+    threat_level: critical
+    counter_strategy: Use instant healing. Regeneration from passives and equipment is not removed
+  - name: Vitality reducer
+    mechanic_type: debuff_party
+    trigger: After the boss passes the yellow HP gauge
+    target: all
+    effects:
+      - Maximum HP of the whole party halved, permanently
+    threat_level: critical
+    counter_strategy: 'A knockout removes it: let units fall and revive them with Castti or Alfyn'
+  - name: Concentration medicine
+    mechanic_type: buff_self
+    trigger: First action after HP falls to 60% or lower
+    target: self
+    effects:
+      - Permanent Elem. Atk and Elem. Def up, and 6 shields restored regularly
+    threat_level: high
+    counter_strategy: Break in one turn with big multi-hits
+  - name: Spinning Poison Blade
+    mechanic_type: ultimate
+    trigger: When his BP is full
+    target: front_row
+    damage_type: physical
+    effects:
+      - Strong axe attack with severe poison for 3 turns
+    threat_level: critical
+    counter_strategy: Break him before his BP fills
+  - name: Swift medicine
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - 2 actions per turn, permanently
+    threat_level: high
+    counter_strategy: Keep instant healing for both rows ready
+  - name: Death sentence
+    mechanic_type: debuff_party
+    target: single
+    effects:
+      - One unit falls when the 3-turn countdown ends
+    threat_level: high
+    counter_strategy: Break the apothecary in time
+  - name: Ailment powders
+    mechanic_type: debuff_party
+    target: random
+    damage_type: elemental
+    effects:
+      - 2 elemental hits, each with severe poison, Terror, Paralysis, weakening or Sleep for 2 turns
+    threat_level: high
+    counter_strategy: Bring ailment cures and protection
+hp_thresholds:
+  - hp_percent: 60
+    event: Concentration medicine
+    behavior_changes: Elemental buffs and regular shield recovery
+  - hp_percent: 50
+    event: Vitality reducer
+    behavior_changes: Halves the party's maximum HP (after the yellow gauge)
+general_strategy: |
+  Gertrude must be in the party, and Hammy must be recruited. Gertrude starts with 30% Phys. Atk, Elem. Atk and Crit.
+  Regeneration skills do not work here. Bring Ogen or Zenia, who heal both rows instantly. Ogen is the better pick.
+  With Castti, whose follow-ups hit all enemies, focus on the boss and let the apprentices fall to area damage.
+  When he halves your maximum HP, let units fall and revive them: that removes the effect.
+common_mistakes:
+  - Relying on regeneration skills
+  - Entering without Gertrude
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/591375
+last_updated: 2026-12-31

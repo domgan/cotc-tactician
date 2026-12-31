@@ -1,0 +1,123 @@
+id: tower-warrior-f5-ex
+display_name: Trial Warrior V (Warrior Tower 5F EX)
+display_name_jp: 試煉の剣士Ⅴ
+content_type: tower
+difficulty: very_hard
+location: Warrior tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - warrior
+actions_per_turn: 2
+turn_limit: 15
+shield_count: 19
+weaknesses:
+  weapons:
+    - sword
+  elements:
+    - wind
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - sword
+      elements:
+        - lightning
+        - wind
+  - set: B
+    weaknesses:
+      weapons:
+        - sword
+      elements:
+        - wind
+        - light
+  - set: C
+    weaknesses:
+      weapons:
+        - sword
+      elements:
+        - wind
+        - dark
+  - set: D
+    weaknesses:
+      weapons:
+        - sword
+      elements:
+        - ice
+        - wind
+  - set: E
+    weaknesses:
+      weapons:
+        - sword
+      elements:
+        - fire
+        - wind
+weakness_change_trigger: Break recovery (random)
+enemies:
+  - name: Trial Warrior V
+    name_jp: 試煉の剣士Ⅴ
+    is_main_target: true
+    shield_count: 19
+    weaknesses:
+      weapons:
+        - sword
+      elements:
+        - wind
+  - name: Machine
+    name_jp: 魔導機
+    shield_count: 5
+    notes: 'Weaknesses rotate: ice/dark, ice/light, lightning/wind, light/dark. Hidden until it is broken.'
+mechanics:
+  - name: Defense system (machine)
+    mechanic_type: passive
+    trigger: Until the machine is broken
+    target: self
+    effects:
+      - The machine locks the warrior's weaknesses and hides its own weaknesses and shields
+    threat_level: critical
+    counter_strategy: Break the machine first. Find its two elements early with multi-hit elemental skills
+  - name: Shifting weaknesses
+    mechanic_type: phase_transition
+    trigger: Break recovery
+    target: self
+    effects:
+      - 'Warrior: always sword and wind in the sets the page lists, plus one changing element. More sets may exist'
+      - 'Machine: ice/dark, ice/light, lightning/wind or light/dark'
+    threat_level: high
+    counter_strategy: Bring units for all four machine pairs
+  - name: Peerless Slash
+    mechanic_type: ultimate
+    trigger: End of the 3rd turn after it starts gathering strength
+    target: single
+    damage_type: physical
+    effects:
+      - About 3000 to 4000 damage to one unit
+    threat_level: critical
+    counter_strategy: Break him before the countdown ends, or have Olberic cover with Defend at full BP
+  - name: Rampart
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Phys. Def and Elem. Def up for 4 turns
+    threat_level: medium
+    counter_strategy: Bring defense debuffs
+  - name: Sword attacks
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 hits on random targets, a front row slash and strong single hits
+      - One slash also raises his own Speed for 3 turns
+    threat_level: medium
+    counter_strategy: Keep the front row healed
+general_strategy: |
+  There is a 15-turn limit, so this is a damage race. A team with many 4-star units will rarely make it.
+  Break the machine first: until then the warrior's weaknesses are locked.
+  Let fast units break the machine and slower ones cut the warrior's shields in the same turn.
+  Spread ice/dark, ice/light, lightning/wind and light/dark over at least two front/back columns each.
+  Eltrix can remove 4 shields without a weakness at full HP. 2B can remove 3 once, but drops to 1 HP: heal her right away.
+common_mistakes:
+  - Attacking the warrior while the machine still locks his weaknesses
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/466808
+last_updated: 2026-12-31

@@ -1,0 +1,121 @@
+id: tower-dancer-f5-ex2
+display_name: Trial Great Dancer (Dancer Tower 5F EX2)
+display_name_jp: 試煉の大踊子（EX2）
+content_type: tower
+difficulty: extreme
+location: Dancer tower (試練の塔), floor 5 EX2
+base_boss_id: tower-dancer-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - dancer
+shield_count: 33
+weaknesses:
+  weapons:
+    - sword
+    - fan
+  elements:
+    - fire
+    - ice
+    - lightning
+    - dark
+enemies:
+  - name: Trial Great Dancer
+    name_jp: 試煉の大踊子（EX2）
+    is_main_target: true
+    shield_count: 33
+    weaknesses:
+      weapons:
+        - sword
+        - fan
+      elements:
+        - fire
+        - ice
+        - lightning
+        - dark
+  - name: Apprentice (lower)
+    name_jp: 試煉の大踊子の弟子（下）
+    shield_count: 18
+    weaknesses:
+      weapons:
+        - sword
+        - axe
+        - fan
+      elements: []
+    notes: Blocks elemental damage to the dancer. Ice attacks.
+  - name: Apprentice (upper)
+    name_jp: 試煉の大踊子の弟子（上）
+    shield_count: 19
+    weaknesses:
+      weapons: []
+      elements:
+        - fire
+        - ice
+        - lightning
+        - wind
+        - light
+        - dark
+    notes: Blocks physical damage to the dancer. Fan attacks, some with Blindness.
+mechanics:
+  - name: Protective blessings
+    mechanic_type: passive
+    trigger: Battle start, until the apprentices fall
+    target: self
+    effects:
+      - 'Lower apprentice: elemental damage to the dancer becomes 1'
+      - 'Upper apprentice: physical damage to the dancer becomes 1'
+    threat_level: critical
+    counter_strategy: Defeat both apprentices first
+  - name: Rising tempo
+    mechanic_type: enrage
+    trigger: The dancer's next action after an apprentice falls
+    target: self
+    effects:
+      - 'First apprentice down: 2 actions, attack and Speed up, elemental attacks can crit'
+      - 'Second one down: 3 actions per turn'
+    threat_level: high
+    counter_strategy: Keep attack debuffs and healing active without gaps
+  - name: Stealing dances
+    mechanic_type: attack
+    target: front_row
+    effects:
+      - Strong fan or wind attack that removes buffs from everyone it hits
+    threat_level: high
+    counter_strategy: Rely on debuffs more than on buffs
+  - name: Control dances
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - Charm on up to 3 units, 2 turns
+      - Coma on one unit, 2 turns
+      - Up to 3 stacks that each disable one skill, 2 turns
+    threat_level: high
+    counter_strategy: Swap affected units to the back row
+  - name: Weakening dances
+    mechanic_type: debuff_party
+    target: random
+    effects:
+      - 4 fan or wind hits that each lower one attack or defense stat for 3 turns
+    threat_level: medium
+    counter_strategy: Keep healing up
+  - name: Triple Impact
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 3 fan hits and a forced swap. The unit swapped in cannot act
+    threat_level: medium
+    counter_strategy: Do not depend on one unit staying in front
+general_strategy: |
+  Defeat the apprentices first. Until they fall, the dancer takes only 1 damage per hit.
+  They have no weakness in common: sword, axe and fan for the lower one, elements for the upper one.
+  After that the dancer acts 3 times per turn, but the hits are not very strong.
+  Keep attack debuffs and healing up and break steadily. It is slow but safe.
+  The page's team cleared it on full auto in about 60 turns.
+common_mistakes:
+  - Attacking the dancer while an apprentice is up
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. Four other job towers 
+  require their arena champion for EX2. This page does not say so, but its clear team includes Glossom, so 
+  check the entry screen.
+data_source: https://game8.jp/octopathtraveler-sp/614022
+last_updated: 2026-12-31

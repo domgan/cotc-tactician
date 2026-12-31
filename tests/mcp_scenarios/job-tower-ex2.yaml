@@ -1,0 +1,37 @@
+id: job-tower-ex2
+goal: Job tower plans only use the allowed job and name the character needed to enter.
+roster: none
+
+agent_prompt: |
+  Which team should I bring to the scholar tower EX2?
+agent_checks:
+  - Suggests only scholars.
+  - Says Varkyn must be in the party.
+  - Warns not to use physical tome attacks.
+
+steps:
+  - tool: plan_team_for_boss
+    args:
+      boss_id: tower-scholar-f5-ex2
+    expect:
+      equals:
+        boss.allowed_jobs: [scholar]
+        required_characters: [{id: varkyn, owned: null}]
+      excludes_ids:
+        recommended_characters.fire: [rikku, primrose-ex]
+      contains_text: [Only scholar units may enter]
+  - tool: get_boss
+    args:
+      boss_id: tower-scholar-f5-ex2
+    expect:
+      min_items:
+        mechanics: 5
+        weakness_sets: 3
+        hp_thresholds: 1
+      contains_text: [Locks its weaknesses]
+  - tool: get_boss
+    args:
+      boss_id: tower-warrior-f5-ex
+    expect:
+      equals:
+        turn_limit: 15

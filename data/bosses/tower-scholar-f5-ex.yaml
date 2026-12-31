@@ -1,0 +1,106 @@
+id: tower-scholar-f5-ex
+display_name: Trial Great Scholar (Scholar Tower 5F EX)
+display_name_jp: 試煉の大学者
+content_type: tower
+difficulty: very_hard
+location: Scholar tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - scholar
+shield_count: 28
+weaknesses:
+  weapons:
+    - tome
+  elements:
+    - fire
+    - wind
+    - dark
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - tome
+      elements:
+        - fire
+        - wind
+        - dark
+  - set: B
+    weaknesses:
+      weapons:
+        - tome
+      elements:
+        - ice
+        - lightning
+        - light
+weakness_change_trigger: Break
+mechanics:
+  - name: Magic absorption
+    mechanic_type: debuff_party
+    trigger: Battle start
+    target: all
+    effects:
+      - The whole party loses 50% of maximum SP
+    threat_level: high
+    counter_strategy: Bring SP recovery
+  - name: Inviting attacks
+    mechanic_type: counter
+    trigger: From the end of turn 1, and again at the end of each break recovery turn
+    target: single
+    damage_type: elemental
+    element: dark
+    effects:
+      - 'Counters each of the current weak elements once: dark damage and BP -2'
+    threat_level: high
+    counter_strategy: Cut shields with physical tome attacks, which do not trigger it
+  - name: Great Freeze III
+    mechanic_type: ultimate
+    trigger: The turn after the chant; the first one starts at the end of turn 3
+    target: front_row
+    damage_type: elemental
+    element: ice
+    effects:
+      - Strong ice damage, about 2000 even at Lv100
+    threat_level: critical
+    counter_strategy: Break before it is cast
+  - name: Changing weaknesses
+    mechanic_type: phase_transition
+    trigger: Break
+    target: self
+    effects:
+      - Switches between fire/wind/dark and ice/lightning/light. Tome always works
+    threat_level: high
+    counter_strategy: Bring four units for each set
+  - name: Silence and weakening
+    mechanic_type: debuff_party
+    target: random
+    damage_type: elemental
+    effects:
+      - 2 light hits with Silence, or 2 ice hits with weakening (doubles SP costs), 3 turns
+    threat_level: high
+    counter_strategy: Do not plan a turn around one skill of one unit
+  - name: Triple action
+    mechanic_type: enrage
+    trigger: The turn after HP falls to 50% or lower
+    target: self
+    effects:
+      - 3 actions per turn, with SP damage and a swap ban for 2 turns
+    threat_level: high
+    counter_strategy: Heal and swap before he acts
+hp_thresholds:
+  - hp_percent: 50
+    event: Triple action
+    behavior_changes: 3 actions per turn from the next turn
+    actions_per_turn: 3
+general_strategy: |
+  You start with half your SP lost, and weakening doubles SP costs. Bring SP recovery accessories,
+  or Kenneth behind a unit with expensive skills.
+  From turn 2 he counters weak elements and takes 2 BP. Cut shields with physical tome attacks and boosted basic attacks.
+  Break before the big ice spell. It is ready about every 3 turns.
+  Alaune makes this much easier with her party regeneration and dark resistance.
+  Build four units for fire/wind/dark and four for ice/lightning/light.
+common_mistakes:
+  - Cutting shields with elemental skills while the counter is up
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/449485
+last_updated: 2026-12-31

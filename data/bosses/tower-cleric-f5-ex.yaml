@@ -1,0 +1,106 @@
+id: tower-cleric-f5-ex
+display_name: Trial High Cleric (Cleric Tower 5F EX)
+display_name_jp: 試煉の大神官
+content_type: tower
+difficulty: very_hard
+location: Cleric tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - cleric
+actions_per_turn: 2
+shield_count: 40
+shield_scaling: 40 → 15
+weaknesses:
+  weapons:
+    - bow
+    - staff
+  elements:
+    - fire
+    - light
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - bow
+        - staff
+      elements:
+        - fire
+        - light
+  - set: B
+    weaknesses:
+      weapons: []
+      elements:
+        - ice
+        - lightning
+        - wind
+        - dark
+weakness_change_trigger: Every break
+mechanics:
+  - name: Stance change
+    mechanic_type: phase_transition
+    trigger: Every break
+    target: self
+    effects:
+      - 'Physical stance: 40 shields, weak to bow, staff, fire, light'
+      - 'Elemental stance: 15 shields, weak to ice, lightning, wind, dark'
+    threat_level: critical
+    counter_strategy: 'Split the team: staff multi-hits for the first stance, elemental multi-hits for the second'
+  - name: Send flying
+    mechanic_type: attack
+    trigger: Second action of every turn in the physical stance, and first on the turn he returns to it
+    target: front_row
+    damage_type: physical
+    effects:
+      - Physical damage and a forced swap. Swapped units cannot act
+    threat_level: critical
+    counter_strategy: 'Act before his second action: that takes at least 288 Speed'
+  - name: BP drain
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - Front row BP -1, or 3 random hits with BP -2 each
+    threat_level: high
+    counter_strategy: Break quickly
+  - name: Aura attacks
+    mechanic_type: ultimate
+    trigger: The turn after he braces himself
+    target: single
+    effects:
+      - 'Ruin Strike: extremely strong staff hit on one unit'
+      - 'Wave of Despair: light damage and all attack and defense stats down for the front row, 3 turns'
+    threat_level: critical
+    counter_strategy: Break him on the aura turn
+  - name: Light spells
+    mechanic_type: attack
+    trigger: Elemental stance
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - Up to 3 light hits, or light damage with defenses down for 3 to 6 turns
+    threat_level: high
+    counter_strategy: Use Elem. Atk debuffs and light resistance
+  - name: Self heal
+    mechanic_type: buff_self
+    trigger: Elemental stance
+    target: self
+    effects:
+      - Restores 5000 HP
+    threat_level: low
+    counter_strategy: It is small, so ignore it
+general_strategy: |
+  He starts in a physical stance with 40 shields. Use basic attacks and staff skills with 3 or more hits, Phys. Atk down and
+  Phys. Def up.
+  In that stance he swaps out your whole front row every turn. Units slower than about 288 Speed never get to act.
+  Rinyuu's Grace Prayer does not hold here because of the forced swaps. Use normal regeneration.
+  After a break he has only 15 shields but no staff weakness: you need ice, lightning, wind or dark multi-hits.
+  Each break switches the stance. On the turn he returns to the physical stance, his swap comes first and nobody acts.
+  Yan Long with a high Phys. Atk staff is a strong attacker for the physical stance.
+common_mistakes:
+  - Bringing only slow units
+  - Bringing no elemental multi-hits for the second stance
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/493457
+last_updated: 2026-12-31

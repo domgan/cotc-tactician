@@ -248,6 +248,10 @@ def format_boss_data(boss) -> str:
         "",
         "Mechanics:",
     ]
+    if boss.allowed_jobs:
+        jobs = [j.value for j in boss.allowed_jobs]
+        lines.insert(4, f"Allowed Jobs (whole party): {jobs}")
+        lines.insert(5, f"Required Characters: {boss.required_character_ids}")
 
     for mech in boss.mechanics:
         lines.append(f"  - {mech.name}")

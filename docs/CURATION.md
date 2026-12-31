@@ -15,13 +15,14 @@ Live numbers: `uv run python scripts/audit_data.py --list` (also ranks your own 
 | Characters | No `tank_type` | 126 | Kit text (taunt, Sidestep, cover, HP barrier) |
 | Characters | No `gl_tier` | 127 | Community spreadsheet CSV re-export |
 | Characters | Not in repo at all | Aedelgard EX, Hasumi EX (empty in the 2026-12-30 sheet) | Next Character Index export |
-| Bosses | No mechanics | 26 of 320 | No source found for Streibough, Siva & Zash, Simurgh, Mysterious Assassin, Yuetu, Kainé, Black Airy, Knave of Hearts. Base Aoi and Kagemune only have the hidden version documented |
+| Bosses | No mechanics | 26 of 336 | No source found for Streibough, Siva & Zash, Simurgh, Mysterious Assassin, Yuetu, Kainé, Black Airy, Knave of Hearts. Base Aoi and Kagemune only have the hidden version documented |
 | Bosses | No weaknesses | 2 | Black Airy EX3, Knave of Hearts EX3 (in-game) |
 | Bosses | EX mechanics come from the story version | most EX files (`theoretical`) | In-game text or EX clears; EX ranks may add skills |
 | Bosses | Skill names are translations from Japanese | files citing Game8 | In-game GL text |
 | Bosses | EX/arena without HP | 5 | Not in sources at that rank |
 | Bosses | **EX4 ranks** (live in GL) | 0 files | New Adversary Log export; `ex_rank: ex4` is supported |
-| Bosses | No file at all | Al the Servant, Dreadwrought Endbringer, Aelfric and the guardian beasts (Game8 491074, 505195), Cascade Log, Garrison, job towers | Game8 JP, new exports |
+| Bosses | No file at all | Al the Servant, Dreadwrought Endbringer, Aelfric and the guardian beasts (Game8 491074, 505195), Cascade Log, Garrison | Game8 JP, new exports |
+| Bosses | Towers | Only floor 5 EX and EX2 of the eight job towers | Game8 JP 406171: lower job tower floors, veteran, Lv100 NPC, giant king and ultimate-skill towers |
 | Teams | Names that match no character | 4 teams | Rewatch the source video, then fix `unresolved_character_ids` |
 | Teams | EX3 fights without a boss-specific team | 83 | Reddit/YouTube clears with full 8-unit rosters |
 

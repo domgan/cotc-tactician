@@ -1,0 +1,106 @@
+id: tower-hunter-f5-ex
+display_name: Trial Great Hunter (Hunter Tower 5F EX)
+display_name_jp: 試煉の大狩人
+content_type: tower
+difficulty: very_hard
+location: Hunter tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - hunter
+speed: 400
+shield_count: 23
+weaknesses:
+  weapons:
+    - polearm
+    - dagger
+    - axe
+    - bow
+    - staff
+  elements: []
+enemies:
+  - name: Trial Great Hunter
+    name_jp: 試煉の大狩人
+    is_main_target: true
+    shield_count: 23
+    weaknesses:
+      weapons:
+        - polearm
+        - dagger
+        - axe
+        - bow
+        - staff
+      elements: []
+  - name: Apprentices, first half (x2)
+    name_jp: 試煉の大狩人の弟子（前半）
+    shield_count: 8
+    weaknesses:
+      weapons:
+        - bow
+      elements:
+        - fire
+        - ice
+        - light
+    notes: Lower bow resistance.
+  - name: Apprentices, second half (x2)
+    name_jp: 試煉の大狩人の弟子（後半）
+    shield_count: 4
+    weaknesses:
+      weapons:
+        - sword
+        - polearm
+      elements:
+        - ice
+        - wind
+        - light
+        - dark
+    notes: Random lightning hits with Paralysis; raise the hunter's Phys. Atk.
+mechanics:
+  - name: Obsession
+    mechanic_type: passive
+    trigger: Every turn
+    target: self
+    effects:
+      - Locks 3 of the 5 weaknesses at random
+    threat_level: critical
+    counter_strategy: Bring units who cover several of the weaknesses
+  - name: Full focus
+    mechanic_type: phase_transition
+    target: self
+    effects:
+      - Only critical hits hurt the hunter for 2 turns, and the hunter acts 3 times on the next turn
+    threat_level: critical
+    counter_strategy: Break before the triple turn, or use guaranteed crits
+  - name: Endless apprentices
+    mechanic_type: other
+    trigger: After they fall
+    target: self
+    effects:
+      - Defeated apprentices come back quickly
+    threat_level: high
+    counter_strategy: Cut everyone's shields with skills that hit all enemies
+  - name: Blinding arrows
+    mechanic_type: debuff_party
+    target: random
+    damage_type: physical
+    effects:
+      - Up to 5 hits with Blindness
+    threat_level: high
+    counter_strategy: Bring Blindness protection
+  - name: Hell Shot
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong hit on one unit. A drawn bow makes every attack a critical for 2 turns
+    threat_level: high
+    counter_strategy: Act first and break the hunter
+general_strategy: |
+  Defeated apprentices come back, so bring many skills that hit all enemies and cut all shields together.
+  Speed decides this fight. Your shield cutters should have at least 405 Speed to act before the hunter.
+  Enemy Speed is about 400 (hunter), 385 (first apprentices) and 410 (later apprentices).
+  Fast units such as Yunnie are especially good here.
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. The page shows weapon 
+  weaknesses as job icons; they are read as each job's main weapon. Speed is the page's estimate.
+data_source: https://game8.jp/octopathtraveler-sp/421823
+last_updated: 2026-12-31

@@ -38,6 +38,21 @@ fields:
     description: "What content this boss appears in (arena for base arena fights, adversary_log for EX/宿敵の写記 fights)"
 
   # ===========================================================================
+  # ENTRY RULES (job towers)
+  # ===========================================================================
+  allowed_jobs:
+    type: array
+    required: false
+    source: "[HUMAN-REQUIRED]"
+    description: "Jobs that may enter. Empty or missing = any job. Limits every planner recommendation"
+
+  required_character_ids:
+    type: array
+    required: false
+    source: "[HUMAN-REQUIRED]"
+    description: "Character IDs that must be in the party to enter"
+
+  # ===========================================================================
   # EX FIGHT / ADVERSARY LOG FIELDS
   # ===========================================================================
   base_boss_id:

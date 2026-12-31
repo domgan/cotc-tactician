@@ -47,6 +47,18 @@ def test_team_bosses_exist(data):
     assert not missing
 
 
+def test_boss_entry_rules_are_possible(data):
+    """Characters a boss requires must exist and have a job the boss allows."""
+    characters, bosses, _ = data
+    problems = [
+        (b.id, cid)
+        for b in bosses.values()
+        for cid in b.required_character_ids
+        if cid not in characters or (b.allowed_jobs and characters[cid].job not in b.allowed_jobs)
+    ]
+    assert not problems
+
+
 def test_team_character_refs_exist_or_are_declared_unresolved(data):
     characters, _, teams = data
     problems = {}

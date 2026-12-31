@@ -24,6 +24,8 @@ from src.models import (
     SkillType,
     StrategyType,
     Team,
+    TeamRole,
+    TeamSlot,
     Weaknesses,
     Weapon,
 )
@@ -353,6 +355,45 @@ def test_planning_teams_include_matching_universal_teams_after_boss_teams():
         "universal-ex3",
         "universal-ex1",
     ]
+
+
+def test_job_tower_limits_characters_and_universal_teams():
+    warrior = _char("warrior-a", "Warrior", ["sword"]).model_copy(update={"job": Job.WARRIOR})
+    thief = _char("thief-a", "Thief", ["sword"]).model_copy(update={"job": Job.THIEF})
+    boss = Boss(
+        id="tower-warrior",
+        display_name="Tower",
+        content_type=ContentType.TOWER,
+        difficulty=Difficulty.EXTREME,
+        allowed_jobs=[Job.WARRIOR],
+    )
+
+    def slot(character_id: str) -> TeamSlot:
+        return TeamSlot(
+            position=1,
+            character_id=character_id,
+            role_in_team=TeamRole.PRIMARY_DPS,
+            is_required=True,
+        )
+
+    service = _service([warrior, thief])
+    teams = [
+        _team("warriors", None, [ContentType.TOWER]).model_copy(
+            update={"front_line": [slot("warrior-a")]}
+        ),
+        _team("mixed", None, [ContentType.TOWER]).model_copy(
+            update={"front_line": [slot("warrior-a"), slot("thief-a")]}
+        ),
+    ]
+    service._teams_cache = {t.id: t for t in teams}
+
+    assert service.eligible_character_ids(boss) == ["warrior-a"]
+    assert service.eligible_character_ids(boss, ["thief-a"]) == []
+    assert [t.id for t in service.get_universal_teams(boss)] == ["warriors"]
+
+    open_boss = boss.model_copy(update={"allowed_jobs": []})
+    assert service.eligible_character_ids(open_boss, None) is None
+    assert len(service.get_universal_teams(open_boss)) == 2
 
 
 def test_team_requires_boss_or_scope():

@@ -707,6 +707,10 @@ class Boss(BaseModel):
     actions_per_turn: int = 1  # How many actions boss takes per turn
     provoke_immunity: bool = False  # If true, boss cannot be provoked
 
+    # Entry rules (job towers)
+    allowed_jobs: list[Job] = Field(default_factory=list)  # Empty = any job
+    required_character_ids: list[str] = Field(default_factory=list)  # Must be in the party
+
     # Auras/Stances (common in EX fights)
     auras: list[Aura] = Field(default_factory=list)
 

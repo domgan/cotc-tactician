@@ -1,0 +1,115 @@
+id: tower-merchant-f5-ex
+display_name: Trial Great Merchants (Merchant Tower 5F EX)
+display_name_jp: 試煉の大商人
+content_type: tower
+difficulty: very_hard
+location: Merchant tower (試練の塔), floor 5 EX
+ex_rank: ex1
+allowed_jobs:
+  - merchant
+shield_count: 33
+weaknesses:
+  weapons:
+    - polearm
+    - axe
+    - tome
+  elements:
+    - fire
+    - lightning
+enemies:
+  - name: Elder brother
+    name_jp: 試煉の大商人(兄)
+    is_main_target: true
+    shield_count: 33
+    weaknesses:
+      weapons:
+        - polearm
+        - axe
+        - tome
+      elements:
+        - fire
+        - lightning
+  - name: Younger brother
+    name_jp: 試煉の大商人(弟)
+    shield_count: 20
+    weaknesses:
+      weapons:
+        - polearm
+      elements:
+        - fire
+        - ice
+        - lightning
+        - wind
+        - light
+    notes: Polearm, lightning and wind start locked.
+mechanics:
+  - name: Guarding his brother
+    mechanic_type: passive
+    trigger: Battle start and each break recovery, until the elder is at about 60 to 65% HP
+    target: self
+    effects:
+      - Locks the younger brother's polearm, lightning and wind weaknesses. Only breaking the elder lifts it
+    threat_level: critical
+    counter_strategy: Attack the elder first, down to about 60% HP
+  - name: Shield lock from the younger
+    mechanic_type: buff_self
+    trigger: The turn after the elder reaches about 60 to 65% HP, and on later break recoveries
+    target: self
+    effects:
+      - The elder gets a multi-hit shield lock. It is off only while the younger is broken
+    threat_level: high
+    counter_strategy: Break the younger, then cut the elder's shields, and repeat
+  - name: Provoke reactions
+    mechanic_type: counter
+    trigger: While provoked
+    target: single
+    damage_type: physical
+    effects:
+      - 'Elder: 5 hits on one unit every time'
+      - 'Younger: clears the provoke and raises his attack for 3 turns'
+    threat_level: high
+    counter_strategy: Do not provoke, unless you can keep the tank alive with barriers or healing
+  - name: Resource drain
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - 'Elder: front row BP -2, Blindness, SP Taint'
+      - 'Younger: 10% SP damage per hit, Silence, Poison'
+    threat_level: high
+    counter_strategy: Bring SP recovery and ailment protection
+  - name: Hidden strength medicine
+    mechanic_type: buff_self
+    trigger: The turn after the elder braces himself
+    target: self
+    effects:
+      - All attack and defense stats up for both brothers, 3 turns
+    threat_level: medium
+    counter_strategy: Break him on the aura turn
+  - name: Revenge
+    mechanic_type: enrage
+    trigger: End of the turn the other brother falls
+    target: self
+    effects:
+      - 2 actions per turn and all attack and defense stats up, permanently
+    threat_level: critical
+    counter_strategy: Lower both HP bars evenly and defeat both on the same turn
+hp_thresholds:
+  - hp_percent: 60
+    event: Elder's guard ends
+    behavior_changes: The younger brother's weaknesses are no longer locked, but the elder gains a shield lock
+      (60 to 65% HP)
+general_strategy: |
+  Lower the elder to about 60% HP first. Until then most of the younger brother's weaknesses are locked.
+  After that, alternate: break the younger to lift the elder's shield lock, then cut the elder's shields.
+  Polearm skills that hit all enemies are the most efficient, since they damage one brother and cut the other's shields.
+  Defeat both at about the same time. The survivor acts twice per turn with permanent buffs.
+  Provoking can also work: the elder then only uses his 5-hit attack. Gilderoy or Devin can tank it with 9S or Millard EX healing.
+  No specific unit is required. HP regeneration accessories help a lot.
+common_mistakes:
+  - 'Breaking the younger brother to lift his weakness lock: it does not'
+  - Provoking without a plan for the 5-hit attack
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/506777
+last_updated: 2026-12-31

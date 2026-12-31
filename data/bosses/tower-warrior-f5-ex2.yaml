@@ -1,0 +1,107 @@
+id: tower-warrior-f5-ex2
+display_name: Trial Warrior V (Warrior Tower 5F EX2)
+display_name_jp: 試煉の剣士Ⅴ（EX2）
+content_type: tower
+difficulty: extreme
+location: Warrior tower (試練の塔), floor 5 EX2
+base_boss_id: tower-warrior-f5-ex
+ex_rank: ex2
+allowed_jobs:
+  - warrior
+actions_per_turn: 2
+shield_count: 23
+weaknesses:
+  weapons:
+    - sword
+  elements: []
+weakness_change_trigger: Break recovery (random, many patterns)
+enemies:
+  - name: Trial Warrior V
+    name_jp: 試煉の剣士Ⅴ（EX2）
+    is_main_target: true
+    shield_count: 23
+    weaknesses:
+      weapons:
+        - sword
+      elements: []
+    notes: Sword plus three random weaknesses.
+  - name: Machine (upper)
+    name_jp: 魔導機（上）
+    shield_count: 11
+    weaknesses:
+      weapons:
+        - sword
+      elements: []
+    notes: Sword plus five random weaknesses. Hitting it with a sword triggers its counter.
+  - name: Machine (lower)
+    name_jp: 魔導機（下）
+    shield_count: 8
+    notes: Five random weaknesses. Can also raise his sword damage and physical resistance for 3 turns.
+mechanics:
+  - name: Defense system (lower machine)
+    mechanic_type: passive
+    trigger: Until the lower machine is broken
+    target: self
+    effects:
+      - Locks the warrior's weaknesses
+    threat_level: critical
+    counter_strategy: Break the lower machine first
+  - name: Protection system (upper machine)
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - At most 4 shields can be removed from the warrior per action
+      - It can also halve his damage taken from each further hit for 3 turns
+    threat_level: critical
+    counter_strategy: Break the upper machine before the warrior, or on the same turn
+  - name: Sword counter (upper machine)
+    mechanic_type: counter
+    trigger: When the upper machine is hit with a sword
+    target: random
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 3 lightning hits, each with Paralysis for 2 turns
+    threat_level: high
+    counter_strategy: Use a tank to control where the counter lands
+  - name: Peerless Slash of Heaven and Earth
+    mechanic_type: ultimate
+    trigger: End of the 3rd turn after he starts gathering strength
+    target: front_row
+    damage_type: physical
+    effects:
+      - Extremely strong sword attack on the whole front row
+    threat_level: critical
+    counter_strategy: Break him before the countdown ends
+  - name: Fighting spirit
+    mechanic_type: enrage
+    trigger: The turn after the upper machine is defeated
+    target: self
+    effects:
+      - Permanent Phys. Atk up
+    threat_level: medium
+    counter_strategy: Break the upper machine, but do not rush to defeat it
+  - name: Weakening slashes
+    mechanic_type: debuff_party
+    target: front_row
+    damage_type: physical
+    effects:
+      - 'Shattering Flash: front row, Phys. Atk and Phys. Def down for 3 turns'
+      - Other hits lower Phys. Atk or inflict weakening on one unit
+    threat_level: high
+    counter_strategy: Keep healing up and renew your buffs
+general_strategy: |
+  Weaknesses have many random patterns. Once revealed they stay revealed in later attempts unless you retire,
+  so spend 1 or 2 fights only on revealing them.
+  Bring a healer: Elrica, Eliza or Trish are the only warriors who can heal. Give her a weapon with high Elem. Atk.
+  Bring a tank such as Serenoa or Grieg for the strong single hits and the upper machine's counter.
+  Break the upper machine together with the warrior or before him, or your multi-hit damage is halved per hit.
+common_mistakes:
+  - Retiring after you revealed the weaknesses
+  - Breaking the warrior while the upper machine is still up
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. Only sword is a fixed 
+  weakness; the other three are random. Four other job towers require their arena champion for EX2. This page 
+  does not say so, but its clear team includes Tikilen, so check the entry screen.
+data_source: https://game8.jp/octopathtraveler-sp/604249
+last_updated: 2026-12-31
