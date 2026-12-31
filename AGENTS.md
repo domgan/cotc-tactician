@@ -157,7 +157,17 @@ Boss research → boss YAML + example team (+ optional private guide in `docs/`)
 `scripts/roster_coverage.py --boss <id>` ranks owned characters by boss weaknesses hit.
 
 **NiaDB (meowdb.com)** is allowed as a curation reference for single units (facts/excerpts
-with the exact page URL in `data_source`). Do not crawl or bulk-import it without permission.
+with the exact page URL in `data_source`), and for the accessory and keeper catalogues under the repo's
+data-exchange agreement (`scripts/import_accessories_from_csv.py`, `scripts/import_keepers_from_csv.py`).
+Do not crawl NiaDB without permission.
+
+**Accessories and keepers (pets)** live in generated `data/accessories/catalog.yaml` and
+`data/keepers/catalog.yaml`. Never edit those: put IDs, owners and aliases in the `overrides.yaml`
+next to them and re-run the importer. Add an alias only with evidence that it is the same item.
+Team slots name exact items in `accessories` / `keepers`; generic wants stay in `accessory_requirements`.
+
+**Edit data YAML with small text changes.** Never load and re-dump a whole file (PyYAML or ruamel):
+it re-indents and re-wraps lines and buries the real change. Check `git diff --stat` afterwards.
 
 ### 2d. Adversary Log Import Script (`scripts/import_adversary_log_from_csv.py`)
 
@@ -339,6 +349,10 @@ cotc-tactician mcp-serve
 |------|-------------|
 | `get_team_building_guide` | **CALL FIRST** - Party structure, roles, skill loadout rules, EX scaling |
 | `search_skill_effects` | Regex search over kit text (skills/TP/EX/ultimate/passives/A4); roster-default. Use for effect needs: Def down, Res down, Damage Limit, taunt, BP |
+| `search_accessories` | Regex search over `data/accessories/catalog.yaml` (effect/name/alias); A4 `owned` from roster, general items have no ownership field |
+| `get_accessory` | Exact/alias/owner lookup for one accessory (e.g. `"Bargello's A4"`); returns all candidates when ambiguous |
+| `search_keepers` | Regex search over `data/keepers/catalog.yaml` (pet effect/name/nickname); `ready_by_turn` filters by preparation time at keeper Lv10; no ownership |
+| `get_keeper` | Pet lookup by ID, name or nickname (e.g. `"Meowguste"`); `effect_note` marks pets whose effect is not in the source |
 | `search_community_notes` | Regex/character search over `data/reference/community/*.yaml` (meta, stacking rules, investment priority); results are `community_unverified` |
 | `search_characters` | Semantic search over names/roles/notes/weakness coverage (no skill text); roster-default |
 | `get_character` | Full kit incl. `unlock_tier`, upgrades, glossary (`unique_mechanics`), buff/debuff categories; `investment.battle_skill_slots` when roster configured |

@@ -112,7 +112,13 @@ What is still missing and how to fill it: [docs/CURATION.md](docs/CURATION.md).
 **Character pages on [NiaDB](https://meowdb.com/db/octopath-traveler-cotc)** are a good
 reference for curating roles and notes on single units. Their
 [reuse policy](https://meowdb.com/reuse) allows facts and excerpts with a link to the exact
-page; crawling or bulk import needs their permission. Put the page URL in `data_source`.
+page; put the page URL in `data_source`. The accessory and keeper (pet)
+catalogues are imported under a direct data-exchange agreement:
+
+```bash
+uv run python scripts/import_accessories_from_csv.py  # resources/Accessories/accs.csv
+uv run python scripts/import_keepers_from_csv.py      # resources/Keepers/keepers.csv
+```
 
 ### 3. Index the Data
 
