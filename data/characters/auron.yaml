@@ -5,9 +5,12 @@
 id: auron
 display_name: "Auron"
 rarity: 5
+jp_release_date: 2026-06-18
+gl_release_date: 2026-12-02
+gl_released: true
 
 job: warrior
-influence: approval
+influence: fame
 origin: "Spira (Final Fantasy X)"
 
 weakness_coverage:
@@ -135,7 +138,7 @@ skills:
     effects:
       - "Act swiftly to become Undying for 1 turn(s), suppress your ability to recover HP from most sources for 1 turns, and Cover vanguard allies from single-target enemy attacks even whilst in the back row (turns: 1)."
       - "This skill can only be used 4 times per battle and while your HP recovery is not already suppressed. Undying: survive otherwise lethal attacks with 1 HP (some exceptions)."
-    notes: "GL text from repo owner screenshot (2026-12-05); turns shown at the owner's level. GL covers the front row even from the back row (NiaDB JP text omits this)."
+    notes: "GL text from player screenshot (2026-12-05); turns shown on a leveled unit. GL covers the front row even from the back row (NiaDB JP text omits this)."
   - skill_category: active
     name: "Threaten"
     unlock_tier: 1★
@@ -164,7 +167,7 @@ skills:
     power: 170/200/240/350
     effects:
       - "Deal Phys. Sword damage to Single Foe (potency: 170/200/240/350) and lower their Phys. Atk., Phys. Def., Elem. Atk. and Elem. Def. by 15% (turns: 2)."
-    notes: "Separate skill from Guard Break on GL (both listed in Change Skills). GL SP 50 per owner screenshot; NiaDB lists 30."
+    notes: "Separate skill from Guard Break on GL (both listed in Change Skills). GL SP 50 per player screenshot; NiaDB lists 30."
   - skill_category: active
     unlock_tier: 3★
     sp_cost: 65
@@ -219,8 +222,9 @@ skills:
     priority: true
     effects:
       - "Act swiftly to impart 30% Phys. Def. Up and Elem. Def. Up to Self for 2 turns, add 50% of your Phys. Atk. attribute to both of your defense attributes for 2 turns, and Cover vanguard allies from single-target attacks for 2 turns even whilst in the back row."
-    notes: "GL text from repo owner screenshot (2026-12-05), selectable at A0 without Blessing of the Lantern. GL differs from NiaDB JP text (JP: +30% P.Atk/P.Def)."
+    notes: "GL text from player screenshot (2026-12-05), selectable at A0. The Character Index spreadsheet (Frog, Aki et al., export 2026-12-30) lists it as his Lantern skill; the defense conversion is its Lv.2 effect. GL differs from NiaDB JP text (JP: +30% P.Atk/P.Def)."
   - skill_category: ex
+    name: "Dragon Subjugating Tornado"
     unlock_tier: EX
     skill_type: mixed
     damage_types: [sword, fire, wind]
@@ -231,7 +235,8 @@ skills:
       - "At Max Boost: attack count becomes 3 and potency increases by 1.5x."
     ex_trigger: "Turn 3 onwards"
   - skill_category: special
-    name: "Seigokuryu"
+    name: "Banishing Blade"
+    notes: "GL name from a player (2026-12-27). JP: 征獄龍 (Seigokuryu)."
     skill_type: attack
     damage_types: [sword]
     target: single_enemy
@@ -255,11 +260,12 @@ passives:
     name: "Physical Resilience II"
     effect: "Raise own Phys. Res. by 15%."
     trigger: always
-  - passive_category: innate
-    unlock_tier: Awakening
+  - passive_category: tp
     effect: "Raise own Phys. Atk. and Sword damage by 30% and Final Damage by an amount inversely proportional to current HP (up to 99% at 1% of max HP). At the end of a turn in which you did not attack: restore 30% of max SP and recover 2 BP."
     trigger: always
-    notes: "NiaDB labels this passive 'Awakening'."
+    upgrades:
+      - "Lv.2: Also raise own Damage Limit by 200,000."
+    notes: "Lantern passive (Character Index spreadsheet (Frog, Aki et al., export 2026-12-30))."
   - passive_category: innate
     name: "Damage Limit Up"
     unlock_tier: 6★
@@ -267,6 +273,6 @@ passives:
     trigger: always
 
 data_confidence: incomplete
-data_notes: "JP kit from NiaDB. Battle skills checked against GL Change Skills screenshots (2026-12-05): GL names added; Cover, Sentinel and Full Break SP differ from JP. Passives, EX and ultimate not yet checked against GL. Two passive translations differ between NiaDB and Reddit (see passive notes)."
+data_notes: "JP kit from NiaDB. All battle skills checked against GL Change Skills screenshots (2026-12-05, again 2026-12-27; names, SP and base values match): GL names added; Cover, Sentinel and Full Break SP differ from JP. EX and ultimate names are GL (player test, 2026-12-27); their effect text and the passives are not yet checked against GL. Two passive translations differ between NiaDB and Reddit (see passive notes)."
 data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/auron (JP kit, 2026-09-04). Strategy: Reddit r/OctopathCotC (June-Oct 2026)."
-last_updated: '2026-12-05'
+last_updated: '2026-12-31'

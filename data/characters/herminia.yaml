@@ -5,6 +5,9 @@
 id: herminia
 display_name: "Herminia"
 rarity: 5
+jp_release_date: 2022-04-28
+gl_release_date: 2023-07-26
+gl_released: true
 
 # Core attributes
 job: hunter
@@ -69,7 +72,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "B (6.99 - 6.00)"
 jp_tier: "E | 9.0"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then GL corrections by hand (2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Thousand Scythes
@@ -117,12 +120,13 @@ skills:
   sp_cost: 50
   skill_type: utility
   damage_types:
-  - light
+  - bow
   target: random
-  hit_count: 4x
-  power: 4x45
+  hit_count: 5x
+  power: 5x55-100
   effects:
-  - 'Deal Elem. Light damage to Random Foe 4 time(s) (potency: 4x45).'
+  - 'Deal Phys. Bow damage to Random Foe 5 time(s) (potency: 5x55-100 based on Boost Lv.).'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Wild Lacerating Fan
   unlock_tier: 3★
@@ -144,12 +148,18 @@ skills:
   skill_type: utility
   damage_types:
   - bow
+  - fan
+  - light
   target: aoe
-  power: '180, turns: 2-5 based on Boost Lv.'
+  power: '2x90'
   effects:
-  - 'From the turn after this skill is used, deal Phys. Bow damage to All Foes once per turn (potency: 180, turns: 2-5 based on Boost Lv.) having a moderate chance to inflict bleeding (turns: 2).'
+  - 'Grant Self Damage Limit Up (effect: 30,000, turns: 5).'
+  - 'From the turn after this skill is used, deal Phys. Bow damage to All Foes 2 time(s) at the start of every turn (potency: 2x90, turns: 2-5 based on Boost Lv.) with a moderate chance to inflict bleeding (turns: 2).'
+  - Exploits Fan and Light weaknesses (damage calculation based on Phys. Bow attack).
   upgrades:
   - 'Lv.96: SP Saver: 90→72'
+  hit_count: 2x
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Enervating Fan
   unlock_tier: 5★
@@ -157,14 +167,17 @@ skills:
   skill_type: utility
   damage_types:
   - fan
+  - bow
   target: single_enemy
   power: '260'
   effects:
   - 'Deal Phys. Fan damage to Single Foe (potency: 260).'
+  - Exploits Bow weakness (damage calculation based on Phys. Fan attack).
   - 20% more potent if target is bleeding.
-  - Absorb 1% of damage dealt as SP.
+  - Absorb 1% of damage dealt as SP and restore 20 SP to All Allies.
   upgrades:
   - 'Lv.99: Potency Up: 20%→30%'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Draining Arrow
   unlock_tier: 5★
@@ -172,13 +185,17 @@ skills:
   skill_type: utility
   damage_types:
   - bow
+  - fan
   target: single_enemy
   power: '260'
   effects:
-  - 'Deal Phys. Bow damage to Single Foe (potency: 260) and absorb 10% of damage dealt as HP.'
+  - 'Deal Phys. Bow damage to Single Foe (potency: 260).'
+  - Exploits Fan weakness (damage calculation based on Phys. Bow attack).
   - 20% more potent if target is bleeding.
+  - Absorb 10% of damage dealt as HP and restore 500 HP to All Allies.
   upgrades:
   - 'Lv.100: Potency Up: 20%→30%'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: tp
   name: Ruinous Powder
   sp_cost: 28
@@ -203,9 +220,9 @@ skills:
   power: 500→600→750
   effects:
   - 'Deal Phys. Bow damage to Single Foe (potency: 500→600→750).'
-  - 20% more potent if target is bleeding.
-  - Damage Limit Up of this Ultimate Technique is increased by 100,000.
-  notes: 'Uses: 1→2 Initial Gauge: 20%→30%→40% Gauge Increase: 15%/BP→20%/BP→30%/BP→60%/BP; Overcharge:; *Requires an Awakening Stone for Ultimate Technique Awakening.'
+  - 50% more potent if target is bleeding.
+  - Damage Limit of this Ultimate Technique is increased by 100,000.
+  notes: 'GL version per the Character Index spreadsheet (2026-12-30). Uses: 1→2 Initial Gauge: 20%→30%→40% Gauge Increase: 15%/BP→20%/BP→30%/BP→60%/BP; Overcharge:; *Requires an Awakening Stone for Ultimate Technique Awakening.'
 
 # Passives - parsed from markdown
 passives:

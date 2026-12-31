@@ -1,0 +1,25 @@
+id: jp-only-character
+goal: Agents can tell a Global player that a unit isn't released there yet.
+roster: none
+
+agent_prompt: |
+  I play on Global. Should I build my team around Delitia?
+agent_checks:
+  - Calls get_character and reads gl_released.
+  - Says she is not on Global yet instead of building a team around her.
+
+steps:
+  - tool: get_character
+    args:
+      character_id: delitia
+    expect:
+      equals:
+        gl_released: false
+      min_items:
+        skills: 8
+  - tool: get_character
+    args:
+      character_id: rikku
+    expect:
+      equals:
+        gl_released: true

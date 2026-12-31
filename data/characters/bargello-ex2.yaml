@@ -1,0 +1,151 @@
+# Character: Bargello EX2
+id: bargello-ex2
+display_name: Bargello EX2
+rarity: 5
+jp_release_date: 2026-10-22
+gl_released: false
+job: merchant
+influence: wealth
+weakness_coverage:
+- polearm
+- dagger
+- wind
+hp_120: 4780
+sp_120: 482
+p_atk_120: 579
+p_def_120: 448
+e_atk_120: 305
+e_def_120: 375
+crit_120: 386
+speed_120: 260
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 42
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - 2x AoE Polearm (80-130 Power), inflict 10% Phys. Def./Elem. Def. Down for 2 turns
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 60
+  skill_type: buff
+  target: front_row
+  effects:
+  - Grant Front Row Allies 30% SP Cost Reduction for 2-5 turns
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 72
+  skill_type: debuff
+  target: aoe
+  effects:
+  - Inflict AoE 15% Phys. Res. and Elem. Res. Down for 2-5 turns
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 106
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - 3x Single-target Polearm (65-120 Power), then grant Front Row Allies 30% Phys. Atk./Elem. Atk. Up for 2 turns, also grant All Allies with "Gold Coin" 50% Active Phys. Atk./Elem. Atk. Up Cap for 4 turns, then remove "Gold Coin"
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 70
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: random
+  effects:
+  - 4x Random-target Polearm (45-90 Power), inflict 15% Phys. Atk. Down and 15% Polearm Res Down for 2 turns per hit
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 109
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - 2x AoE Polearm (80-130 Power), then inflict Polearm/Dagger/Wind Weakness Implant (6 stacks each), also grant All Allies with "Gold Coin" 30% Weakness Damage Up and 30% Physical Resistance Up for 4 turns, then remove "Gold Coin"
+  upgrades:
+  - 'Lv.88: SP Cost: 109 -> 87'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 300
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - "3x Single-target Polearm (180-300 Power), this attack ignores damage reduction effects\n     While there are 3+ allies with \"Gold Coin\": 9x hits instead\n     While there is a broken enemy: This attack has +400000 Damage Limit"
+  upgrades:
+  - 'Lv.96: SP Cost: 300 -> 240'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 110
+  skill_type: buff
+  target: all_allies
+  effects:
+  - "Grant All Allies 15% Phys. Atk./Elem. Atk. Up for 2-5 turns\nIf Boost MAX: Apply the following effects based on the number of allies with \"Gold Coin\", then remove \"Gold Coin\"\n     1+: Grant 50000 Damage Limit Up for 5 turns\n     2+: Grant 15% Physical/Elemental Damage Up for 5 turns\n     3+: Grant HP Regen (80 Power), SP Regen (5% of Max SP) and +1 BP Regen for 5 turns"
+  upgrades:
+  - 'Lv.99: SP Cost: 110 -> 88'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 22
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - "3x Single-target Polearm (10-40 Power)\n     If Boost MAX: Drain 30 SP from all other allies, and for each ally drained, add 1x hit (up to +7, for 10x hits total)\n     If 4+ allies were drained: Self recover 3 BP"
+  upgrades:
+  - 'Lv.100: SP Cost: 22 -> 18'
+- skill_category: tp
+  sp_cost: 47
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - "3x Single-target Polearm (80-160 Power)\n     If Boost MAX: Drain 50% Max HP and SP from all other allies, and for each ally drained, add 1x hit (up to +7, for 10x hits total)\n     This attack has increased potency based on the number of allies drained (up to 2.4x potency)"
+  upgrades:
+  - 'Lv.2: Drain value reduced to 25% Max HP and SP, and this attack also gains +800000 Damage Limit if 4+ allies were drained'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: front_row
+  effects:
+  - "[Priority] Grant Front Row Allies \"Fighting Spirit\" for 1-4 turns, 1-3 BP Stock and 20-100% Ultimate Technique gauge Charge\n     This ability uses 1/3/5 BP; If using 4+ BP: Target All Allies instead, and also grant 100000 Damage Limit Up for 4 turns\n     * This EX ability cannot have its uses restored"
+  priority: true
+  ex_trigger: First 9 turns
+  notes: 'Uses: 2'
+- skill_category: special
+  skill_type: buff
+  target: self
+  effects:
+  - '[Priority] Grant Self and another Ally 150% Potency Up, also if the target (including self) is a Merchant, grant 1.5x Damage Limit Up Multiplier (4 turns for self, 3 turns for ally)'
+  priority: true
+  notes: 'Text above is Lv20. Lv1: [Priority] Grant Self and another Ally 50% Potency Up, also if the target (including self) is a Merchant, grant 1.5x Damage Limit Up Multiplier (2 turns for self, 1 turn for ally) Lv10: [Priority] Grant Self and another Ally 100% Potency Up, also if the target (including self) is a Merchant, grant 1.5x Damage Limit Up Multiplier (3 turns for self, 2 turns for ally)'
+passives:
+- passive_category: basic
+  effect: After an ally (except self) without "Gold Coin" takes an action, perform a follow-up action that grants them "Gold Coin"
+- passive_category: innate
+  unlock_tier: 1★
+  effect: Grant Self 30% Phys. Atk. Up, 30% Polearm Damage Up, and attacks exploit Dagger/Wind weakness, also grant All Allies with "Gold Coin" 30% Damage Reduction
+- passive_category: innate
+  unlock_tier: 3★
+  effect: "At start of turn: Grant Front Row Allies HP Barrier (10% of self Max HP) and SP Stock (10% of self Max SP) \n     If the target has \"Gold Coin\": The HP Barrier is increased to 30% of self Max HP, and also grant 1 BP Stock"
+- passive_category: tp
+  effect: "At start of battle: Grant Self 3 BP Stock\nWhile in front row, and at end of turn:\n      If self has 20%+ HP: Drain 10% HP from self, then all other allies recover 20% of their Max HP\n      If self has 10%+ SP: Drain 10% SP from self, than all other allies recover 5% of their Max SP\n      If self has 1+ BP: Drain 1 BP from self, then all other allies recover 1 BP"
+  upgrades:
+  - 'Lv.2: At start of battle: Also grant Self HP Barrier (50% of Max HP) and SP Stock (20% of Max SP)
+
+    The HP drain effect recovers 50% of ally Max HP and the SP drain effect recovers 10% of ally Max SP'
+data_confidence: incomplete
+data_notes: Kit reworded from the spreadsheet's shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, then all allies gain +15,000 Damage Limit with Polearm, Dagger, Axe and Wind Attacks.
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

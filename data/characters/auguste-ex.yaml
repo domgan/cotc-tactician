@@ -1,0 +1,154 @@
+# Character: Auguste EX
+id: auguste-ex
+display_name: Auguste EX
+rarity: 5
+jp_release_date: 2026-08-13
+gl_released: false
+job: scholar
+influence: fame
+weakness_coverage:
+- ice
+- lightning
+- dark
+hp_120: 3916
+sp_120: 752
+p_atk_120: 341
+p_def_120: 396
+e_atk_120: 604
+e_def_120: 435
+crit_120: 331
+speed_120: 303
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 40
+  skill_type: attack
+  damage_types:
+  - ice
+  target: single_enemy
+  effects:
+  - 3x Single-target Ice (65-120 Power)
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 40
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: aoe
+  effects:
+  - 1x AoE Ice (150-260 Power), also inflict 15% Elem. Def. Down for 2 turns
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 48
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: random
+  effects:
+  - 4x Random-target Ice (35-75 Power), also inflict 15% Ice Res Down for 2 turns with each hit
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 47
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: front_row
+  effects:
+  - Grant Front Row Allies HP Regen (110 Power) and "Implant Freeze (Ally)" for 2-5 turns, then inflict AoE Ice Weakness Implant (3 stacks)
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 72
+  skill_type: attack
+  damage_types:
+  - ice
+  target: aoe
+  effects:
+  - 4x AoE Ice (35-70 Power)
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 54
+  skill_type: debuff
+  target: aoe
+  effects:
+  - "Inflict 15% AoE Phys. Atk./Elem. Def. Down and 15% Ice Res Down for 2-5 turns\n     Targets with either Ice Weakness Implant or Ice Fragility are also inflicted with 60% Active Ice Res Down Cap for 2-5 turns"
+  upgrades:
+  - 'Lv.88: SP Cost: 54 -> 43'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 67
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: single_enemy
+  effects:
+  - "6x Single-target Ice (25-50 Power), then inflict Ice Weakness Implant (4 stacks)\n     If using at least 1 BP: Before the attack, inflict \"Implant Freeze (Enemy)\" for 4 turns"
+  upgrades:
+  - 'Lv.96: SP Cost:67 -> 54'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 300
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: self
+  effects:
+  - "Overkill an Ally (can target back row, ignores Undying), then Self gain 30% Elem. Atk. Up, 30% Ice Damage Up and 100% Potency Up for 1 turn, then 4x Single-target Ice (185-300 Power)\n     If the target is Broken: This attack becomes 8x hits instead and gains 500000 Damage Limit Up"
+  upgrades:
+  - 'Lv.99: SP Cost: 300 -> 240'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 101
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: aoe
+  effects:
+  - "5x AoE Ice (25-70 Power), also inflict 30% Ice Res Down for 2 turns, does not consume Weakness Implant or Fragility stacks\n     Boost MAX: Power x1.5 (becomes 70 Power)"
+  upgrades:
+  - 'Lv.100: SP Cost: 101 -> 81'
+- skill_category: tp
+  sp_cost: 51
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: all_allies
+  effects:
+  - Grant All Allies 15% Elem. Atk. Up and 15% Ice Damage Up for 2-5 turns, then inflict AoE Ice Weakness Implant (3 stacks)
+  upgrades:
+  - 'Lv.2: Inflict Ice Weakness Implant (6 stacks) instead, if Boost MAX, also grant All Allies 100% Potency Up for 3 turns'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - ice
+  target: single_enemy
+  effects:
+  - "6x Single-target Ice (40-70 Power), this attack ignores damage reduction effects\n     If the target has either Ice Weakness Implant or Ice Fragility: 6x more hits\n     If the target is Broken: 6x more hits"
+  ex_trigger: Turn 9 or earlier
+  notes: 'Uses: 2'
+passives:
+- passive_category: basic
+  effect: Self attacks (other than "Attack") exploit Lightning/Dark weakness
+- passive_category: innate
+  unlock_tier: 1★
+  effect: All Allies Ice attacks against enemies with either Ice Weakness Implant or Ice Fragility gain 100000 Damage Limit Up
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'Self at Full HP: Self gain Magic Critical Hit, Guaranteed Crit, and Self Ice attacks gain 150000 Damage Limit Up and Crit Multiplier changed to 1.7x'
+- passive_category: tp
+  effect: "Enemies with either Ice Weakness Implant or Ice Fragility are inflicted with 20% Elem. Def. Down and 50% Active/Passive Elem. Def. Down Cap\n     At start of turn: If there are at least 3 other living allies in the front row, inflict AoE Ice Fragility (3 stacks)"
+  upgrades:
+  - 'Lv.2: Elem. Def. Down effect becomes 30%, Elem. Def. Down Cap effect becomes 60%, and inflict AoE Ice Fragility (9 stacks instead)'
+unique_mechanics:
+- name: Implant Freeze (Ally)
+  description: Attacks used will not consume Weakness Implant stacks
+- name: Implant Freeze (Enemy)
+  description: Attacks received will not consume Weakness Implant stacks
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, EX Auguste will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0) EX Auguste''s Special will only repeat on enemies with either Ice Weakness Implant or Ice Fragility, and will stop repeating on enemies that have their stacks depleted during the attack'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

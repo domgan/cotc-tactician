@@ -540,7 +540,7 @@ def apply_skill_overrides(skills: list[dict], overrides: list[dict], label: str)
             skill["sp_cost"] = observed
         elif observed and observed != skill["sp_cost"]:
             # Source gives base SP; the game screen shows the levelled cost (SP Saver upgrades).
-            note = f"In-game SP at owner's level: {observed}"
+            note = f"In-game GL SP on a leveled unit: {observed}"
             skill["notes"] = f"{skill['notes']}; {note}" if skill.get("notes") else note
 
 

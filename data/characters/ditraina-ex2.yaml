@@ -1,0 +1,161 @@
+# Character: Ditraina EX2
+id: ditraina-ex2
+display_name: Ditraina EX2
+rarity: 5
+jp_release_date: 2026-12-03
+gl_released: false
+job: dancer
+influence: power
+weakness_coverage:
+- sword
+- polearm
+- dagger
+- axe
+- bow
+- staff
+- tome
+- fan
+hp_120: 4186
+sp_120: 756
+p_atk_120: 280
+p_def_120: 390
+e_atk_120: 372
+e_def_120: 477
+crit_120: 302
+speed_120: 522
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 61
+  skill_type: buff
+  target: all_allies
+  effects:
+  - Grant all allies HP Regen (110 Power) for 2-5 turns.
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 58
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Recover 10-40 SP to front row allies. If there are 2+ Clerics in the party: Also grant SP Stock (20% of self Max SP).'
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 38
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Grant front row allies 20% Phys. Atk. Up for 2-5 turns. If there are 2+ Hunters in the party: Also recover 1 BP.'
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 48
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Grant front row allies 20% Phys. Atk. Up for 2-5 turns. If there are 2+ Thieves in the party: Also grant Dead Aim for 2 turns.'
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 110
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Grant front row allies +1 BP Regen for 2-5 turns. If there are 2+ Warriors in the party: Also grant 20% Phys. Atk. Up for 2 turns.'
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 82
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Grant front row allies "Thief Costume" and "Hunter Costume" for 6-9 turns, then remove "Warrior Costume" and "Cleric Costume" from all allies. Boost MAX: Target all allies instead.'
+  upgrades:
+  - 'Lv.88: SP Cost: 82 -> 66'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 82
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Grant front row allies "Warrior Costume" and "Cleric Costume" for 6-9 turns, then remove "Thief Costume" and "Hunter Costume" from all allies. Boost MAX: Target all allies instead.'
+  upgrades:
+  - 'Lv.96: SP Cost: 82 -> 66'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 228
+  skill_type: buff
+  target: front_row
+  effects:
+  - "Recover 25%-200% Ultimate Technique gauge to front row allies, then grant them the following effects based on their job:\n     Warrior: 100% Potency Up for 3 turns.\n     Thief: 2 stacks of Physical Evasion.\n     Hunter: Dead Aim for 2-5 turns.\n     Cleric: 2 stacks of Elemental Evasion."
+  upgrades:
+  - 'Lv.99: SP Cost: 228 -> 182'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 198
+  skill_type: buff
+  target: all_allies
+  effects:
+  - '[Usable 2 times per battle] [Priority] Grant all allies "Warrior Costume", "Thief Costume", "Hunter Costume" and "Cleric Costume" for 1-4 turns.'
+  priority: true
+  upgrades:
+  - 'Lv.100: SP Cost: 198 -> 158'
+- skill_category: tp
+  skill_type: debuff
+  target: single_enemy
+  effects:
+  - Inflict single-target 10% Phys. Def. Down and 10% Phys. Res. Down for 2-5 turns.
+  upgrades:
+  - 'Lv.2: Also inflict 100000 Physical Damage Taken Cap Up for 2-5 turns.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: all_allies
+  effects:
+  - '[Priority] Grant all allies 40% Phys. Atk. Up and "Gift" for 2-5 turns.'
+  priority: true
+  ex_trigger: Turn 2 onwards
+  notes: 'Uses: 2'
+- skill_category: special
+  skill_type: mixed
+  damage_types:
+  - sword
+  - polearm
+  - dagger
+  - axe
+  - bow
+  - staff
+  - tome
+  - fan
+  target: single_enemy
+  effects:
+  - '[Priority] Grant an ally 30% Phys. Atk. Up, 30% Physical Damage Up and 200000 Physical Damage Up for 3 turns, then grant them the ability to trigger a follow-up attack after performing a physical attack for 3 turns.
+
+    Follow-up attack: 1x single-target Sword, Polearm, Dagger, Axe, Bow, Staff, Tome, Fan (100 Power each, uses the target''s stats).'
+  priority: true
+passives:
+- passive_category: innate
+  unlock_tier: 1★
+  effect: 'Start of battle: Permanently grant all allies the ability to exploit certain weaknesses with physical attacks based on the jobs present in the party at the start of battle.
+
+    Warrior: Sword / Merchant: Polearm / Thief: Dagger / Apothecary: Axe / Hunter: Bow / Cleric: Staff / Scholar: Tome / Dancer: Fan'
+- passive_category: innate
+  unlock_tier: 3★
+  effect: "While self has any \"Costume\" buff: Grant front row allies the ability to trigger a follow-up attack after performing a physical attack.\nFollow-up attack: Inflict single-target 15% Phys. Def. Down for 1 turn, then attack once for each \"Costume\" buff present on the unit that triggered this follow-up attack.\n     Warrior Costume: 1x single-target Sword (100 Power)\n     Thief Costume: 1x single-target Dagger (100 Power)\n     Hunter Costume: 1x single-target Bow (100 Power)\n     Cleric Costume: 1x single-target Staff (100 Power)\nIf there is a broken enemy: Repeat the follow-up attack."
+- passive_category: tp
+  effect: 'Start of battle: Recover 2 BP to front row allies and grant them SP Stock (20% of self Max SP), then recover 100% Ultimate Technique gauge to back row allies and reduce their Keeper cooldown by 3 turns.'
+  upgrades:
+  - 'Lv.2: Also grant front row allies 2 BP Stock.'
+unique_mechanics:
+- name: Warrior Costume
+  description: Gain the Warrior job and 30% Sword Damage Up.
+- name: Thief Costume
+  description: Gain the Thief job and 30% Dagger Damage Up.
+- name: Hunter Costume
+  description: Gain the Hunter job and 30% Bow Damage Up.
+- name: Cleric Costume
+  description: Gain the Cleric job and 30% Staff Damage Up.
+- name: Gift
+  description: 'Active Phys. Atk. Up Cap increased to 80%, and when this unit triggers EX2 Ditraina''s follow-up attacks: Those follow-up attacks ignore damage reduction effects.'
+data_confidence: incomplete
+data_notes: Kit reworded from the spreadsheet's shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, all allies will gain +15,000 Damage Limit with Sword/Polearm/ Dagger/Axe/Bow/Staff/Tome/Fan attacks. EX2 Ditraina's follow-up attacks from her passive and her special stack, meaning a unit could potentially trigger 16 of her follow-up attacks with each action (8 from special, 4 from passive, 4 more from passive if there is any broken enemy). Having EX Richard or EX2 Viola in the party gives all physical weapon exploits to the party at battle start.
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

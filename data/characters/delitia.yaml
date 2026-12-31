@@ -1,0 +1,154 @@
+# Character: Delitia
+id: delitia
+display_name: Delitia
+rarity: 5
+jp_release_date: 2026-08-27
+gl_released: false
+job: hunter
+influence: power
+weakness_coverage:
+- bow
+- ice
+hp_120: 4372
+sp_120: 456
+p_atk_120: 572
+p_def_120: 283
+e_atk_120: 480
+e_def_120: 273
+crit_120: 530
+speed_120: 370
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 26
+  skill_type: attack
+  damage_types:
+  - bow
+  target: random
+  effects:
+  - 2x Random-target Bow (90-180 Power)
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 28
+  skill_type: attack
+  damage_types:
+  - ice
+  target: single_enemy
+  effects:
+  - 2x Single-target Ice (90-180 Power)
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 22
+  skill_type: debuff
+  target: aoe
+  effects:
+  - Inflict AoE 15% Phys. Atk./Elem. Atk. Down for 2-5 turns, then swap to back row
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 32
+  skill_type: mixed
+  damage_types:
+  - bow
+  target: single_enemy
+  effects:
+  - Inflict Single-target Bow Weakness Implant (6-9 stacks)
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 70
+  skill_type: debuff
+  target: aoe
+  effects:
+  - '[Priority] Inflict AoE Critical Scope for 1-4 turns'
+  priority: true
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 107
+  skill_type: mixed
+  damage_types:
+  - ice
+  - bow
+  target: aoe
+  effects:
+  - 3x AoE Ice (65-115 Power) that exploits Bow weakness, inflict Rancor (ignores resistance) for 2 turns, then swap to back row
+  upgrades:
+  - 'Lv.88: SP Cost: 107 -> 86'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 105
+  skill_type: mixed
+  damage_types:
+  - bow
+  - ice
+  target: aoe
+  effects:
+  - "4x AoE Bow (35-70 Power) that exploits Ice weakness, inflict 15% Phys. Atk./Phys. Def./Elem. Atk./Elem. Def. Down for 2 turns, then swap to back row\n     Boost MAX: The debuffs last 4 turns instead"
+  upgrades:
+  - 'Lv.96: SP Cost: 105 -> 84'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 137
+  skill_type: mixed
+  damage_types:
+  - ice
+  - bow
+  target: single_enemy
+  effects:
+  - 5x Single-target Ice (75-120 Power) that exploits Bow weakness, ignores Phys. Def./Elem. Def. Up buffs and damage reduction effects, and has +100000 Damage Limit, then inflict Frostbite (ignores resistance) for 3 turns
+  upgrades:
+  - 'Lv.99: SP Cost: 137 -> 110'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 134
+  skill_type: mixed
+  damage_types:
+  - bow
+  - ice
+  target: random
+  effects:
+  - 7x Random-target Bow (40-70 Power) that exploits Ice weakness, ignores evasion and damage nullification effects, has +100000 Damage Limit, and each hit inflicts 15% Spd Down for 2 turns
+  upgrades:
+  - 'Lv.100: SP Cost: 134 -> 107'
+- skill_category: tp
+  sp_cost: 200
+  skill_type: attack
+  damage_types:
+  - bow
+  - ice
+  target: single_enemy
+  effects:
+  - 6x Single-target Bow (50-100 Power) that exploits Ice weakness and ignores evasion and damage nullification effects
+  upgrades:
+  - 'Lv.2: Also has +50000 Damage Limit. Additionally, if the target has Phys. Atk. Down, Elem. Atk. Down or Spd Down: 9x hits instead'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - '[Priority] Grant Self and another Ally 150% Potency Up and 100000 Damage Limit Up for 2-5 turns'
+  priority: true
+  ex_trigger: An enemy has Phys. Atk./Elem. Atk./Spd Down
+  notes: 'Uses: 3'
+passives:
+- passive_category: basic
+  effect: 'Self has Magic Critical Hit, and while an enemy has Phys. Atk./Elem. Atk./Spd Down: Self gain 30% SP Cost Reduction'
+- passive_category: innate
+  unlock_tier: 1★
+  effect: 'When swapping to front row: Extend the duration of Phys. Atk./Phys. Def./Elem. Atk./Elem. Def./Crit/Spd Down debuffs and Burn/Frostbite/Shock/Short Circuit/Corrosion/Dizziness/Rancor of all enemies by 2 turns'
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'While there is a Broken enemy: Self gain 30% Phys. Atk./Elem. Atk. Up, 30% Bow/Ice Damage Up, 60% Passive Phys. Atk./Elem. Atk. Up Cap, 60% Passive Bow/Ice Damage Up Cap, 100000 Damage Limit Up, and Doublecast'
+- passive_category: tp
+  effect: 'While in Front Row: All Allied Apothecaries and Hunters gain 2x effect for HP Barrier and Potency Up buffs'
+  upgrades:
+  - 'Lv.2: When an ally breaks an enemy: Self recover 3 BP'
+unique_mechanics:
+- name: Critical Scope
+  description: Received attacks are always Criticals
+- name: Rancor
+  description: '[Ailment] Increases potency of received attacks by 10% (does not stack with similar sources)'
+data_confidence: incomplete
+data_notes: Kit reworded from the spreadsheet's shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, Delitia gains 50000 Damage Limit Up Delitia's 1* passive debuff duration extension also works on pet debuffs
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

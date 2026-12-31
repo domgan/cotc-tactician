@@ -5,6 +5,9 @@
 id: zenia
 display_name: "Zenia"
 rarity: 5
+jp_release_date: 2022-06-01
+gl_release_date: 2023-10-11
+gl_released: true
 
 # Core attributes
 job: apothecary
@@ -50,7 +53,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "B (6.99 - 6.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then GL corrections by hand (2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Whirling Strikes
@@ -59,10 +62,11 @@ skills:
   damage_types:
   - axe
   target: aoe
-  hit_count: 2x
-  power: 2x70
+  hit_count: 3x
+  power: 3x60-110
   effects:
-  - 'Deal Phys. Axe damage to All Foes 2 time(s) (potency: 2x70).'
+  - 'Deal Phys. Axe damage to All Foes 3 time(s) (potency: 3x60-110 based on Boost Lv.).'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Mind Venom III
   sp_cost: 30
@@ -78,7 +82,11 @@ skills:
   target: front_row
   power: '45'
   effects:
-  - 'Restore HP of Entire Front Row (potency: 45) and grant automatic HP recovery (potency: 90, turns: 2-5 based on Boost Lv.).'
+  - 'Act faster during turn, restore HP of Entire Front Row (potency: 45-220 based on Boost Lv.) and grant automatic HP recovery (potency: 90, turns: 2).'
+  - 'Also impart them with Deathwish (turns: 4).'
+  - '*Can be used twice per battle.'
+  priority: true
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Deathwish Tonic
   unlock_tier: 2★
@@ -87,7 +95,8 @@ skills:
   target: single_ally
   priority: true
   effects:
-  - 'Act faster during turn and impart Single Ally with Deathwish (turns: 3-6 based on Boost Lv.).'
+  - 'Act faster during turn and impart Single Ally with Deathwish (turns: 4-7 based on Boost Lv.).'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Fourfold Cleave
   unlock_tier: 2★
@@ -122,10 +131,11 @@ skills:
   target: front_row
   power: '65'
   effects:
-  - 'Restore HP of Entire Front Row (potency: 65) and cure Deathwish and some status ailments.'
-  - Reaches All Allies at Max Boost.
+  - 'Restore HP of Entire Front Row (potency: 65 or more based on Boost Lv.), grant automatic HP recovery (potency: 90, turns: 2) and cure Deathwish and some status ailments.'
+  - 'At Max Boost: Reaches All Allies.'
   upgrades:
   - 'Lv.96: SP Saver: 38→30'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Poysenmist
   unlock_tier: 5★

@@ -1,0 +1,158 @@
+# Character: Amaranthia
+id: amaranthia
+display_name: Amaranthia
+rarity: 5
+jp_release_date: 2026-11-19
+gl_released: false
+job: scholar
+influence: power
+weakness_coverage:
+- fire
+- lightning
+- dark
+hp_120: 4096
+sp_120: 682
+p_atk_120: 286
+p_def_120: 371
+e_atk_120: 624
+e_def_120: 440
+crit_120: 381
+speed_120: 328
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 64
+  skill_type: attack
+  damage_types:
+  - dark
+  target: single_enemy
+  effects:
+  - 4x Single-target Dark (65-110 Power).
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 64
+  skill_type: attack
+  damage_types:
+  - dark
+  target: single_enemy
+  effects:
+  - 3x Single-target Dark (85-140 Power), recover SP to self equal to 2% of damage dealt.
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 62
+  skill_type: debuff
+  target: aoe
+  effects:
+  - "2x Dark AoE (95-130 Power).\n     \"Dread Manifestation\": Also inflict 15% Fire/Lightning/Dark Res Down for 2 turns."
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 68
+  skill_type: attack
+  damage_types:
+  - dark
+  target: random
+  effects:
+  - "3x Random-target Dark (65-120 Power).\n     \"Dread Corrosion\": Potency x1.5."
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 58
+  skill_type: buff
+  target: self
+  effects:
+  - "Grant self and paired ally HP Regen (110 Regen Strength) and 15% Phys. Def./Elem. Def. Up for 2-5 turns.\n     \"Dread Manifestation\": Target front row allies as well."
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 72
+  skill_type: buff
+  target: self
+  effects:
+  - "Grant self +2 BP Regen for 2-5 turns.\n     \"Dread Manifestation\": Then swap self to back row."
+  upgrades:
+  - 'Lv.88: SP Cost: 72 -> 58'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 96
+  skill_type: buff
+  target: all_allies
+  effects:
+  - Grant all allies "Shield Shave" for 2-5 turns, then swap self to back row.
+  upgrades:
+  - 'Lv.96: SP Cost: 96 -> 77'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 122
+  skill_type: mixed
+  damage_types:
+  - dark
+  target: aoe
+  effects:
+  - "4x AoE Dark (60-90 Power).\n     \"Dread Manifestation\": Also inflict 15% Elem. Def. Down and 15% Dark Res Down for 2 turns.\n     \"Dread Corrosion\": Also grant front row allies 15% Elem. Atk. Up and 15% Dark Damage Up for 2 turns."
+  upgrades:
+  - 'Lv.99: SP Cost: 122 -> 98'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 300
+  skill_type: attack
+  damage_types:
+  - dark
+  target: single_enemy
+  effects:
+  - "5x Single-target Dark (125-200 Power) with +300000 Damage Limit, if Boost MAX, doublecast this.\n     \"Dread Corrosion\": This attack also ignores damage reduction effects."
+  upgrades:
+  - 'Lv.100: SP Cost: 300 -> 240'
+- skill_category: tp
+  sp_cost: 150
+  skill_type: buff
+  target: self
+  effects:
+  - "[Limit 2 uses per battle] Grant self \"Retribution for Rejection\" (3-6 stacks).\n     \"Dread Manifestation\": Then swap self to back row."
+  upgrades:
+  - 'Lv.2: 6-9 stacks instead'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - dark
+  target: aoe
+  effects:
+  - "1x AoE Dark (315-1250 Power) with +500000 Damage Limit, then swap self to back row, then Countdown(3): At end of countdown, refresh 1 use of this skill.\n     While there is a broken enemy: The Countdown starts at (1) instead.\n     Boost MAX: Potency x2.5 (becomes 1250) and this skill's innate damage cap up is increased by 8x (becomes +4000000).\n     Boost MAX and while self has \"Retribution for Rejection\" stacks: Potency x3.5 instead (becomes 1750) and this skill's innate damage cap up is increased by 10x instead (becomes +5000000)."
+  ex_trigger: Turn 9 or earlier while self has both "Dread Manifestation" and "Dread Corrosion"
+  notes: 'Uses: 1'
+- skill_category: special
+  skill_type: heal
+  target: aoe
+  effects:
+  - 'Inflict AoE 15% Elem. Def. Down, 15% Dark Res Down and 15% Elemental Res Down for 4 turns.
+
+    200%: Also grant all allies SP Stock (100% of self Max SP) and Dead Aim for 4 turns, then grant self End of Turn Continuous Effect (activates 3 times).
+
+    End of Turn Continuous Effect: Recover 100% HP, 100% SP and 5 BP to all allies.'
+passives:
+- passive_category: basic
+  effect: 'End of turn: If in back row, grant self "Dread Corrosion" for 4 turns.'
+- passive_category: basic
+  effect: 'End of turn: If in front row, grant self "Dread Manifestation" for 9 turns.'
+- passive_category: innate
+  unlock_tier: 3★
+  effect: Grant all allies Magic Critical, 15% Elem. Atk. Up and allow their elemental attacks to exploit Fire/Lightning weakness. Also grant Cleric/Scholar alllies 1.6x Crit Damage Multiplier and 30% Elem. Atk. Up instead.
+- passive_category: tp
+  effect: "While at full HP: Inflict AoE 20% Elem. Def. Down, 20% Dark Res Down, 50% Passive Elem. Def. Down Cap and 50% Passive Dark Res Down Cap.\n     \"Retribution for Rejection\": Inflict 15% Elemental Res Down."
+  upgrades:
+  - 'Lv.2: Elem. Def. Down and Dark Res Down changed to 30%. Passive Elem. Def. Down Cap and Passive Dark Res Down Cap changed to 60%. Additionally grant front row allies except self 200000 Damage Limit Up when "Retribution for Rejection" is active.'
+unique_mechanics:
+- name: Dread Manifestation
+  description: 15% Elemental Damage Up. This effect is removed after an attack is used.
+- name: Dread Corrosion
+  description: 100% Final Damage Up and 100000 Damage Limit Up.
+- name: Retribution of Rejection
+  description: 'Counterattack when any ally receives a physical or elemental attack, then lose 1 stack.
+
+    Counterattack: Recover SP (20% of target''s max SP) to all allies, also remove Poison and Silence. If the target does not have HP Barrier, also grant HP Barrier (100% of Amaranthia''s Max HP).'
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, Amaranthia will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0)'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

@@ -5,10 +5,13 @@
 id: isla
 display_name: "Isla"
 rarity: 5
+jp_release_date: 2023-10-12
+gl_release_date: 2024-08-28
+gl_released: true
 
 # Core attributes
 job: scholar
-influence: approval
+influence: fame
 origin: "Orsterra"
 
 # Weakness coverage (what enemy weaknesses this character can hit)
@@ -27,17 +30,17 @@ role_notes: |
   Self dodge; fire/lightning random multi-hit damage.
 buff_categories:
   active:
-    - type: elem_atk_up
-      value: 15
-      source_skill: "2★ front-row elem atk skill"
-    - type: elem_atk_up
-      value: 30
-      source_skill: "Ultimate all-ally elem atk skill"
+  - type: elem_atk_up
+    value: 15
+    source_skill: "2★ front-row elem atk skill"
+  - type: elem_atk_up
+    value: 30
+    source_skill: "Ultimate all-ally elem atk skill"
 debuff_categories:
   active:
-    - type: lightning_res_down
-      value: 15
-      source_skill: "3★ lightning res down skill"
+  - type: lightning_res_down
+    value: 15
+    source_skill: "3★ lightning res down skill"
 
 # Stats (base level)
 hp: 2746
@@ -68,7 +71,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then GL corrections by hand (2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Feline Tonitrus Canere (Single)
@@ -142,13 +145,14 @@ skills:
   damage_types:
   - fire
   target: random
-  hit_count: 4x
-  power: 4x45
+  hit_count: 5x
+  power: 5x55-100
   effects:
-  - 'Deal Elem. Fire damage to Random Foe 4 time(s) (potency: 4x45).'
-  - Attack count raised by 1 at Max Boost.
+  - 'Deal Elem. Fire damage to Random Foe 5 time(s) (potency: 5x55-100 based on Boost Lv.) and lower Fire Res. by 15% with every attack (turns: 2).'
+  - 'At Max Boost: Also lower Elem. Def. by 15% with every attack (turns: 2).'
   upgrades:
   - 'Lv.96: SP Saver: 75→60'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Feline Tonitrus Canere (All) IV
   unlock_tier: 5★

@@ -1,0 +1,164 @@
+# Character: The Fool of Madness
+id: the-fool-of-madness
+display_name: The Fool of Madness
+rarity: 5
+jp_release_date: 2026-10-08
+gl_released: false
+job: merchant
+influence: wealth
+weakness_coverage:
+- polearm
+- axe
+- dark
+hp_120: 4820
+sp_120: 472
+p_atk_120: 619
+p_def_120: 408
+e_atk_120: 325
+e_def_120: 345
+crit_120: 406
+speed_120: 280
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 50
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - '4x Single-target Polearm (35-75 Power), then if the target has 2+ shield and Self has 6+ "Annihilation Points": Reduce the target''s shield by 3 (this effect cannot break), then lose 6 "Annihilation Points"'
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 38
+  skill_type: buff
+  target: self
+  effects:
+  - Grant Self HP Regen (110 Power) and +1 BP Regen for 3-6 turns
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 54
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - 3x AoE Polearm (55-100 Power)
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 44
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: random
+  effects:
+  - 5x Random-target Polearm (30-60 Power)
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 56
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: self
+  effects:
+  - 'Grant Self an effect that casts the following attack at the start of every turn for 2-5 turns: 1x AoE Polearm (150 Power)'
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 26
+  skill_type: debuff
+  target: aoe
+  effects:
+  - Inflict AoE 15% Phys. Def. Down and 15% Polearm Res Down, then gain 5 "Annihilation Points"
+  upgrades:
+  - 'Lv.88: SP Cost: 26 -> 21'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 88
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - '5x Single-target Polearm (35-80 Power), then if the target has 2+ shield and Self has 9+ "Annihilation Points": Reduce the target''s shield by 6 (this effect cannot break), then lose 9 "Annihilation Points"'
+  upgrades:
+  - 'Lv.96: SP Cost: 88 -> 70'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 80
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - "1x AoE Polearm (240-380 Power) with +100000 Damage Limit, if Self has 5+ \"Annihilation Points\": Before this attack, inflict AoE 15% Phys. Res. Down for 2 turns then another 1x AoE Polearm (240-380 Power), then lose 5 \"Annihilation Points\"\n     These attacks ignore Phys. Def./Elem. Def. Up buffs and damage reduction effects\n     Boost MAX: Both attacks become 2x hits instead"
+  upgrades:
+  - 'Lv.99: SP Cost: 80 -> 64'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 300
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - "4x Single-target Polearm (160-250 Power), if Self has 9+ \"Annihilation Points\": Doublecast this, then lose 9 \"Annihilation Points\"\n     Boost MAX: 6x hits instead"
+  upgrades:
+  - 'Lv.100: SP Cost: 300 -> 240'
+- skill_category: tp
+  sp_cost: 125
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - 4x AoE Polearm (25-60 Power), then grant Front Row Allies "Polearm of Madness" for 3 turns
+  upgrades:
+  - 'Lv.2: 6 turns instead, and if Boost MAX: Target All Allies instead'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - '3x AoE Polearm (110-160 Power)
+
+    If there is broken enemy: Another 3x AoE Polearm (110-160 Power)
+
+    If Self has 9+ "Annihilation Points": Yet another 3x AoE Polearm (110-160 Power), then inflict Break Turn Extension on broken enemies, then lose 9 "Annihilation Points"'
+  ex_trigger: No condition
+  notes: 'Uses: 1'
+- skill_category: special
+  skill_type: debuff
+  target: aoe
+  effects:
+  - "[Priority] Inflict AoE 15% Phys. Atk./Phys. Def./Elem. Atk./Elem. Def./Spd Down for 4 turns and 100000 Polearm/Axe/Dark Damage Received Damage Limit Up for 4 turns, then Self gain 5 BP and 150% Potency Up for 4 turns\n     200%: Also grant All Allies 100000 Damage Limit Up for 4 turns"
+  priority: true
+passives:
+- passive_category: basic
+  effect: Self gain 1 "Annihilation Point" for every instance of damage dealt by self (max 9 stacks)
+- passive_category: innate
+  unlock_tier: 1★
+  effect: Self attacks exploit Axe/Dark
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'While at full HP: Inflict AoE "Double Stat Down Debuff Effect" and "Double Res Down Debuff Effect"'
+- passive_category: tp
+  effect: "Permanently inflict AoE 10% Phys. Def. Down, 10% Polearm/Axe/Dark Res Down, Active/Passive 50% Phys. Atk. Down Cap and Active/Passive 50% Polearm/Axe/Res Down Cap\n     While in Front Row: Double the effect of the stat down and res down debuffs"
+  upgrades:
+  - 'Lv.2: Stat/Res down debuffs become 15% instead, and the debuff caps become 60% instead'
+unique_mechanics:
+- name: Spear of Madness
+  description: 'After any action, TFoM performs a follow-up attack: 1x AoE Polearm (100 Power), ignores damage reduction effects, if the target is broken, 2x potency and 2x hits instead when hitting that target'
+- name: Double Stat Down Debuff Effect
+  description: Double the effect of stat down debuffs on this unit (does not affect the debuff cap)
+- name: Double Res Down Debuff Effect
+  description: Double the effect of res down debuffs on this unit (does not affect the debuff cap)
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. The double effect of the TP passive and the double effect of the 3* passive stacks, so with TP2, at full health and in front row, TFoM inflicts passive 60% Phys. Def. Down and 60% Polearm/Axe/Dark Res Down just by existing The counting of "Annihilation Point" stacks is done dynamically. For example: If TFoM has 3 points and MAX Boosts his 2nd 5* skill, he will gain 6 points from the first 6 hits, then the game checks if he has 9 points; He does at this point, so it doublecasts it and he loses 9 points after the attack If both Active and Passive TP Skills are at Lv2, TFoM will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0)'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

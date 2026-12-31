@@ -5,6 +5,9 @@
 id: rocbouquet
 display_name: "Rocbouquet"
 rarity: 5
+jp_release_date: 2026-02-19
+gl_release_date: 2026-10-28
+gl_released: true
 
 # Core attributes
 job: dancer
@@ -90,6 +93,11 @@ awakening_stage: 4  # Assume max for team comp purposes
 
 # Tier ratings (from community)
 jp_tier: "S++ | 10.0"
+
+# In-game GL names from player battle screenshots. The importer applies these on re-import.
+skill_overrides:
+  - match: "Deal Elem. Lightning damage to All Foes 3 time(s)"
+    name: "Call Lightning"
 
 # Skills - parsed from markdown
 skills:
@@ -179,6 +187,7 @@ skills:
   upgrades:
   - 'Lv.96: SP Saver: 84→67'
 - skill_category: active
+  name: Call Lightning
   unlock_tier: 5★
   sp_cost: 118
   skill_type: debuff
@@ -297,4 +306,4 @@ unique_mechanics:
 # Metadata
 data_confidence: complete
 data_source: "Kit: Notion Character Index export. Roles/notes: NiaDB https://meowdb.com/db/octopath-traveler-cotc/characters/rocbouquet"
-last_updated: '2026-10-31'
+last_updated: '2026-12-27'

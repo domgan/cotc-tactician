@@ -5,6 +5,9 @@
 id: noel
 display_name: "Noel"
 rarity: 5
+jp_release_date: 2026-02-19
+gl_release_date: 2026-10-28
+gl_released: true
 
 # Core attributes
 job: thief
@@ -89,6 +92,11 @@ awakening_stage: 4  # Assume max for team comp purposes
 
 # Tier ratings (from community)
 jp_tier: "S++ | 10.0"
+
+# In-game GL name from player screenshot (2026-12-29). The importer applies it on re-import.
+skill_overrides:
+  - match: "Deal Phys. Dagger damage to All Foes (potency: 700"
+    name: "Red Drake Wave"
 
 # Skills - parsed from markdown
 skills:
@@ -233,7 +241,7 @@ skills:
   notes: 'Usage Condition: Turn 3 onwards; Uses: 2'
   ex_trigger: Turn 3 onwards
 - skill_category: special
-  name: Red Dragon Wave
+  name: Red Drake Wave
   skill_type: utility
   damage_types:
   - dagger
@@ -266,7 +274,7 @@ passives:
   unlock_tier: 3★
   effect: Raise the critical damage multiplier of Self (1.25→1.4) and raise the limit of Dagger damage augments from battle skills to 60%.
   trigger: always
-  limit_break_upgrade: 'Raise the critical damage multiplier of Self (1.25→1.4) and raise the limit of Dagger damage augments from battle skills to 60%. With “Absorption Effect”: Attack count of “Salamander Claw” and “Red Dragon Wave” becomes 2.'
+  limit_break_upgrade: 'Raise the critical damage multiplier of Self (1.25→1.4) and raise the limit of Dagger damage augments from battle skills to 60%. With “Absorption Effect”: Attack count of “Salamander Claw” and “Red Drake Wave” becomes 2.'
 - passive_category: innate
   name: Physical Resilience II
   effect: Raise own Phys. Res. by 15%.

@@ -1,0 +1,151 @@
+# Character: Rinyuu EX2
+id: rinyuu-ex2
+display_name: Rinyuu EX2
+rarity: 5
+jp_release_date: 2026-08-13
+gl_released: false
+job: dancer
+influence: fame
+weakness_coverage:
+- ice
+- wind
+- light
+hp_120: 4076
+sp_120: 774
+p_atk_120: 290
+p_def_120: 340
+e_atk_120: 527
+e_def_120: 412
+crit_120: 377
+speed_120: 437
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 28
+  skill_type: attack
+  damage_types:
+  - ice
+  target: single_enemy
+  effects:
+  - 2x Single-target Ice (90-315 Power)
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 37
+  skill_type: attack
+  damage_types:
+  - ice
+  target: aoe
+  effects:
+  - 2x AoE Ice (80-230 Power)
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 42
+  skill_type: heal
+  target: front_row
+  effects:
+  - Front Row Allies Heal (55 Power), then grant HP Regen (80 Power) for 2 turns
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 108
+  skill_type: buff
+  target: front_row
+  effects:
+  - Grant Front Row Allies 30% Ice/Wind/Light Damage Up for 2-7 turns, if Boost MAX, target All Allies instead
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 58
+  skill_type: debuff
+  target: aoe
+  effects:
+  - Inflict AoE 30% Ice/Wind/Light Res Down for 2-7 turns
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 56
+  skill_type: debuff
+  target: self
+  effects:
+  - Inflict Ice/WindLight Weakness Implant (3-8 stacks each)
+  upgrades:
+  - 'Lv.88: SP Cost: 56 -> 45'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 60
+  skill_type: debuff
+  target: aoe
+  effects:
+  - "[Channeling] Inflict AoE \"Prayer of Admonition\", then swap to back row (150-40 SP cost to channel per turn based on Boost Lv.)\n     Boost MAX: Also inflict AoE \"Prayer of Admonition+\""
+  upgrades:
+  - 'Lv.96: SP Cost: 60 -> 48'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 60
+  skill_type: buff
+  target: all_allies
+  effects:
+  - "[Channeling] Grant All Allies \"Prayer of Favor\", then swap to back row (150-40 SP cost to channel per turn based on Boost Lv.)\n     Boost MAX: Also grant All Allies \"Prayer of Favor+\""
+  upgrades:
+  - 'Lv.99: SP Cost: 60 -> 48'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 70
+  skill_type: debuff
+  target: aoe
+  effects:
+  - "[Channeling] Inflict AoE \"Prayer of Punishment\", then swap to back row (180-48 SP cost to channel per turn based on Boost Lv.)\n     Boost MAX: Also grant Row Partner \"Prayer of Punishment+\""
+  upgrades:
+  - 'Lv.100: SP Cost: 70 -> 56'
+- skill_category: tp
+  sp_cost: 158
+  skill_type: buff
+  target: front_row
+  effects:
+  - "Grant Front Row Allies Auto-Revive (25-100% of Max HP) and HP Barrier (15-105% of EX Rinyuu's Max HP) (2 times per battle)\n     Boost MAX: Front Row Allies also recover 50 SP"
+  upgrades:
+  - 'Lv.2: Boost MAX: Targets recover 100 SP and 3 BP instead'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - ice
+  target: aoe
+  effects:
+  - '[Priority][Channeling] Inflict AoE "Break Turn Extension", then 4x AoE Ice (60-160 Power) and inflict AoE "Prayer of Punishment", then grant Row Partner "Prayer of Punishment+" and swap to back row (180-48 SP cost to channel per turn based on Boost Lv.)'
+  priority: true
+  ex_trigger: Turn 9 or earlier
+  notes: 'Uses: 1'
+passives:
+- passive_category: basic
+  effect: Self "Attack" is Ice element and attacks (including "Attack") exploit Wind/Light weakness, also Self gain Magic Critical Hit and Self Boost Levels are changed to Lv.2/4/6 (uses 1/3/5 BP)
+- passive_category: innate
+  unlock_tier: 1★
+  effect: When any ally breaks an enemy, inflict AoE 30% Ice/Wind/Light Res Down and Active/Passive 50% Ice/Wind/Light Res Down Cap for 3 turns
+- passive_category: innate
+  unlock_tier: 3★
+  effect: "While in back row: Front Row Allies perform a follow-up action after their action\n     Follow-up action: 1x AoE Ice (100 Power), if any enemy is Broken, 2x hits instead, then grant that ally +1 BP Regen for 1 turn"
+- passive_category: tp
+  effect: Grant All Allies with Auto-Revive 50000 Damage Limit Up
+  upgrades:
+  - 'Lv.2: Also grant All Allies with Auto-Revive 100000 Ice/Wind/Light Damage Limit Up and Ice Weakness Exploit
+
+    At start of battle: Self gain 5 BP and Front Row Allies gain "Misfortune Ward" for 4 turns'
+unique_mechanics:
+- name: Prayer of Admonition
+  description: 50% Ice/Wind/Light Res Down
+- name: Prayer of Admonition+
+  description: 15% Elem. Atk./Elem. Def./Spd Down
+- name: Prayer of Favor
+  description: HP Regen (80 Power) and 30% Damage Taken Reduction
+- name: Prayer of Favor+
+  description: Immunity to Coma, Stillness and Charm
+- name: Prayer of Punishment
+  description: 30% Elem. Def. Down and Ice Fragility
+- name: Prayer of Punishment+
+  description: 'Perform a follow-up action after an action
+
+    Follow-up action: 2x AoE Ice (100 Power), exploit Wind/Light weakness'
+data_confidence: incomplete
+data_notes: Kit reworded from the spreadsheet's shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, all allies will gain +15,000 Damage Limit with Ice/Wind/Light attacks. Prayer of Punishment's Ice Fragility effect is permanent as long as EX Rinyuu is chaneling it (In the case of EX Auguste's special, this will allow his special to always hit 10 times on all enemies)
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

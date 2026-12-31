@@ -5,6 +5,9 @@
 id: agnea
 display_name: "Agnea"
 rarity: 5
+jp_release_date: 2023-10-28
+gl_release_date: 2025-01-23
+gl_released: true
 
 # Core attributes
 job: dancer
@@ -66,7 +69,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "D | 9.2-9.1"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then GL corrections by hand (2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Triple Bat
@@ -86,6 +89,8 @@ skills:
   target: front_row
   effects:
   - 'Raise Phys. Atk., Elem. Atk. and Critical of Entire Front Row by 15% (turns: 2-5 based on Boost Lv.).'
+  - 'At Max Boost: Reaches All Allies.'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Ode of the Charming Wind II
   unlock_tier: 1★
@@ -127,7 +132,9 @@ skills:
   effects:
   - 'Deal Elem. Wind damage to Single Foe 3 time(s) (potency: 3x65).'
   - Exploits Fan weakness (damage calculation based on Elem. Wind attack).
-  - Inflict effects based on number of allies in Fervor.
+  - 'With 4 or more allies in Fervor: Also lower Phys. Def. and Elem. Def. by 15% (turns: 2).'
+  - 'With 7 or more allies in Fervor: Also lower Phys. Res. and Elem. Res. by 15% (turns: 2).'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Archbishop’s Inspiration II
   unlock_tier: 3★
@@ -135,9 +142,11 @@ skills:
   skill_type: buff
   target: front_row
   effects:
-  - 'Raise Elem. Atk., Elem. Def. and Critical of Entire Front Row by 15% (turns: 2-5 based on Boost Lv.).'
+  - 'Raise Elem. Atk., Elem. Def. and Critical of Entire Front Row by 20% (turns: 2-5 based on Boost Lv.).'
+  - 'With 7 or more allies in Fervor: Also raise their elemental damage by 15% (turns: 2-5 based on Boost Lv.).'
   upgrades:
   - 'Lv.88: SP Saver: 74→59'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Dance of the Shining Star
   unlock_tier: 4★
@@ -156,9 +165,11 @@ skills:
   skill_type: buff
   target: front_row
   effects:
-  - 'Raise Phys. Atk., Phys. Def. and Critical of Entire Front Row by 15% (turns: 2-5 based on Boost Lv.).'
+  - 'Raise Phys. Atk., Phys. Def. and Critical of Entire Front Row by 20% (turns: 2-5 based on Boost Lv.).'
+  - 'With 7 or more allies in Fervor: Also raise their physical damage by 15% (turns: 2-5 based on Boost Lv.).'
   upgrades:
   - 'Lv.99: SP Saver: 74→59'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: Ceaseless Cyclone
   unlock_tier: 5★
@@ -207,8 +218,9 @@ skills:
   target: all_allies
   priority: true
   effects:
-  - 'Act faster during turn and raise Phys. Atk., Elem. Atk. and Critical of All Allies by 5%→10%→15% (turns: 2→3).'
-  notes: 'Uses: 1→2 Initial Gauge: 20%→30%→40% Gauge Increase: 20%/BP→25%/BP→40%/BP→80%/BP; When activated at 200% Ultimate Technique gauge:; *Requires an Awakening Stone for Ultimate Technique Awakening.'
+  - 'Act faster during turn and raise Phys. Atk., Elem. Atk. and Critical of All Allies by 10%→15%→20% (turns: 2→3).'
+  - Set the reuse turns of own Latent Power to 0.
+  notes: 'GL version per the Character Index spreadsheet (2026-12-30). Uses: 1→2 Initial Gauge: 20%→30%→40% Gauge Increase: 20%/BP→25%/BP→40%/BP→80%/BP; When activated at 200% Ultimate Technique gauge:; *Requires an Awakening Stone for Ultimate Technique Awakening.'
 
 # Passives - parsed from markdown
 passives:

@@ -1,0 +1,163 @@
+# Character: Barbara
+id: barbara
+display_name: Barbara
+rarity: 5
+jp_release_date: 2026-10-08
+gl_released: false
+job: warrior
+influence: fame
+weakness_coverage:
+- sword
+- polearm
+- lightning
+- wind
+hp_120: 4612
+sp_120: 376
+p_atk_120: 669
+p_def_120: 443
+e_atk_120: 302
+e_def_120: 326
+crit_120: 478
+speed_120: 280
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 26
+  skill_type: attack
+  damage_types:
+  - sword
+  target: single_enemy
+  effects:
+  - 2x Single-target Sword (90-180 Power)
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 28
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - 2x AoE Polearm (70-120 Power)
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 48
+  skill_type: debuff
+  target: self
+  effects:
+  - "Grant Self \"Physical/Elemental Counterattack\" for 3-6 turns\n     Counterattack: 1x Sword (75 Power) + 1x Polearm (75 Power), then inflict 15% Sword/Polearm Res Down for 2 turns"
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 52
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - "3x Single-target Polearm (85-140 Power), ignores Shield Guard\n     While not in \"Ferocity\" state: 6x hits instead"
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 60
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: random
+  effects:
+  - 3x Random-target Polearm (85-140 Power), always shaves shield
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 20
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Grant Front Row Allies "Indomitable" for 2-5 turns, if Boost MAX: Target All Allies instead'
+  upgrades:
+  - 'Lv.88: SP Cost: 20 -> 16'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 140
+  skill_type: buff
+  target: self
+  effects:
+  - Grant Self 50% Phys. Atk. Up, 50% Sword/Polearm Damage Up, 50% Active Phys. Atk. Up Cap and 50% Active Sword/Polearm Damage Up Cap for 3-6 turns
+  upgrades:
+  - 'Lv.96: SP Cost: 140 -> 112'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 96
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: aoe
+  effects:
+  - '4x AoE Polearm (55-170 Power), ignores evasion and damage nullification effects, if Boost MAX: 2x potency (becomes 170)'
+  upgrades:
+  - 'Lv.99: SP Cost: 96 -> 77'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 28
+  skill_type: mixed
+  damage_types:
+  - sword
+  target: single_enemy
+  effects:
+  - '1x Single-target Sword (170-350 Power), if Boost MAX: 3x hits instead with 200000 Damage Limit, also ignores Phys. Def./Elem. Def. Up buffs and damage reduction effects'
+  upgrades:
+  - 'Lv.100: SP Cost: 28 -> 22'
+- skill_category: tp
+  sp_cost: 40
+  skill_type: attack
+  damage_types:
+  - sword
+  - polearm
+  target: single_enemy
+  effects:
+  - 2x Single-target Sword (45-90 Power), then 3x Single-target Polearm (45-90 Power), these attacks cannot shave shields
+  upgrades:
+  - 'Lv.2: 3x Sword and 4x Polearm instead'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - sword
+  target: self
+  effects:
+  - "Grant Self 150% Potency Up for 2 turns and 2-5 stacks of \"Blazing Limit\", then grant Front Row Allies 1-4 stacks of \"Blazing Limit\", then AoE Sword based on Boost Lv. (2-5x 180-300 Power)\n     If there is a broken enemy at start of turn: Self gain 4 more stacks of \"Blazing Limit\" and +4 hits to this attack"
+  ex_trigger: No condition
+  notes: 'Uses: 2'
+- skill_category: special
+  skill_type: mixed
+  damage_types:
+  - sword
+  target: self
+  effects:
+  - "Grant Self 30% Phys. Atk. Up and 30% Sword/Polearm Damage Up for 4 turns\n     200%: Gain Countdown(2): At end of countdown, 6x AoE Sword (300 Power) with +300000 Damage Limit"
+passives:
+- passive_category: basic
+  effect: Grant Self immunity to Phys. Atk./Phys. Def./Elem. Atk./Elem. Def. Down debuffs, and Self attacks exploit Sword/Polearm/Lightning/Wind
+- passive_category: innate
+  unlock_tier: 1★
+  effect: '[Latent Power] Grant Self "Ferocity" for 2 turns'
+- passive_category: innate
+  unlock_tier: 3★
+  effect: "While there is a broken enemy: Grant Self 30% Phys. Atk. Up, 30% Sword/Polearm Damage Up and Dead Aim\n     If in \"Ferocity\" state: Also gain 100000 Damage Limit Up"
+- passive_category: tp
+  effect: "Start of battle: Grant Self +2 BP Regen for 2 turns\n     While in \"Ferocity\" state: Grant Self 100% Potency Up, 100000 Damage Limit Up and \"Indomitable\""
+  upgrades:
+  - 'Lv.2: +3 BP Regen, 150% Potency Up, 200000 Damage Limit Up instead, additionally Crit Mult changed to 1.5x and once per turn, before any ally action: 3x AoE Polearm (30 Power)'
+unique_mechanics:
+- name: Ferocity
+  description: 'Cannot use any skill other than Skill 1
+
+    When using Skill 1, triplecast it at MAX Boost with no SP/BP cost'
+- name: Blazing Limit
+  description: 500000 Damage Limit Up (1.5x effect for Barbara), lose 1 stack per damage instance dealt
+- name: Indomitable
+  description: Immunity to forced row swap and effects that prevent ability selection
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. Yes, her A4 gives no stats "Blazing Limit" does not stack with Rikku''s "Quartet of 9"; The stronger effect has its stacks used first If both Active and Passive TP Skills are at Lv2, Barbara will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0)'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

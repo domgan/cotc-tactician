@@ -1,0 +1,182 @@
+# Character: Erhardt
+id: erhardt
+display_name: Erhardt
+rarity: 5
+jp_release_date: 2026-09-24
+gl_released: false
+job: warrior
+influence: power
+weakness_coverage:
+- sword
+- dagger
+- fan
+- wind
+- light
+- dark
+hp_120: 4452
+sp_120: 376
+p_atk_120: 559
+p_def_120: 373
+e_atk_120: 507
+e_def_120: 326
+crit_120: 433
+speed_120: 340
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 38
+  skill_type: attack
+  damage_types:
+  - sword
+  - wind
+  target: single_enemy
+  effects:
+  - '"Blazing Blade": 3x Single-target Sword (65-120 Power)
+
+    "Wind God": 1x Single-target Wind (170-350 Power)'
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 22
+  skill_type: attack
+  damage_types:
+  - sword
+  - wind
+  target: aoe
+  effects:
+  - '"Blazing Blade": 1x AoE Sword (150-260 Power)
+
+    "Wind God": 1x AoE Wind (150-260 Power)'
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 32
+  skill_type: attack
+  damage_types:
+  - sword
+  - wind
+  target: single_enemy
+  effects:
+  - '"Blazing Blade": 1x Single-target Sword (230-400 Power)
+
+    "Wind God": 1x Single-target Wind (230-400 Power)'
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 36
+  skill_type: buff
+  target: self
+  effects:
+  - Self gain +1 BP Regen and 100000 Damage Limit Up for 2-5 turns
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 74
+  skill_type: buff
+  target: all_allies
+  effects:
+  - '"Blazing Blade": Grant All Allies 30% Sword Damage Up for 2-5 turns
+
+    "Wind God": Grant All Allies 30% Wind Damage Up for 2-5 turns'
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 70
+  skill_type: mixed
+  damage_types:
+  - sword
+  - wind
+  target: random
+  effects:
+  - '"Blazing Blade": 4x Random-target Sword (65-110 Power), low chance to inflict 15% Sword Res Down for 2 turns with each hit
+
+    "Wind God": 4x Random-target Wind (65-110 Power), low chance to inflict 15% Wind Res Down for 2 turns with each hit'
+  upgrades:
+  - 'Lv.88: SP Cost: 70 -> 56'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 70
+  skill_type: attack
+  damage_types:
+  - sword
+  - wind
+  target: random
+  effects:
+  - '"Blazing Blade": 5x Random-target Sword (55-100 Power)
+
+    "Wind God": 5x Random-target Wind (55-100 Power)'
+  upgrades:
+  - 'Lv.96: SP Cost: 70 -> 56'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 98
+  skill_type: attack
+  damage_types:
+  - sword
+  - wind
+  target: single_enemy
+  effects:
+  - "\"Blazing Blade\": 4x Single-target Sword (100-145 Power)\n\"Wind God\": 4x Single-target Wind (100-145 Power)\n     This attack ignores damage reduction effects and if \"True Blazing Blade\" is active, this attack has +200000 Damage Limit"
+  upgrades:
+  - 'Lv.99: SP Cost: 98 -> 78'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 59
+  skill_type: attack
+  damage_types:
+  - sword
+  - wind
+  target: single_enemy
+  effects:
+  - '"Blazing Blade": Single-target Sword based on Boost Lv. (7-10x 5-20 Power)
+
+    "Wind God": Single-target Wind based on Boost Lv. (7-10x 5-20 Power)'
+  upgrades:
+  - 'Lv.100: SP Cost: 59 -> 47'
+- skill_category: tp
+  sp_cost: 103
+  skill_type: attack
+  damage_types:
+  - sword
+  - wind
+  target: single_enemy
+  effects:
+  - "\"Blazing Blade\": 6x Single-target Sword (40-65 Power)\n\"Wind God\": 6x Single-target Wind (40-65 Power)\n     This attack does not shave shields"
+  upgrades:
+  - 'Lv.2: 8x hits instead'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - "Self recover 3 BP and gain 1-4 stacks of \"Fierceness\", then AoE 6 shield shave (cannot break)\n     Boost MAX: 12 shield shave instead"
+  ex_trigger: While there are no broken enemies
+  notes: 'Uses: 2'
+- skill_category: special
+  skill_type: buff
+  target: self
+  effects:
+  - "Self recover 100% SP and 5 BP, then gain \"True Blazing Blade\" for 9 turns\n     200%: Also gain \"Fighting Spirit\" for 3 turns and \"Undying\" for 3 turns"
+passives:
+- passive_category: basic
+  effect: "Can freely switch between \"Blazing Blade\" and \"Wind God\" styles\n     \"Blazing Blade\": Self gain 30% Phys. Atk. Up and 30% Sword Damage Up, and physical attacks exploit Dagger and Fan\n     \"Wind God\": Self gain 30% Elem. Atk. Up, 30% Wind Damage Up and Magic Critical, and elemental attacks exploit Light and Dark"
+- passive_category: innate
+  unlock_tier: 1★
+  effect: "Self gain the following effects when using a certain amount of BP:\n     1+: Crit Multiplier changed from 1.25x to 1.5x\n     2+: Gain 100% Potency Up\n     3+ and while not having \"Fierceness\": Doublecast this action if it is an attack, but the doublecasted attack will not shave shields"
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'When using an attack with 5 hit count or higher: Self recover 1 BP and gain "True Blazing Blade" for 3 turns'
+- passive_category: tp
+  effect: "Self gain the following effects while there is a broken enemy:\n     \"Blazing Blade\": Passive 60% Phys. Atk. Up Cap\n     \"Wind God\": Passive 60% Elem. Atk. Up Cap"
+  upgrades:
+  - 'Lv.2: "Blazing Blade": Also convert 60% of Elem. Atk. to Phys. Atk.
+
+    "Wind God" Also convert 60% of Phys. Atk. to Elem. Atk.'
+unique_mechanics:
+- name: True Blazing Blade
+  description: 30% Phys. Atk./Elem. Atk./Crit Up
+- name: Fierceness
+  description: Triplecast, then lose 1 stack after the attack
+- name: Fighting Spirit
+  description: BP is not consumed when used
+data_confidence: incomplete
+data_notes: Kit reworded from the spreadsheet's shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, Erhardt will gain 50000 Damage Limit Up
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

@@ -5,6 +5,9 @@
 id: yuna
 display_name: "Yuna"
 rarity: 5
+jp_release_date: 2026-06-18
+gl_release_date: 2026-12-02
+gl_released: true
 
 job: cleric
 influence: domination
@@ -73,6 +76,12 @@ has_limit_break: true
 awakening_stage: 4
 
 unique_mechanics:
+  - name: "Summon follow-ups"
+    description: |
+      After Yuna or her row partner acts, Yuna attacks again; hits scale with BP spent. Only one summon at a time; it lasts until
+      replaced or she dies. Valefor: 1-4x AoE Wind, always shaves shields, 10% P/E.Def down. Ixion: 3-6x single Lightning (65), ignores
+      evasion, 10% P/E.Atk down. Anima: 1-4x single Dark (300), ignores defense buffs and damage reduction. Bahamut: 1-4x AoE Fire (250).
+      (Character Index spreadsheet (Frog, Aki et al., export 2026-12-30))
   - name: "Summon effects (Aeons)"
     description: |
       Valefor / Ixion / Anima / Bahamut skills grant self and row partner the matching summon
@@ -202,15 +211,14 @@ skills:
     effects:
       - "Deal Fire damage to all foes 4 times (potency: 105/115/150/200), exploiting Ice, Lightning, Wind, Light and Dark weaknesses, and ignoring full-dodge and full-block effects."
       - "At Max Boost while an enemy is broken: cast again at no SP cost."
-  - skill_category: active
-    unlock_tier: Awakening
+  - skill_category: tp
     sp_cost: 240
     skill_type: heal
     target: all_allies
     effects:
       - "Restore HP of the entire front and back row (25%/50%/75%/100% of max HP), then grant auto-revive (restoring 25% of max HP); triggers immediately on KO."
       - "Usable twice per battle."
-    notes: "NiaDB labels this skill 'Awakening'. Whether GL unlocks it via Blessing of the Lantern is unverified."
+    notes: "Lantern skill. At Lv.1 it only grants the auto-revive; the heal needs Lv.2 (Character Index spreadsheet (Frog, Aki et al., export 2026-12-30))."
   - skill_category: active
     skill_type: mixed
     damage_types: [fire]
@@ -252,12 +260,11 @@ passives:
     unlock_tier: 3★
     effect: "While any Summon effect (Valefor, Ixion, Anima, Bahamut) or the Sending effect is active: grant the entire front row +100,000 Damage Limit, a 1.4x crit damage multiplier (normally 1.25x), and the ability to land critical hits with elemental attacks."
     trigger: "Summon or Sending active"
-  - passive_category: innate
+  - passive_category: tp
     name: "Great Summoner of Spira"
-    unlock_tier: Awakening
     effect: "After consuming 3+ BP or while an enemy is broken: exploit Fire, Ice, Lightning, Wind, Light and Dark weaknesses with elemental attacks (except basic attack). After consuming 3+ BP while an enemy is broken: also raise own Damage Limit by 300,000. While a Summon or Sending effect is active: gain BP recovery +1 and potency +100%."
     trigger: "3+ BP or broken enemy"
-    notes: "NiaDB labels this passive 'Awakening'."
+    notes: "Lantern passive. BP recovery +1 and potency +100% need Lv.2. The spreadsheet requires 3+ BP AND a broken enemy for the all-element exploit; NiaDB says OR. Unverified on GL."
   - passive_category: innate
     name: "Elemental Resilience"
     effect: "Raise own Fire and Ice Res. by 10%, Lightning and Wind Res. by 10%, and Light and Dark Res. by 10%."
@@ -271,4 +278,4 @@ passives:
 data_confidence: incomplete
 data_notes: "JP kit from NiaDB. GL kit not yet compared. GL in-game skill names not captured; names in notes are Reddit fan translations of JP."
 data_source: "Kit: https://meowdb.com/db/octopath-traveler-cotc/characters/yuna (JP kit, 2026-09-04). Strategy: Reddit r/OctopathCotC (June-Oct 2026)."
-last_updated: '2026-12-04'
+last_updated: '2026-12-31'

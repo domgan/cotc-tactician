@@ -1,0 +1,159 @@
+# Character: Rondo EX2
+id: rondo-ex2
+display_name: Rondo EX2
+rarity: 5
+jp_release_date: 2026-09-10
+gl_released: false
+job: thief
+influence: fame
+weakness_coverage:
+- sword
+- polearm
+- dagger
+- axe
+- bow
+- staff
+- tome
+- fan
+hp_120: 4122
+sp_120: 432
+p_atk_120: 583
+p_def_120: 300
+e_atk_120: 356
+e_def_120: 303
+crit_120: 488
+speed_120: 545
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 38
+  skill_type: attack
+  damage_types:
+  - dagger
+  target: single_enemy
+  effects:
+  - 3x Single-target Dagger (65-120 Power)
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 38
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: aoe
+  effects:
+  - 1x AoE Dagger (150-260 Power), inflict 15% Phys. Def. Down for 2 turns
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 54
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: random
+  effects:
+  - 4x Random-target Dagger (45-90 Power), inflict 10% Phys. Def. Down for 2 turns with each hit
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 76
+  skill_type: attack
+  damage_types:
+  - dagger
+  target: aoe
+  effects:
+  - 3x AoE Dagger (65-115 Power), always shaves Shield Points
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 50
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: random
+  effects:
+  - 2x Random-target Dagger (75-150 Power), then gain +2 BP Regen for 2 turns
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 70
+  skill_type: buff
+  target: front_row
+  effects:
+  - Grant Front Row Allies 20% Phys. Atk./Spd Up and 20% Dagger Damage Up for 2-5 turns
+  upgrades:
+  - 'Lv.88: SP Cost: 70 -> 56'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 65
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: single_enemy
+  effects:
+  - '[Priority] 3x Single-target Dagger (55-100 Power), always shaves Shield Points, then inflict 15% Spd Down and 15% Dagger Res Down for 2 turns'
+  priority: true
+  upgrades:
+  - 'Lv.96: SP Cost: 65 -> 52'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 77
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: random
+  effects:
+  - '4x Random-target Dagger (35-75 Power), if using 1+ BP: Gain Countdown(2): At end of countdown, grant Self and Front Row Allies except Self 150000 Damage Limit Up for 3 turns'
+  upgrades:
+  - 'Lv.99: SP Cost: 77 -> 62'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 84
+  skill_type: attack
+  damage_types:
+  - dagger
+  target: aoe
+  effects:
+  - "2x AoE Dagger (115-190 Power)\n     Deal additional hits based on turn order: 3rd and above: +3 hits / 4th: +2 hits / 5th: +1 hit / 6th and below: +0 hit"
+  upgrades:
+  - 'Lv.100: SP Cost: 84 -> 67'
+- skill_category: tp
+  sp_cost: 56
+  skill_type: attack
+  damage_types:
+  - dagger
+  target: single_enemy
+  effects:
+  - "1x Single-target Dagger (290-500 Power), if Self action order is 1st: 2x hits instead\n     Boost MAX: Also ignores evasion and damage nullification effects"
+  upgrades:
+  - 'Lv.2: Gain the 2x hits effect if Self action order is 3rd or above instead, and this attack also has +500000 Damage Limit'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: aoe
+  effects:
+  - '[Priority] AoE Dagger based on Boost Lv. (5x 65 ~ 8x 110 Power), always shaves Shield Points, then gain Doublecast for 6 turns'
+  priority: true
+  ex_trigger: First 9 turns
+  notes: 'Uses: 2'
+passives:
+- passive_category: basic
+  effect: Gain 20% Weakness Damage Up, and attacks also exploit Sword weakness
+- passive_category: innate
+  unlock_tier: 1★
+  effect: "When any Ally except Self attacks an enemy, Self perform a follow-up action\n     Follow-up action: 1x AoE Dagger (50 Power), always shaves Shield Points, +2 hits on unbroken enemies, then EX2 Rondo recovers 1 BP"
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'While there is a Broken enemy: Self attacks exploit Sword/Polearm/Dagger/Axe/Bow/Staff/Tome/Fan weakness, and convert 75% of Elem. Atk. to Phys. Atk.'
+- passive_category: tp
+  effect: 'Start of battle: Gain Doublecast for 3 turns'
+  upgrades:
+  - 'Lv.2: Gain Doublecast for 6 turns instead. Also, when an ally breaks an enemy, grant Self and Front Row Allies except Self 150% Dagger Potency Up and Guaranteed Crit for 3 turns'
+unique_mechanics:
+- name: Shining Blade
+  description: 200000 Dagger Damage Limit Up
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, EX2 Rondo will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0)'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

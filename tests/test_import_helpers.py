@@ -233,7 +233,7 @@ def test_skill_override_keeps_base_sp_and_notes_levelled_cost(tmp_path):
         if s.get("name") == "In-Game Name"
     )
     assert skill["sp_cost"] == 88
-    assert "In-game SP at owner's level: 70" in skill["notes"]
+    assert "In-game GL SP on a leveled unit: 70" in skill["notes"]
 
 
 def test_update_skips_hand_edited_kit(tmp_path):

@@ -1,0 +1,158 @@
+# Character: Crimson Condemner
+id: crimson-condemner
+display_name: Crimson Condemner
+rarity: 5
+jp_release_date: 2026-11-05
+gl_released: false
+job: cleric
+influence: power
+weakness_coverage:
+- staff
+- tome
+- dark
+hp_120: 4052
+sp_120: 540
+p_atk_120: 536
+p_def_120: 392
+e_atk_120: 465
+e_def_120: 454
+crit_120: 358
+speed_120: 311
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 29
+  skill_type: mixed
+  damage_types:
+  - staff
+  target: single_enemy
+  effects:
+  - '3x Single-target Staff (55-100 Power). If self has HP Barrier: Inflict 15% Staff Res Down for 2 turns.'
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 42
+  skill_type: buff
+  target: front_row
+  effects:
+  - Grant front row allies HP Barrier (10-40% of self Max HP).
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 22
+  skill_type: attack
+  damage_types:
+  - staff
+  target: aoe
+  effects:
+  - '1x AoE Staff (120-220 Power). If self has HP Barrier: 2x hits instead.'
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 46
+  skill_type: mixed
+  damage_types:
+  - staff
+  target: random
+  effects:
+  - 4x Random-target Staff (35-75 Power), low chance to inflict 15% Staff Res Down for 2 turns per hit.
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 80
+  skill_type: debuff
+  target: aoe
+  effects:
+  - 'Inflict AoE 30% Phys. Def./Elem. Def. Down for 2-5 turns. If self has HP Barrier: Also inflict 30% Staff Res Down for 2-5 turns.'
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 95
+  skill_type: buff
+  target: front_row
+  effects:
+  - Grant front row allies 30% Phys. Atk./Elem. Atk. Up for 2-5 turns. If the target is a Cleric, also grant HP Barrier (30% of self Max HP).
+  upgrades:
+  - 'Lv.88: SP Cost: 95 -> 76'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 54
+  skill_type: attack
+  damage_types:
+  - staff
+  target: aoe
+  effects:
+  - '3x AoE Staff (55-100 Power). If self has HP Barrier: 5x hits instead.'
+  upgrades:
+  - 'Lv.96: SP Cost: 54 -> 43'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 168
+  skill_type: buff
+  target: all_allies
+  effects:
+  - '[Priority] Grant all allies 30% Physical/Elemental Damage Up, 100000 Damage Limit Up, and Staff/Tome/Dark Weakness Exploit for 2-5 turns. If the target is a Cleric or Scholar, 200000 Damage Limit Up instead.'
+  priority: true
+  upgrades:
+  - 'Lv.99: SP Cost: 168 -> 134'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 106
+  skill_type: mixed
+  damage_types:
+  - staff
+  target: single_enemy
+  effects:
+  - 3x Single-target Staff (110-180 Power) with +100000 Damage Limit, then grant self HP Barrier (100% of self Max HP).
+  upgrades:
+  - 'Lv.100: SP Cost: 106 -> 85'
+- skill_category: tp
+  sp_cost: 300
+  skill_type: attack
+  damage_types:
+  - staff
+  target: single_enemy
+  effects:
+  - "2x Single-target Staff (265-450 Power) with +100000 Damage Limit. This attack gains the following effects based on self HP Barrier:\n     2000+: +200000 Damage Limit instead.\n     3000+: +300000 Damage Limit and 3x hits instead."
+  upgrades:
+  - 'Lv.2: 4000+: +400000 Damage Limit and 4x hits instead.
+
+    5000+: +500000 Damage Limit and 5x hits instead.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - staff
+  target: aoe
+  effects:
+  - "3x AoE Staff (110-160 Power) with +500000 Damage Limit, this attacks ignores Phys. Def./Elem. Def. Up buffs and damage reduction effects.\nThis attack gains the following effects based on self HP Barrier:\n     4000+: 4x hits instead.\n     5000+: 5x hits instead.\n     6000+: 6x hits instead."
+  ex_trigger: While there is a broken enemy
+  notes: 'Uses: 2'
+- skill_category: special
+  skill_type: buff
+  target: self
+  effects:
+  - "Grant self 200% Potency Up, 30% Max HP Up, 30% Phys. Atk. Up and Dead Aim for 4 turns, then grant all allies HP Barrier (50% of self Max HP). Also grant all Cleric/Scholar allies (except self) 60% Phys. Def. to Phys. Atk. Conversion and 60% Elem. Def. to Elem. Atk. Conversion (based on self stats) for 4 turns. \n200%: Also grant all allies 30% Physical/Elemental Damage Up and 200000 Damage Limit Up for 4 turns."
+  notes: "Text above is Lv20. Lv1: Grant self 200% Potency Up, 10% Max HP Up, 10% Phys. Atk. Up and Dead Aim for 3 turns, then grant all allies HP Barrier (50% of self Max HP). Also grant all Cleric/Scholar allies (except self) 60% Phys. Def. to Phys. Atk. Conversion and 60% Elem. Def. to Elem. Atk. Conversion (based on self stats) for 3 turns. \n200%: Also grant all allies 10% Physical/Elemental Damage Up and 100000 Damage Limit Up for 4 turns. Lv10: Grant self 200% Potency Up, 20% Max HP Up, 20% Phys. Atk. Up and Dead Aim for 4 turns, then grant all allies HP Barrier (50% of self Max HP). Also grant all Cleric/Scholar allies (except self) 60% Phys. Def. to Phys. Atk. Conversion and 60% Elem. Def. to Elem. Atk. Conversion (based on self stats) for 4 turns. \n200%: Also grant all allies 20% Physical/Elemental Damage Up and 150000 Damage Limit Up for 4 turns."
+passives:
+- passive_category: basic
+  effect: Attacks exploit Tome/Dark weakness.
+- passive_category: innate
+  unlock_tier: 1★
+  effect: 'All Cleric and Scholar allies gain 50% Passive Physical/Elemental Damage Up Cap. If self has HP Barrier: Grant self 60% Phys. Def. to Phys. Atk. Conversion and 60% Elem. Def. to Elem. Atk. Conversion (based on self stats).'
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'While there is a broken enemy, grant all allies 15% Physical/Elemental Damage Up. If self has HP Barrier at the same time: Also grant 100000 Damage Limit Up. If there are at least 2 Clerics/Scholars in the party, double the effects of this passive.'
+- passive_category: tp
+  effect: 'Start of battle: Grant self HP Barrier (100% of self Max HP).
+
+    When a front row ally hits a weakness, self perform a follow-up action.
+
+    Follow-up action: 1x AoE Staff (50 Power), then inflict Staff Weakness Implant (6 stacks). If the target has either no Staff Weakness Implant or at least 6 stacks of Staff Weakness Implant: Power x3.'
+  upgrades:
+  - 'Lv.2: Start of battle: Grant self HP Barrier (200% of max HP) instead, and also grant all Cleric/Scholar allies 100% Ultimate Technique gauge.
+
+    The follow-up action becomes 2x AoE Staff instead.'
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, Crimson Condemner will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0)'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

@@ -1,0 +1,161 @@
+# Character: Primrose EX2
+id: primrose-ex2
+display_name: Primrose EX2
+rarity: 5
+jp_release_date: 2026-09-24
+gl_released: false
+job: cleric
+influence: power
+weakness_coverage:
+- staff
+- fire
+- lightning
+- wind
+hp_120: 3962
+sp_120: 540
+p_atk_120: 316
+p_def_120: 352
+e_atk_120: 585
+e_def_120: 424
+crit_120: 488
+speed_120: 376
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 27
+  skill_type: attack
+  damage_types:
+  - wind
+  target: single_enemy
+  effects:
+  - 3x Single-target Wind (55-100 Power)
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 24
+  skill_type: heal
+  target: single_ally
+  effects:
+  - 'Single-Ally Heal (160 Power), if Boost MAX: Target front row instead'
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 30
+  skill_type: debuff
+  target: single_enemy
+  effects:
+  - Inflict Single-Enemy 15% Phys. Def./Elem. Def. Down And 15% Critical Resistance Down for 2-5 turns
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 45
+  skill_type: mixed
+  damage_types:
+  - wind
+  target: aoe
+  effects:
+  - 2x AoE Wind (80-130 Power), then inflict 15% Elem. Def. Down for 2 turns
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 48
+  skill_type: mixed
+  damage_types:
+  - staff
+  target: single_enemy
+  effects:
+  - 2x Single-Target Staff (90-180 Power), inflict 10% Phys. Def./Elem. Def. Down for 2 turns, then recover 1% of damage dealt as SP
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 87
+  skill_type: buff
+  target: front_row
+  effects:
+  - "Grant Front Row Allies HP Regen (110 Power), 15% Phys. Atk./Nag Up and 15% Critical Damage Up for 2-5 turns\n     Boost MAX: Target all allies instead"
+  upgrades:
+  - 'Lv.88: SP Cost: 87 -> 70'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 67
+  skill_type: mixed
+  damage_types:
+  - wind
+  target: random
+  effects:
+  - "6x Random-target Wind (25--50 Power), low chance to inflict 15% Wind Res Down for 2 turns per hit\n     Boost MAX: 8x hits instead"
+  upgrades:
+  - 'Lv.96: SP Cost: 67 -> 54'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 128
+  skill_type: mixed
+  damage_types:
+  - wind
+  target: aoe
+  effects:
+  - 4x AoE Wind (55-85 Power), always shaves shield, then 15% Phys. Def./Elem. Def. Down and 15% Critical Resistance Down for 2-5 turns
+  upgrades:
+  - 'Lv.99: SP Cost: 128 -> 102'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 110
+  skill_type: mixed
+  damage_types:
+  - wind
+  target: single_enemy
+  effects:
+  - "2x Single-target Wind (150-260 Power), this attack ignores Phys. Def./Elem. Def. Up buffs and damage reduction effects and has +250000 Damage Limit, additionally power x1.5 if the target is broken\n     Boost MAX: Doublecast this"
+  upgrades:
+  - 'Lv.100: SP Cost: 110 -> 88'
+- skill_category: tp
+  sp_cost: 300
+  skill_type: attack
+  damage_types:
+  - wind
+  target: single_enemy
+  effects:
+  - 3x Single-target Wind (180-300 Power), this attack always crits
+  upgrades:
+  - 'Lv.2: This attack has +250000 Damage Limit and gains power x1.5 if the target is broken
+
+    Additionally, if Boost MAX: Doublecast this'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - Self gain SP Regen (20% of Max SP) and +3 BP Regen for 6-9 turns, then gain 30% Crit Up and 750000 Super Critical Damage Limit Up for 4 turns
+  ex_trigger: No condition
+  notes: 'Uses: 1'
+- skill_category: special
+  skill_type: debuff
+  target: self
+  effects:
+  - '[Priority] Self gain 50% Damage Reduction, then grant Front Row Allies HP Barrier (40% of self Max HP), "Physical Dodge" (2 stacks) and "Elemental Dodge" (2 stacks)
+
+    200%: Double the HP Barrier effect, and additionally inflict AoE "Miss Physical Attacks" (2 stacks) and "Miss Elemental Attacks" (2 stacks)'
+  priority: true
+passives:
+- passive_category: basic
+  effect: Elemental attacks exploit Staff/Fire/Lightning weakness
+- passive_category: innate
+  unlock_tier: 1★
+  effect: 'Grant Front Row Allies 30% Elem. Atk./Crit Up, 30% Critical Damage Up, 50000 Damage Limit Up and Magic Critical Hit
+
+    While in Front Row: Also grant 50000 Wind Damage Limit Up and Passive 60% Wind Damage Up Cap'
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'When using 3+ BP: The attack gains Dead Aim and can proc Super Critical'
+- passive_category: tp
+  effect: Self gain 100000 Super Critical Damage Limit Up
+  upgrades:
+  - 'Lv.2: Damage cap effect increased to 250000, and while there is a broken enemy, gain 100% Potency Up'
+unique_mechanics:
+- name: Critical Resistance Down
+  description: Reduce Critical Resistance
+- name: Super Critical
+  description: Crit multiplier increased to 1.4x, and after proccing a critical hit, perform another critical hit check (ignores Dead Aim effects). If this second critical hit check is successful, the attack is considered a Super Critical with a crit multiplier of 2x
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, EX2 Primrose will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0)'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31

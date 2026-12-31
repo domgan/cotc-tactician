@@ -5,6 +5,9 @@
 id: tithi
 display_name: "Tithi"
 rarity: 5
+jp_release_date: 2021-12-01
+gl_release_date: 2023-04-05
+gl_released: true
 
 # Core attributes
 job: dancer
@@ -68,7 +71,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "C (5.99 - 5.00)"
 jp_tier: "D | 9.2-9.1"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then GL corrections by hand (2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Ode to Lightning II
@@ -157,9 +160,11 @@ skills:
   hit_count: 2x
   power: 2x105
   effects:
-  - 'Deal Elem. Lightning damage to All Foes 2 time(s) (potency: 2x105), lower Phys. Atk. Down and Elem. Atk. by 15% (turns: 2/stacks during Max Boost), and lower Phys. Def. and Elem. Def. by 15% at Max Boost (turns: 2).'
+  - 'Deal Elem. Lightning damage to All Foes 2 time(s) (potency: 2x105) and lower Phys. Atk., Elem. Atk., Phys. Def. and Elem. Def. by 15% (turns: 3).'
+  - 'At Max Boost: Attack count becomes 3.'
   upgrades:
   - 'Lv.99: SP Saver: 80→64'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: active
   name: General’s March III
   unlock_tier: 5★
@@ -177,10 +182,12 @@ skills:
   damage_types:
   - lightning
   target: single_enemy
-  power: '230'
+  power: '4x55-100'
   effects:
-  - 'Deal Elem. Lightning damage to Single Foe (potency: 230).'
-  - 'At Max Boost: Attack count is increased by one.'
+  - 'Deal Elem. Lightning damage to Single Foe 4 time(s) (potency: 4x55-100 based on Boost Lv.).'
+  - 'At Max Boost: Attack count becomes 5.'
+  hit_count: 4x
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - skill_category: ex
   name: Dance of Elevation
   skill_type: buff
@@ -194,26 +201,28 @@ skills:
   skill_type: utility
   damage_types:
   - lightning
-  target: front_row
+  target: aoe
   power: 440→525→655
   effects:
-  - 'Deal Elem. Lightning damage to Single Foe (potency: 440→525→655) and restore BP of Entire Front Row by 1.'
-  - 'Grant Damage Limit Up when using this Ultimate Technique (effect: 100,000).'
-  notes: 'Uses: 1→2 Initial Gauge: 20%→30%→40% Gauge Increase: 15%/BP→20%/BP→30%/BP; When activated at 200% Ultimate Technique gauge:; *Requires an Awakening Stone at Lv. 10.'
+  - 'Deal Elem. Lightning damage to All Foes (potency: 440→525→655) and restore BP of Entire Front Row by 2.'
+  - Damage Limit of this Ultimate Technique is increased by 100,000.
+  notes: 'GL version per the Character Index spreadsheet (2026-12-30). Uses: 1→2 Initial Gauge: 20%→30%→40% Gauge Increase: 15%/BP→20%/BP→30%/BP; When activated at 200% Ultimate Technique gauge:; *Requires an Awakening Stone at Lv. 10.'
 
 # Passives - parsed from markdown
 passives:
 - passive_category: innate
   name: BP Recovery Boost
   unlock_tier: 1★
-  effect: 'Start of battle: Raise BP recover amount of Self by 1 (turns: 2).'
+  effect: 'Start of battle: Gain Dead Aim (guaranteed critical hits) (turns: 1) and raise potency of Self by 100% (turns: 1/Turns cannot be extended/Does not stack).'
   trigger: battle_start
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - passive_category: innate
   name: BP Rec. Boost When Damaged
-  effect: '(3★) 25% chance to raise BP recovery by 1 when hit (turns: 1). *Triggers once even when taking multiple-hit damage.'
+  effect: 'When consuming 3 BP to use a skill, raise BP recovery of Self by 1 (turns: 1).'
   trigger: always
-  upgrades:
-  - 'Upgraded: (6★) 50% chance to raise BP recovery by 1 when hit (turns: 1). *Triggers once even when taking multiple-hit damage.'
+  unlock_tier: 3★
+  limit_break_upgrade: 'When consuming 3 BP to use a skill, raise BP recovery of Self by 1 (turns: 2).'
+  notes: GL version per the Character Index spreadsheet (2026-12-30).
 - passive_category: innate
   name: Wind Resilience
   effect: Raise own Wind Res. by 20%.

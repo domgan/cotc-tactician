@@ -1,0 +1,163 @@
+# Character: Sonia EX
+id: sonia-ex
+display_name: Sonia EX
+rarity: 5
+jp_release_date: 2026-10-22
+gl_released: false
+job: apothecary
+influence: wealth
+weakness_coverage:
+- dagger
+- axe
+- wind
+hp_120: 4460
+sp_120: 458
+p_atk_120: 565
+p_def_120: 442
+e_atk_120: 346
+e_def_120: 368
+crit_120: 418
+speed_120: 351
+has_limit_break: true
+has_blessing_of_lantern: true
+skills:
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 7
+  skill_type: attack
+  damage_types:
+  - axe
+  target: single_enemy
+  effects:
+  - '1x Single-target Axe (140-300 Power), if Boost MAX: 2x hits instead'
+- skill_category: active
+  unlock_tier: Initial
+  sp_cost: 22
+  skill_type: attack
+  damage_types:
+  - axe
+  target: aoe
+  effects:
+  - '1x AoE Axe (120-220 Power), if Boost MAX: 2x hits instead'
+- skill_category: active
+  unlock_tier: 1★
+  sp_cost: 73
+  skill_type: debuff
+  target: self
+  effects:
+  - 'Inflict 30% Phys. Atk./Elem. Atk. Down for 2-5 turns, if Boost MAX: Also inflict Axe/Wind Weakness Implant (6 stacks each)'
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 30
+  skill_type: buff
+  target: front_row
+  effects:
+  - 'Remove basic ailments from Front Row Allies and grant them Basic Ailment Immunity for 1-4 turns, if Boost MAX: Target All Allies instead'
+- skill_category: active
+  unlock_tier: 2★
+  sp_cost: 23
+  skill_type: mixed
+  damage_types:
+  - axe
+  target: single_enemy
+  effects:
+  - '1x Single-target Axe (140-300 Power) then grant Self +1 BP Regen for 1 turn, if Boost MAX: 2x hits instead'
+- skill_category: active
+  unlock_tier: 3★
+  sp_cost: 186
+  skill_type: heal
+  target: front_row
+  effects:
+  - "[Priority] Grant Front Row Allies 20% Phys. Atk. Up and 20% Axe Damage Up for 2-5 turns, grant Self an End of Turn Effect (activates 1-4 times), but remove other End of Turn Effects on self\n     End of Turn Effect: Heal All Allies (90 Power), then Self swap to back row"
+  priority: true
+  upgrades:
+  - 'Lv.88: SP Cost: 186 -> 149'
+- skill_category: active
+  unlock_tier: 4★
+  sp_cost: 204
+  skill_type: mixed
+  damage_types:
+  - axe
+  target: self
+  effects:
+  - "[Priority] Grant Self an End of Turn Effect (activates 1-4 times), but remove other End of Turn Effects on self\n     End of Turn Effect: 4x AoE Axe (50 Power), always shaves shields but cannot break, then Self swap to back row"
+  priority: true
+  upgrades:
+  - 'Lv.96: SP Cost: 204 -> 163'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 78
+  skill_type: mixed
+  damage_types:
+  - axe
+  target: single_enemy
+  effects:
+  - "2x Single-target Axe (150-260 Power), this attack has +300000 Damage Limit if the target is broken\n     Boost MAX: This attack also ignores Phys. Def./Elem. Def. Up buffs and damage reduction effects"
+  upgrades:
+  - 'Lv.99: SP Cost :78 -> 62'
+- skill_category: active
+  unlock_tier: 5★
+  sp_cost: 66
+  skill_type: mixed
+  damage_types:
+  - axe
+  target: single_enemy
+  effects:
+  - "1x Single-target Axe (230-400 Power), medium chance to inflict 30% Phys. Def./Elem. Def. Down for 1 turn\n     This attack has +100000 Damage Limit Up if the target is broken\n     Boost MAX: 2x hits instead, and this attack ignores Phys. Def./Elem. Def. Up buffs and damage reduction effects"
+  upgrades:
+  - 'Lv.100: SP Cost: 66 -> 53'
+- skill_category: tp
+  sp_cost: 25
+  skill_type: attack
+  damage_types:
+  - axe
+  target: random
+  effects:
+  - '3x Random-target Axe (35-75 Power), if Boost MAX: 4x hits instead'
+  upgrades:
+  - 'Lv.2: 4x hits instead (5x if Boost MAX)'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - axe
+  target: aoe
+  effects:
+  - "[Priority] Inflict AoE 30% Phys. Res. Down for 4 turns, then grant Self an End of Turn Effect (activates 4 times), but remove other End of Turn Effects on self\n     End of Turn Effect: 2x AoE Axe (180-300 Power), then Front Row Allies recover 2 BP, then Self swap to back row"
+  priority: true
+  ex_trigger: First 8 turns
+  notes: 'Uses: 2'
+- skill_category: special
+  skill_type: mixed
+  damage_types:
+  - axe
+  target: aoe
+  effects:
+  - '[Priority] 3x AoE Axe (185 Power), this attack has +250000 Damage Limit, and +750000 more if the target is broken
+
+    200%: 6x hits instead, and grant Self 200% Potency Up for 4 turns, then grant All Allies 200000 Damage Limit Up, 60% of EX Sonia''s Phys. Def. to Phys. Atk. Conversion and 50% of EX Sonia''s Elem. Def. to Elem. Atk. Conversion for 4 turns'
+  priority: true
+  notes: 'Text above is Lv20. Lv1: [Priority] 3x AoE Axe (130 Power), this attack has +250000 Damage Limit, and +750000 more if the target is broken
+
+    200%: 6x hits instead, and grant Self 200% Potency Up for 3 turns, then grant All Allies 100000 Damage Limit Up, 60% of EX Sonia''s Phys. Def. to Phys. Atk. Conversion and 50% of EX Sonia''s Elem. Def. to Elem. Atk. Conversion for 3 turns Lv10: [Priority] 3x AoE Axe (150 Power), this attack has +250000 Damage Limit, and +750000 more if the target is broken
+
+    200%: 6x hits instead, and grant Self 200% Potency Up for 4 turns, then grant All Allies 150000 Damage Limit Up, 60% of EX Sonia''s Phys. Def. to Phys. Atk. Conversion and 50% of EX Sonia''s Elem. Def. to Elem. Atk. Conversion for 4 turns'
+passives:
+- passive_category: basic
+  effect: Grant Self 30% Weakness Damage Up and attacks exploit Dagger/Wind weakness
+- passive_category: innate
+  unlock_tier: 1★
+  effect: 'At start of action, if using 3+ BP: Grant Front Row Allies 30% Phys. Atk. Up for 2 turns, and if Self is in back row, also grant Self 30% Phys. Atk. Up for 2 turns'
+- passive_category: innate
+  unlock_tier: 3★
+  effect: 'When swapping to Front Row and using 3+ BP at the same time: Grant Self Triplecast, 200% Potency Up and Guaranteed Crit'
+- passive_category: tp
+  effect: 'When an ally breaks an enemy: Grant All Allies 1 BP Stock'
+  upgrades:
+  - 'Lv.2: While there is a broken enemy: Grant Self 200000 Damage Limit Up, and if using 3+ BP, Self Axe attacks have +300000 Damage Limit'
+data_confidence: incomplete
+data_notes: 'Kit reworded from the spreadsheet''s shorthand; skill names are not in the source. If both Active and Passive TP Skills are at Lv2, EX Sonia will gain a damage cap multiplier (affecting all sources of damage cap up) depending on the skill''s power value.
+
+  Damage Limit Multiplier = Displayed Skill Power multiplied by 0.0025 then added to 0.75 (minimum multiplier is x1.0)'
+data_source: Community Character Index spreadsheet (Character Index 2026-12-30)
+last_updated: 2026-12-31
