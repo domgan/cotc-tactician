@@ -204,6 +204,10 @@ def boss_to_dict(boss: Boss) -> dict:
     }
 
     result["weaknesses"] = weaknesses_to_dict(boss.weaknesses)
+    if boss.rank_variants:
+        result["rank_variants"] = {
+            rank: stats.model_dump(exclude_none=True) for rank, stats in boss.rank_variants.items()
+        }
 
     # Handle multi-enemy encounters
     if boss.enemies:

@@ -700,6 +700,15 @@ class HpThreshold(BaseModel):
     locked_weaknesses: list[str] = Field(default_factory=list)  # Weaknesses that lock
 
 
+class RankStats(BaseModel):
+    """Stats of one Adversary Log rank (1-3). EX ranks have their own boss files."""
+
+    shield_count: int | None = None
+    hp: int | None = None
+    speed: int | None = None
+    level: int | None = None
+
+
 class RoleRequirement(BaseModel):
     """Required role for a boss."""
 
@@ -734,6 +743,7 @@ class Boss(BaseModel):
     level: int | None = None  # Boss level (100, 120, etc.)
 
     # EX Fight / Adversary Log fields
+    rank_variants: dict[str, RankStats] = Field(default_factory=dict)  # rank1 to rank3
     base_boss_id: str | None = None  # For EX variants, references base boss
     ex_rank: ExRank | None = None  # EX difficulty rank
     actions_per_turn: int = 1  # How many actions boss takes per turn

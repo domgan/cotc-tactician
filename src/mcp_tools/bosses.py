@@ -42,7 +42,8 @@ def get_boss(boss_id: str) -> dict | str:
         boss_id: The boss's unique ID (e.g., "120npc-dignified-tutor").
 
     Returns:
-        Full boss details including mechanics and requirements.
+        Full boss details including mechanics and requirements. rank_variants lists shields,
+        HP and speed per rank (1-3) when known; use get_ex_variants for EX ranks.
     """
     retrieval = get_retrieval()
 
