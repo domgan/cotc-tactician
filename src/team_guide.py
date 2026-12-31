@@ -2,49 +2,25 @@
 
 from __future__ import annotations
 
-import functools
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-EX_SCALING_PATTERNS: dict[str, Any] = {
-    "ex1": {
-        "hp_multiplier": "~2x base",
-        "speed_bonus": "+50-100",
-        "actions_per_turn": 2,
-        "shield_bonus": "+3-5",
-        "provoke_immunity": True,
-        "recommended_hp": 3000,
-    },
-    "ex2": {
-        "hp_multiplier": "~3x base",
-        "speed_bonus": "+100-150",
-        "actions_per_turn": "2-3",
-        "shield_bonus": "+5-7",
-        "provoke_immunity": True,
-        "recommended_hp": 3500,
-    },
-    "ex3": {
-        "hp_multiplier": "~5x base",
-        "speed_bonus": "+150-250",
-        "actions_per_turn": 3,
-        "shield_bonus": "+8-12",
-        "provoke_immunity": True,
-        "recommended_hp": 4000,
-        "notes": (
-            "Extreme difficulty. Requires speedkill (Solon+Primrose EX) or full turtle strategy."
-        ),
-    },
-}
+
+def _load_reference(data_dir: Path, name: str) -> dict[str, Any]:
+    """Read data/reference/<name>.yaml fresh, so edits show up without a server restart."""
+    return yaml.safe_load((data_dir / "reference" / f"{name}.yaml").read_text(encoding="utf-8"))
 
 
-@functools.lru_cache(maxsize=4)
-def _load_llm_guidelines_yaml(data_dir_str: str) -> dict[str, Any]:
-    """Parse llm_guidelines.yaml once per resolved data_dir path."""
-    path = Path(data_dir_str) / "reference" / "llm_guidelines.yaml"
-    with path.open(encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+def _build_ex_scaling_patterns(ex_mechanics: dict[str, Any]) -> dict[str, Any]:
+    """EX rank scaling with the recommended HP for each rank."""
+    minimum_hp = ex_mechanics["survival_requirements"]["minimum_hp"]
+    return {
+        rank: {**scaling, "recommended_hp": minimum_hp[rank]}
+        for rank, scaling in ex_mechanics["ex_ranks"].items()
+        if rank in minimum_hp
+    }
 
 
 def _build_role_priorities(roles: dict[str, Any]) -> dict[str, Any]:
@@ -189,12 +165,8 @@ def _build_skill_loadout_guidance(guidelines: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_team_building_guide(data_dir: Path) -> dict[str, Any]:
-    """
-    Build MCP team-building guide dict from reference YAML.
-
-    Parsed YAML is cached in memory per resolved data_dir (see _load_llm_guidelines_yaml).
-    """
-    guidelines = _load_llm_guidelines_yaml(str(data_dir.resolve()))
+    """Build MCP team-building guide dict from reference YAML."""
+    guidelines = _load_reference(data_dir, "llm_guidelines")
     roles = guidelines.get("roles", {})
     skill_loadout = _build_skill_loadout_guidance(guidelines)
 
@@ -217,7 +189,9 @@ def load_team_building_guide(data_dir: Path) -> dict[str, Any]:
         "skill_loadout_guidance": skill_loadout,
         "accessory_guidance": guidelines.get("accessory_guidance", {}),
         "keeper_guidance": guidelines.get("keeper_guidance", {}),
-        "ex_scaling_patterns": EX_SCALING_PATTERNS,
+        "ex_scaling_patterns": _build_ex_scaling_patterns(
+            _load_reference(data_dir, "ex_mechanics")
+        ),
         "role_priorities": _build_role_priorities(roles),
         "recommendation_format": _build_recommendation_format(
             guidelines.get("team_recommendation_format", {})

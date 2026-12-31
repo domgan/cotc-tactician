@@ -1,8 +1,11 @@
 """Tests for team building guide loader."""
 
+import shutil
 from pathlib import Path
 
-from src.team_guide import _load_llm_guidelines_yaml, load_team_building_guide
+import yaml
+
+from src.team_guide import load_team_building_guide
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -40,15 +43,26 @@ def test_load_team_building_guide_exposes_core_principles():
     assert "search_community_notes" in principles["Community Notes"]
 
 
-def test_load_team_building_guide_cached():
-    _load_llm_guidelines_yaml.cache_clear()
-    load_team_building_guide(DATA_DIR)
-    info_after_first = _load_llm_guidelines_yaml.cache_info()
-    load_team_building_guide(DATA_DIR)
-    info_after_second = _load_llm_guidelines_yaml.cache_info()
+def test_ex_scaling_comes_from_reference_data():
+    guide = load_team_building_guide(DATA_DIR)
+    ex_mechanics = yaml.safe_load(
+        (DATA_DIR / "reference" / "ex_mechanics.yaml").read_text(encoding="utf-8")
+    )
+    assert list(guide["ex_scaling_patterns"]) == ["ex1", "ex2", "ex3"]
+    for rank, scaling in guide["ex_scaling_patterns"].items():
+        assert scaling["hp_multiplier"] == ex_mechanics["ex_ranks"][rank]["hp_multiplier"]
+        assert (
+            scaling["recommended_hp"] == ex_mechanics["survival_requirements"]["minimum_hp"][rank]
+        )
 
-    assert info_after_first.misses == 1
-    assert info_after_second.hits == 1
-    assert info_after_second.misses == 1
 
-    _load_llm_guidelines_yaml.cache_clear()
+def test_guide_shows_reference_edits_without_restart(tmp_path):
+    shutil.copytree(DATA_DIR / "reference", tmp_path / "reference")
+    load_team_building_guide(tmp_path)
+
+    path = tmp_path / "reference" / "llm_guidelines.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace('"signa"', '"edited-unit"'), encoding="utf-8"
+    )
+    picks = load_team_building_guide(tmp_path)["role_priorities"]["debuffer"]["top_picks"]
+    assert picks[0] == "edited-unit"

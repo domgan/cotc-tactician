@@ -1049,8 +1049,7 @@ def plan_team_for_boss(
         "teams_for_my_roster": roster_teams.get("teams_for_my_roster", []),
         "feasible_proven_teams": roster_teams.get("feasible_proven_teams", []),
         "partial_proven_teams": roster_teams.get("partial_proven_teams", []),
-        "roster_applied": roster_teams["roster_applied"],
-        "recommendation_pool": "roster" if roster_teams["roster_applied"] else "full_database",
+        **pool_meta(roster_ids),
         "recommended_characters": {},
         "recommended_by_role": {},
         "coverage_gaps": [],
@@ -1058,10 +1057,10 @@ def plan_team_for_boss(
         "tactical_notes": [],
     }
 
-    if roster_teams["roster_applied"]:
+    if roster_ids is not None:
         result["roster_summary"] = {
             "path": str(roster_path()),
-            "owned_count": len(roster_ids) if roster_ids else 0,
+            "owned_count": len(roster_ids),
         }
     else:
         result["tactical_notes"].insert(
@@ -1232,111 +1231,67 @@ def check_buff_coverage(character_ids: list[str]) -> dict:
         character_ids: List of character IDs in the team.
 
     Returns:
-        Dictionary showing coverage of each damage stacking category.
+        Coverage of each damage stacking category. IDs in unknown_character_ids don't exist, and
+        uncurated_character_ids have no category data yet, so "missing" may be wrong for them.
     """
     retrieval = get_retrieval()
+    known = {cid: char for cid in character_ids if (char := retrieval.get_character_by_id(cid))}
 
-    coverage = {
-        "active_buffs": [],
-        "active_debuffs": [],
-        "passive_buffs": [],
-        "ultimate_buffs": [],
-        "ultimate_debuffs": [],
-        "summary": {
-            "has_active_atk_buff": False,
-            "has_active_def_debuff": False,
-            "has_passive_damage": False,
-            "has_ultimate_potency": False,
-            "categories_covered": 0,
-        },
-        "missing_categories": [],
-    }
+    def entries(kind: str, bucket: str) -> list[dict]:
+        """Curated entries of one stacking bucket across the team."""
+        return [
+            {"character": cid, "type": entry.type, "value": entry.value}
+            for cid, char in known.items()
+            if (categories := getattr(char, kind))
+            for entry in getattr(categories, bucket)
+        ]
 
-    for char_id in character_ids:
-        char = retrieval.get_character_by_id(char_id)
-        if not char:
-            continue
+    active_buffs = entries("buff_categories", "active")
+    active_debuffs = entries("debuff_categories", "active")
+    passive_buffs = entries("buff_categories", "passive")
+    ultimate_buffs = entries("buff_categories", "ultimate")
 
-        # Check buff categories
-        if hasattr(char, "buff_categories") and char.buff_categories:
-            if char.buff_categories.active:
-                for entry in char.buff_categories.active:
-                    coverage["active_buffs"].append(
-                        {
-                            "character": char_id,
-                            "type": entry.type,
-                            "value": entry.value,
-                        }
-                    )
-                    if "atk" in entry.type.lower():
-                        coverage["summary"]["has_active_atk_buff"] = True
-
-            if char.buff_categories.passive:
-                for entry in char.buff_categories.passive:
-                    coverage["passive_buffs"].append(
-                        {
-                            "character": char_id,
-                            "type": entry.type,
-                            "value": entry.value,
-                        }
-                    )
-                    coverage["summary"]["has_passive_damage"] = True
-
-            if char.buff_categories.ultimate:
-                for entry in char.buff_categories.ultimate:
-                    coverage["ultimate_buffs"].append(
-                        {
-                            "character": char_id,
-                            "type": entry.type,
-                            "value": entry.value,
-                        }
-                    )
-                    if "potency" in entry.type.lower():
-                        coverage["summary"]["has_ultimate_potency"] = True
-
-        # Check debuff categories
-        if hasattr(char, "debuff_categories") and char.debuff_categories:
-            if char.debuff_categories.active:
-                for entry in char.debuff_categories.active:
-                    coverage["active_debuffs"].append(
-                        {
-                            "character": char_id,
-                            "type": entry.type,
-                            "value": entry.value,
-                        }
-                    )
-                    if "def" in entry.type.lower():
-                        coverage["summary"]["has_active_def_debuff"] = True
-
-            if char.debuff_categories.ultimate:
-                for entry in char.debuff_categories.ultimate:
-                    coverage["ultimate_debuffs"].append(
-                        {
-                            "character": char_id,
-                            "type": entry.type,
-                            "value": entry.value,
-                        }
-                    )
-
-    # Count covered categories
-    categories = [
-        ("has_active_atk_buff", "Active ATK buffs (30% cap)"),
-        ("has_active_def_debuff", "Active DEF debuffs (30% cap)"),
-        ("has_passive_damage", "Passive damage bonuses (30% cap)"),
-        ("has_ultimate_potency", "Ultimate potency (Solon = 100%)"),
+    checks = [
+        (
+            "has_active_atk_buff",
+            any("atk" in e["type"].lower() for e in active_buffs),
+            "Active ATK buffs (30% cap)",
+        ),
+        (
+            "has_active_def_debuff",
+            any("def" in e["type"].lower() for e in active_debuffs),
+            "Active DEF debuffs (30% cap)",
+        ),
+        ("has_passive_damage", bool(passive_buffs), "Passive damage bonuses (30% cap)"),
+        (
+            "has_ultimate_potency",
+            any("potency" in e["type"].lower() for e in ultimate_buffs),
+            "Ultimate potency (Solon = 100%)",
+        ),
     ]
-
-    for key, desc in categories:
-        if coverage["summary"][key]:
-            coverage["summary"]["categories_covered"] += 1
-        else:
-            coverage["missing_categories"].append(desc)
-
-    # Add pet/divine beast as note (not tracked in character data)
-    coverage["missing_categories"].append("Pet damage bonus (check manually)")
-    coverage["missing_categories"].append("Divine Beast bonus (check manually)")
-
-    return coverage
+    return {
+        "active_buffs": active_buffs,
+        "active_debuffs": active_debuffs,
+        "passive_buffs": passive_buffs,
+        "ultimate_buffs": ultimate_buffs,
+        "ultimate_debuffs": entries("debuff_categories", "ultimate"),
+        "summary": {
+            **{key: covered for key, covered, _ in checks},
+            "categories_covered": sum(covered for _, covered, _ in checks),
+        },
+        "missing_categories": [
+            *(label for _, covered, label in checks if not covered),
+            # Not tracked in character data
+            "Pet damage bonus (check manually)",
+            "Divine Beast bonus (check manually)",
+        ],
+        "unknown_character_ids": [cid for cid in character_ids if cid not in known],
+        "uncurated_character_ids": [
+            cid
+            for cid, char in known.items()
+            if char.buff_categories is None and char.debuff_categories is None
+        ],
+    }
 
 
 # =============================================================================

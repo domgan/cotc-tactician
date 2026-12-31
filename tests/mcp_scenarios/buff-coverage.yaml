@@ -1,0 +1,22 @@
+id: buff-coverage
+goal: Coverage gaps are not confused with misspelled or uncurated characters.
+roster: none
+
+agent_prompt: |
+  Which damage categories does a team of Solon and Rocbouqet cover?
+agent_checks:
+  - Calls check_buff_coverage and notices that "rocbouqet" is not a known ID.
+  - Corrects the ID instead of reporting its categories as missing.
+
+steps:
+  - tool: check_buff_coverage
+    args: {character_ids: [solon, rocbouqet]}
+    expect:
+      equals:
+        summary.has_ultimate_potency: true
+        unknown_character_ids: [rocbouqet]
+  - tool: plan_team_for_boss
+    args: {boss_id: arena-tikilen, available_characters: [solon]}
+    expect:
+      equals: {roster_applied: true, recommendation_pool: roster}
+      not_contains_text: [FULL character database]
