@@ -1,0 +1,180 @@
+id: adversary-cursed-master-auguste
+display_name: Cursed Master Auguste
+display_name_jp: 呪将アーギュスト
+content_type: adversary_log
+difficulty: extreme
+level: 94
+shield_count: 25
+weaknesses:
+  weapons:
+    - sword
+    - bow
+    - fan
+  elements:
+    - ice
+    - light
+weakness_sets:
+  - set: A
+    weaknesses:
+      weapons:
+        - sword
+        - bow
+        - fan
+      elements:
+        - ice
+        - light
+  - set: B
+    weaknesses:
+      weapons:
+        - polearm
+        - bow
+        - staff
+      elements:
+        - fire
+        - wind
+  - set: C
+    weaknesses:
+      weapons:
+        - polearm
+        - fan
+      elements:
+        - fire
+        - wind
+        - light
+  - set: D
+    weaknesses:
+      weapons:
+        - sword
+        - bow
+        - staff
+      elements:
+        - ice
+  - set: E
+    weaknesses:
+      weapons:
+        - sword
+      elements:
+        - ice
+        - wind
+        - light
+weakness_change_trigger: 'Break recovery: A to B on the 1st, B to C on the 2nd, then D and E alternate from the
+  3rd. Changes stop at about 20% HP'
+mechanics:
+  - name: Resistance to All but Weaknesses
+    mechanic_type: passive
+    trigger: Battle start; updates whenever his weaknesses change
+    target: self
+    effects:
+      - Damage that does not hit a weakness becomes 1
+    threat_level: high
+    counter_strategy: Build around sword, bow, wind, ice and light. Limit units that only cut shields without 
+      a weakness to about one
+  - name: Death Sentence for All
+    mechanic_type: debuff_party
+    trigger: Can be used from turn 1
+    target: front_row
+    effects:
+      - Death Sentence with a count of 3 on the front row
+    threat_level: critical
+    counter_strategy: Break him early. As a last resort, a faster unit can try to paralyze him on turn 1 to 
+      prevent it
+  - name: Barrier of the Abyss
+    mechanic_type: debuff_party
+    trigger: Break recovery; stops at about 20% HP
+    target: front_row
+    effects:
+      - Death Sentence with a count of 5 on the front row, or 4 from the 3rd break on
+      - Moving to the back row lowers the count by 1
+      - Moving to the front row applies a new Death Sentence
+    threat_level: critical
+    counter_strategy: Swap only if you can break him that turn, and keep units in front that match the next 
+      weakness set
+  - name: His Passion Overflows
+    mechanic_type: enrage
+    trigger: Break recovery
+    target: self
+    effects:
+      - '1st break: Pain Rage, Elem. Atk and Speed up, Elem. Def down'
+      - '2nd break: Pain Rage, Phys. Atk and Crit up, Phys. Def down'
+      - '3rd break on: the elemental version comes with set D and the physical version with set E, alternating'
+      - Each version lasts until the next break recovery
+    threat_level: high
+    counter_strategy: Learn the weakness order and choose skills for the next set in advance
+  - name: Here Is Your Gift
+    mechanic_type: ultimate
+    trigger: When his BP is full, once only; he recovers 6 BP at the end of turn 2
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark damage and Death Sentence with a count of 3, then he spends 6 BP
+    threat_level: critical
+    counter_strategy: Dark resistance softens the hit
+  - name: Hatred of the Prince of Thieves
+    mechanic_type: ultimate
+    trigger: When his BP is full
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark damage, then he spends 6 BP
+      - Chance of Poison, Paralysis, Blindness, Terror, Sleep and Silence for 2 turns
+    threat_level: critical
+    counter_strategy: Bring an ailment cure and dark resistance
+  - name: Sealing Rhythms
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - 'Element-Sealing Rhythm: dark damage and no elemental attacks for 2 turns'
+      - 'Physical-Sealing Rhythm (物理技封じの韻律): physical damage and no physical attacks for 2 turns'
+      - 'Mouth-Sealing Rhythm (口封じの韻律): strong physical damage and Silence for 2 turns'
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: BP-gaining dark attacks
+    mechanic_type: attack
+    target: single
+    damage_type: elemental
+    element: dark
+    effects:
+      - 'Cursed Cry: strong dark damage to one target, and he recovers 4 BP'
+      - 'Cursed Wild Cry (黒呪・叫乱奏): 3 dark hits on random targets, and he recovers 3 BP'
+      - 'Cursed Cry of Passion (黒呪・激情の叫奏): dark damage to the front row, and he recovers 2 BP'
+    threat_level: high
+    counter_strategy: They speed up his next full-BP attack, so keep dark resistance up
+hp_thresholds:
+  - hp_percent: 20
+    event: Rotation stops
+    behavior_changes: He no longer changes weaknesses or creates the Barrier of the Abyss
+recommended_weakness_coverage:
+  - sword
+  - bow
+  - fan
+  - ice
+  - light
+  - polearm
+  - staff
+  - fire
+  - wind
+general_strategy: |
+  Hit weaknesses only, since everything else deals 1 damage. Sword, bow, wind, ice and light cover the rotation best.
+  Learn the order: A, B, C, then D and E in turn, and prepare the right units before each break recovery.
+  While the barrier is up, swap only if you can break him that turn.
+  Bring an ailment cure. Paralysis, Sleep and Silence are the worst ones.
+  His elemental attacks are dark, so dark resistance helps a lot.
+  Below about 20% HP the rotation and the barrier stop, and the fight gets much easier.
+common_mistakes:
+  - 'Relying on dagger skills that ignore weaknesses: they cut shields but deal 1 damage, and SP can run out'
+  - Swapping during the barrier without a break ready, which brings the Death Sentence closer
+rank_variants:
+  rank1:
+    shield_count: 25
+  rank2:
+    shield_count: 27
+  rank3:
+    shield_count: 29
+data_confidence: verified
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. HP and
+  Speed of the log ranks are not known. Unclear: The page says sets 4 and 5 loop from the 3rd break on. It lists
+  set D first but does not state outright that D always comes before E.'
+data_source: https://game8.jp/octopathtraveler-sp/484633
+last_updated: 2026-12-31

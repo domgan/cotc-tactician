@@ -1,0 +1,123 @@
+id: adversary-cursed-lady-herminia-ex3
+display_name: Cursed Lady Herminia EX3
+display_name_jp: 呪将ヘルミニア
+content_type: adversary_log
+difficulty: extreme
+base_boss_id: adversary-cursed-lady-herminia
+ex_rank: ex3
+shield_count: 36
+hp: 8730120
+speed: 325
+p_atk: 1642
+p_def: 538
+e_atk: 1648
+e_def: 616
+weaknesses:
+  weapons:
+    - dagger
+    - axe
+    - tome
+  elements:
+    - lightning
+    - wind
+mechanics:
+  - name: Barrier of Daydreams
+    mechanic_type: debuff_party
+    trigger: Break recovery
+    target: front_row
+    effects:
+      - Phys. Def and Elem. Def down for 3 turns
+      - Units that move to the back row take SP damage; lasts until the next break and also applies to units 
+        that move to the front
+      - She gains 1 BP each time a unit moves to the back row
+    threat_level: high
+    counter_strategy: Avoid swapping until she is broken
+  - name: The Black Flame Stirs Her Greed
+    mechanic_type: enrage
+    trigger: Every break recovery, with separate versions for the 1st, 2nd and 3rd or later
+    target: self
+    effects:
+      - Pain Rage and permanent Phys. Atk, Elem. Atk, Crit and Speed up
+      - The effect grows with each break, and her boosted attacks end up dealing 2500 to 3000 or more
+    threat_level: critical
+    counter_strategy: Build for weakness damage and end the fight quickly
+  - name: Lament of the Huntress
+    mechanic_type: ultimate
+    trigger: Costs her 7 BP; she gains BP each turn and from your swaps
+    target: front_row
+    damage_type: physical
+    effects:
+      - Extremely strong bow damage and SP damage
+      - The later cursed version (黒呪・狩王女の悲嘆) is stronger and forces a swap with the back row; swapped units 
+        cannot act
+    threat_level: critical
+    counter_strategy: Break her again within 3 turns and avoid swapping before the break
+  - name: Countdown attacks
+    mechanic_type: other
+    trigger: Countdown of 3; a break cancels it
+    target: random
+    effects:
+      - 'Rift version: 5 weak fan hits'
+      - 'Shining arrow version: 5 weak light hits'
+      - 'Dark arrow version: 5 dark hits with SP damage'
+    threat_level: high
+    counter_strategy: Break her within 3 turns to cancel the countdown
+  - name: Cursed Moon Ring
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: dark
+    effects:
+      - 2 dark hits, each inflicting Coma for 2 turns; the unit cannot act and does not wake when hit
+    threat_level: high
+    counter_strategy: It belongs to the late fight, so finish before the battle drags on
+  - name: Moonlit Temptation
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Sleep for 2 turns on the front row
+      - The cursed version (黒呪・月夜の誘惑) inflicts Sleep and SP Taint for 3 turns
+      - Dust of Mental Taint (精神汚染の粉) inflicts SP Taint for 3 turns and costs her 7 BP
+    threat_level: high
+    counter_strategy: Equip accessories that restore SP automatically
+  - name: Cursed Shining Arrow
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Strong bow damage and SP damage, then a forced swap with the back row; the swapped unit cannot act
+    threat_level: high
+    counter_strategy: Bring units whose basic attack cuts shields, so low SP does not stop you
+  - name: Predation
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Physical damage and Bleeding for 3 turns, and she heals herself; the cursed version (黒呪・捕食) hits 
+        harder
+    threat_level: medium
+    counter_strategy: No specific counter known
+hp_thresholds:
+  - hp_percent: 25
+    event: Red HP gauge
+    behavior_changes: Her front-row fan attack 黒呪・かまいたち also deals SP damage
+recommended_weakness_coverage:
+  - dagger
+  - axe
+  - tome
+  - lightning
+  - wind
+general_strategy: |
+  She starts weak and grows with every break, so fill the team with weakness hitters and finish fast.
+  Break her again within 3 turns. That stops both the 7 BP attack and the 3-turn countdowns.
+  Avoid swapping before a break, because each move to the back row gives her BP and costs you SP.
+  SP runs short. Use SP recovery accessories and units whose basic attack hits a weakness.
+  Keep HP regeneration active.
+common_mistakes:
+  - Swapping often while the barrier is up, which drains SP and feeds her BP
+  - Letting the fight run long enough for her to reach 7 BP late on
+data_confidence: theoretical
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'
+data_source: 'Adversary Log New spreadsheet (EX3 stats); weaknesses and skills: https://game8.jp/octopathtraveler-sp/478255'
+last_updated: 2026-12-31

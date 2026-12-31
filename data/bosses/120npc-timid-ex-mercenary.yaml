@@ -1,0 +1,123 @@
+# Lv120 NPC: Timid Ex-Mercenary, Cape Cold
+
+id: 120npc-timid-ex-mercenary
+display_name: Timid Ex-Mercenary (Cape Cold Lv120 NPC)
+display_name_jp: 気弱な元傭兵
+content_type: npc_battle
+difficulty: extreme
+level: 120
+location: Coast north of Cape Cold, daytime
+actions_per_turn: 2
+provoke_immunity: false
+hp: 7245081
+shield_count: 40
+speed: 453
+p_def: 458
+e_def: 364
+weaknesses:
+  weapons:
+  - axe
+  - bow
+  elements:
+  - dark
+mechanics:
+- name: What to do... (double counter)
+  mechanic_type: counter
+  trigger: Battle start; returns after a break or later in the fight
+  target: single
+  effects:
+  - Counters physical and elemental attacks
+  - The attacker loses 2 BP and 4% SP, and its next physical (or elemental) attack fails
+  threat_level: critical
+  counter_strategy: Separate shield breakers from damage dealers, and keep damage dealers in the back until the
+    break. A cover or block tank can take the counters.
+- name: Soften / dispel
+  mechanic_type: debuff_party
+  trigger: Random
+  target: random
+  effects:
+  - 3 hits, each makes the target's next physical or elemental attack fail
+  threat_level: high
+  counter_strategy: Multi-hit skills lose only some hits.
+- name: Restart!
+  mechanic_type: buff_self
+  trigger: End of the turn after he acted four turns in a row without being broken
+  target: self
+  effects:
+  - Permanent +20% Phys. and Elem. Res.
+  - Restores 10 shields
+  threat_level: critical
+  counter_strategy: Break him by turn 4.
+- name: Getting confident
+  mechanic_type: buff_self
+  trigger: After he has acted 2, 4 and 6 times over the fight
+  target: self
+  effects:
+  - Growing permanent Atk, Speed and Crit buffs
+  - 'At 4: removes his debuffs, then 3 actions per turn'
+  threat_level: high
+  counter_strategy: Break early and often.
+- name: It can't end like this!
+  mechanic_type: buff_self
+  trigger: After 9 turns of actions, or on break recovery
+  target: self
+  effects:
+  - Both counters again, permanent
+  - Ignores dodge and damage nullification
+  threat_level: high
+  counter_strategy: Block and dodge tanks stop working here. Finish soon after.
+- name: Blazing Annihilation
+  mechanic_type: ultimate
+  trigger: Gauge full (max 6, +1 per turn; a break lowers it by 4)
+  target: front_row
+  effects:
+  - 2 huge hits, always critical
+  - Removes 100% ultimate gauge, 5 BP and 15% SP
+  threat_level: critical
+  counter_strategy: Break him before it fills.
+- name: Master's Wrath
+  mechanic_type: enrage
+  trigger: From turn 15
+  target: all
+  effects:
+  - 999,999 fixed damage to both rows
+  threat_level: critical
+  counter_strategy: Win within 14 turns.
+turn_limit: 14
+enrage_turn: 15
+enrage_description: 'Master''s Wrath: 999,999 fixed damage'
+critical_turns:
+- turn: 4
+  event: Permanent resistance and +10 shields if he was never broken
+  required_action: Break him by the end of turn 4
+required_roles:
+- role: breaker
+  priority: required
+  reason: 40 shields by turn 4, through counters
+- role: dps
+  priority: required
+  reason: Axe, Bow or Dark burst from the back row
+- role: tank
+  priority: strongly_recommended
+  reason: Take the counters
+required_capabilities:
+- Shield breaking that survives losing BP and failed attacks
+recommended_weakness_coverage:
+- axe
+- bow
+- dark
+general_strategy: |
+  Push 40 shields by turn 4 with breakers, keep damage dealers in the back, then swap them in for the break.
+  Tanks: Olberic's guard or Fiore EX's physical counter prevent the failed attacks early on (Game8); he later ignores nullification.
+  Community: Dark with Dark Knight and Pardis III finishes him quickly (u/Spare-College). Cecily with Axe support also cleared
+  (u/Defiant_Wishbone_946), and Kilns survived as a tank for u/Silver_Roxas358.
+common_mistakes:
+- Attacking with the main damage dealer before the break
+- Missing the turn 4 break
+data_confidence: verified
+data_notes: 'Stats and skills: NiaDB in-game data. Turn triggers: Game8 JP. Provoke behavior is not covered by the
+  sources.'
+data_source: https://meowdb.com/db/octopath-traveler-cotc/enemies/timid-ex-mercenary; https://game8.jp/octopathtraveler-sp/594677;
+  https://www.reddit.com/r/OctopathCotC/comments/1q6q2ce/; https://www.reddit.com/r/OctopathCotC/comments/1kmslgn/;
+  https://www.reddit.com/r/OctopathCotC/comments/1k2fqyv/
+last_updated: 2026-12-31

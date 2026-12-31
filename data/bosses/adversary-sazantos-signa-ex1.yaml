@@ -1,0 +1,153 @@
+id: adversary-sazantos-signa-ex1
+display_name: Sazantos & Signa EX1
+display_name_jp: サザントス＆黒の巫女シグナ
+provoke_immunity: true
+content_type: adversary_log
+difficulty: extreme
+base_boss_id: adversary-sazantos-signa
+ex_rank: ex1
+level: 100
+shield_count: 35
+hp: 3355875
+speed: 371
+p_atk: 1812
+p_def: 574
+e_atk: 1667
+e_def: 571
+weaknesses:
+  weapons:
+    - sword
+    - polearm
+    - tome
+  elements:
+    - fire
+    - light
+enemies:
+  - name: Sazantos
+    name_jp: サザントス
+    is_main_target: true
+    shield_count: 35
+    hp: 3355875
+    speed: 371
+    weaknesses:
+      weapons:
+        - sword
+        - polearm
+        - tome
+      elements:
+        - fire
+        - light
+  - name: Signa, Priestess of Darkness
+    name_jp: 黒の巫女シグナ
+    weaknesses:
+      weapons:
+        - axe
+        - bow
+      elements:
+        - ice
+        - light
+        - dark
+    notes: Kill her first, because Sazantos's weaknesses stay locked while she lives. Raises enemy defenses, 
+      counters physical or elemental attacks, and inflicts Blindness and Paralysis on the front row. Maximum 
+      shields drop to 9 in the red HP gauge.
+    shield_count: 30
+    hp: 968492
+    speed: 413
+    p_def: 556
+    e_def: 574
+mechanics:
+  - name: I Leave It to You, Signa
+    mechanic_type: passive
+    trigger: Battle start, until Signa is defeated
+    target: self
+    effects:
+      - Locks all of Sazantos's weaknesses
+      - Skills that ignore weaknesses cannot cut his shields either
+    threat_level: critical
+    counter_strategy: Defeat Signa first; the NPC Rondo also focuses on her
+  - name: 'Signa: I Will Protect You'
+    mechanic_type: buff_self
+    trigger: Battle start
+    target: self
+    effects:
+      - Signa gives Sazantos a soundness effect (健全化) that makes him immune to provoke and Paralysis
+    threat_level: high
+    counter_strategy: Do not build around a provoking tank or Paralysis
+  - name: 'Signa: Weapon Counter / Magic Counter'
+    mechanic_type: counter
+    trigger: Sometimes at the end of a turn, for 2 turns
+    target: single
+    effects:
+      - Weapon Counter (ウェポンカウンター) answers physical attacks
+      - 'Magic Counter answers elemental attacks with Cursed Flood (黒呪の氾濫): elemental damage, SP Taint and a swap
+        ban for 2 turns on the attacker'
+    threat_level: high
+    counter_strategy: Check which counter is active and attack with the other damage type
+  - name: 'Signa: Shield of Darkness'
+    mechanic_type: phase_transition
+    trigger: Signa's break recovery once her HP gauge is red
+    target: self
+    effects:
+      - Her maximum shields become 9 and she gains a permanent multi-hit shield lock (対多段シールドロック)
+    threat_level: medium
+    counter_strategy: The guide calls it only a small nuisance; keep breaking her
+  - name: Well Done, Signa
+    mechanic_type: phase_transition
+    trigger: End of the turn Signa is defeated
+    target: self
+    effects:
+      - Sazantos acts twice per turn
+      - All his stats go up permanently, and his damage rises by about 1.5 times
+    threat_level: critical
+    counter_strategy: Never let attack debuffs drop from this point
+  - name: Cast Off All Desire
+    mechanic_type: ultimate
+    trigger: Boosted attack that costs him 5 BP
+    target: all
+    effects:
+      - The whole party loses 5 BP and 100% of its ultimate gauge
+    threat_level: critical
+    counter_strategy: Break him every 3 to 4 turns; each break removes 3 of his BP
+  - name: The End Is Near
+    mechanic_type: other
+    trigger: After each break recovery; takes effect 3 turns later
+    target: all
+    effects:
+      - The whole party loses 2 BP (欲を捨てよ……), often just as you are about to break him
+    threat_level: medium
+    counter_strategy: Break him early, before the countdown ends
+  - name: Burn Away All Evil / A World without Desire
+    mechanic_type: ultimate
+    trigger: Boosted attacks that cost him 5 BP
+    target: front_row
+    effects:
+      - 'Burn Away All Evil: strong sword and dark damage, and 5 BP lost'
+      - 'A World without Desire (欲無き世界を……): strong dark damage, and 5 BP lost'
+    threat_level: critical
+    counter_strategy: Break him within 3 to 4 turns so his BP never fills
+hp_thresholds:
+  - hp_percent: 45
+    event: I Shall Grant You Everything
+    behavior_changes: Sazantos acts 3 times per turn
+    actions_per_turn: 3
+recommended_weakness_coverage:
+  - sword
+  - polearm
+  - tome
+  - fire
+  - light
+general_strategy: |
+  Kill Signa first. When her shields fall to about 5 or below, Rondo prepares a multi-hit attack for the next turn; break her on that turn so he hits 5 times instead of 3.
+  Provoke and Paralysis do not work on Sazantos. If 7 allies are down at the end of a turn, Rondo revives and fully heals the party.
+  Once Signa falls he acts twice with permanent buffs, and three times from about 45% HP. Keep debuffs and HP regeneration up and swap often.
+  Break him every 3 to 4 turns to stop his boosted attacks.
+  Light hits both enemies, so light shield cutters and attackers stay useful throughout.
+  His later Misty Blade (霧中剣) hits everyone with Blindness. Cure it or use an elemental team.
+common_mistakes:
+  - Attacking Sazantos while Signa is alive
+  - Bringing the usual provoke or Paralysis plan
+data_confidence: theoretical
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'
+data_source: Community Spreadsheet (Wigglytuff); https://game8.jp/octopathtraveler-sp/484634
+last_updated: 2026-12-31

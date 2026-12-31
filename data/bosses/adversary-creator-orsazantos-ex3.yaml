@@ -1,0 +1,179 @@
+id: adversary-creator-orsazantos-ex3
+display_name: Creator Or'sazantos EX3
+display_name_jp: 創造主オル・サザントス
+content_type: adversary_log
+difficulty: extreme
+base_boss_id: adversary-creator-orsazantos
+ex_rank: ex3
+shield_count: 44
+hp: 9380045
+speed: 524
+p_atk: 2679
+p_def: 1080
+e_atk: 3005
+e_def: 1133
+weaknesses:
+  weapons:
+    - sword
+    - polearm
+    - axe
+    - bow
+    - tome
+  elements: []
+weakness_sets:
+  - set: A (above 75% HP)
+    weaknesses:
+      weapons:
+        - sword
+        - polearm
+        - axe
+        - bow
+        - tome
+      elements: []
+  - set: B (above 75% HP)
+    weaknesses:
+      weapons: []
+      elements:
+        - fire
+        - ice
+        - lightning
+        - wind
+        - dark
+  - set: C (75% HP and below)
+    weaknesses:
+      weapons:
+        - polearm
+        - dagger
+        - staff
+      elements:
+        - ice
+        - dark
+  - set: D (75% HP and below)
+    weaknesses:
+      weapons:
+        - axe
+        - bow
+        - tome
+      elements:
+        - fire
+        - light
+weakness_change_trigger: Break recovery switches between the two sets of the current phase. At 75% HP the pair
+  changes from A and B to C and D
+mechanics:
+  - name: Stance of Mirrored Sin
+    mechanic_type: counter
+    trigger: Battle start, permanent; answers attacks that hit a weakness
+    target: single
+    damage_type: elemental
+    element: dark
+    effects:
+      - Counters with dark damage and SP damage equal to 5% of maximum SP
+    threat_level: low
+    counter_strategy: The damage is small, so keep hitting weaknesses as usual
+  - name: Aspects of Rebirth and Duality
+    mechanic_type: other
+    trigger: Break recovery; Aspect of Eternal Night (常夜の業相) also changes weaknesses at 75% HP
+    target: self
+    effects:
+      - 'Above 75% HP: switches between an all-weapon set and an all-element set'
+      - 'At 75% HP and below: Aspect of Duality (陰陽の相) switches between two mixed sets'
+    threat_level: high
+    counter_strategy: Build a team that can hit every set, or use the multi-party system with one team above 
+      75% HP and another below
+  - name: Judgment of the Mother God
+    mechanic_type: ultimate
+    trigger: When his BP is full, at 25% HP or above
+    target: front_row
+    damage_type: elemental
+    element: light
+    effects:
+      - 3 light hits and no elemental attacks for 3 turns, then he spends 6 BP
+    threat_level: high
+    counter_strategy: Stop it with breaks where you can, but a break removes only 3 of his BP
+  - name: Trials of Desire
+    mechanic_type: debuff_party
+    trigger: Used heavily from 50% HP, in the Embrace of Divine Love stance
+    target: front_row
+    effects:
+      - 'Approval: physical damage and a forced swap with the back row; swapped units cannot act'
+      - 'Possession (欲の試練・所有): elemental damage and 3 BP lost'
+      - 'Domination (欲の試練・支配): fire damage and Silence for 3 turns'
+    threat_level: critical
+    counter_strategy: Use shield cutters with about 400 Speed so they act before the forced swap
+  - name: Heavenly Spit
+    mechanic_type: debuff_party
+    trigger: End of a turn in which he is debuffed; the tips place it after 50% HP
+    target: front_row
+    effects:
+      - Clears his attack and defense debuffs and lowers the front row's Phys. Def and Elem. Def for 3 turns
+    threat_level: high
+    counter_strategy: Do not count on debuffs lasting past the turn in the second half
+  - name: No Self, No Mind
+    mechanic_type: ultimate
+    trigger: The turn after the aura message (あるべき姿へ); once every 5 turns from 50% HP and every 4 turns from 
+      25% HP
+    target: all
+    effects:
+      - SP damage equal to 100% of maximum SP to the whole party
+    threat_level: critical
+    counter_strategy: Break him on the turn the aura appears
+  - name: Praying Palm of Affection
+    mechanic_type: attack
+    trigger: From 25% HP
+    target: random
+    damage_type: physical
+    effects:
+      - 3 physical hits, each inflicting Charm for 3 turns; a charmed unit attacks an ally on its action
+    threat_level: high
+    counter_strategy: Charm cannot be cured or blocked apart from some accessories. Swap units that act after 
+      him to the back row
+  - name: Guidance of the Creator
+    mechanic_type: ultimate
+    trigger: When his BP is full, at 25% HP or below
+    target: all
+    effects:
+      - Extremely strong physical and elemental damage to both rows, around 4000, then he spends 6 BP
+    threat_level: critical
+    counter_strategy: Keep breaking him so his BP never fills
+hp_thresholds:
+  - hp_percent: 75
+    event: Aspect of Eternal Night
+    behavior_changes: 2 actions from the next turn, and the weakness pair changes to sets C and D
+    actions_per_turn: 2
+  - hp_percent: 50
+    event: White Night and Embrace of Divine Love
+    behavior_changes: 3 actions from the next turn, much higher damage and a new skill set with forced swaps, 
+      BP loss and the SP-draining aura attack
+    actions_per_turn: 3
+  - hp_percent: 25
+    event: Halo of the Heavenly Ring
+    behavior_changes: New skill set with Charm, a full-party boosted attack and the aura attack every 4 turns
+recommended_weakness_coverage:
+  - sword
+  - polearm
+  - axe
+  - bow
+  - tome
+  - fire
+  - ice
+  - lightning
+  - wind
+  - dark
+  - dagger
+  - staff
+  - light
+general_strategy: |
+  The first half is mild and debuffs work normally. Use the early turns to recover from the previous fight.
+  Your team must hit all four weakness sets. If it cannot, use separate parties above and below 75% HP.
+  From 50% HP the real fight begins. Always break him on the turn the aura appears to stop the full SP drain.
+  A break removes only 3 BP, so watch his gauge as well.
+  About 400 Speed lets shield cutters act before his forced swap. Use weakness skills with 3 or more hits.
+  From 25% HP, stop both the boosted attack and the aura attack, and swap out units that would act while charmed.
+common_mistakes:
+  - Breaking him just before the aura turn instead of on it
+  - Using 2-hit skills for shields, which is too slow to stop his big attacks
+data_confidence: theoretical
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'
+data_source: 'Adversary Log New spreadsheet (EX3 stats); weaknesses and skills: https://game8.jp/octopathtraveler-sp/512897'
+last_updated: 2026-12-31

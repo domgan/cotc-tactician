@@ -1,0 +1,132 @@
+id: adversary-saint-sazantos-ex3
+display_name: Saint Sazantos EX3
+display_name_jp: 聖者サザントス
+content_type: adversary_log
+difficulty: extreme
+base_boss_id: adversary-saint-sazantos
+ex_rank: ex3
+shield_count: 46
+hp: 8751403
+speed: 471
+p_atk: 2514
+p_def: 937
+e_atk: 2891
+e_def: 1071
+weaknesses:
+  weapons:
+    - sword
+    - bow
+    - staff
+  elements:
+    - ice
+    - lightning
+    - wind
+mechanics:
+  - name: The Sacred Flame Grows Brighter
+    mechanic_type: buff_self
+    trigger: Battle start, then sometimes at the end of a turn; in the 4-action phase, as his 4th action on a 
+      break recovery turn
+    target: self
+    effects:
+      - 'At battle start: ailment immunity and automatic shield recovery for 3 turns'
+      - Later uses clear his attack and defense debuffs and remove the front row's buffs
+      - In the 2-action phase it also renews the ailment immunity and shield recovery for 3 turns
+    threat_level: critical
+    counter_strategy: Reapply attack debuffs each turn before he acts, and bring an instant healer because 
+      normal regeneration gets removed
+  - name: The Black Flame Blazes
+    mechanic_type: debuff_party
+    trigger: Sometimes at the end of a turn
+    target: front_row
+    effects:
+      - The front row loses 1 BP
+      - Locks one of his bow, staff, ice or lightning weaknesses until he is broken
+      - In the 2-action phase he also gains Phys. Atk and Elem. Atk up for 3 turns
+    threat_level: high
+    counter_strategy: Sword and wind are not among the weaknesses this skill locks
+  - name: BP-building attacks
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - 'Holy Shred: 4 sword hits on one target, and he gains 1 BP'
+      - Holy Wave (ホーリーウェーブ) and Holy Impulse (ホーリーインパルス) hit the front row, and he gains 1 BP
+      - God-Fearing Sword (神畏剣) hits one target hard, inflicts Awe (畏怖) for 3 turns, and he gains 2 BP
+    threat_level: high
+    counter_strategy: He uses his boosted attack at once if these fill his BP, so break him before he gets 
+      close to 7
+  - name: Sacred and Black Flames Become One
+    mechanic_type: phase_transition
+    trigger: When his BP is full (7), once only
+    target: self
+    effects:
+      - All stats up, ailment immunity and automatic shield recovery, all permanent
+      - Acts 4 times per turn permanently, then spends 7 BP
+    threat_level: critical
+    counter_strategy: Cut shields as fast as possible to delay it. Afterwards, breakers need at least 450 
+      Speed to act before his first action
+  - name: I Shall Pluck It Away
+    mechanic_type: phase_transition
+    trigger: End of the turn HP falls to 50% or below if he has not used a boosted attack yet; rarely used 
+      again later
+    target: self
+    effects:
+      - Permanent ailment immunity and 7 BP recovered
+      - Locks all weaknesses, and skills that cut shields without a weakness stop working too
+      - The 4-action phase follows on the next turn
+    threat_level: critical
+    counter_strategy: Have your 4-action defenses ready before crossing 50% HP
+  - name: Demon Sword Phisteralda
+    mechanic_type: ultimate
+    trigger: When his BP is full, after the 4-action phase has started
+    target: all
+    damage_type: elemental
+    effects:
+      - Extremely strong light damage to the front row and extremely strong dark damage to the back row
+      - He then spends 7 BP
+    threat_level: critical
+    counter_strategy: Keep breaking him so his BP never fills; a break empties his BP
+  - name: Heartless Combo
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - 5 weak sword hits and a forced swap with the back row; swapped units cannot act
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: BP and gauge drain
+    mechanic_type: attack
+    target: random
+    effects:
+      - 'Deep Black Funeral: 3 dark hits, each removing 1 BP'
+      - 'Wild Black Ruin Sword (乱黒滅剣・削): 3 sword hits, each removing 10% of the ultimate gauge'
+    threat_level: medium
+    counter_strategy: No specific counter known
+hp_thresholds:
+  - hp_percent: 50
+    event: I Shall Pluck It Away
+    behavior_changes: 'Only if he has not used a boosted attack yet: locks all weaknesses, fills his BP and moves
+      to 4 actions on the next turn'
+    actions_per_turn: 4
+recommended_weakness_coverage:
+  - sword
+  - bow
+  - staff
+  - ice
+  - lightning
+  - wind
+general_strategy: |
+  Get every unit to at least 4000 maximum HP. About 400 Speed is needed to act before his first action, and 450 or more for breakers once he acts 4 times.
+  He starts with 2 actions. Cut shields fast to keep his BP below 7 and stay in that phase longer.
+  In the 4-action phase, debuffs last about one turn. Apply them each turn before he moves, and also just before he recovers from a break.
+  Bring an instant healer. Regeneration without a normal turn limit, such as from accessories, is not removed.
+  Keep breaking him to stop Phisteralda, which hits both rows.
+  The next fight follows without a rest but starts gently. Make sure everyone is alive when this one ends.
+common_mistakes:
+  - Assuming he is safe because his BP is not full; some attacks add BP and trigger the boosted attack at once
+  - Relying on normal HP regeneration buffs in the 4-action phase
+data_confidence: theoretical
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'
+data_source: 'Adversary Log New spreadsheet (EX3 stats); weaknesses and skills: https://game8.jp/octopathtraveler-sp/512897'
+last_updated: 2026-12-31

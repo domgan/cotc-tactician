@@ -1,0 +1,74 @@
+id: 100npc-twin-blade-master
+display_name: Twin-blade Master
+display_name_jp: 双翼刃師範
+content_type: npc_battle
+difficulty: very_hard
+level: 100
+location: イチルロ
+shield_count: 24
+weaknesses:
+  weapons:
+    - polearm
+  elements:
+    - dark
+mechanics:
+  - name: Twin Wild Blades
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 2 to 6 sword hits on random targets
+      - Each hit removes 1 BP from its target
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Follow-up Strike
+    mechanic_type: passive
+    trigger: After each of its actions
+    target: single
+    damage_type: physical
+    effects:
+      - Extra sword hit on the last target, or a random one after a row-wide attack
+      - Bleeding for 3 turns
+      - Restores 1 to 4 of its own BP
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Blood-severing Blades
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself, which costs it 9 BP
+    target: random
+    damage_type: physical
+    effects:
+      - 3 to 5 sword hits on random targets
+      - Bleeding for 3 turns
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Linked Form and Inch Punch
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Permanent Speed up
+      - Changes some of its skills
+      - Its single-target Inch Punch (寸勁) removes 3 BP, and after this form it also forces the target to the 
+        back row
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+recommended_weakness_coverage:
+  - polearm
+  - dark
+general_strategy: |
+  Few units hit polearm or dark well, so check that you have strong enough attackers before trying.
+  Dark damage is the better main plan, because several accessories lower dark resistance at battle start or on a break.
+  Use polearm merchants mainly to remove shields.
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/447698
+last_updated: 2026-12-31

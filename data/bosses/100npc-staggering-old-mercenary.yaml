@@ -1,0 +1,70 @@
+id: 100npc-staggering-old-mercenary
+display_name: Staggering Old Mercenary
+display_name_jp: 千鳥足の老傭兵
+content_type: npc_battle
+difficulty: very_hard
+level: 100
+location: ドニエスク
+shield_count: 20
+weaknesses:
+  weapons:
+    - staff
+  elements:
+    - dark
+mechanics:
+  - name: Starts to Stagger
+    mechanic_type: phase_transition
+    target: self
+    effects:
+      - Acts twice per turn from the next turn
+      - Later staggers further and acts 3 times per turn
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: One-hit Crush
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong physical attack on one unit
+    threat_level: critical
+    counter_strategy: The page suggests bringing a tank
+  - name: Last Drop Gamble
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - Heals its HP
+      - Restores 1 BP and 2 shields
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Wild Stagger
+    mechanic_type: attack
+    target: random
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 2 to 3 lightning hits on random targets
+      - Each hit can inflict Paralysis for 2 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+recommended_weakness_coverage:
+  - staff
+  - dark
+general_strategy: |
+  Use dark attackers for damage and clerics with staff skills of 3 or more hits for shields.
+  Accessories that lower dark resistance at battle start or on a break raise dark damage.
+  The page also recommends a tank.
+data_confidence: verified
+data_notes: 'Names are translations from Japanese, not the GL names. HP is not known. Unclear: The page does not
+  say what triggers the change to 2 and then 3 actions per turn. Its tips are mostly character lists.'
+data_source: https://game8.jp/octopathtraveler-sp/379692
+last_updated: 2026-12-31

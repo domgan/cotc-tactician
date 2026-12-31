@@ -1,0 +1,113 @@
+id: adversary-baal-airy
+display_name: Ba'al Airy
+display_name_jp: 魔王エアリー
+content_type: adversary_log
+difficulty: extreme
+shield_count: 16
+weaknesses:
+  weapons:
+    - polearm
+  elements:
+    - ice
+    - lightning
+mechanics:
+  - name: World's End
+    mechanic_type: phase_transition
+    trigger: Break recovery, only 3 times per battle
+    target: front_row
+    damage_type: elemental
+    effects:
+      - Elemental attack on the whole front row
+      - Recovers its own HP (over 4 million in the Adversary Log)
+      - Raises its maximum shields by 4, up to 12 in total
+    threat_level: critical
+    counter_strategy: Deal heavy damage while removing as few shields as possible, then break and finish with 
+      an all-out attack
+  - name: Brave
+    mechanic_type: buff_self
+    trigger: Battle start; used again at the 4th break recovery
+    target: self
+    effects:
+      - 'First use: acts twice per turn (permanent)'
+      - 'Second use: acts three times per turn (permanent)'
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: 0 Dimension
+    mechanic_type: debuff_party
+    target: single
+    effects:
+      - Death Sentence with a count of 2; the target is KO'd when the count ends
+    threat_level: critical
+    counter_strategy: Break within 2 turns
+  - name: Acedia
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - Fire Res down for 5 turns
+      - Removes Phys. Atk, Phys. Def, Elem. Atk and Elem. Def buffs from the front row
+      - Removes the same four types of debuff from the boss
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Zeta Flare and Demon Hand
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    effects:
+      - 'Zeta Flare: fire attack on the front row'
+      - 'Demon Hand (デモンハンド): dark attack on the front row'
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Heavy Slaughter
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 10 hits on random targets
+      - Each hit inflicts strong Poison (猛毒) for 1 turn
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Divergence
+    mechanic_type: debuff_party
+    target: single
+    damage_type: elemental
+    effects:
+      - Elemental attack on one character
+      - The target cannot swap rows for 3 turns
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: God Hand and Incomplete Recovery
+    mechanic_type: buff_self
+    target: self
+    effects:
+      - 'God Hand: Phys. Atk and Elem. Atk up for 5 turns'
+      - 'Incomplete Recovery (不完全回復): permanent HP regeneration'
+    threat_level: medium
+    counter_strategy: No specific counter known
+recommended_weakness_coverage:
+  - polearm
+  - ice
+  - lightning
+general_strategy: |
+  Every break recovery up to the third heals the boss and adds 4 shields, so early damage can be fully undone.
+  Hit hard with skills that remove few shields, then break at a good moment and finish it.
+  Magnolia and Sazantos EX are the page's examples of strong damage dealers for this.
+  After 0 Dimension you have 2 turns, so plan around breaking in 2 turns.
+  If you cannot burst it down, bring plenty of skills with 4 or more hits for the growing shields.
+  Provoke is the only status ailment that works.
+common_mistakes:
+  - Breaking early without the damage to finish, which gives the boss HP and shields
+  - Counting on Nivelle's shock effect (感電) for shields; the boss is immune
+rank_variants:
+  rank1:
+    shield_count: 16
+  rank2:
+    shield_count: 20
+  rank3:
+    shield_count: 24
+data_confidence: verified
+data_notes: "Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. HP and
+  Speed of the log ranks are not known. Unclear: log_shields holds the starting value. Each rank then grows by 4
+  after a break, up to three times: rank 1 16/20/24/28, rank 2 20/24/28/32, rank 3 24/28/32/36, EX1 25/29/33/37.
+  The element of World's End and Divergence is not stated."
+data_source: https://game8.jp/octopathtraveler-sp/581630
+last_updated: 2026-12-31

@@ -1,0 +1,90 @@
+id: 100npc-guardian-of-valore
+display_name: Guardians of Valore
+display_name_jp: ヴァローレの守護者
+content_type: npc_battle
+difficulty: very_hard
+level: 100
+location: 'Hell: white grape hill path (辺獄・シロブドウの丘道)'
+shield_count: 17
+weaknesses:
+  weapons:
+    - staff
+  elements:
+    - dark
+enemies:
+  - name: Guardians of Valore
+    name_jp: ヴァローレの守護者
+    is_main_target: true
+  - name: Guardian of Valore (Bow)
+    name_jp: ヴァローレの守護者(弓)
+    shield_count: 17
+    weaknesses:
+      weapons:
+        - fan
+      elements:
+        - light
+    notes: Inflicts Terror on the front row on turn 1 and Sleep on turn 2, then fires multi-hit bow volleys at
+      random targets. The turn after it braces itself it hits random targets 5 times with lightning and 
+      Paralysis.
+mechanics:
+  - name: Bleeding Sweep (axe guardian)
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Axe attack on the front row
+      - Bleeding for 4 turns
+    threat_level: high
+    counter_strategy: No specific counter known
+  - name: Three-way Cleave (axe guardian)
+    mechanic_type: attack
+    target: random
+    damage_type: physical
+    effects:
+      - 3 axe hits on random targets
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Terror, then Sleep (bow guardian)
+    mechanic_type: debuff_party
+    trigger: Terror on turn 1, Sleep on turn 2
+    target: front_row
+    effects:
+      - Terror for 4 turns
+      - Sleep for 4 turns
+    threat_level: high
+    counter_strategy: Bring an apothecary or another unit that can cure ailments on both turns
+  - name: Thunderstorm of the Legend (bow guardian)
+    mechanic_type: ultimate
+    trigger: The turn after the bow guardian braces itself
+    target: random
+    damage_type: elemental
+    element: lightning
+    effects:
+      - 5 lightning hits on random targets
+      - Each hit inflicts Paralysis for 3 turns
+    threat_level: high
+    counter_strategy: Keep an ailment cure available
+  - name: Wrath of the Strong (bow guardian)
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - The bow guardian also becomes permanently immune to status ailments
+    threat_level: critical
+    counter_strategy: Defeat both within the turn limit
+recommended_weakness_coverage:
+  - staff
+  - dark
+general_strategy: |
+  Two guardians with different weaknesses. Build one row for staff and dark and the other for fan and light.
+  Budget about 7 turns, or roughly 2 breaks, for each guardian.
+  Plan ailment cures for the first two turns, when the bow guardian inflicts Terror and then Sleep.
+  The page suggests Soleil, Alfyn or Zenia for cures. Rinyuu can also cure Terror on turn 1 and Sleep on turn 2.
+data_confidence: verified
+data_notes: 'Names are translations from Japanese, not the GL names. HP is not known. Unclear: The fight has two
+  guardians with the same name and 17 shields each, and the page does not call either one the main target. The top-level
+  weaknesses are for the axe guardian, listed first, and the bow guardian is under adds. The enrage is listed only
+  for the bow guardian.'
+data_source: https://game8.jp/octopathtraveler-sp/447878
+last_updated: 2026-12-31

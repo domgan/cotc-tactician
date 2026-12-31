@@ -1,0 +1,76 @@
+id: 100npc-sea-gazing-old-man
+display_name: Sea-gazing Old Man
+display_name_jp: 海を睨む老人
+content_type: npc_battle
+difficulty: very_hard
+level: 100
+location: 'Grandport: Stalls (グランポート -露店街-)'
+shield_count: 28
+weaknesses:
+  weapons:
+    - bow
+  elements:
+    - fire
+mechanics:
+  - name: Stormy Weather Stance
+    mechanic_type: counter
+    trigger: Battle start and every break recovery
+    target: self
+    effects:
+      - Counters bow attacks with a polearm hit on the attacker
+      - Counters fire attacks with a wind hit on the attacker
+      - Lasts until it is broken
+    threat_level: high
+    counter_strategy: Remove shields with skills that work regardless of weakness and are not bow or fire
+  - name: Mad Gust
+    mechanic_type: debuff_party
+    target: random
+    damage_type: elemental
+    element: wind
+    effects:
+      - 2 wind hits on random targets
+      - Each hit inflicts Terror for 3 turns
+    threat_level: high
+    counter_strategy: Keep attackers in the back row until the break, or give them Terror protection
+  - name: Guaranteed critical thrusts
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Extremely strong polearm hit that always crits
+      - A weaker version (海震の一撃) also always crits
+    threat_level: high
+    counter_strategy: Keep healing over time active
+  - name: Hundred Thrusts
+    mechanic_type: ultimate
+    trigger: The turn after it braces itself
+    target: front_row
+    damage_type: physical
+    effects:
+      - 1 to 10 polearm hits on the front row
+    threat_level: high
+    counter_strategy: Keep HP topped up. Repeated instant healing also works in this fight
+  - name: Wrath of the Strong
+    mechanic_type: enrage
+    trigger: Every turn after the end of turn 14
+    target: front_row
+    effects:
+      - Overkill damage to the front row
+      - It also becomes permanently immune to status ailments at the end of turn 14
+    threat_level: critical
+    counter_strategy: Win before turn 15
+recommended_weakness_coverage:
+  - bow
+  - fire
+general_strategy: |
+  Hitting its weaknesses triggers counters until it is broken, so remove shields with other damage types where you can.
+  The page's top pick is Sarisa (サリサ), who has a 4-hit skill that removes shields regardless of weakness and lowers fire resistance.
+  Therion (テリオン) is a poor fit because his shield skill of that kind is fire.
+  Keep attackers in the back row until the break so Terror does not spoil the damage window.
+  Keep healing over time running.
+common_mistakes:
+  - Breaking shields with fire skills into the counter stance
+data_confidence: verified
+data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_source: https://game8.jp/octopathtraveler-sp/447669
+last_updated: 2026-12-31

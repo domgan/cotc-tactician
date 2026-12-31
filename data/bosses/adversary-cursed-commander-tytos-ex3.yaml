@@ -1,0 +1,119 @@
+id: adversary-cursed-commander-tytos-ex3
+display_name: Cursed Commander Tytos EX3
+display_name_jp: 呪将タイタス
+content_type: adversary_log
+difficulty: extreme
+base_boss_id: adversary-cursed-commander-tytos
+ex_rank: ex3
+shield_count: 39
+hp: 8442850
+speed: 360
+p_atk: 1732
+p_def: 548
+e_atk: 1892
+e_def: 639
+weaknesses:
+  weapons:
+    - polearm
+    - bow
+    - tome
+  elements:
+    - ice
+    - light
+mechanics:
+  - name: Barrier of the Cross
+    mechanic_type: debuff_party
+    trigger: Break recovery
+    target: all
+    effects:
+      - Units that move to the back row take damage; lasts until the next break
+    threat_level: high
+    counter_strategy: Keep HP regeneration up and avoid needless swaps, since a weakened unit can be knocked 
+      out just by swapping
+  - name: Tormented by the Black Flame
+    mechanic_type: enrage
+    trigger: Break recovery
+    target: self
+    effects:
+      - Pain Rage and permanent Phys. Atk, Elem. Atk and Crit up
+    threat_level: high
+    counter_strategy: Keep debuffs on him at all times
+  - name: Terror setup
+    mechanic_type: debuff_party
+    target: front_row
+    effects:
+      - 'Oppression: sword damage and Terror for 4 turns on the front row'
+      - Intimidation (威圧) applies Terror to random targets twice, and Sword of Terror (恐怖の剣) to one target
+      - Thunderous Gale (雷公烈風) deals 2 lightning hits and Terror to the front row; the cursed version 
+        (黒呪・雷公烈風) also lowers Phys. Def and Elem. Def for 3 turns
+    threat_level: high
+    counter_strategy: Terror sets up his skills that drop a unit to 1 HP, so watch which units have it
+  - name: Sword of Terror's Release
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - If the target has Terror, its HP becomes 1 and the Terror is removed
+      - The cursed version (黒呪・恐解の剣) also removes 5 BP
+    threat_level: critical
+    counter_strategy: No specific counter known
+  - name: Lament of the Thunderblade
+    mechanic_type: ultimate
+    trigger: Costs him 5 BP
+    target: front_row
+    damage_type: elemental
+    element: lightning
+    effects:
+      - Lightning damage and 3 BP lost
+      - Fierce Lightning of the Thunderblade (雷剣将の凶雷) also costs 5 BP and hits random targets twice
+    threat_level: high
+    counter_strategy: Keep attack debuffs and HP regeneration active
+  - name: Great Judgment
+    mechanic_type: attack
+    target: front_row
+    damage_type: physical
+    effects:
+      - Sword damage and a forced swap with the back row; swapped units cannot act
+      - The single-target version is 断獄
+    threat_level: high
+    counter_strategy: Keep HP high, because moving to the back row also deals damage while the barrier is 
+      active
+  - name: Cursed Erasure
+    mechanic_type: attack
+    target: single
+    damage_type: physical
+    effects:
+      - Sword damage and 30% of the ultimate gauge lost
+    threat_level: medium
+    counter_strategy: No specific counter known
+  - name: Cursed Release
+    mechanic_type: attack
+    target: front_row
+    damage_type: elemental
+    element: dark
+    effects:
+      - Strong dark damage to the front row
+    threat_level: high
+    counter_strategy: Keep attack debuffs and HP regeneration active
+hp_thresholds:
+  - hp_percent: 50
+    event: Yellow HP gauge
+    behavior_changes: His front-row lightning attack 迅雷風烈 also inflicts Terror for 4 turns
+recommended_weakness_coverage:
+  - polearm
+  - bow
+  - tome
+  - ice
+  - light
+general_strategy: |
+  Keep HP regeneration and debuffs running while you cut shields. The guide calls this enough to win safely.
+  His weaknesses and shield count do not change, and he does not gain extra actions.
+  After a break, Barrier of the Cross hurts units that move to the back row, so swap with care.
+  Any units that can heal and hit his weaknesses will do.
+common_mistakes:
+  - Swapping damaged units while Barrier of the Cross is active
+data_confidence: theoretical
+data_notes: 'Mechanics and tips: story version on Game8 JP. Skill names are translations, not the GL names. EX ranks
+  have more HP and shields, usually act more often, and may add skills that are not listed here.'
+data_source: 'Adversary Log New spreadsheet (EX3 stats); weaknesses and skills: https://game8.jp/octopathtraveler-sp/464304'
+last_updated: 2026-12-31
