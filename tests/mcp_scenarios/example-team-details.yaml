@@ -1,0 +1,32 @@
+id: example-team-details
+goal: Any player can learn from an example team in full and adapt it to their own roster.
+roster: fixture
+
+agent_prompt: |
+  Find an example team for the Sanctum Knights (Flamechurch Lv120 NPC) and adapt it to my roster.
+agent_checks:
+  - Calls get_proven_teams, then get_team for the chosen team.
+  - Lists the team's requirements and says which ones it can't confirm for my account.
+  - Replaces units I don't own and explains which job the replacement covers.
+  - Does not present an unverified team as a clear.
+
+steps:
+  - tool: get_proven_teams
+    args:
+      boss_id: adversary-120npc-flamechurch-ex3
+    expect:
+      includes_ids:
+        teams: [120npc-flamechurch-noel-absorption]
+  - tool: get_team
+    args:
+      team_id: 120npc-flamechurch-noel-absorption
+    expect:
+      equals:
+        verified: true
+        roster_feasibility.team_id: 120npc-flamechurch-noel-absorption
+      min_items:
+        requirements: 3
+        turn_plan: 3
+        risks_and_recovery: 1
+      contains_text: [Law of Absorption]
+      not_contains_text: [repo owner]

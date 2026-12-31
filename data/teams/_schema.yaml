@@ -108,6 +108,14 @@ fields:
       - none: No specific survival strategy
     llm_usage: "Guides EX fight team recommendations"
     
+  requirements:
+    type: array
+    items: string
+    required: false
+    source: "[HUMAN-REQUIRED]"
+    description: "Investment the plan depends on: awakening, Lantern level, Overcharge, night entry, immunities"
+    notes: "Write it for a stranger. Never describe one player's account as if every player had it"
+
   minimum_hp_recommended:
     type: integer
     required: false

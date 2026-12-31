@@ -1,0 +1,208 @@
+# Noel absorption (manual) — universal burst team
+# Lineup proven on the Sanctum Knights (120npc-flamechurch-noel-absorption.yaml); this general plan is not tested elsewhere.
+# All A0 (3 slots). Assumes Overcharge and Blessing of the Lantern on every unit.
+# Manual only: Latent Powers do not fire on auto. Backup: manual-saga-ffx.yaml.
+
+schema_version: "1.0"
+
+id: manual-noel-absorption
+name: "Noel absorption (manual)"
+boss_id: null
+applies_to: [adversary_log, arena, npc_battle, tower, superboss]
+
+strategy_type: burst
+investment_level: high
+requirements:
+  - "Works at awakening 0 (3 battle skills per unit)"
+  - "Overcharge (200% gauge) on units whose plan mentions Backsurge or Superburst"
+  - "Noel: both Lantern skills Lv.2"
+  - "Aviete: Lantern passive Lv.2 (starts with 200% gauge)"
+  - "Rikku: Lantern Lv.2 (Quartet of 9s, starting gauge and Mix Points)"
+  - "Manual play only: Latent Powers do not fire on auto"
+
+target_ex_rank: ex3
+survival_strategy: cover_tank
+minimum_hp_recommended: 4000
+
+# Columns (front ↔ back): 1 Noel ↔ Aviete, 2 Tiziano EX ↔ Shana, 3 Levina EX2 ↔ Rocbouquet, 4 Rikku ↔ Auron
+front_line:
+  - position: 1
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Latent Power: Law of Absorption on Shana, turn 1, Max Boost"
+      - "Initial +30% P.Atk and physical damage (doubles Claw and ultimate potency)"
+      - "Salamander Claw (2 hits after absorption; +1M Damage Limit at Max Boost)"
+      - "Lantern skill: priority AoE Sword 6 hits (8 at Lv.2), for shields"
+      - "Ultimate Red Drake Wave (AoE, 2 hits after absorption; Superburst at 200%)"
+    substitute_notes: "The team is built on him. After absorbing he loses his Lantern passive's front-row Def and Phys. Res bonus."
+
+  - position: 2
+    character_id: tiziano-ex
+    role_in_team: buffer
+    is_required: true
+    substitutes: ["final-emperor"]
+    key_skills_used:
+      - "Burla Inappropriata: front row +20% P.Atk and Dagger/Polearm damage, raises both caps to 50%"
+      - "Presto Forare: single 5 hits, +1 BP"
+      - "Mass Anti-Attack: all foes -15% P/E.Atk"
+      - "EX (priority, 70%+ SP, 4 uses): Dagger and Polearm weakness on all foes, 30% Dagger/Polearm Res down"
+    substitute_notes: "His EX gives any boss a Dagger weakness. In front: +20% P.Atk, +20% Dagger damage, +200k Dagger Damage Limit, and he takes single-target hits at 60%+ HP. Final Emperor instead when the front row dies too fast."
+
+  - position: 3
+    character_id: levina-ex2
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "2★ gauge fill at Max Boost: Noel's ultimate to 200%"
+      - "5★ single 5-hit for shields"
+      - "4★ Dagger nuke (300 SP; Damage Limit +600k and repeats after Seduzione)"
+      - "EX Seduzione (priority, before turn 9): break lasts 1 more turn"
+    substitute_notes: "Lantern passive: starting front row survives one lethal hit at 1 HP within the first 3 turns (4 at Lv.2) and heals to full that turn; then the effect is gone."
+
+  - position: 4
+    character_id: rikku
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Mix: NulAll: front row +30% Atk and Crit, +100k Damage Limit"
+      - "Mix: Quartet of 9s (priority, 2 uses): +999,999 Damage Limit on Noel's next 2 hits"
+      - "Mix: Blaster Mine: 30% Def down, cap 50%"
+      - "Ultimate as a rescue: from the front at 100%, or by Backsurge once at 200%. Not reachable by Backsurge on turn 3"
+      - "EX: refunds Noel's ultimate, Seduzione and Rocbouquet's EX; Mix Points drop to 0"
+
+back_line:
+  - position: 5
+    character_id: aviete
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Ultimate by Backsurge on turn 1 (starts with 2 bars)"
+      - "Advent of Simurgh"
+      - "Medica III"
+      - "Advent of Svadilfari"
+
+  - position: 6
+    character_id: shana
+    role_in_team: healer
+    is_required: false
+    substitutes: ["elrica-ex"]
+    key_skills_used:
+      - "Turn 1: sacrificed to Noel, after her start-of-battle SP stock is paid out"
+      - "Cura Salute, EX (Undying) once revived"
+      - "Rehabilitate (All)"
+      - "Refined Plum Injection"
+    substitute_notes: |
+      Compared with the whole roster (2026-12-29). The P.Atk gain is capped at +200 and Shana gives +192, so what
+      counts is what the team loses while the victim is dead. She has no team passive that works from the back row,
+      and her SP stock is paid out before she dies. Game8 JP's Noel/Rikku team sacrifices a back-row healer too.
+      Elrica EX (+200) for long, shield-heavy fights, only if revived: from the back row her follow-up shaves
+      shields on any front-row attack, and she cuts front-row damage by 10%.
+      Never Levina, Rocbouquet, Rikku or Tiziano EX (their passives carry the team).
+
+  - position: 7
+    character_id: rocbouquet
+    role_in_team: debuffer
+    is_required: true
+    key_skills_used:
+      - "Passive from the back row: Wind follow-up and Rancor (front row +20% P.Atk)"
+      - "EX (2 uses): all foes -10 shields and miss their next 2 physical and 2 elemental hits"
+      - "4★ priority heal and cleanse"
+      - "Lantern skill: 20% P/E.Atk down, -2 shields"
+      - "2★ single Dark, 15% P.Def/E.Def down with Rancor"
+
+  - position: 8
+    character_id: auron
+    role_in_team: tank
+    is_required: true
+    key_skills_used:
+      - "Sentinel, then Cover (both work from the back row)"
+      - "Shooting Star"
+
+speed_order: [levina-ex2, rikku, noel, aviete, rocbouquet, shana, tiziano-ex, auron]
+speed_tuning_notes: "Quartet of 9s and Tiziano EX's EX act first, so both land before Noel. Burla is slow: cast it the turn before."
+
+buff_stacking:
+  - buff_type: "Noel's Atk (passive bracket)"
+    sources: ["noel 30%", "tiziano-ex 20%", "rocbouquet Rancor 20%", "aviete 10%"]
+    target_cap: "60% (Rikku at 6+ Mix Points)"
+    timing: "Always on"
+  - buff_type: "Noel's Atk and Dagger damage (skill bracket)"
+    sources: ["noel 30%/30%", "rikku NulAll 30% Atk", "tiziano-ex Burla 20%/20%"]
+    target_cap: "50% each while Burla is active"
+    timing: "Turn 2, refresh before each burst"
+  - buff_type: "Potency (no stacking, highest counts)"
+    sources: ["noel after absorption: Dagger +150% (Lantern Lv.2)"]
+    timing: "Rikku's and Rocbouquet's +100% add nothing for Noel"
+  - buff_type: "Damage Limit"
+    sources: ["tiziano-ex +200k Dagger", "rikku passive +100k", "rikku NulAll +100k", "aviete +50k (3T)", "rikku Quartet +999,999 (2 hits)"]
+    timing: "Quartet on the same turn as Noel's ultimate or Claw"
+
+turn_plan:
+  - turn_range: "1"
+    phase: setup
+    actions:
+      - "Noel -> Latent Power, Law of Absorption on Shana at Max Boost"
+      - "Aviete (back) -> Ultimate by Backsurge"
+      - "Tiziano EX -> Mass Anti-Attack"
+      - "Col 3: swap Rocbouquet in -> EX"
+      - "Col 4: swap Auron in -> Sentinel (2 turns of cover)"
+    notes: "Defend first: Noel's front-row defense passive switches off when he absorbs."
+  - turn_range: "2"
+    phase: setup
+    actions:
+      - "Noel -> +30% Atk/damage buff"
+      - "Tiziano EX -> Burla Inappropriata"
+      - "Levina in -> gauge fill at Max Boost (Noel to 200%)"
+      - "Rikku in -> NulAll at 1+ BP"
+  - turn_range: "3"
+    phase: burst
+    actions:
+      - "Tiziano EX -> EX (priority) if at 70%+ SP, otherwise Presto Forare"
+      - "Rikku -> Quartet of 9s (priority)"
+      - "Levina -> 5-hit for shields (up to 10 with Dagger weakness and Fragility); 4★ nuke instead if this turn can kill (2 hits, both use Quartet; 300 SP)"
+      - "Noel -> Red Drake Wave Superburst"
+    notes: "Noel blinded: swap Rocbouquet in for Levina and use her 4★ priority heal."
+  - turn_range: "4 until the break"
+    phase: break_push
+    actions:
+      - "Noel -> Salamander Claw at Max Boost, or his Lantern skill for shields when short on BP"
+      - "Rikku -> Blaster Mine; Tiziano EX -> Presto Forare, refresh Burla"
+      - "Levina -> 5-hit; gauge fill the turn before the break"
+      - "Rocbouquet -> second EX (-10 shields); Auron -> Sentinel or Cover before big single-target hits"
+  - turn_range: "Break"
+    phase: burst
+    actions:
+      - "Break turn 1: Rikku second Quartet of 9s, Noel Red Drake Wave if he has a use left, otherwise Claw"
+      - "Break turn 2: Levina Seduzione (before turn 9), Noel Claw at Max Boost"
+      - "Break turn 3: Levina 4★ nuke, Noel Claw at Max Boost"
+  - turn_range: "After the break"
+    phase: recovery
+    actions:
+      - "Rikku -> EX (refund ultimates and EX skills), rebuild her to 9+ Mix Points"
+      - "Levina -> gauge fill; refresh Noel's Atk buff, Burla and NulAll; Red Drake Wave again"
+
+why_it_works: |
+  Law of Absorption makes Noel hit every weapon weakness, doubles the hit count of Claw and Red Drake Wave and adds
+  +100-150% Dagger potency for the whole battle, so he does not need a break. The other seven units buff him, fill
+  his gauge or keep him alive. On the Sanctum Knights (12.6M and 14.8M HP) his ultimate hit twice for about 6M on each.
+
+key_synergies:
+  - "Law of Absorption + Tiziano EX's Dagger buffs and Dagger weakness"
+  - "Levina's gauge fill on turn 2 -> Red Drake Wave Superburst on turn 3"
+  - "Quartet of 9s covers exactly the 2 hits of Red Drake Wave or Salamander Claw"
+  - "Rikku's EX refunds Noel's ultimate for another burst"
+
+risks_and_recovery:
+  - "Risk: everything depends on Noel. Blind, Stillness, Terror or a KO before turn 3 usually means a restart"
+  - "Risk: turns 1-3 are fragile; Levina's ward saves each unit only once"
+  - "Risk: Noel hitting every weapon weakness, plus follow-ups, can trigger weakness counters"
+  - "Recovery: Rikku's ultimate (heal, revive, 5-turn ailment immunity), or Final Emperor for Tiziano EX"
+  - "Recovery: manual-saga-ffx when this plan does not fit the boss"
+
+verified: false
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1y52wq5/can_someone_help_me_with_sanctum_knight/"
+data_confidence: theoretical
+last_updated: "2026-12-29"

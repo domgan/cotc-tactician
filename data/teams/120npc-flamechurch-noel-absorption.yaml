@@ -1,0 +1,203 @@
+# Flamechurch Lv120 NPC (Senior + Junior Sanctum Knight)
+# The Aoi team with Tiziano EX instead of Final Emperor, rebuilt around Noel's Law of Absorption.
+# All A0 (3 slots). Assumes Overcharge and Blessing of the Lantern; Noel's Lantern Lv.2 matters most.
+# Cleared 2026-12-29. General version: manual-noel-absorption.yaml.
+
+schema_version: "1.0"
+
+id: 120npc-flamechurch-noel-absorption
+name: "Sanctum Knights (Noel absorption)"
+boss_id: adversary-120npc-flamechurch-ex3
+
+strategy_type: burst
+investment_level: high
+requirements:
+  - "Works at awakening 0 (3 battle skills per unit)"
+  - "Overcharge (200% gauge) on units whose plan mentions Backsurge or Superburst"
+  - "Noel: both Lantern skills Lv.2"
+  - "Aviete: Lantern passive Lv.2 (starts with 200% gauge)"
+  - "Rikku: Lantern Lv.2 (Quartet of 9s, starting gauge and Mix Points)"
+survival_strategy: cover_tank
+minimum_hp_recommended: 4000
+
+# Columns (front ↔ back): 1 Noel ↔ Aviete, 2 Tiziano EX ↔ Shana, 3 Levina EX2 ↔ Rocbouquet, 4 Rikku ↔ Auron
+front_line:
+  - position: 1
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Latent Power: Law of Absorption on Shana, turn 1, Max Boost"
+      - "Initial +30% P.Atk and physical damage (doubles Claw and ultimate potency, raises their Damage Limit)"
+      - "Salamander Claw (2 hits after absorption)"
+      - "4★ single Sword 4x45, 15% Phys Res down"
+      - "Ultimate Red Drake Wave (AoE, 2 hits after absorption; Superburst at 200%)"
+    substitute_notes: |
+      Law of Absorption (JP text): lasts all battle, even through KO; every physical attack except "Attack"
+      hits all weapon weaknesses, so both knights count as weak. Claw and ultimate hit twice. Adds part of
+      the victim's base stats (50% at Max Boost, up to +200 each, +4000 HP). All allies: BP recovery +1, 5% SP
+      regen. Lantern passive: Dagger potency +100% (Lv.2: +150% and +750k Damage Limit). With both Lantern
+      skills at Lv.2 his Damage Limit bonuses also multiply with potency, 2x at 500 and 3x at 900.
+
+  - position: 2
+    character_id: tiziano-ex
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Burla Inappropriata: front row +20% P.Atk and Dagger/Polearm damage, raises both caps to 50%"
+      - "Presto Forare: single 5 hits, exploits Dagger (Junior) and Polearm (Senior), +1 BP"
+      - "Mass Anti-Attack: all foes -15% P/E.Atk"
+      - "EX: 30% Dagger/Polearm Res down plus Dagger/Polearm weakness on all foes: ONLY after the Junior is dead"
+    substitute_notes: "In front: +20% P.Atk, +20% Dagger damage and +200k Dagger Damage Limit for the front row, and he takes single-target hits while at 60%+ HP."
+
+  - position: 3
+    character_id: levina-ex2
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "2★ gauge fill at Max Boost: Noel's ultimate to 200%"
+      - "5★ single 5-hit: up to 10 shields on the Junior (Dagger weakness + Fragility)"
+      - "4★ Dagger nuke (after Seduzione)"
+      - "EX Seduzione (before turn 9)"
+    substitute_notes: "Lantern passive: starting front row survives a lethal hit at 1 HP within the first 3 turns (4 at Lv.2), full heal at end of that turn, then the effect is gone."
+
+  - position: 4
+    character_id: rikku
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Mix: NulAll: front row +30% Atk and Crit, +100k Damage Limit"
+      - "Mix: Blaster Mine on the current target: 30% Def down, cap 50%"
+      - "Mix: Quartet of 9s (priority) on the turn Noel uses his ultimate"
+      - "Ultimate as a rescue only: from the front at 100%. She could not reach 200% for a turn-3 Backsurge (player test, 2026-12-29)"
+      - "EX: refunds Noel's ultimate, Seduzione and Rocbouquet's EX"
+
+back_line:
+  - position: 5
+    character_id: aviete
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Ultimate by Backsurge on turn 1 (starts with 2 bars)"
+      - "Advent of Simurgh"
+      - "Medica III"
+      - "Advent of Svadilfari"
+
+  - position: 6
+    character_id: shana
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Turn 1: sacrificed to Noel. Her start-of-battle SP stock for the team is already paid out by then"
+      - "Cura Salute (spends up to 60% of her SP at once, which unlocks her EX)"
+      - "EX: Undying for everyone (after spending 60% SP)"
+      - "Rehabilitate (All)"
+      - "Refined Plum Injection (SP for everyone else, once)"
+    substitute_notes: |
+      Why her and not Auron: Noel takes half the victim's base stats, max +200
+      each. Shana gives +192 P.Atk, Auron +200, so there is no real difference. Neither would act on turns 1-2.
+      But Auron alive covers the team on turn 1 and can attack later, and losing Shana for good costs much less.
+
+  - position: 7
+    character_id: rocbouquet
+    role_in_team: debuffer
+    is_required: true
+    key_skills_used:
+      - "Passive from the back row: Wind follow-up and Rancor (front row +20% P.Atk). Removes no shields here"
+      - "EX: enemies miss 2 physical and 2 elemental hits, -10 shields. First use on turn 1, second ONLY after the Junior is dead"
+      - "4★ priority heal and cleanse"
+      - "Lantern skill: 20% P/E.Atk down, -2 shields"
+      - "2★ single Dark, 15% P.Def/E.Def down with Rancor"
+
+  - position: 8
+    character_id: auron
+    role_in_team: tank
+    is_required: true
+    key_skills_used:
+      - "Sentinel, then Cover (both work from the back row)"
+      - "Shooting Star (hits the Junior's Sword weakness)"
+    substitute_notes: "Skipping an attack for a turn charges him: +100% potency and doublecast."
+
+speed_order: [levina-ex2, rikku, noel, aviete, rocbouquet, shana, tiziano-ex, auron]
+speed_tuning_notes: "Both knights (674 and 627) outspeed the whole team. Only priority skills act before them."
+
+buff_stacking:
+  - buff_type: "Noel's Atk (passive bracket)"
+    sources: ["noel 30%", "tiziano-ex 20%", "rocbouquet Rancor 20%", "aviete 10%"]
+    target_cap: "60% (Rikku raises the cap)"
+    timing: "Always on"
+  - buff_type: "Noel's Atk and Dagger damage (skill bracket)"
+    sources: ["noel's own 30%/30%", "rikku NulAll 30% Atk", "tiziano-ex Burla 20%/20%"]
+    target_cap: "50% each while Burla is active"
+    timing: "Turn 2"
+  - buff_type: "Potency (no stacking, highest counts)"
+    sources: ["noel after absorption: Dagger +100%, or +150% at Lantern Lv.2"]
+    timing: "Rikku's and Rocbouquet's +100% add nothing for Noel"
+
+turn_plan:
+  - turn_range: "1"
+    phase: setup
+    actions:
+      - "Noel -> Latent Power, Law of Absorption on Shana at Max Boost (she can be revived again after 2 turns). Aviete stays as the healer"
+      - "Aviete (back) -> Ultimate by Backsurge"
+      - "Tiziano EX -> Mass Anti-Attack at Max Boost"
+      - "Col 3: swap Rocbouquet in -> EX: both knights miss their next 2 physical and 2 elemental hits, -10 shields each"
+      - "Col 4: swap Auron in -> Sentinel (2 turns of cover). Rikku is safe in the back"
+    notes: "Defensive rewrite after the first attempt (2026-12-29): with buffs only, Rikku was dead and Noel at 138 HP by turn 3. Knights outspeed the team: only Sentinel (priority) helps on turn 1, the rest from turn 2."
+  - turn_range: "2"
+    phase: setup
+    actions:
+      - "Noel -> +30% Atk/damage buff"
+      - "Tiziano EX -> Burla Inappropriata, boosted as far as BP allows"
+      - "Levina back in -> gauge fill at Max Boost (Noel reaches 200%)"
+      - "Rikku back in -> NulAll at 1+ BP"
+  - turn_range: "3"
+    phase: burst
+    actions:
+      - "Noel -> Red Drake Wave Superburst: 2 hits on both knights. If he is blinded: swap Rocbouquet in for Levina, 4★ priority heal and cleanse first"
+      - "Rikku -> Quartet of 9s (priority) for Noel's 2 hits; her ultimate from the front instead if the team is dying"
+      - "Levina -> 5-hit on the Junior; Tiziano EX -> Presto Forare on the Junior"
+  - turn_range: "If the Junior survives"
+    phase: burst
+    actions:
+      - "Not needed in the clear. Senior must stay unbroken while she is up"
+      - "Noel -> Salamander Claw at Max Boost on the Junior every turn"
+      - "Levina -> Seduzione on the turn after the break, then her 4★ nuke"
+      - "Col 4: Auron -> Sentinel first, then Shooting Star or Banishing Blade on the Junior"
+      - "Only if Shana was revived and HP looks shaky: Shana -> Cura Salute on turn 5, EX (Undying) on turn 6. Each turn costs Tiziano EX's front-row Dagger buffs"
+    notes: "If the Senior is at 8 or fewer shields while the Junior is broken, stop AoE and Rikku follow-up triggers on him."
+  - turn_range: "Junior dead"
+    phase: burst
+    actions:
+      - "Senior nearly dead: Max Boost Claw finishes him. Otherwise all limits are off: Rocbouquet EX, Tiziano EX, every AoE"
+      - "Rikku -> EX (refund Noel's ultimate and Seduzione), then Levina refills Noel's gauge"
+      - "Break the Senior; Noel -> Red Drake Wave and Max Boost Claws"
+      - "Rebuild Noel's Atk buff, NulAll and Burla before the burst"
+    notes: "Finish by turn 14."
+
+why_it_works: |
+  The Aoi example team fits this fight badly. After the Junior, its Dagger, Sword and Wind damage hits no
+  weakness on the Senior, and its two best shield tools remove shields from both knights at once, which leads
+  to the double break. Law of Absorption fixes both: Noel hits every weapon weakness and does not need a break.
+  Tiziano EX replaces Final Emperor because his buffs are for Dagger attackers, and Emperor's EX shaves both
+  knights. The other seven units are the Aoi team.
+
+key_synergies:
+  - "Law of Absorption + Tiziano EX's Dagger buffs + Levina's Fragility and gauge fill"
+  - "Levina's gauge fill on turn 2 -> Red Drake Wave Superburst on turn 3"
+  - "Only Dagger and Sword hits shave the Junior, so she breaks well before the Senior"
+
+risks_and_recovery:
+  - "Risk: without Noel's Lantern Lv.2 his Damage Limit is far lower; use Rikku's Quartet on the Claw turns"
+  - "Risk: Levina's follow-ups and Rikku's Light follow-ups slowly shave the Senior too (first attempt: only 1 shield in two turns)"
+  - "Risk: Blind on Noel (physical attacks can miss), Stillness (blocks one skill), Terror (no boosting)"
+  - "Recovery: if both break, do not attack into it; heal, rebuff and set up the next turn"
+  - "Recovery: restart if the Junior still has more than half her HP after turn 6"
+
+verified: true
+clear_time: "Cleared by a player (2026-12-29). Red Drake Wave hit twice for about 6M, killed the Junior and left the Senior in the red; Salamander Claw finished him. Turn count not recorded"
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1y52wq5/can_someone_help_me_with_sanctum_knight/"
+data_confidence: tested
+last_verified: "2026-12-29"
+last_updated: "2026-12-29"

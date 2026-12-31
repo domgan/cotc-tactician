@@ -1,0 +1,187 @@
+# Ouma Researcher (Unfinished Tunnel Lv120 NPC) — no-break team
+# Core of two 4-turn no-break clears (Noel, Levina EX2, Yuna, Final Empress, Rocbouquet, Aviete). This version lacks
+# Mydia EX: Richard EX takes over clearing the waves, Rikku the Damage Limit and ailment support. Untested as a whole.
+
+schema_version: "1.0"
+
+id: 120npc-ouma-researcher-no-break
+name: "Ouma Researcher (no-break Noel)"
+boss_id: adversary-120npc-unfinished-tunnel-ex3
+
+strategy_type: burst
+investment_level: high
+requirements:
+  - "Works at awakening 0 (3 battle skills per unit)"
+  - "Overcharge (200% gauge) on units whose plan mentions Backsurge or Superburst"
+  - "Noel: both Lantern skills Lv.2"
+  - "Aviete: Lantern passive Lv.2"
+  - "Rikku: Lantern Lv.2"
+  - "Enter the fight at night (5 BP on turn 1)"
+  - "Comatose immunity on the damage dealers"
+survival_strategy: speedrun
+minimum_hp_recommended: 4000
+
+# Columns (front ↔ back): 1 Noel ↔ Levina EX2, 2 Yuna ↔ Rikku, 3 Final Empress ↔ Aviete, 4 Richard EX ↔ Rocbouquet
+front_line:
+  - position: 1
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Latent Power: Law of Absorption on Aviete, turn 1, Max Boost, after her ultimate"
+      - "Initial +30% P.Atk and physical damage"
+      - "Salamander Claw (kills the Ancient Divine Soldier)"
+      - "Lantern skill (AoE, spare wave clear)"
+      - "Ultimate Red Drake Wave at 200% on the burst turn"
+
+  - position: 2
+    character_id: yuna
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Prayer's Blessing (4★): both rows +30% Atk and +50% ultimate gauge at Max Boost"
+      - "Summon: Anima (5★): 4 Dark hits, ignores defense buffs and damage reduction"
+      - "Holy (3★): single-target Light, for a monster that needs a little more damage"
+      - "Ultimate Sending by Backsurge: +20% elemental damage, +100k Damage Limit (3 turns)"
+
+  - position: 3
+    character_id: final-empress
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "5★ AoE Light 4 hits (Fire Technique): wave 1"
+      - "2★ regen (Light Technique, BP recovery +1 at Max Boost)"
+      - "2★ front row +15% Def (Wind Technique)"
+      - "EX: with 3 Techniques 3 hits, cast twice, ignores damage reductions, +500k Damage Limit"
+
+  - position: 4
+    character_id: richard-ex
+    role_in_team: secondary_dps
+    is_required: true
+    key_skills_used:
+      - "Yatagarasu's Bounty (2★ AoE): waves 2 and 3"
+      - "Tiger's Reckoning (3★ AoE, self +30% physical damage): wave 1"
+      - "Art of the Polearm's Thunder (5★): burst; ignores damage reductions at Max Boost"
+
+back_line:
+  - position: 5
+    character_id: levina-ex2
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "2★ gauge fill at Max Boost, step 4"
+      - "Ultimate Dolce Vita by Backsurge on the burst turn: Dagger Fragility for Noel"
+      - "Lantern passive: starting front row survives one lethal hit"
+
+  - position: 6
+    character_id: rikku
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Mix: NulAll: front row +30% Atk and Crit, +100k Damage Limit"
+      - "Mix: Quartet of 9s: +999,999 Damage Limit for the next 2 hits"
+      - "Mix: Blaster Mine"
+      - "Ultimate from the front in step 4 (100% is enough): full heal, revive, ailment immunity 5 turns, +200k Damage Limit and +100% potency 3 turns"
+      - "EX: refunds ultimates and EX skills for a second attempt"
+
+  - position: 7
+    character_id: aviete
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Ultimate by Backsurge on turn 1, then absorbed by Noel"
+      - "Start of battle: divine beast gauge +5"
+    substitute_notes: "Absorbed on turn 1 in the JP no-break clear (seen on video) and in the cheat sheet. Rikku revives her in step 4."
+
+  - position: 8
+    character_id: rocbouquet
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Ultimate Passion Perfume by Backsurge, the turn before the burst"
+      - "4★ priority heal and ailment immunity"
+      - "Back-row follow-up and Rancor (+20% Atk)"
+      - "EX: 30% Def down; swap in on the burst turn only if damage is below the limit"
+
+speed_tuning_notes: |
+  Turn 1 order: Yuna, then Empress (with Aviete's ultimate), then Noel. Base speeds are 316 / 343 / 425, so Yuna and Empress
+  need speed gear. JP clear: Yuna 490, Empress 444, Noel 435. Aviete's own speed (394) did not matter there: her
+  Backsurge fired with Empress. The boss has 1000 speed and always acts first.
+
+turn_plan:
+  - turn_range: "Step 1, wave 1: kill all 4 apes (1-2 turns)"
+    phase: setup
+    actions:
+      - "Yuna -> Prayer's Blessing Max"
+      - "Aviete (back) -> Ultimate by Backsurge"
+      - "Final Empress -> 5★ AoE Light Max (all four are weak to Light)"
+      - "Richard EX -> Tiger's Reckoning Max"
+      - "Noel -> Law of Absorption on Aviete, Max"
+      - "Apes left next turn: Empress 5★ AoE Light and Richard Bounty without boost, Noel +30% Atk buff, Rikku in"
+    notes: "Player test, 2026-12-30: turn 1 killed one ape and left three with little HP. Steps follow waves, not turn numbers. Boss shields after this step: about 50."
+  - turn_range: "Step 2, wave 2: kill Sheep and Serpent, keep the Devourer at 50% or less"
+    phase: setup
+    actions:
+      - "Noel -> +30% Atk buff Max"
+      - "Rikku in -> NulAll Max"
+      - "Final Empress -> 2★ regen (Light Technique) Max"
+      - "Richard EX -> Yatagarasu's Bounty Max"
+    notes: "Finish a surviving Sheep or Serpent with a single-target skill. Boss shields after this step: about 40."
+  - turn_range: "Step 3, wave 3: kill the Soldier, keep Manymaws at 25% or less"
+    phase: setup
+    actions:
+      - "Soldier first, weakness hits only (others heal it): Noel Salamander Claw Max, Richard EX Art of the Polearm's Thunder Max (3 BP needed)"
+      - "Final Empress, Rikku, Yuna -> no attacks while the Soldier lives"
+      - "Then Manymaws: Empress 5★ AoE Light, Noel Claw while it is above 60%, Yuna Holy for the last bit"
+    notes: "Repeat small hits next turn if Manymaws is still above 25%. Afterwards the boss shows about 35 shields and 29M HP."
+  - turn_range: "Step 4, boss alone: reload"
+    phase: setup
+    actions:
+      - "Levina in -> gauge fill Max"
+      - "Rikku -> Ultimate from the front"
+      - "Final Empress -> 2★ Def buff (Wind Technique)"
+      - "Rocbouquet in -> 4★ heal"
+  - turn_range: "Step 5: buffs, no attacks"
+    phase: setup
+    actions:
+      - "Rikku -> Quartet of 9s; Yuna (back) -> Ultimate Sending by Backsurge"
+      - "Richard EX in -> no attack; Rocbouquet (back) -> Ultimate by Backsurge"
+      - "Noel in -> refresh +30% Atk buff if needed; Final Empress -> 2★ regen"
+      - "Ally: Devout Cleric if stats are lowered or a gauge is short"
+  - turn_range: "Step 6: 29M in one turn"
+    phase: burst
+    actions:
+      - "Divine beast Yuetu"
+      - "Levina (back) -> Dolce Vita by Backsurge; Noel -> Red Drake Wave at 200%"
+      - "Yuna in -> Summon: Anima Max"
+      - "Final Empress -> EX Max"
+      - "Richard EX -> Art of the Polearm's Thunder Max"
+  - turn_range: "If he survives"
+    phase: recovery
+    actions:
+      - "He heals to full. Rikku -> EX (refund), then repeat steps 4-6 before turn 15"
+
+why_it_works: |
+  He heals to full every turn and cuts multi-hit damage by 60% at 7 killed / 2 absorbed, so the fight is one turn of very big hits.
+  Noel lands two huge hits, and Empress's EX, Yuna's Anima and Richard's Thunder all ignore damage reductions.
+  With two absorptions he has only 2 actions per turn, so spending two extra turns on setup should be affordable.
+
+key_synergies:
+  - "Aviete's turn-1 ultimate, then Law of Absorption on her: buffs for everyone and +1 BP per turn"
+  - "Kill 7 / feed 2 (Devourer, Manymaws): 29M HP, 2 actions, Light still open for Empress"
+  - "Levina's gauge fill in step 4 -> Rocbouquet and Levina Backsurge ultimates in steps 5 and 6"
+  - "Rikku's ultimate and Quartet of 9s raise the Damage Limit for the few big hits"
+
+risks_and_recovery:
+  - "Result (player test, 2026-12-30): not cleared. Burst on turn 13 did about a quarter of his HP (about 8M of 32.5M). All weapon weaknesses are locked by then, so Noel gets no weakness bonus"
+  - "Next test: Tiziano EX for Levina (his EX adds a Dagger weakness), plus stats like the video clears: Noel P.Atk 1,860+, Empress and Yuna E.Atk 1,780+, Rocbouquet P.Def 1,010+ / E.Def 1,430+"
+  - "Risk: Richard's boosted AoE under NulAll kills the Devourer, which locks Light"
+  - "Risk: Comatose on a damage dealer on the burst turn"
+  - "Recovery: raise Noel's ultimate above Lv10 first; it adds Damage Limit to both of his hits"
+  - "Recovery: the cheat sheet's break plan (all eight units owned)"
+
+verified: false
+author: theorycraft
+source_url: "https://forum.gamer.com.tw/C.php?bsn=36225&snA=3932"
+data_confidence: theoretical
+last_updated: "2026-12-30"

@@ -1,0 +1,181 @@
+# Auto Team v4 — the manual Saga + FFX lineup with damage-only loadouts
+# Why: on Tytos the Thunderblade EX4 (player test, 2026-12-24) the manual-saga-ffx lineup won on auto in 37
+# turns; auto-physical-v3 had dealt about 54% of his HP in the same number of turns.
+# 2026-12-27, same boss: these loadouts won in 29 turns with Noel and 26 with Richard EX (now default);
+# then 23 after the Levina EX2 / Auron loadout changes below, and 17 with Yuna instead of Aviete (2026-12-29).
+# Auto rules, test log and open questions: data/reference/auto_battle.yaml
+
+schema_version: "1.0"
+
+id: auto-saga-ffx-v4
+name: "Saga + FFX Auto v4 (follow-up core)"
+boss_id: null
+applies_to: [adversary_log, npc_battle, tower, event, other]
+
+strategy_type: sustain
+investment_level: high
+requirements:
+  - "Works at awakening 0 (3 battle skills per unit)"
+  - "Levina EX2: Lantern skill Lv.2 (Ricompensa); her 5-hit skill works without it"
+  - "Rikku: Lantern passive Lv.2 (starts with 9 Mix Points)"
+  - "Auto settings: automatic switch ON, skill SP use Unlimited"
+
+target_ex_rank: ex4
+survival_strategy: turtle
+minimum_hp_recommended: 3500
+
+# Columns (front ↔ back): 1 Empress ↔ Rocbouquet, 2 Emperor ↔ Levina EX2, 3 Richard EX ↔ Yuna,
+# 4 Rikku ↔ Auron. The manual-saga-ffx lineup with Richard EX for Noel and Yuna for Aviete.
+front_line:
+  - position: 1
+    character_id: final-empress
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "4★ single 6 hits Fire/Wind/Light, 9 at Max Boost: equip ALONE"
+      - "EX and Crimson Flare deal damage, so auto can fire them"
+    substitute_notes: |
+      Best result in player tests after testing (2026-12-29; turn count not recorded). Three elements per action means more
+      chances to hit a weakness and up to three of her own follow-ups. Against groups, use her 3★ AoE Wind.
+      Doublecasts attack skills with 7+ allies alive (6+ after limit break); makes all allies act faster
+      while she ends the turn in front.
+
+  - position: 2
+    character_id: final-emperor
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Flowing Slash (glimmers at 5 BP: AoE 4 hits, 15% P.Atk/P.Def down)"
+      - "Bonecrusher (glimmers at 5 BP: single 4 hits, 30% P.Def down)"
+      - "5★ AoE Sword 260, 10% lifesteal"
+      - "EX and ultimate deal damage, so auto can fire them"
+    substitute_notes: |
+      Drop Gilded Strength: it deals no damage and never fires. Front-row passive (3+ allies): +20% Def,
+      10% damage cut, HP and SP regen. Two glimmered skills arm the TP passive's front-row revive.
+      Dancing Sword is left out on purpose: its 5 hits at Max Boost could outrank the two glimmer skills.
+
+  - position: 3
+    character_id: richard-ex
+    role_in_team: primary_dps
+    is_required: true
+    substitutes: ["noel"]
+    substitute_notes: |
+      Default since 2026-12-27: 26 turns on Tytos EX4 against Noel's 29 (one run each), and ahead at turn 7
+      on Captain Tristan. Exploits every weapon weakness at 3 BP, so his actions trigger the follow-ups.
+      Leave the other slots empty: auto would likely prefer his weaker multi-hit AoEs. For groups, or if he
+      keeps dying: ONLY Guardian's Rage (AoE, 50% HP barrier).
+      Noel: ONLY Salamander Claw; better suited to bosses weak to Dagger or Fire.
+    key_skills_used:
+      - "Art of the Polearm's Thunder ONLY (2 hits at base 230, cast twice at Max Boost, +100k Damage Limit)"
+
+  - position: 4
+    character_id: rikku
+    role_in_team: buffer
+    is_required: false
+    substitutes: ["mydia"]
+    substitute_notes: |
+      Here for her passives, which work from either row. Her EX never fires on auto, so she keeps 9 points:
+      front row +100k Damage Limit, passive Atk cap 60% (Richard 30 + Rancor 20 uses 50 of it), and
+      her own Light AoE follow-up (potency 900) after each front-row action while the boss is broken.
+      Lightning Bolt (6-9 hits, shaves any shield) in place of Blaster Mine is worth testing on bosses
+      with 40+ shields. Mydia (Shielding Mace only) is the safer pick if the team dies: front-row heal
+      and barrier on every action.
+    key_skills_used:
+      - "Mix: Blaster Mine (3 hits, 30% P.Def/E.Def down, debuff cap 50%) <- what auto used"
+      - "Mix: Frag Grenade (shaves any shield; SP fallback)"
+
+back_line:
+  - position: 5
+    character_id: rocbouquet
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Call Lightning (5★ AoE 3x65, 15% P.Def/E.Def down with Rancor) <- what auto used"
+      - "5★ single Wind 5x30, potency x3 with Rancor (63 SP); to force it on single bosses, equip it alone"
+      - "2★ single Dark 3x65, 15% P.Def/E.Def down with Rancor"
+    substitute_notes: |
+      Works from the BACK row: 2 AoE Wind hits (3 while broken, exploit Fan/Dark) after each front-row
+      weakness hit, which also keeps Rancor up: front row +20% P/E.Atk, +20% elemental damage, elemental
+      crits. Swap her heal and Lantern skill out: neither deals damage.
+
+  - position: 6
+    character_id: levina-ex2
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Ricompensa, Lantern Lv.2 (AoE 4x35, 20% P.Def and Dagger Res down; Max Boost: +30 SP to all allies)"
+    substitute_notes: |
+      Best result in player tests (2026-12-27). At Lv.2 the SP refund eases her running dry around turn 10 and helps the
+      whole team. Its 20% P.Def down plus Blaster Mine's 30% reaches the 50% cap, which matters now that Auron
+      no longer uses Subjugation. Her single-target 5-hit alone (45 SP) also finished in 23 turns: use it if
+      Ricompensa is still at Lv.1.
+      Works from the BACK row: AoE Dagger hit after each front-row weakness hit (+1 BP to herself), and
+      guaranteed crits for front-row allies at full HP.
+
+  - position: 7
+    character_id: yuna
+    role_in_team: secondary_dps
+    is_required: true
+    substitutes: ["aviete", "stia", "elrica-ex"]
+    key_skills_used:
+      - "Summon: Ixion ONLY (AoE Lightning, 6 hits)"
+    substitute_notes: |
+      Default since 2026-12-29: 17 turns, against 23 with Aviete (one run each). She follows up after her partner
+      (Richard) acts, and while a summon is up the front row gets +100k Damage Limit and 1.4x crits.
+      Aviete (Svadilfari, Yuetu, Lutiya) if the team needs her regen and +10% stats.
+      Stia, Uproot ONLY, if the team dies: heals 10% max HP after each of her actions (untested).
+      Elrica EX, Lightning Step ONLY, for bosses not weak to Wind, Fan, Dark, Dagger or Lightning: her back-row
+      follow-up shaves shields without a weakness (untested).
+
+  - position: 8
+    character_id: auron
+    role_in_team: secondary_dps
+    is_required: true
+    key_skills_used:
+      - "Shooting Star ONLY (single 500; 3 hits at Max Boost; ignores defense buffs)"
+      - "EX Dragon Subjugating Tornado and ultimate Banishing Blade still fire on auto"
+    substitute_notes: |
+      Best result in player tests (2026-12-27). Must be equipped alone: with Subjugation or Dragon Fang next to it, auto
+      always used Subjugation. Go back to Subjugation if the team dies (Max Boost: 20% P/E Atk and Def down)
+      or against groups (it hits all foes).
+      Auto swaps feed him: a turn without a command gives +100% potency and doublecast for 2 turns, plus
+      30% SP and 2 BP. He also counters at potency 1000 with 3+ front-row allies. Sentinel and Cover never
+      fire on auto.
+
+turn_plan:
+  - turn_range: "1+"
+    phase: sustain
+    actions:
+      - "Settings: All Memories, row swap ON, skill SP use Unlimited"
+      - "Front-row weakness hits trigger Rocbouquet and Levina from the back row on every action"
+      - "Swaps rotate Auron in charged (potency +100%, doublecast)"
+
+why_it_works: |
+  On auto only damage skills fire, so passives decide the result. In v3 nearly every engine needs its
+  owner in front (Richard EX, Mydia, Tiziano EX), its back row adds little while waiting, and Rinyuu EX's
+  Glimmering Plume swaps the other three front units out whenever it fires. Here Rocbouquet and Levina
+  attack from the back row after every front-row weakness hit, and Empress adds another follow-up.
+  Weakness fit was not the main gap on Tytos: six or seven of v3's eight units also hit one of his
+  starting weaknesses (Polearm, Bow, Fan, Fire, Light). Survival was not either: v3's visible units were
+  healthy at turn 38. The likely cause is follow-up and buff uptime (inferred from kits, one fight).
+
+key_synergies:
+  - "Rocbouquet + Levina back-row follow-ups on every front-row weakness hit"
+  - "Rancor uptime: front row +20% Atk, elemental damage and crits for Empress"
+  - "Empress doublecast and multi-element hits + Emperor's all-weapon exploit: reliable follow-up triggers"
+  - "Auto row swaps + Auron's Gathering Strength"
+
+risks_and_recovery:
+  - "Risk: no active healing on auto; sustain is Emperor's regen plus lifesteal. Aviete back in for Yuna, or Mydia for Rikku if it dies"
+  - "Risk: bosses that counter physical or elemental attacks also counter the back-row follow-ups"
+  - "Risk: tested to the end on one boss only, one run per version"
+  - "Rejected in the 2026-12-29 review: Alaune EX2 and Noel (their Latent Powers never fire on auto), Mydia by default (follow-up only in front)"
+  - "Recovery: auto-physical-v3 stays as the sturdier alternative (heals and barriers on every Mydia action)"
+
+verified: true
+clear_time: "17 turns with Yuna for Aviete (player test, 2026-12-29; boss not named, assumed the Tytos EX4 test). Tytos the Thunderblade EX4 on auto: 23 turns with Aviete (player test, 2026-12-27); before that 26 turns with Richard EX, 29 with Noel (player test, 2026-12-27); 37 with the manual loadouts (2026-12-24)"
+last_verified: "2026-12-29"
+
+author: theorycraft
+data_confidence: tested
+last_updated: "2026-12-29"
