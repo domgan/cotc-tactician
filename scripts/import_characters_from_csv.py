@@ -247,7 +247,7 @@ def main():
                 print(f"  CREATED: {char_id}")
 
             created += 1
-        except Exception as e:
+        except (OSError, ValueError) as e:
             print(f"  ERROR: {char_id} - {e}")
             errors += 1
 
@@ -256,7 +256,7 @@ def main():
     print(f"  Skipped: {skipped}")
     print(f"  Errors: {errors}")
 
-    return 0
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

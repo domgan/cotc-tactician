@@ -2,7 +2,8 @@
 """
 Merge character stats/tiers from CSV into existing YAML without touching curated fields.
 
-Uses ruamel.yaml round-trip mode to preserve comments and key order.
+Edits only the lines of fields whose value changed, so diffs stay readable. data_source is
+curated and stays as it is.
 
 Usage:
     python scripts/merge_character_stats_from_csv.py --dry-run
@@ -13,10 +14,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from pathlib import Path
 
-from ruamel.yaml import YAML
+import yaml
 
 SCRIPT_DIR = Path(__file__).parent
 sys.path.insert(0, str(SCRIPT_DIR))
@@ -25,6 +27,7 @@ from _character_ids import find_default_character_csv, resolve_character_id  # n
 from _csv_row import row_to_stats_update  # noqa: E402
 
 STAT_KEYS = (
+    "display_name",
     "rarity",
     "job",
     "influence",
@@ -50,44 +53,35 @@ STAT_KEYS = (
     "has_limit_break",
     "gl_tier",
     "jp_tier",
-    "last_updated",
-    "data_source",
 )
 
 
-def _yaml_loader() -> YAML:
-    yaml = YAML()
-    yaml.preserve_quotes = True
-    yaml.default_flow_style = False
-    yaml.width = 4096
-    return yaml
+def set_field(text: str, key: str, value: object) -> str:
+    """
+    Set one top-level YAML field, leaving every other line as it is.
+
+    Returns the text unchanged when the field already has this value. A missing field is
+    added at the end.
+    """
+    new_field = yaml.safe_dump({key: value}, allow_unicode=True, sort_keys=False)
+    # The field's line plus list items or indented lines that belong to it
+    match = re.search(rf"^{key}:.*\n(?:(?:- |[ \t]+\S).*\n)*", text, re.MULTILINE)
+    if match is None:
+        return text.rstrip("\n") + "\n" + new_field
+    if yaml.safe_load(match.group())[key] == value:
+        return text
+    return text[: match.start()] + new_field + text[match.end() :]
 
 
-def merge_stats_into_yaml(yaml_path: Path, update: dict, yaml: YAML) -> bool:
-    """Apply stat-only updates to an existing character YAML file."""
-    if not yaml_path.exists():
-        return False
-
-    with yaml_path.open(encoding="utf-8") as f:
-        data = yaml.load(f)
-
-    if not isinstance(data, dict):
-        raise ValueError(f"Expected mapping in {yaml_path}")
-
-    data["display_name"] = update["display_name"]
-
+def merge_stats(text: str, update: dict) -> str:
+    """Apply CSV stats to a character file's text. last_updated moves only if a stat changed."""
+    merged = text
     for key in STAT_KEYS:
-        value = update.get(key)
-        if value is None:
-            continue
-        if key in ("gl_tier", "jp_tier") and value is None:
-            continue
-        data[key] = value
-
-    with yaml_path.open("w", encoding="utf-8") as f:
-        yaml.dump(data, f)
-
-    return True
+        if update.get(key) is not None:
+            merged = set_field(merged, key, update[key])
+    if merged != text:
+        merged = set_field(merged, "last_updated", update["last_updated"])
+    return merged
 
 
 def main() -> int:
@@ -114,10 +108,9 @@ def main() -> int:
     if args.limit:
         rows = rows[: args.limit]
 
-    yaml = _yaml_loader()
     updated = 0
+    unchanged = 0
     missing = 0
-    errors = 0
 
     for row in rows:
         name = row.get("Name", "").strip()
@@ -126,28 +119,27 @@ def main() -> int:
 
         char_id = resolve_character_id(name)
         yaml_path = output_dir / f"{char_id}.yaml"
-        update = row_to_stats_update(row)
+        if not yaml_path.exists():
+            print(f"  MISSING YAML: {char_id} ({name})")
+            missing += 1
+            continue
 
-        try:
-            if not yaml_path.exists():
-                print(f"  MISSING YAML: {char_id} ({name})")
-                missing += 1
-                continue
-
-            if args.dry_run:
-                print(f"  WOULD UPDATE: {char_id}")
-            else:
-                merge_stats_into_yaml(yaml_path, update, yaml)
-                print(f"  UPDATED: {char_id}")
-            updated += 1
-        except Exception as exc:
-            print(f"  ERROR: {char_id} - {exc}")
-            errors += 1
+        text = yaml_path.read_text(encoding="utf-8")
+        merged = merge_stats(text, row_to_stats_update(row))
+        if merged == text:
+            unchanged += 1
+            continue
+        if args.dry_run:
+            print(f"  WOULD UPDATE: {char_id}")
+        else:
+            yaml_path.write_text(merged, encoding="utf-8")
+            print(f"  UPDATED: {char_id}")
+        updated += 1
 
     print("\nSummary:")
     print(f"  Updated: {updated}")
+    print(f"  Unchanged: {unchanged}")
     print(f"  Missing YAML: {missing}")
-    print(f"  Errors: {errors}")
     return 0
 
 

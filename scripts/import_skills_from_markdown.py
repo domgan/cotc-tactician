@@ -76,18 +76,6 @@ def split_sentences(text: str) -> list[str]:
     return [p.replace("<DOT>", ".").strip() for p in parts if p.strip()]
 
 
-def parse_skill_tier(text: str) -> tuple[str, bool]:
-    """
-    Parse skill tier from text like '(1★)', '(3★)', '([✦]...)', '(6★)'.
-    Returns (category, is_limit_break_upgrade).
-    """
-    if "6★" in text:
-        return "active", True
-    if "✦" in text:
-        return "tp", False
-    return "active", False
-
-
 def parse_sp_cost(text: str) -> int | None:
     """Extract SP cost from text like '[38 SP]'."""
     match = re.search(r"\[(\d+)\s*SP\]", text)
@@ -631,7 +619,7 @@ def main():
                 updated += 1
             else:
                 skipped += 1
-        except Exception as e:
+        except (OSError, ValueError, yaml.YAMLError) as e:
             print(f"  ERROR: {char_name} - {e}")
             errors += 1
 
@@ -639,7 +627,7 @@ def main():
     print(f"  Updated: {updated}")
     print(f"  Skipped: {skipped}")
     print(f"  Errors: {errors}")
-    return 0
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
