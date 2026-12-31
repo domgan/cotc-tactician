@@ -24,6 +24,9 @@ Live numbers: `uv run python scripts/audit_data.py --list` (also ranks your own 
 | Bosses | No file at all | Al the Servant, Dreadwrought Endbringer, Aelfric and the guardian beasts (Game8 491074, 505195), Cascade Log, Garrison | Game8 JP, new exports |
 | Bosses | Towers | Only floor 5 EX and EX2 of the eight job towers | Game8 JP 406171: lower job tower floors, veteran, Lv100 NPC, giant king and ultimate-skill towers |
 | Keepers | No effect in the source | 16 of 74 | In game; the dump lists stats only |
+| Bosses | No Hell / Hallow / living-world realm | 163 of 336 | `data/reference/soul_weapons.yaml`. Player confirmation or a source. Open: Lyblac, Rondo, Saint Sazantos, Creator Or'sazantos, both Airys |
+| Weapons | Godhand has no base tier | 1 | In game |
+| Reference | `damage_stacking.yaml` says "Fortune IV", the dump stops at III | 1 | In game |
 | Teams | Names that match no character | 4 teams | Rewatch the source video, then fix `unresolved_character_ids` |
 | Teams | EX3 fights without a boss-specific team | 83 | Reddit/YouTube clears with full 8-unit rosters |
 
@@ -120,7 +123,7 @@ condensed, attributed findings to `data/reference/community/*.yaml`; agents read
 | Community spreadsheet CSV | Stats, tiers, progression flags | Tiers are opinions; GL tier lags new units |
 | Adversary Log CSVs (`resources/Adversary Log*/`) | Boss HP, shields, speed, defenses | **The new sheet has no weaknesses.** Its blocks sit side by side: check that comments and stats belong to the right boss (several were copied from a neighbour). New export dropped weakness icons; no 120 NPC ranks; EX4 absent |
 | [Game8 JP](https://game8.jp/octopathtraveler-sp/357326) | Boss skills, weaknesses, tips, log shields | Japanese. Weaknesses are icon `alt` text in the HTML. Write short own summaries with the page URL, never copy the guide. EX1 is usually the highest log rank listed |
-| [NiaDB](https://meowdb.com/db/octopath-traveler-cotc) | Single-unit facts, role curation, accessory and keeper catalogues (`data/accessories/`, `data/keepers/`) | Excerpts/facts with exact page URL in `data_source`; accessory and keeper dumps imported under a direct data-exchange agreement. **No crawling or other bulk import** without emailing contact@meowdb.com (then max 1 request / 10 s). Its Community Teams page is sourced from this repo, so it is not an independent team source |
+| [NiaDB](https://meowdb.com/db/octopath-traveler-cotc) | Single-unit facts, role curation, accessory, keeper and weapon catalogues (`data/accessories/`, `data/keepers/`, `data/weapons/`) | Excerpts/facts with exact page URL in `data_source`; accessory, keeper and weapon dumps imported under a direct data-exchange agreement. **No crawling or other bulk import** without emailing contact@meowdb.com (then max 1 request / 10 s). Its Community Teams page is sourced from this repo, so it is not an independent team source |
 | Reddit (`reddit-rss` MCP) | Meta, clears, mechanics discussion | Curation only, attribute URLs, no redistribution or model training (Reddit Responsible Builder Policy). RSS truncates bodies/comments and rate-limits (~1 call/min) |
 | YouTube transcripts (`MCP_DOCKER`) | Creator guides | Auto-captions garble names; verify every ID |
 | In-game | Final authority | Manual |

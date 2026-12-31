@@ -45,7 +45,7 @@ cotc-tactician/
 ├── config/
 │   └── roster.example.yaml # Example player roster template
 ├── scripts/
-│   ├── import_*.py         # Importers (characters, skills, adversary log, accessories, keepers)
+│   ├── import_*.py         # Importers (characters, skills, adversary log, accessories, keepers, weapons)
 │   └── audit_data.py       # Reports data gaps
 ├── data/
 │   ├── characters/         # Character YAML files (260+ from CSV import)
@@ -53,6 +53,7 @@ cotc-tactician/
 │   ├── teams/              # Team composition YAML files
 │   ├── accessories/        # Generated catalogue + hand-edited overrides
 │   ├── keepers/            # Generated pet catalogue + hand-edited overrides
+│   ├── weapons/            # Generated weapon catalogue + hand-edited overrides
 │   └── reference/          # Reference data (elements, weapons, etc.)
 ├── resources/              # Source data files
 │   └── Character List all.csv  # Community spreadsheet export
@@ -168,14 +169,18 @@ Boss research → boss YAML + example team (+ optional private guide in `docs/`)
 `scripts/roster_coverage.py --boss <id>` ranks owned characters by boss weaknesses hit.
 
 **NiaDB (meowdb.com)** is allowed as a curation reference for single units (facts/excerpts
-with the exact page URL in `data_source`), and for the accessory and keeper catalogues under the repo's
-data-exchange agreement (`scripts/import_accessories_from_csv.py`, `scripts/import_keepers_from_csv.py`).
-Do not crawl NiaDB without permission.
+with the exact page URL in `data_source`), and for the accessory, keeper and weapon catalogues under the repo's
+data-exchange agreement (`scripts/import_accessories_from_csv.py`, `scripts/import_keepers_from_csv.py`,
+`scripts/import_weapons_from_csv.py`). Do not crawl NiaDB without permission.
 
-**Accessories and keepers (pets)** live in generated `data/accessories/catalog.yaml` and
-`data/keepers/catalog.yaml`. Never edit those: put IDs, owners and aliases in the `overrides.yaml`
+**Accessories, keepers (pets) and weapons** live in generated `data/accessories/catalog.yaml`,
+`data/keepers/catalog.yaml` and `data/weapons/catalog.yaml`. Never edit those: put IDs, owners and aliases in the `overrides.yaml`
 next to them and re-run the importer. Add an alias only with evidence that it is the same item.
-Team slots name exact items in `accessories` / `keepers`; generic wants stay in `accessory_requirements`.
+Team slots name exact items in `accessories` / `keepers` / `weapons`; generic wants stay in `accessory_requirements`.
+
+**Weapons**: upgrades I-IV are `tiers` of one weapon. Rank by `grade_factor`, then attack; never calculate damage from
+grade, because the formula and enemy grades are unknown. `data/reference/soul_weapons.yaml` lists which bosses are Hell,
+Hallow or living-world enemies. Add a boss there only with a source or a player's confirmation; EX versions follow the base.
 
 **Edit data YAML with small text changes.** Never load and re-dump a whole file:
 it re-indents and re-wraps lines and buries the real change. Check `git diff --stat` afterwards.
@@ -350,6 +355,8 @@ cotc-tactician mcp-serve
 | `get_accessory` | Exact/alias/owner lookup for one accessory (e.g. `"Bargello's A4"`); returns all candidates when ambiguous |
 | `search_keepers` | Regex search over `data/keepers/catalog.yaml` (pet effect/name/nickname); `ready_by_turn` filters by preparation time at keeper Lv10; no ownership |
 | `get_keeper` | Pet lookup by ID, name or nickname (e.g. `"Meowguste"`); `effect_note` marks pets whose effect is not in the source |
+| `search_weapons` | Weapons by type, attack, effect or enemy kind (`strong_against`), ranked by grade then attack; `arena=true` ranks by attack; no ownership |
+| `get_weapon` | One weapon with all upgrade tiers, by ID, name or alias (a tier in the name is ignored) |
 | `search_community_notes` | Regex/character search over `data/reference/community/*.yaml` (meta, stacking rules, investment priority); results are `community_unverified` |
 | `search_characters` | Semantic search over names/roles/notes/weakness coverage (no skill text); roster-default |
 | `get_character` | Full kit incl. `unlock_tier`, upgrades, glossary (`unique_mechanics`), buff/debuff categories; `investment.battle_skill_slots` when roster configured |
@@ -364,7 +371,7 @@ cotc-tactician mcp-serve
 | `search_bosses` | Search for bosses by description |
 | `get_boss` | Get full boss details (mechanics with triggers and effects, weakness sets, HP thresholds, entry rules, strategy) |
 | `list_all_boss_ids` | List all available boss IDs |
-| `plan_team_for_boss` | Team planning: proven_teams, weakness/role picks, `skill_loadout_guidance` |
+| `plan_team_for_boss` | Team planning: proven_teams, weakness/role picks, `enemy_realm` (which soul weapons fit), `skill_loadout_guidance` |
 | `get_my_roster` | Get saved roster — **call before personalized planning** |
 | `set_roster_characters` | Upsert owned characters + investment (awakening/AU/ult) |
 | `remove_roster_characters` | Remove characters from saved roster |
@@ -623,6 +630,7 @@ The `data/reference/` directory contains verified game mechanics knowledge:
 | `roles.yaml` | PDPS, EDPS, Tank, Healer, Buffer, Debuffer, Breaker |
 | `elements.yaml` | Element types and weakness order |
 | `weapons.yaml` | Weapon types and primary jobs |
+| `soul_weapons.yaml` | Which enemies are Hell / Hallow / living world, and how the soul weapon series differ |
 | `jobs.yaml` | Job classes and their primary weapons |
 | `progression_systems.yaml` | Awakening, Limit Break, Blessing of Lantern |
 | `ex_mechanics.yaml` | EX fight mechanics (Adversary Log), HP scaling, auras |
