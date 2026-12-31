@@ -232,6 +232,18 @@ def team_slot_to_dict(slot: Any) -> dict:
         ]
     if slot.accessory_requirements:
         result["accessory_requirements"] = slot.accessory_requirements
+    if slot.keepers:
+        result["keepers"] = [
+            pick.model_dump(mode="json", exclude_none=True) for pick in slot.keepers
+        ]
+    return result
+
+
+def keeper_to_dict(keeper: Any) -> dict:
+    """Convert a Keeper to a JSON-friendly dict; says so when the source lists no effect."""
+    result = keeper.model_dump(mode="json", exclude_none=True, exclude_defaults=True)
+    if keeper.effect is None:
+        result["effect_note"] = "Effect not in source. Do not assume it has none; check in game."
     return result
 
 
@@ -543,11 +555,12 @@ def get_database_stats() -> dict:
     Get statistics about the COTC database.
 
     Returns:
-        Dictionary with counts of characters, bosses, teams and accessories.
+        Dictionary with counts of characters, bosses, teams, accessories and keepers.
     """
     retrieval = get_retrieval()
     stats = retrieval.vector_store.get_collection_stats()
     stats["accessories"] = retrieval.accessory_count()
+    stats["keepers"] = retrieval.keeper_count()
     return stats
 
 
@@ -630,6 +643,61 @@ def get_accessory(query: str) -> dict | str:
         "count": len(matches),
         "matches": [accessory_to_dict(a, roster) for a in matches],
     }
+
+
+# =============================================================================
+# KEEPER (PET) TOOLS
+# =============================================================================
+
+
+@mcp.tool()
+def search_keepers(
+    terms: list[str],
+    match_all: bool = False,
+    ready_by_turn: int | None = None,
+    limit: int = 15,
+) -> dict:
+    """
+    Search keepers (pets) by effect text, name or nickname (case-insensitive regex).
+
+    Useful terms: "Ultimate Gauge", "Damage Limit", "Damage Up", "Phys\\. Atk", "BP",
+    "Evade", "Barrier|Damage Taken", "Taunt", "Def\\. Down", "Priority".
+
+    Ownership isn't tracked: suggest alternatives, and use `acquisition` to say how to
+    get a keeper. Keepers without an effect in the source only match by name.
+
+    Args:
+        terms: Case-insensitive regexes matched against effect, name and aliases.
+        match_all: Require every term to match the same keeper (default: False).
+        ready_by_turn: Only keepers usable by this turn at keeper level 10
+            (N preparation turns = usable from turn N + 1). Lower levels need one turn more.
+        limit: Maximum number of results (default: 15).
+
+    Returns:
+        count and results, soonest usable first. Fields: effect, max_boost, prep_turns,
+        prep_turns_lv10, cooldown_turns, cooldown_turns_lv5, stats, acquisition.
+    """
+    found = get_retrieval().search_keepers(terms, match_all=match_all, ready_by_turn=ready_by_turn)
+    return {"count": len(found), "results": [keeper_to_dict(k) for k in found[:limit]]}
+
+
+@mcp.tool()
+def get_keeper(query: str) -> dict | str:
+    """
+    Look up a keeper (pet) by ID, name or nickname (e.g. "Penguin Keeper", "Meowguste").
+
+    Args:
+        query: Keeper ID, name or alias. Accents and a trailing "keeper"/"pet" don't matter.
+
+    Returns:
+        Keeper dict, {count, matches} if ambiguous, or error message if not found.
+    """
+    matches = get_retrieval().find_keepers(query)
+    if not matches:
+        return f"Keeper '{query}' not found."
+    if len(matches) == 1:
+        return keeper_to_dict(matches[0])
+    return {"count": len(matches), "matches": [keeper_to_dict(k) for k in matches]}
 
 
 # =============================================================================

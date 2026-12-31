@@ -407,6 +407,20 @@ accessory_guidance:
     - "Prefer owned A4s and general accessories before unowned A4s; offer alternatives from search_accessories when a team pick is unowned."
 
 # =============================================================================
+# KEEPER (PET) GUIDANCE
+# =============================================================================
+
+keeper_guidance:
+  summary: |
+    Keepers are pets that cast one effect after a preparation time, then go on cooldown.
+    Use search_keepers and get_keeper to pick them by effect, and time them with the turn plan.
+  rules:
+    - "N preparation turns = usable from turn N + 1. Keeper level 10 saves one preparation turn; level 5 saves one cooldown turn."
+    - "Most buffs last 1 turn: use the keeper on the burst turn, not earlier."
+    - "Ownership and keeper level are not tracked. Give alternatives, and quote acquisition when a keeper is limited or paid."
+    - "A keeper with effect_note has no effect in the source. Do not guess it."
+
+# =============================================================================
 # METADATA
 # =============================================================================
 data_confidence: verified

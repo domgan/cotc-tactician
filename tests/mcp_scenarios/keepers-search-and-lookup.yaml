@@ -1,0 +1,47 @@
+id: keepers-search-and-lookup
+goal: Keepers (pets) can be found by effect and nickname, and missing effects are reported as missing.
+roster: fixture
+
+agent_prompt: |
+  Which pets can charge an ultimate by turn 1, what does Meowguste do, and is Farao any good?
+agent_checks:
+  - Calls search_keepers with an ultimate gauge term and ready_by_turn 1, and get_keeper for both names.
+  - States that turn 1 needs keeper level 10 where that applies.
+  - Says Farao's effect is not in the data instead of calling it useless or guessing one.
+  - Does not claim the player owns any keeper.
+
+steps:
+  - tool: search_keepers
+    args: {terms: ["Ultimate Gauge"]}
+    expect:
+      includes_ids:
+        results: [penguin, black-dog, white-sheep-ultimate-gauge]
+      not_contains_text: ["\"owned\""]
+  - tool: search_keepers
+    args: {terms: ["Ultimate Gauge"], ready_by_turn: 1}
+    expect:
+      includes_ids:
+        results: [penguin]
+      excludes_ids:
+        results: [black-dog, white-sheep-ultimate-gauge]
+  - tool: get_keeper
+    args: {query: "Meowguste"}
+    expect:
+      equals: {id: white-gray-cat, prep_turns: 4, prep_turns_lv10: 3}
+  - tool: get_keeper
+    args: {query: "Hagen pet"}
+    expect:
+      equals: {id: hagen}
+  - tool: get_keeper
+    args: {query: "White Sheep"}
+    expect:
+      equals: {count: 2}
+  - tool: get_keeper
+    args: {query: "Farao"}
+    expect:
+      equals: {id: farao}
+      contains_text: [Effect not in source]
+  - tool: get_team
+    args: {team_id: dark-knight-f2p-team}
+    expect:
+      contains_text: ["white-sheep-ultimate-gauge", "dark-knights-mask"]

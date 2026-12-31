@@ -216,6 +216,7 @@ def load_team_building_guide(data_dir: Path) -> dict[str, Any]:
         },
         "skill_loadout_guidance": skill_loadout,
         "accessory_guidance": guidelines.get("accessory_guidance", {}),
+        "keeper_guidance": guidelines.get("keeper_guidance", {}),
         "ex_scaling_patterns": EX_SCALING_PATTERNS,
         "role_priorities": _build_role_priorities(roles),
         "recommendation_format": _build_recommendation_format(

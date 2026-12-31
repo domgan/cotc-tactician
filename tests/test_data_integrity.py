@@ -138,6 +138,23 @@ def test_boss_weaknesses_have_a_source(data):
     assert not sheet_only
 
 
+def test_keeper_picks_exist(data):
+    """Keeper IDs are unique, and team picks and alternatives exist."""
+    _, _, teams = data
+    ids = [k.id for k in DataLoader(DATA_DIR).load_keepers()]
+    assert ids and len(ids) == len(set(ids))
+
+    unknown = [
+        (team.id, slot.character_id, keeper_id)
+        for team in teams.values()
+        for slot in [*team.front_line, *team.back_line]
+        for pick in slot.keepers
+        for keeper_id in [pick.keeper_id, *pick.alternatives]
+        if keeper_id not in ids
+    ]
+    assert not unknown
+
+
 def test_accessories_integrity(data):
     """Accessory IDs are unique, A4 owners exist, and team picks/alternatives exist."""
     characters, _, teams = data

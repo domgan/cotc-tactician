@@ -12,7 +12,7 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from .data_loader import CatalogT, DataLoader
-from .models import Accessory, Boss, Character, Role, Team
+from .models import Accessory, Boss, Character, Keeper, Role, Team
 from .vector_store import VectorStore
 
 logger = logging.getLogger(__name__)
@@ -155,6 +155,7 @@ class RetrievalService:
         self._teams_cache: dict[str, Team] = {}
         self._accessories_cache: dict[str, Accessory] = {}
         self._a4_by_owner: dict[str, list[Accessory]] = {}
+        self._keepers_cache: dict[str, Keeper] = {}
 
         self._indexed = False
         self._fingerprint: str | None = None
@@ -187,6 +188,7 @@ class RetrievalService:
             if acc.owner_character_id:
                 a4_by_owner.setdefault(acc.owner_character_id, []).append(acc)
         self._a4_by_owner = a4_by_owner
+        self._keepers_cache = {k.id: k for k in self.data_loader.load_keepers()}
 
         if force_reindex or self.vector_store.get_data_fingerprint() != fingerprint:
             self.vector_store.clear_all()
@@ -640,6 +642,56 @@ class RetrievalService:
         if kind in ("a4", "general"):
             pool = [a for a in pool if (a.owner_character_id is not None) == (kind == "a4")]
         return _search_catalog(pool, terms, match_all)
+
+    # =========================================================================
+    # KEEPER RETRIEVAL
+    # =========================================================================
+
+    def keeper_count(self) -> int:
+        """Return total number of loaded keepers."""
+        if not self._indexed:
+            self.initialize()
+        return len(self._keepers_cache)
+
+    def find_keepers(self, query: str) -> list[Keeper]:
+        """
+        Resolve a keeper by ID, name, alias or partial name.
+
+        Ignores accents and a trailing "keeper"/"pet". Returns every candidate when ambiguous.
+        """
+        if not self._indexed:
+            self.initialize()
+        cleaned = query.strip()
+        short = re.sub(r"\s+(keeper|pet)s?$", "", cleaned, flags=re.IGNORECASE)
+        # Full query first: "Sheep Keeper" is an alias, while "Sheep" alone is ambiguous
+        return _match_by_name(self._keepers_cache, cleaned) or _match_by_name(
+            self._keepers_cache, short
+        )
+
+    def search_keepers(
+        self,
+        terms: list[str],
+        *,
+        match_all: bool = False,
+        ready_by_turn: int | None = None,
+    ) -> list[Keeper]:
+        """
+        Regex search over keeper effect, name and aliases, soonest usable first.
+
+        ready_by_turn keeps keepers usable by that turn at keeper level 10
+        (N preparation turns = usable from turn N + 1).
+        """
+        if not self._indexed:
+            self.initialize()
+        found = _search_catalog(self._keepers_cache.values(), terms, match_all)
+        if ready_by_turn is not None:
+            found = [
+                k
+                for k in found
+                if k.prep_turns_lv10 is not None and k.prep_turns_lv10 < ready_by_turn
+            ]
+        found.sort(key=lambda k: (k.prep_turns_lv10 is None, k.prep_turns_lv10 or 0, k.name))
+        return found
 
     # =========================================================================
     # TEAM RETRIEVAL

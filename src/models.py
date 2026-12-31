@@ -365,6 +365,31 @@ class AccessoryPick(BaseModel):
     reason: str | None = None
 
 
+class Keeper(BaseModel):
+    """Keeper (pet) from data/keepers/catalog.yaml."""
+
+    id: str
+    name: str
+    category: str
+    effect: str | None = None  # None = not in the source, not "no effect"
+    max_boost: int | None = None
+    prep_turns: int | None = None
+    prep_turns_lv10: int | None = None  # At keeper level 10
+    cooldown_turns: int | None = None
+    cooldown_turns_lv5: int | None = None  # At keeper level 5
+    stats: dict[str, int]
+    acquisition: str | None = None
+    aliases: list[str] = Field(default_factory=list)
+
+
+class KeeperPick(BaseModel):
+    """Structured keeper recommendation on a team slot."""
+
+    keeper_id: str
+    alternatives: list[str] = Field(default_factory=list)
+    reason: str | None = None
+
+
 class UniqueMechanic(BaseModel):
     """Character-specific mechanic (stances, stacks, etc.)."""
 
@@ -856,6 +881,7 @@ class TeamSlot(BaseModel):
     key_skills_used: list[str] = Field(default_factory=list)
     accessories: list[AccessoryPick] = Field(default_factory=list)
     accessory_requirements: list[str] = Field(default_factory=list)
+    keepers: list[KeeperPick] = Field(default_factory=list)
     awakening_required: int = Field(default=0, ge=0, le=4)
 
 

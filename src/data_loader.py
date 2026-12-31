@@ -13,12 +13,12 @@ from typing import TypeVar
 import yaml
 from pydantic import ValidationError
 
-from .models import Accessory, Boss, Character, Team
+from .models import Accessory, Boss, Character, Keeper, Team
 
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T", Character, Boss, Team)
-CatalogT = TypeVar("CatalogT", bound=Accessory)
+CatalogT = TypeVar("CatalogT", Accessory, Keeper)
 
 
 class DataLoader:
@@ -250,6 +250,10 @@ class DataLoader:
     def load_accessories(self) -> list[Accessory]:
         """Load the accessory catalogue."""
         return self._load_catalog("accessories", Accessory)
+
+    def load_keepers(self) -> list[Keeper]:
+        """Load the keeper (pet) catalogue."""
+        return self._load_catalog("keepers", Keeper)
 
     def load_character_by_id(self, character_id: str) -> Character | None:
         """

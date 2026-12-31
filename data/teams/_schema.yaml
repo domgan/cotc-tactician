@@ -261,6 +261,13 @@ fields:
       source: "[HUMAN-REQUIRED]"
       description: "Exact accessories from data/accessories/catalog.yaml, with alternatives"
 
+    keepers:
+      type: array
+      items: object  # {keeper_id, alternatives: [keeper_id], reason}
+      required: false
+      source: "[HUMAN-REQUIRED]"
+      description: "Exact keepers (pets) from data/keepers/catalog.yaml, with alternatives"
+
     awakening_required:
       type: integer
       required: false
