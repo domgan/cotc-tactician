@@ -39,6 +39,7 @@ cotc-tactician/
 │   ├── community_notes.py  # Search over data/reference/community
 │   ├── serializers.py      # JSON shapes the MCP tools return
 │   ├── planning.py         # Team planning and buff coverage (no MCP code)
+│   ├── soul_weapons.py     # Enemy realm and soul slots from soul_weapons.yaml
 │   ├── mcp_server.py       # MCP server startup and logging
 │   ├── mcp_tools/          # MCP tools by topic; app.py holds the server object and data access
 │   └── main.py             # CLI entry point
@@ -371,6 +372,7 @@ cotc-tactician mcp-serve
 | `search_bosses` | Search for bosses by description |
 | `get_boss` | Get full boss details (mechanics with triggers and effects, weakness sets, HP thresholds, entry rules, strategy) |
 | `list_all_boss_ids` | List all available boss IDs |
+| `get_soul_weapon_guide` | Souls, slots per series and tier, and how to build a Fortune weapon |
 | `plan_team_for_boss` | Team planning: proven_teams, weakness/role picks, `enemy_realm` (which soul weapons fit), `skill_loadout_guidance` |
 | `get_my_roster` | Get saved roster — **call before personalized planning** |
 | `set_roster_characters` | Upsert owned characters + investment (awakening/AU/ult) |
@@ -630,7 +632,7 @@ The `data/reference/` directory contains verified game mechanics knowledge:
 | `roles.yaml` | PDPS, EDPS, Tank, Healer, Buffer, Debuffer, Breaker |
 | `elements.yaml` | Element types and weakness order |
 | `weapons.yaml` | Weapon types and primary jobs |
-| `soul_weapons.yaml` | Which enemies are Hell / Hallow / living world, and how the soul weapon series differ |
+| `soul_weapons.yaml` | Which enemies are Hell / Hallow / living world; souls, slots per series, Fortune weapon builds |
 | `jobs.yaml` | Job classes and their primary weapons |
 | `progression_systems.yaml` | Awakening, Limit Break, Blessing of Lantern |
 | `ex_mechanics.yaml` | EX fight mechanics (Adversary Log), HP scaling, auras |

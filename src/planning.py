@@ -4,6 +4,7 @@ from .models import Boss, Character, ContentType, ExRank, PlayerRoster, RolePrio
 from .retrieval import RetrievalService
 from .roster import pool_meta, rank_teams, roster_path
 from .serializers import plan_team_character_entry, team_summary
+from .soul_weapons import enemy_realm
 
 PICKS_PER_NEED = 5
 HIGH_SHIELD_COUNT = 35
@@ -96,38 +97,6 @@ def plan_team(
     if boss.general_strategy:
         plan["general_strategy"] = boss.general_strategy
     return plan
-
-
-def enemy_realm(boss: Boss, soul_weapons: dict) -> dict:
-    """
-    Whether the boss counts as a Hell, Hallow or living-world enemy, and what to equip.
-
-    EX versions follow their base boss. A boss without a source gets the rules for judging it.
-    """
-    boss_ids = {boss.id, boss.base_boss_id}
-    realms = soul_weapons["realms"]
-    by_boss = (
-        (realm, group["source"])
-        for realm, data in realms.items()
-        for group in data["bosses"]
-        if boss_ids & set(group["ids"])
-    )
-    by_content = (
-        (realm, data["content_types"]["source"])
-        for realm, data in realms.items()
-        if boss.content_type.value in data.get("content_types", {}).get("ids", [])
-    )
-    realm, source = next(by_boss, None) or next(by_content, (None, None))
-    if realm is None:
-        return {"realm": None, **soul_weapons["unknown_enemy"]}
-    return {
-        "realm": realm,
-        "source": source,
-        "weapons": realms[realm]["weapons"],
-        "search": f'search_weapons(strong_against="{realm}", weapon_type=...)',
-        "series": soul_weapons["series"][realm],
-        "choosing": soul_weapons["series"]["choosing"],
-    }
 
 
 def tactical_notes(boss: Boss, has_roster: bool) -> list[str]:

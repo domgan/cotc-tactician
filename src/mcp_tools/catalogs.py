@@ -2,7 +2,8 @@
 
 from typing import Literal
 
-from ..models import Accessory, SoulSeries
+from ..models import Accessory, SoulSeries, Weapon
+from ..paths import get_data_dir
 from ..serializers import (
     accessory_to_dict,
     keeper_to_dict,
@@ -10,6 +11,8 @@ from ..serializers import (
     weapon_summary,
     weapon_to_dict,
 )
+from ..soul_weapons import soul_setup
+from ..team_guide import load_reference
 from .app import get_retrieval, mcp, resolve_pool
 
 A4_TIER_ORDER = {"SS": 0, "S": 1, "A": 2, "B": 3}
@@ -188,11 +191,37 @@ def get_weapon(query: str) -> dict | str:
 
     Returns:
         Weapon dict, {count, matches} if ambiguous, or error message if not found.
-        grade is what the game shows (4.2 = grade 4 plus 2 bars).
+        grade is what the game shows (4.2 = grade 4 plus 2 bars). Soul weapons have
+        soul_setup: soul slots per tier ("sun-gold" = shape and highest rank) and the bonus for
+        each filled slot. get_soul_weapon_guide explains the shapes and Fortune builds.
     """
     matches = get_retrieval().find_weapons(query)
     if not matches:
         return f"Weapon '{query}' not found."
     if len(matches) == 1:
-        return weapon_to_dict(matches[0])
+        return _weapon_with_souls(matches[0])
     return {"count": len(matches), "matches": [weapon_summary(w) for w in matches[:15]]}
+
+
+def _weapon_with_souls(weapon: Weapon) -> dict:
+    setup = soul_setup(weapon, load_reference(get_data_dir(), "soul_weapons"))
+    return {**weapon_to_dict(weapon), **({"soul_setup": setup} if setup else {})}
+
+
+@mcp.tool()
+def get_soul_weapon_guide() -> dict:
+    """
+    How soul weapons work: souls, slots, series, and how to build a Fortune weapon.
+
+    Call this when the user asks which soul weapon to craft, which souls to set, or how to set
+    up a Fortune weapon (medals, soul choice, accepted penalties, target attack, builds by
+    role). Community data: values are the best possible rolls, so say "up to".
+
+    Returns:
+        souls (shapes and rolls), series (slots per tier, bonuses, best use), fortune (steps,
+        builds, targets) and choosing (when another weapon is better).
+    """
+    guide = load_reference(get_data_dir(), "soul_weapons")
+    return {
+        key: guide[key] for key in ("data_confidence", "souls", "series", "choosing", "fortune")
+    }

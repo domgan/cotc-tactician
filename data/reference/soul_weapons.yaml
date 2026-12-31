@@ -1,5 +1,5 @@
 # Soul weapons and which enemies they are strong against.
-# plan_team_for_boss reads `realms` and `unknown_enemy`; get_team_building_guide returns `series`.
+# plan_team_for_boss reads `realms` and `unknown_enemy`; get_soul_weapon_guide returns the rest.
 # The weapons themselves are in data/weapons/catalog.yaml (field soul_series).
 
 schema_version: "1.0"
@@ -57,7 +57,7 @@ realms:
     enemy_name: enemies in the living world
     weapons: >-
       Living-world soul weapons: Fortune gives +10% damage at every tier, Cosmic only at tier IV.
-      Fortune's listed attack is low because its souls supply it. Hell and Hallow bonuses do nothing here.
+      Fortune's souls supply up to 700 attack, far above its listed value. Hell and Hallow bonuses do nothing here.
     content_types:
       ids: [arena, tower]
       source: https://www.reddit.com/r/OctopathCotC/comments/1ch3vfd/question_about_soul_weapon_and_armor/
@@ -111,26 +111,175 @@ unknown_enemy:
     - "Not sure at all: take a weapon whose bonus works on every enemy."
 
 # =============================================================================
-# CHOOSING A SERIES
+# SOULS
 # =============================================================================
-# Slots: https://rinapo.com/okutora-soul/ (2023). The Japanese series were matched to GL names by
-# where their materials drop (https://octopathtraveler.fandom.com/wiki/Soul_Weapons).
+# Sources: https://game8.jp/octopathtraveler-sp/439437 (shapes), /458201 (series compared),
+#          /438458 (rolling and polishing), https://meowdb.com/db/octopath-traveler-cotc/all-souls (best rolls)
+
+souls:
+  how_it_works: >-
+    Every soul weapon has up to 4 slots. A slot takes one soul shape, at its rank or lower (bronze, silver,
+    gold, rainbow). Setting a soul rolls a random effect and value; you may keep the old one instead.
+    Each filled slot also unlocks the next activation bonus, so cheap souls in every slot already help.
+  shapes:
+    sun: "Damage against hellfiends: up to 16% silver, 20% gold, 30% rainbow. Also ailment or element resistance, or less damage taken from hellfiends"
+    human: "One stat. Gold: up to 30 attack, 30 speed or 240 HP. Rainbow: up to 50 attack or 400 HP"
+    star: "Rainbow Soul of War: more potency for one skill of one character. The same skill twice does not add up, the higher value counts"
+    moon: "Gold Soul of Mastery: up to +50,000 Damage Limit, or lower SP cost, for one character only"
+    dice: "Fortune weapons only. Large stat changes, see fortune"
+  improving:
+    - "Reroll with the dust that redraws a soul (抜魂の粉塵). It costs half as much as another character soul"
+    - "Polishing stones from Cascade Log raise a finished roll: stats +5 (HP +50), skill potency +2, Damage Limit +5,000"
+  star_and_moon_need_an_owner: "They work for one character, so a weapon with them is built for that character"
+
+# =============================================================================
+# SERIES
+# =============================================================================
+# Slots per upgrade tier from Game8's sword pages (438430, 444622, 446894, 456799, 464273, 478339, 491048,
+# 505527, 453368, 518799); tomes checked for Thorned and Fortune have the same slots. A GL player confirmed
+# silver + gold on the base Thorned Hellblade. Tier 4 has the slots of tier 3.
+# activation_bonuses: for 1, 2, 3 and 4 filled slots. "Atk" is P.Atk, or E.Atk on staves, tomes and fans.
+# max_hell_damage: tier III bonus plus the best sun souls. Sun souls do nothing against hallowfoes.
+
+choosing: >-
+  A soul weapon is not always best. Lv100 weapons with "Raise own potency by 30%" and +50,000 Damage
+  Limit work on every enemy and stay strong when hits reach the cap; they exist for sword, polearm,
+  bow, tome and fan. Give both options with the trade-off instead of naming a calculated winner.
 
 series:
-  choosing: >-
-    A soul weapon is not always best. Lv100 weapons with "Raise own potency by 30%" and +50,000 Damage
-    Limit work on every enemy and stay strong when hits reach the cap; they exist for sword, polearm,
-    bow, tome and fan. Give both options with the trade-off instead of naming a calculated winner.
-  hell:
-    hollow: "1 slot for damage against Hell enemies"
-    ruinous: "2 stat slots"
-    thorned: "2 slots for damage against Hell enemies and 2 skill potency slots. A GL player lists 1 Damage Limit and 1 skill potency slot instead: check in game"
-    dire: "1 stat slot, 2 slots for damage against Hell enemies"
-    stalwart: "1 stat slot, 1 slot for damage against Hell enemies, 2 slots for Damage Limit or lower SP cost. For units that hit the cap"
-    abyssal: "3 slots for damage against Hell enemies, also usable for ailment resistance (70%+). Most damage below the cap, or a tank's resistance"
-  hallow:
-    arcane: "2 stat slots, 2 skill potency slots. For multi-hit units"
-    brilliant: "2 Damage Limit slots, 2 skill potency slots. For units that hit the cap, also outside Hallow fights"
-  living:
-    fortune: "3 stat slots. Can be built for attack, or HP on a support"
-    cosmic: "Each weapon type has its own support effect. Slots not in the source"
+  hollow:
+    realm: hell
+    slots:
+      1: [sun-silver, human-gold]
+      2: [sun-silver, human-gold, star-rainbow]
+      3: [sun-gold, human-gold, star-rainbow, moon-gold]
+    activation_bonuses: [Atk +5, SP +10, Crit +15, HP +200]
+    max_hell_damage: 50
+    best_for: "All-rounder and first Hell weapon"
+  ruinous:
+    realm: hell
+    slots:
+      1: [human-silver, human-gold]
+      2: [human-silver, human-gold, star-rainbow]
+      3: [human-gold, human-gold, star-rainbow, sun-gold]
+    activation_bonuses: [HP +50, Atk +10, HP +150, SP +20]
+    max_hell_damage: 50
+    best_for: "Survival: up to +680 HP from souls and bonuses. Skip it for damage"
+  thorned:
+    realm: hell
+    slots:
+      1: [sun-silver, sun-gold]
+      2: [sun-silver, sun-gold, star-rainbow]
+      3: [sun-gold, sun-gold, star-rainbow, moon-gold]
+    activation_bonuses: [SP +5, Atk +10, SP +15, Crit +20]
+    max_hell_damage: 70
+    best_for: "Strong damage early in Hell, with one Damage Limit slot"
+  dire:
+    realm: hell
+    slots:
+      1: [human-rainbow, sun-silver]
+      2: [human-rainbow, sun-silver, sun-silver]
+      3: [human-rainbow, sun-silver, sun-silver, moon-gold]
+    activation_bonuses: [Crit +5, Atk +10, HP +150, Atk +20]
+    max_hell_damage: 62
+    best_for: "Usually skipped: weaker than Thorned in Hell despite the higher attack it shows"
+  stalwart:
+    realm: hell
+    slots:
+      1: [human-rainbow, moon-gold]
+      2: [human-rainbow, moon-gold, sun-silver]
+      3: [human-rainbow, moon-gold, sun-silver, moon-gold]
+    activation_bonuses: [Atk +5, HP +100, Crit +15, HP +200]
+    max_hell_damage: 46
+    best_for: "One-hit nukes that reach the cap: up to +100,000 Damage Limit for its owner"
+  abyssal:
+    realm: hell
+    slots:
+      1: [sun-rainbow, sun-silver]
+      2: [sun-rainbow, sun-gold, sun-silver]
+      3: [sun-rainbow, sun-gold, sun-silver, star-rainbow]
+    activation_bonuses: [HP +50, SP +10, Atk +15, SP +20]
+    max_hell_damage: 96
+    best_for: "Most damage in Hell for multi-hit units below the cap. Also ailment resistance on a tank"
+  arcane:
+    realm: hallow
+    slots:
+      1: [human-rainbow, star-rainbow]
+      2: [human-rainbow, star-rainbow, star-rainbow]
+      3: [human-rainbow, star-rainbow, star-rainbow, human-rainbow]
+    activation_bonuses: [SP +5, Atk +10, Crit +15, Atk +20]
+    best_for: "Units with two different multi-hit skills worth boosting"
+  brilliant:
+    realm: hallow
+    slots:
+      1: [moon-gold, star-rainbow]
+      2: [moon-gold, star-rainbow, star-rainbow]
+      3: [moon-gold, star-rainbow, star-rainbow, moon-gold]
+    activation_bonuses: [SP +5, Atk +10, Crit +15, Atk +20]
+    best_for: "Units that reach the cap, in any realm: up to +100,000 Damage Limit for its owner"
+  fortune:
+    realm: living
+    slots:
+      1: [dice-rainbow, dice-gold, dice-gold, star-rainbow]
+      2: [dice-rainbow, dice-gold, dice-gold, star-rainbow]
+      3: [dice-rainbow, dice-gold, dice-gold, star-rainbow]
+    activation_bonuses: [Crit +20, P.Def and E.Def +20, HP +50 and SP +10, P.Atk and E.Atk +20]
+    best_for: "Any stat you choose: attack for the living world, or HP, SP or speed on supports. See fortune"
+  cosmic:
+    realm: living
+    slots:
+      4: [human-rainbow, human-gold, star-rainbow, moon-gold]
+    activation_bonuses: [SP +10, HP +100, SP +20, HP +200]
+    best_for: "Easy living-world weapon with fixed attack and a support effect. Slots and the damage bonus come only at tier IV"
+
+# =============================================================================
+# FORTUNE WEAPONS
+# =============================================================================
+# Sources: https://hakukue.com/fo-tyunbuki-tukurikata/ (worked example), https://game8.jp/octopathtraveler-sp/438458,
+#   https://meowdb.com/db/octopath-traveler-cotc/souls-tier-list-and-skill-priority/ (GL soul names),
+#   https://www.reddit.com/r/OctopathCotC/comments/15krno7/ and /1718lek/ and /15og6w6/ and /16ffgt6/
+
+fortune:
+  summary: >-
+    A Fortune weapon has almost no attack of its own. Its souls decide what it becomes, so it can give a unit
+    the stat its weapon type normally lacks. +10% damage against living-world enemies, Arena included.
+    Tier III is the highest.
+  steps:
+    - "Buy the weapon for 15,000 board game medals. Wealth: bow, staff, tome. Power: sword, polearm. Fame: dagger, axe, fan"
+    - "Rainbow dice slot, 3,000 medals each: Brilliant Warrior's Soul (Power, up to +300 P.Atk) or Brilliant Sage's Soul (Wealth, up to +300 E.Atk). Skip Brilliant Master's Soul (Fame, up to +240)"
+    - "Two gold dice slots, random boxes for 1,000 medals: roll the wanted stat, see gold_souls"
+    - "Rainbow star slot: the character's Soul of War for the skill they use to deal damage. Bought with soul shards, not medals"
+    - "Upgrade to II and III at a smithy in Hell or Agapea. That raises the grade from 4.7 to 4.9, so do it before chasing perfect rolls"
+  gold_souls:
+    bewitching: "Wealth box. Up to +150 attack or speed, and another stat drops. Aim to lose P.Def, or HP as second choice"
+    tainted: "Power box. Up to +150 attack or speed, and another stat drops. Aim to lose E.Def; avoid losing SP or speed"
+    lovely: "Fame box. Smaller gains without a penalty: up to +200 SP, or +60 speed with some HP"
+  penalties: >-
+    Losing 100 P.Def or E.Def is the accepted price. Never accept a loss of the attack stat you are building.
+    One Bewitching and one Tainted soul spread the loss over both defenses.
+  attack_target:
+    maximum: {tier_1: 670, tier_2: 680, tier_3: 700}
+    how: "Listed attack + 20 activation bonus + 300 rainbow + 150 + 150 gold"
+    good_enough: "600 or more; 630 or more for a main damage dealer"
+  builds:
+    - build: Attack
+      souls: "Warrior's or Sage's rainbow, two gold souls of the same attack stat"
+      use: "Main damage dealers. Build these first"
+    - build: Attack against the weapon type
+      souls: "Same, with the attack stat the weapon type lacks"
+      use: "Where Fortune beats every fixed weapon"
+      examples: {tikilen: e_atk, yan-long: p_atk, glossom: p_atk, pardis-iii: p_atk, eliza: e_atk}
+    - build: HP
+      souls: "Two gold HP souls. HP helps a tank more than defense"
+      use: "Tanks"
+    - build: SP
+      souls: "Lovely SP souls, no penalty"
+      use: "Units that run out of SP"
+      examples: {fiore-ex: sp}
+    - build: Speed
+      souls: "One or two gold speed souls"
+      use: "Units that must act first. One soul is often enough"
+  when_not:
+    - "Hell or Hallow fights: use the matching soul weapon"
+    - "Support dancers: Brave Fan extends their buffs by 1 turn"
+    - "Little time to roll: Cosmic IV has fixed attack and needs no dice souls"

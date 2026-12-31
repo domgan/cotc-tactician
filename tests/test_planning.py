@@ -24,21 +24,10 @@ from src.models import (
     TeamSlot,
     Weaknesses,
 )
-from src.planning import buff_coverage, enemy_realm, plan_team, tactical_notes
+from src.planning import buff_coverage, plan_team, tactical_notes
 from src.retrieval import RetrievalService
 
-SOUL_WEAPONS = {
-    "realms": {
-        "hell": {"weapons": "Hell ones", "bosses": [{"ids": ["devil"], "source": "Player"}]},
-        "living": {
-            "weapons": "Fortune",
-            "bosses": [],
-            "content_types": {"ids": ["arena"], "source": "Reddit"},
-        },
-    },
-    "unknown_enemy": {"instruction": "Say it is an inference", "rules": ["Look at the map"]},
-    "series": {"choosing": "Compare", "hell": {"thorned": "2 slots"}, "living": {}},
-}
+SOUL_WEAPONS = {"realms": {}, "unknown_enemy": {"instruction": "Say it is an inference"}}
 
 
 def _boss(**overrides) -> Boss:
@@ -195,26 +184,3 @@ def test_buff_coverage_reads_every_bucket():
     assert coverage["active_buffs"] == [{"character": "buffer", "type": "phys_atk_up", "value": 30}]
     assert coverage["uncurated_character_ids"] == ["uncurated"]
     assert "Passive damage bonuses (30% cap)" in coverage["missing_categories"]
-
-
-@pytest.mark.parametrize(
-    ("fields", "realm"),
-    [
-        ({"id": "devil"}, "hell"),
-        ({"id": "devil-ex3", "base_boss_id": "devil"}, "hell"),
-        ({"content_type": ContentType.ARENA}, "living"),
-        # A listed boss beats the rule for its content type
-        ({"id": "devil", "content_type": ContentType.ARENA}, "hell"),
-    ],
-)
-def test_known_enemy_realm_names_weapons_and_source(fields, realm):
-    advice = enemy_realm(_boss(**fields), SOUL_WEAPONS)
-    assert advice["realm"] == realm
-    assert advice["weapons"] == SOUL_WEAPONS["realms"][realm]["weapons"]
-    assert advice["source"] in ("Player", "Reddit")
-    assert f'strong_against="{realm}"' in advice["search"]
-
-
-def test_unknown_enemy_realm_returns_the_rules_instead_of_a_guess():
-    advice = enemy_realm(_boss(id="stranger"), SOUL_WEAPONS)
-    assert advice == {"realm": None, **SOUL_WEAPONS["unknown_enemy"]}

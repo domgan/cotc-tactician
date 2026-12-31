@@ -1,0 +1,31 @@
+id: fortune-weapon-setup
+goal: Agents can explain how to build a Fortune weapon and which souls fit a soul weapon.
+roster: none
+
+agent_prompt: |
+  How should I set up a Fortune weapon for Tikilen, and what goes into the slots of my Thorned Hellblade?
+agent_checks:
+  - Calls get_soul_weapon_guide and get_weapon for Thorned Hellblade.
+  - Recommends E.Atk souls for Tikilen's sword, names the rainbow soul and which penalty to accept.
+  - Gives Thorned Hellblade's slots for the tier the player has, or asks for the tier.
+  - Presents values as best possible rolls, not guaranteed ones.
+
+steps:
+  - tool: get_soul_weapon_guide
+    args: {}
+    expect:
+      equals:
+        fortune.attack_target.maximum.tier_3: 700
+        series.stalwart.max_hell_damage: 46
+      min_items: {fortune.steps: 5, fortune.builds: 5}
+      contains_text: [Brilliant Sage's Soul, tikilen]
+      max_chars: 12000
+  - tool: get_weapon
+    args: {query: "Thorned Hellblade"}
+    expect:
+      equals: {soul_setup.series: thorned}
+      contains_text: [sun-silver, moon-gold]
+  - tool: get_weapon
+    args: {query: "Inferno Tome"}
+    expect:
+      not_contains_text: [soul_setup]

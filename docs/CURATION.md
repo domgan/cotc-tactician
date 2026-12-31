@@ -26,7 +26,6 @@ Live numbers: `uv run python scripts/audit_data.py --list` (also ranks your own 
 | Keepers | No effect in the source | 16 of 74 | In game; the dump lists stats only |
 | Bosses | No Hell / Hallow / living-world realm | 163 of 336 | `data/reference/soul_weapons.yaml`. Player confirmation or a source. Open: Lyblac, Rondo, Saint Sazantos, Creator Or'sazantos, both Airys |
 | Weapons | Godhand has no base tier | 1 | In game |
-| Reference | `damage_stacking.yaml` says "Fortune IV", the dump stops at III | 1 | In game |
 | Teams | Names that match no character | 4 teams | Rewatch the source video, then fix `unresolved_character_ids` |
 | Teams | EX3 fights without a boss-specific team | 83 | Reddit/YouTube clears with full 8-unit rosters |
 
