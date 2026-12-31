@@ -1,0 +1,101 @@
+# =============================================================================
+# AUTO-BATTLE: how it picks actions, and how to build for it
+# =============================================================================
+# Each rule has a confidence: observed (seen by a player on GL), reported (guides/players),
+# inferred (fits what we saw, not proven). Test log at the bottom. Raw player notes stay in
+# data/reference/community/reddit_saga_era_meta.yaml (auto_battle).
+# =============================================================================
+
+schema_version: "1.0"
+
+never_used:
+  - rule: "Skills, EX and ultimates that deal no damage: heals, pure buffs/debuffs, cover, revives"
+    confidence: observed
+    detail: "Seen with Aviete's Simurgh and Phenn's cover skill. Riders on a damaging skill do work."
+  - rule: "Pets/keepers, divine beasts, supporters, Latent Powers, delayed-damage skills"
+    confidence: reported
+
+skill_choice:
+  - rule: "Damaging EX skills and ultimates are used on auto, as soon as their condition is met"
+    confidence: observed
+    detail: "A player sees EX and ultimates replace the usual skills (2026-12-27). 'As soon as' is from guides."
+  - rule: "Skills that hit a weakness come before skills that do not"
+    confidence: reported
+  - rule: "Working order: multi-hit AoE > multi-hit single/random target > 1-hit skill, even against ONE enemy"
+    confidence: inferred
+    detail: |
+      Replaces our earlier reading of "most hits wins". Fits all five choices a player saw on Tytos EX4
+      (2026-12-27; every time, except when an EX or ultimate fired), assuming the auto-saga-ffx-v4 loadouts were equipped as listed:
+      - Levina EX2: Ricompensa (AoE 4 hits) over her single-target 5-hit
+      - Rocbouquet: Call Lightning (AoE 3) over her single-target 5-hit
+      - Aviete: Svadilfari (AoE 3-4) over Yuetu (random 4-5)
+      - Rikku: Mix: Blaster Mine (single 3) over her 1-hit AoE grenade
+      - Auron: Subjugation (AoE, 1 hit) over Shooting Star (single) and Dragon Fang (AoE, 1 hit)
+      Auron's slots are confirmed by screenshot (1 Shooting Star, 2 Subjugation, 3 Dragon Fang), so he rules
+      out "highest potency" (Subjugation is the weakest) and "first slot wins".
+      Not proven: "highest SP cost wins" fits the same five choices.
+      Supporting reports: u/garnish_guy (AoE even against a single enemy; then more hits) and a Taiwanese
+      guide (weakness AoE > weakness single > weakness Attack > the same three without a weakness; 1-hit
+      skills can lose to the basic Attack). Game8 JP says AoE only comes first against several enemies.
+  - rule: "Extra hits that depend on Boost or a condition are probably not counted when choosing"
+    confidence: reported
+    detail: "JP forum report, 2024. Would affect Auron's Shooting Star (1 hit, 3 at Max Boost)."
+  - rule: "When SP runs out, do not count on a cheaper equipped skill taking over"
+    confidence: observed
+    detail: |
+      Levina EX2 went to basic Attacks around turn 10 with cheaper skills equipped (assuming the v4 loadout);
+      exact SP at that moment unknown. She recovers later (472 SP on turn 26, 254 on turn 29).
+      SP cost per action matters in long fights. Also check the skill-use setting is Unlimited: the 50% and
+      75% options would stop skills early.
+  - rule: "Elemental skills can be skipped when the unit's basic Attack already hits a weakness"
+    confidence: reported
+
+bp_and_rows:
+  - rule: "Spends all available BP on each action"
+    confidence: reported
+  - rule: "Swaps rows when BP runs out, if 'Automatic switch' is on"
+    confidence: reported
+    detail: "Both units of a column therefore act in turn. Passives without a row condition keep working from the back."
+
+building_for_auto:
+  - "To guarantee a skill, equip it alone. A second attack skill may replace it for the whole fight."
+  - "Equip two or three attack skills only if you are happy with any of them."
+  - "Judge a unit by its passives, the riders on its damaging skills and its follow-ups. Its support skills are worth nothing here."
+  - "Best passives have no row condition: Rocbouquet, Levina EX2, Rikku. 'When in front row' ones pause on every swap: Richard EX's follow-up, Mydia, Tiziano EX."
+  - "Low personal damage is fine if the passives lift everyone else (see why_low_damage_units)."
+  - "Settings used: All Memories, automatic switch ON, skill SP use Unlimited."
+
+why_low_damage_units:
+  rikku:
+    - "Passive Atk cap 30% -> 60% (front row, 6+ points). Richard EX has 30% of his own at 3 BP, Rocbouquet's Rancor gives 20%, Aviete 10% at 3 Reverence: 60% in total, half of it wasted without Rikku."
+    - "+100k Damage Limit for the front row (9+ points). Her point-resetting EX never fires on auto, so she stays at 9."
+    - "While the boss is broken: her own Light AoE follow-up (potency 900) after every front-row action."
+    - "Mix: Blaster Mine: 30% P.Def/E.Def down, and raises that debuff cap to 50%."
+  levina_ex2:
+    - "Ricompensa at Lantern Lv.2: 4 hits, 20% P.Def and Dagger Res down, and at Max Boost +30 SP to all allies. Best result in player tests. At Lv.1 its 98 SP ran her dry around turn 10."
+    - "Her 5-hit alone (45 SP at Lv100+, +1 BP to the front row at Max Boost) did the same 23 turns; use it if Ricompensa is still Lv.1."
+    - "Dagger follow-up after every front-row weakness hit; guaranteed crits for front-row allies at full HP."
+
+test_log:
+  - {date: "2026-12-24", boss: "Tytos the Thunderblade EX4", team: auto-physical-v3, result: "about 54% of his HP dealt after 37 turns"}
+  - {date: "2026-12-24", boss: "Tytos the Thunderblade EX4", team: "manual-saga-ffx lineup and loadouts, on auto", result: "won in 37 turns"}
+  - {date: "2026-12-25", boss: "Captain Tristan (39 shields, turn 7 check)", team: "auto-saga-ffx-v4, Noel vs Richard EX", result: "Richard ahead on all three enemies, about 13% more damage"}
+  - {date: "2026-12-27", boss: "Tytos the Thunderblade EX4", team: "auto-saga-ffx-v4 with Noel", result: "won in 29 turns"}
+  - {date: "2026-12-27", boss: "Tytos the Thunderblade EX4", team: "auto-saga-ffx-v4 with Richard EX", result: "won in 26 turns"}
+  - {date: "2026-12-27", boss: "Tytos the Thunderblade EX4", team: "auto-saga-ffx-v4 (Richard EX), Levina EX2 with her 5-hit", result: "won in 23 turns"}
+  - {date: "2026-12-27", boss: "Tytos the Thunderblade EX4", team: "auto-saga-ffx-v4 (Richard EX), Auron Shooting Star alone, Levina EX2 Ricompensa Lv.2", result: "won in 23 turns; default until 2026-12-29"}
+  - {date: "2026-12-29", boss: "not recorded", team: "auto-saga-ffx-v4, Final Empress with her 6-hit", result: "player prefers it; turn count not recorded"}
+  - {date: "2026-12-29", boss: "not named, assumed Tytos the Thunderblade EX4", team: "auto-saga-ffx-v4 with Yuna (Summon: Ixion alone) for Aviete", result: "won in 17 turns; new default"}
+
+open_questions:
+  - "Does Final Emperor glimmer Flowing Slash and Bonecrusher on auto?"
+  - "AoE first or highest SP cost first? Needs a unit whose multi-hit AoE is cheaper than its multi-hit single."
+
+data_confidence: community_unverified
+sources:
+  - https://game8.jp/octopathtraveler-sp/578890
+  - https://www.reddit.com/r/OctopathCotC/comments/1jcal60/help_with_auto_battle/
+  - https://forum.gamer.com.tw/C.php?bsn=36225&snA=3318
+  - https://octopathtraveler.blog.jp/archives/36151349.html
+  - https://www.reddit.com/r/OctopathCotC/comments/1qccpia/octopath_cotc_autopath_adventures_baal_airy_ex_3/
+last_updated: "2026-12-29"

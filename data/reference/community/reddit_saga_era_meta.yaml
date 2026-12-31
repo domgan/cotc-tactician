@@ -62,6 +62,7 @@ mechanics:
       - "Pending in GL and often requested: Aviete, FF6 units, Molrusso EX."
     source: https://www.reddit.com/r/OctopathCotC/comments/1unk19u/octopath_traveler_cotc_tp_level_2_enhancement/
 
+# Summary, confidence levels and player test log: data/reference/auto_battle.yaml
 auto_battle:
   - topic: "Auto-battle AI rules (Game8 JP spec, updated 2025-11-21, before the 2026 auto upgrade)"
     notes:
@@ -78,8 +79,10 @@ auto_battle:
       - "u/EverySquareInch (2025-11): pick skills that deal direct damage, not delayed (Elrica EX Brilliant Phantasm does not activate on auto)."
       - "u/Arbiteksu (2026-08): if auto stops after each battle, set auto-battle memory from 'No Memory' to 'All Memories'."
       - "Community (2025-08 thread): Rinyuu EX spams her damaging row-swap skill on auto; Shana's SP Stock is a farming must; passive auto-healers (Shelby, Ramona, Devin) keep 4★ teams alive."
-      - "Repo owner observation (2026-11-01): auto never used Aviete's Advent of Simurgh (revive, 2 uses), consistent with the no-support rule."
-      - "Repo owner observation (2026-11-03, GL): Phenn's Wishvale's Past (barrier/cover, 2 uses) still 2/2 at turn 10 with Phenn in front row, despite NiaDB's 'auto uses with highest priority' note. Non-damaging skills should be assumed unused on GL auto."
+      - "Player observation (2026-11-01): auto never used Aviete's Advent of Simurgh (revive, 2 uses), consistent with the no-support rule."
+      - "Player observation (2026-11-03, GL): Phenn's Wishvale's Past (barrier/cover, 2 uses) still 2/2 at turn 10 with Phenn in front row, despite NiaDB's 'auto uses with highest priority' note. Non-damaging skills should be assumed unused on GL auto."
+      - "Player test (2026-12-24, GL, Tytos the Thunderblade EX4, both on auto): manual-saga-ffx lineup won in 37 turns; auto-physical-v3 had 46% of his HP left at the start of turn 38, units healthy. Best single hit 611,120 (Auron's ultimate, Banishing Blade); best turn 3,905,606."
+      - "u/truejeff (2026-10): Sazantos EX4 fully on auto in 51 turns, for comparison."
     sources:
       - https://www.reddit.com/r/OctopathCotC/comments/1jcal60/help_with_auto_battle/
       - https://www.reddit.com/r/OctopathCotC/comments/1oxrr2g/2025_auto_battle_octopath_cotc_ditrainaex_testing/
@@ -90,7 +93,7 @@ auto_battle:
       - "CN (2026-01-27): 'Ults and EX skills can now be used in auto-battle with a more detailed set-up menu' (details only in a screenshot)."
       - "GL v4.8.1 (2026-09-24) lists 'auto-battle update' among ported CN QoLs. Exact options in GL are not documented in text sources found."
       - "NiaDB marks some skills with auto priorities from game data, e.g. Phenn's 4★ barrier/cover skill (highest priority) and his ultimate."
-      - "Repo owner check of GL settings (2026-11-01): only 'Using abilities in auto-battle' (unlimited / up to 50% SP / up to 75% SP / do not use) and 'Automatic switch in auto-battle' (on/off). No ultimate/EX auto menu found in GL. Also 'Lowest usable boost mode stage during auto-battle' (1 / 2 / 3); behavior not documented in any source found (likely the minimum boost stage auto will spend BP on; unverified)."
+      - "Player check of GL settings (2026-11-01): only 'Using abilities in auto-battle' (unlimited / up to 50% SP / up to 75% SP / do not use) and 'Automatic switch in auto-battle' (on/off). No ultimate/EX auto menu found in GL. Also 'Lowest usable boost mode stage during auto-battle' (1 / 2 / 3); behavior not documented in any source found (likely the minimum boost stage auto will spend BP on; unverified)."
     sources:
       - https://www.reddit.com/r/OctopathCotC/comments/1qo72fx/xerc_free_awakening_stone_free_ot_mt_awakening/
       - https://www.reddit.com/r/OctopathCotC/comments/1wnyv44/tiziano_ex_levina_ex2_cn_qols_here_this_week/
@@ -147,10 +150,14 @@ characters:
   - character_id: noel
     notes:
       - "One of the best DPS on release because he is easy to cap; later DPS have higher ceilings. Self-sufficient but cap-limited."
-      - "Latent Power (Law of Absorption) target should be a support such as Aviete, not another DPS. Duration is disputed (boost turn vs whole battle)."
+      - "Latent Power (Law of Absorption) target should be a support such as Aviete, not another DPS. Duration: whole battle, even through KO (JP text on octopath.mimoza.jp, hakukue); boost only sets how long the victim cannot be revived (5-2 turns) and the stat share."
+      - "Player result (2026-12-29, GL, A0, Sanctum Knights Lv120): after absorbing Shana, Red Drake Wave at 200% hit twice for about 6M on both knights. Example team: manual-noel-absorption. Lantern Lv.2."
+      - "Sacrifice choice: hakukue says pick a unit without a team-wide passive; Game8 JP's Rikku physical team (Dec 2026: Noel, Auron, Jecht, Rikku / Rocbouquet, Aviete, Saint of the Twin Blazes, Levina EX) uses the back-row healer. Game8 puts his own per-hit limit above 6M."
     sources:
       - https://www.reddit.com/r/OctopathCotC/comments/1xifeny/so_you_pulled_yourself_a_rocbouquet/
       - https://www.reddit.com/r/OctopathCotC/comments/1xjpa7g/future_character_discussion/
+      - https://game8.jp/octopathtraveler-sp/795621
+      - https://hakukue.com/noeru-seinouhyouka/
   - character_id: final-empress
     notes:
       - "Takes a front DPS slot in rainbow (Lynette EX moves to back row support). Default to GALAXY unless the 18-hit deals more than ~851k per hit."

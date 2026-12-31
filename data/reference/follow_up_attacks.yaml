@@ -1,0 +1,104 @@
+# =============================================================================
+# FOLLOW-UP ATTACKS (追撃 / FUA / "pursuit")
+# =============================================================================
+# How passive- and skill-granted follow-up attacks behave, and how to count them in plans.
+# Sources: kit text (data/characters), NiaDB buff guide, JP review site hakukue (Rondo EX2,
+# EX Richard), JP FAQ octopath.mimoza.jp (追撃 tag), Reddit r/OctopathCotC.
+# =============================================================================
+
+schema_version: "1.0"
+
+definition: |
+  A follow-up is an extra attack fired automatically, outside the unit's own action, when a
+  trigger condition is met (usually "an ally in the front row attacks / exploits a weakness").
+  Kits word it as "follow-up attack", "follow-up strike" or "(Pursuit)". Not the same as
+  doublecast ("activate the skill twice"), which repeats the unit's own skill on its own action.
+
+who_attacks:
+  rule: |
+    Read who the kit grants it to:
+    - "Grant Self the ability to trigger a follow-up ..." -> the passive owner attacks, using its
+      OWN stats, buffs and Damage Limit (Levina EX2 3★, Rocbouquet 1★, Richard EX, Elrica EX,
+      Rondo EX2, Crick, Dolcinaea, Avar, Final Empress's non-elemental follow-up, Rikku's Pineapple: JP text names her).
+    - "Grant the entire front row a follow-up ..." / "that ally does a follow-up" -> the triggering
+      ally attacks, using the TRIGGERING ally's stats and Damage Limit (Final Empress's Empress'
+      Magic, Osvald EX, Castti, Hujheb).
+  sources:
+    - "JP FAQ (octopath.mimoza.jp, 追撃): if the text says '<name> follows up', that unit's stats/buffs apply; otherwise the acting unit's"
+    - "Reddit u/MontyVGC (2025-09): Self vs Entire Front Row wording decides who attacks"
+    - "Reddit (Saga era): the Osvald follow-up triggered by Empress uses Empress's stats/cap"
+
+trigger_rules:
+  - rule: "Once per action, regardless of hit count"
+    detail: |
+      A 6-hit skill triggers a given follow-up once, not six times (kit text: "only activates once
+      per action"). Some kits count per element or per weapon type instead: Final Empress's
+      Empress' Magic once per element; Richard EX once per physical weakness type in the action.
+  - rule: "Only attacks in action order trigger them"
+    detail: |
+      Kit text: "action order only" / "except Special/counterattack". Ultimates and counters do not
+      trigger follow-ups; by the same rule follow-ups should not chain into more follow-ups
+      (inferred, not stated).
+  - rule: "Position requirements vary"
+    detail: |
+      The ally who TRIGGERS a follow-up is in the front row; the unit that OWNS it need not be.
+      - No row condition in the text -> works from either row. Confirmed for Rocbouquet (Game8 JP;
+        u/BoltGSR: "even in the back row") and Levina EX2 (Game8 JP, hakukue).
+        Rikku's Pineapple has no row condition either (JP text), so it should also work from the back.
+      - "When in front row" -> owner must be in front (Richard EX, Mydia).
+      - "While in Back Row" -> owner must be in back (Elrica EX).
+      Correction 2026-12-24: earlier versions of this file assumed front row only.
+  - rule: "Conditional triggers"
+    detail: |
+      Common conditions: an ally exploits a weakness (Levina EX2, Rocbouquet, Richard EX, Final
+      Empress), any attack skill (Elrica EX, Rondo EX2), a broken foe is present (Rikku), or the
+      owner's own attack type (EX Bargello: fan attacks at 3 BP).
+
+shield_and_break:
+  - "Each follow-up is its own attack: it removes shields on every weakness it hits, like a normal hit"
+  - "Some follow-ups remove shields even without a weakness (Elrica EX, Rondo EX2: 'always reduces Shield Points')"
+  - "AoE follow-ups (Levina EX2, Rocbouquet, Rikku) shave every enemy at once"
+  - "When a follow-up breaks the enemy, 'on break' effects go to the ally who started the action (kit text: only the initiating ally qualifies for the break)"
+  - "Planning consequence: two weakness-based AoE providers in the party (Rocbouquet and Levina EX2 count from either row) add several shields per weakness-hitting action. Count them in shield math, or the boss breaks earlier than planned (possibly on a slow unit, wasting part of the break window)"
+  - "Leaving exactly 1 shield before the break turn (Game8 tip) is harder with follow-ups up: use actions that hit no weakness the turn before, or plan for the extra shields. Moving Rocbouquet or Levina EX2 to the back row does not stop theirs"
+
+damage:
+  - "Each follow-up runs its own damage calculation and its own per-hit Damage Limit (NiaDB buff guide)"
+  - "Single-hit follow-ups are not hurt by multi-hit damage-limit cuts (e.g. Shadow of Twin Worlds)"
+  - "Buff/debuff riders on a follow-up that has an attack count as battle-skill (active) bracket effects; riders without an attack use the bracket of their source (JP FAQ A16)"
+  - "Follow-ups during a break deal x2 break damage like any hit; Rikku's Pineapple only fires while a foe is broken"
+
+enemy_interactions:
+  - "Counters: bosses that counter an attack type (Aoi's Fleeting Moonshade) also counter follow-ups of that type. Moving the provider to the back row only helps if its text says 'when in front row'. For Rocbouquet and Levina EX2, avoid front-row weakness hits that turn, or break the boss with the first action"
+  - "Dodge stances: a dodged follow-up removes no shields"
+  - "Twin/part bosses with HP-triggered regeneration (Shadow of Twin Worlds' Lucian/Lyblac): AoE follow-ups keep damaging every part"
+  - "GL caveat: some players reported follow-up passives not firing on GL in specific modes (Crick, Elrica EX on a gameboard, Reddit 2025-12); verify in the target content"
+
+finding_providers: |
+  MCP: search_skill_effects with pattern "follow-up|pursuit" (roster-default).
+  Read each hit for: who attacks (Self vs front row), trigger, row requirement, hit count and
+  whether it removes shields without a weakness.
+
+worked_example:
+  fight: "Aoi inner tourney (arena-aoi-ura), example team 2026-12-21: broken earlier than planned, killed on turn 4"
+  explanation: |
+    Rocbouquet AND Levina EX2 were in the party (their row does not matter). Every front-row action that exploited
+    a weakness also triggered Rocbouquet's follow-up (2x AoE Wind; Wind is a weakness) and Levina's
+    (AoE Dagger, Dagger Fragility +1 shield, +1 BP for Levina), roughly +4 shields per action on top
+    of the planned EX shield removal. The plan only counted the EX skills and Levina's 3★.
+
+data_confidence: community_unverified
+sources:
+  - https://meowdb.com/db/octopath-traveler-cotc/the-ultimate-guide-to-buffs-and-debuffs
+  - https://meowdb.com/db/octopath-traveler-cotc/characters/elrica-ex
+  - https://hakukue.com/ronndo-ex2-seinougyouka/
+  - https://hakukue.com/exrisya-ru-seinouhyouka/
+  - https://hakukue.com/ex-revi-na-seinouhyouka/
+  - https://game8.jp/octopathtraveler-sp/763254
+  - https://game8.jp/octopathtraveler-sp/753714
+  - https://www.reddit.com/r/OctopathCotC/comments/1r80kp7/jp_rs2_collab_part_2_rocbouquet_dancer_and_noel/
+  - https://octopath.mimoza.jp/hints-and-tips/faq.php?tag=%23%E8%BF%BD%E6%92%83
+  - https://www.reddit.com/r/OctopathCotC/comments/1nubxug/followup_attack/
+  - https://www.reddit.com/r/OctopathCotC/comments/1pekr8g/do_follow_up_attacks_not_work/
+  - https://www.reddit.com/r/OctopathCotC/comments/zqr4ky/better_to_not_unlock_passives_that_give_a_chance/
+last_updated: "2026-12-27"

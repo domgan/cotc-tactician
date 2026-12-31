@@ -142,3 +142,15 @@ multi_hit_damage_reduction:
   example_50pct_mhr: "Hit 1: Min[Z,CAP] → Hit 2: Min[0.5Z,CAP] → Hit 3: Min[0.25Z,CAP]"
   bypass_note: "Community reports Edgar (FF6) 8-hit skill ignores MHR"
   source: https://www.reddit.com/r/OctopathCotC/comments/1t1p87i/the_game_has_reached_such_a_frustrating_point/
+
+# =============================================================================
+# DAMAGE LIMIT MULTIPLIER (both Lantern skills at Lv.2)
+# =============================================================================
+damage_limit_multiplier:
+  formula: "multiplier = 0.75 + 0.0025 x displayed skill power (minimum 1.0)"
+  applies_to: "All of the unit's Damage Limit Up sources"
+  examples: {power_400: 1.75, power_500: 2.0, power_800: 2.75, power_900: 3.0, power_1000: 3.25}
+  units: [noel, final-empress, final-emperor, levina-ex2, yuna, auron]
+  condition: "Both Lantern skills (active and passive) at Lv.2"
+  data_confidence: community_unverified
+  source: "Character Index spreadsheet (Frog, Aki et al., export 2026-12-30)"
