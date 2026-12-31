@@ -223,23 +223,6 @@ Each EX file must have:
 
 See `data/bosses/arena-gertrude-ex1.yaml` for the canonical example.
 
-### 2e. Rank Comment Conversion Script (`scripts/convert_rank_comments_to_yaml.py`)
-
-Converts rank/EX comments in boss files to structured `rank_variants` YAML:
-
-```bash
-# Dry run
-python scripts/convert_rank_comments_to_yaml.py --dry-run
-
-# Convert all files
-python scripts/convert_rank_comments_to_yaml.py
-```
-
-This script:
-- Parses rank comments like `# Rank 1: Shield 10, HP 7,532, Speed 120`
-- Converts them to a proper `rank_variants` YAML structure
-- Removes old EX comments (EX data should be in separate files)
-
 ### 3. Vector Store (`src/vector_store.py`)
 
 ChromaDB wrapper with three collections:
