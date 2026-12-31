@@ -88,7 +88,7 @@ Edit the YAML files with actual game data. See `data/*/_example-*.yaml` for form
 # 1. Create YAML stubs for new characters (skips existing)
 uv run python scripts/import_characters_from_csv.py
 
-# 2. Merge stats/tiers only — preserves roles, skills, manual notes (uses ruamel.yaml)
+# 2. Merge stats/tiers only — edits only changed fields; check --dry-run first
 uv run python scripts/merge_character_stats_from_csv.py
 
 # 3. Import skills/passives from markdown (supports ## Support Skills sections)

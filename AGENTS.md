@@ -26,24 +26,31 @@ cotc-tactician/
 ├── src/
 │   ├── __init__.py         # Package init
 │   ├── models.py           # Pydantic models for all entities
+│   ├── paths.py            # Data and vector index locations (env overrides)
 │   ├── data_loader.py      # YAML loading and validation
+│   ├── text_search.py      # Regex and name matching for kits, catalogues and notes
 │   ├── vector_store.py     # ChromaDB wrapper
 │   ├── retrieval.py        # Retrieval service (combines loader + vectors)
 │   ├── prompts.py          # System prompt and templates
 │   ├── pipeline.py         # Main reasoning pipeline
 │   ├── roster.py           # Player roster load/save + team feasibility
 │   ├── roster_ui/          # Local web UI (cotc-tactician roster-ui)
-│   ├── team_guide.py       # Loads llm_guidelines.yaml for MCP get_team_building_guide
+│   ├── team_guide.py       # Builds get_team_building_guide from data/reference YAML
+│   ├── community_notes.py  # Search over data/reference/community
+│   ├── serializers.py      # JSON shapes the MCP tools return
 │   ├── mcp_server.py       # MCP server for Cursor/Claude integration
 │   └── main.py             # CLI entry point
 ├── config/
 │   └── roster.example.yaml # Example player roster template
 ├── scripts/
-│   └── import_characters_from_csv.py  # CSV to YAML converter
+│   ├── import_*.py         # Importers (characters, skills, adversary log, accessories, keepers)
+│   └── audit_data.py       # Reports data gaps
 ├── data/
 │   ├── characters/         # Character YAML files (260+ from CSV import)
 │   ├── bosses/             # Boss YAML files
 │   ├── teams/              # Team composition YAML files
+│   ├── accessories/        # Generated catalogue + hand-edited overrides
+│   ├── keepers/            # Generated pet catalogue + hand-edited overrides
 │   └── reference/          # Reference data (elements, weapons, etc.)
 ├── resources/              # Source data files
 │   └── Character List all.csv  # Community spreadsheet export
@@ -116,7 +123,9 @@ cross-check, not an import source.
 
 ### 2b2. Stats Merge Script (`scripts/merge_character_stats_from_csv.py`)
 
-Updates stats/tiers/progression flags on existing YAML using **ruamel.yaml** round-trip (preserves comments and key order). Does not touch skills, passives, roles, or manual notes.
+Updates stats/tiers/progression flags on existing YAML, editing only the lines of fields whose value changed.
+Does not touch skills, passives, roles, manual notes or `data_source`. Check the dry run first: the CSV is older than
+some hand-made corrections and would revert them.
 
 ```bash
 uv run python scripts/merge_character_stats_from_csv.py --dry-run
@@ -166,7 +175,7 @@ Do not crawl NiaDB without permission.
 next to them and re-run the importer. Add an alias only with evidence that it is the same item.
 Team slots name exact items in `accessories` / `keepers`; generic wants stay in `accessory_requirements`.
 
-**Edit data YAML with small text changes.** Never load and re-dump a whole file (PyYAML or ruamel):
+**Edit data YAML with small text changes.** Never load and re-dump a whole file:
 it re-indents and re-wraps lines and buries the real change. Check `git diff --stat` afterwards.
 
 ### 2d. Adversary Log Import Script (`scripts/import_adversary_log_from_csv.py`)
@@ -243,7 +252,7 @@ Key methods:
 store.index_all(characters, bosses, teams)
 store.search_characters(query, n_results=10)
 store.search_bosses(query, n_results=5)
-store.get_teams_for_boss(boss_id)
+store.search_teams(query, n_results=5)
 ```
 
 ### 4. Retrieval Service (`src/retrieval.py`)
@@ -274,8 +283,7 @@ Contains:
 Main reasoning flow:
 
 ```python
-pipeline = ReasoningPipeline(data_dir, llm_client)
-pipeline.initialize()
+pipeline = ReasoningPipeline(retrieval_service, llm_client)
 
 result = pipeline.compose_team(
     boss_id="example-boss",
@@ -286,6 +294,8 @@ result = pipeline.compose_team(
 Supports two LLM backends:
 - `OpenAIClient`: Uses OpenAI API
 - `OllamaClient`: Uses local Ollama
+
+`compose --json` and `info` print only JSON on stdout; progress and logs go to stderr. Failed commands exit with 1.
 
 CLI `compose` auto-loads `~/.cotc-tactician/roster.yaml` when `--chars` is omitted.
 
@@ -311,6 +321,8 @@ slots = battle_skill_slot_count(entry.awakening)
 Key behaviors:
 - **Lenient load**: unknown character IDs dropped with warnings
 - **Strict write**: upsert/save rejects unknown IDs
+- **Invalid file**: reads report `error` and act as if there were no roster; writes refuse, so a typo can't wipe the
+  roster. Code that saves must load with `_read_roster_file`, never `load_roster`
 - **No in-memory cache**: disk read fresh on each MCP/CLI call
 - **Feasibility scoring**: proven teams ranked by owned chars + investment gaps
 
@@ -318,8 +330,8 @@ Primary UX: `cotc-tactician roster-ui` (FastAPI + static HTML in `src/roster_ui/
 
 ### 7c. Team Guide (`src/team_guide.py`)
 
-Parses `data/reference/llm_guidelines.yaml` into the dict returned by `get_team_building_guide`
-(party structure, role priorities, EX scaling, **skill_loadout_guidance**, common mistakes).
+Builds the dict returned by `get_team_building_guide` from `llm_guidelines.yaml` (party structure, role
+priorities, **skill_loadout_guidance**, common mistakes) and `ex_mechanics.yaml` (EX scaling). Read on every call.
 
 ### 8. MCP Server (`src/mcp_server.py`)
 
@@ -521,7 +533,7 @@ class MyLLMClient:
 
 2. Add to `src/pipeline.py`
 
-3. Add CLI option in `src/main.py`
+3. Register it in `LLM_CLIENTS` in `src/main.py`
 
 ### Modifying the Prompt
 
