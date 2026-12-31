@@ -26,9 +26,18 @@ def normalize_name(value: str) -> str:
 
 
 def match_by_name(items: dict[str, CatalogT], query: str) -> list[CatalogT]:
-    """Items matching a query by ID, else by exact name/alias, else by partial name/alias."""
+    """
+    Items matching a query by ID, else by exact name/alias, else by partial name/alias.
+
+    A name typed exactly wins over one that only matches without punctuation, so
+    "Stamp Sword+" doesn't also find "Stamp Sword".
+    """
     if item := items.get(query.lower()):
         return [item]
+    if literal := [
+        i for i in items.values() if query.lower() in (n.lower() for n in (i.name, *i.aliases))
+    ]:
+        return literal
 
     key = normalize_name(query)
     if not key:

@@ -1,0 +1,136 @@
+# Soul weapons and which enemies they are strong against.
+# plan_team_for_boss reads `realms` and `unknown_enemy`; get_team_building_guide returns `series`.
+# The weapons themselves are in data/weapons/catalog.yaml (field soul_series).
+
+schema_version: "1.0"
+data_confidence: community_unverified
+last_updated: 2026-12-31
+
+# =============================================================================
+# ENEMY REALMS
+# =============================================================================
+# The game shows no tag for this. Community rule: an enemy belongs to the realm it comes from in the
+# story, and keeps it in Adversary Log and Cascade rematches.
+#   https://www.reddit.com/r/OctopathCotC/comments/1lwbs0r/weapons_what_now/
+#
+# bosses: IDs with their source. EX versions follow their base_boss_id, so list only the base.
+# Add a boss only with a source or a player's confirmation. Leave it out when unsure.
+
+realms:
+  hell:
+    enemy_name: hellfiends
+    weapons: >-
+      Hell soul weapons: +10/20/30% damage at tier I/II/III, and at tier IV 30% against hallowfoes too.
+      Their six series have the same stats and differ only in soul slots.
+    bosses:
+      - ids:
+          - 100npc-guardian-of-valore
+          - 100npc-hell-hardy-dagger-wielder
+          - 100npc-hell-hardy-dual-wielder
+          - 100npc-hell-stateless-princess-genna
+        source: "Fought in a location named Hell"
+      - ids:
+          - adversary-fallen-mahrez
+          - adversary-fallen-elrica
+          - adversary-fallen-lebrandt
+          - adversary-fallen-mendoza
+          - adversary-cursed-princess-elrica
+          - adversary-cursed-commander-tytos
+          - adversary-cursed-lady-herminia
+          - adversary-cursed-master-auguste
+          - story-curse-king-erika
+          - story-cursed-master-auguste
+          - adversary-sazantos-signa
+        source: "Player report (GL), 2026-12-31"
+      - ids: [adversary-s-odio-lord-of-dark]
+        source: https://www.reddit.com/r/OctopathCotC/comments/1e116z1/is_s_odio_adversary_an_enemy_from_hell/
+
+  hallow:
+    enemy_name: hallowfoes
+    weapons: >-
+      Hallow soul weapons: +10/20/30/40% damage at tier I/II/III/IV. A tier IV Hell weapon gives 30%.
+    bosses:
+      - ids: [100npc-hell-sacred-flame-soldier]  # The ID says hell, the location does not
+        source: "Fought in the Sacred Flame Shrine, where Hallow weapon materials drop (https://rinapo.com/okutora-soul/)"
+
+  living:
+    enemy_name: enemies in the living world
+    weapons: >-
+      Living-world soul weapons: Fortune gives +10% damage at every tier, Cosmic only at tier IV.
+      Fortune's listed attack is low because its souls supply it. Hell and Hallow bonuses do nothing here.
+    content_types:
+      ids: [arena, tower]
+      source: https://www.reddit.com/r/OctopathCotC/comments/1ch3vfd/question_about_soul_weapon_and_armor/
+    bosses:
+      - ids:
+          - adversary-captain-tristan-2x-mercenary
+          - adversary-sonia
+          - adversary-lady-herminia-lady-in-waiting
+          - adversary-herminia-the-huntress
+          - story-hunting-princess-herminia
+          - adversary-commander-tytos
+          - adversary-tytos-the-thunderblade
+          - adversary-aide-vanguard-aide-rearguard
+          - adversary-francesca-the-actress
+          - adversary-auguste-the-playwright
+          - adversary-auguste-the-prince-of-thieves
+          - adversary-ring-sealed-beast
+          - adversary-mesara-the-thief-thief-x2
+          - adversary-msuhi-the-viper
+          - adversary-gimel-the-brigand-leader-thief-x2
+          - adversary-cerro-the-emissary
+          - adversary-gonzalez-the-ironarm
+          - adversary-general-krauser-generals-subordinate-x2
+          - adversary-mysterious-assassin
+          - adversary-gonska-the-clown
+          - adversary-king-pardis-iii-edoras-defender-of-wealth-edoras-defender-of-power-edoras-defender-of-fame
+          - adversary-pardis-the-scholarking
+          - adversary-master-of-all
+          - adversary-sazantos
+          - adversary-mandarino
+          - adversary-foreign-emmisary-circle-blade
+          - adversary-captain-nagu
+        source: "Story boss from before Bestower of All (https://octopathtravelersp.gorillawiki.jp/entry/bossjyakutenitiran)"
+
+# =============================================================================
+# ENEMIES WITH NO KNOWN REALM
+# =============================================================================
+
+# Chapters: https://game8.jp/octopathtraveler-sp/439437 (section 4 = Bestower of All)
+
+unknown_enemy:
+  instruction: >-
+    We have no source for this enemy's realm. Work it out from the rules, say that it is an inference,
+    and suggest checking damage with and without the weapon.
+  rules:
+    - "Hell: fought in a map area named Hell, or a boss of Bestower of All chapters 1-6, where Hell weapons unlock."
+    - "Hallow: fought in Agapea, the Sacred Flame Shrine or the Gate of Orsa, or a boss of Bestower of All from chapter 7, where Hallow weapons unlock."
+    - "Living world: everything else, such as towns, arenas, towers and earlier stories."
+    - "An Adversary Log rematch keeps the realm of the original story fight."
+    - "Torn between Hell and Hallow: a tier IV Hell weapon gives 30% against both."
+    - "Not sure at all: take a weapon whose bonus works on every enemy."
+
+# =============================================================================
+# CHOOSING A SERIES
+# =============================================================================
+# Slots: https://rinapo.com/okutora-soul/ (2023). The Japanese series were matched to GL names by
+# where their materials drop (https://octopathtraveler.fandom.com/wiki/Soul_Weapons).
+
+series:
+  choosing: >-
+    A soul weapon is not always best. Lv100 weapons with "Raise own potency by 30%" and +50,000 Damage
+    Limit work on every enemy and stay strong when hits reach the cap; they exist for sword, polearm,
+    bow, tome and fan. Give both options with the trade-off instead of naming a calculated winner.
+  hell:
+    hollow: "1 slot for damage against Hell enemies"
+    ruinous: "2 stat slots"
+    thorned: "2 slots for damage against Hell enemies and 2 skill potency slots. A GL player lists 1 Damage Limit and 1 skill potency slot instead: check in game"
+    dire: "1 stat slot, 2 slots for damage against Hell enemies"
+    stalwart: "1 stat slot, 1 slot for damage against Hell enemies, 2 slots for Damage Limit or lower SP cost. For units that hit the cap"
+    abyssal: "3 slots for damage against Hell enemies, also usable for ailment resistance (70%+). Most damage below the cap, or a tank's resistance"
+  hallow:
+    arcane: "2 stat slots, 2 skill potency slots. For multi-hit units"
+    brilliant: "2 Damage Limit slots, 2 skill potency slots. For units that hit the cap, also outside Hallow fights"
+  living:
+    fortune: "3 stat slots. Can be built for attack, or HP on a support"
+    cosmic: "Each weapon type has its own support effect. Slots not in the source"

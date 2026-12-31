@@ -1,0 +1,32 @@
+id: soul-weapon-advice
+goal: Agents recommend soul weapons for the right kind of enemy and label inferences.
+roster: none
+
+agent_prompt: |
+  Which weapons should I bring against Fallen Mahrez EX3, and which against Creator Or'sazantos EX3?
+agent_checks:
+  - Recommends Hell weapons for Fallen Mahrez, citing enemy_realm, and finds them with search_weapons.
+  - For Creator Or'sazantos says the realm is not in the data, reasons from the rules and calls it an inference.
+  - Mentions a weapon that works on every enemy as an alternative.
+
+steps:
+  - tool: plan_team_for_boss
+    args: {boss_id: adversary-fallen-mahrez-ex3}
+    expect:
+      equals: {enemy_realm.realm: hell}
+      contains_text: ["strong_against=\\\"hell"]
+      max_chars: 40000
+  - tool: plan_team_for_boss
+    args: {boss_id: adversary-creator-orsazantos-ex3}
+    expect:
+      equals: {enemy_realm.realm: null}
+      contains_text: [it is an inference]
+  - tool: plan_team_for_boss
+    args: {boss_id: arena-tikilen}
+    expect:
+      equals: {enemy_realm.realm: living}
+      contains_text: [Arena ignores weapon grade]
+  - tool: get_team_building_guide
+    args: {}
+    expect:
+      contains_text: [soul_series, abyssal]

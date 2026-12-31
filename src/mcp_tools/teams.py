@@ -4,7 +4,7 @@ from ..paths import get_data_dir
 from ..planning import buff_coverage, plan_team
 from ..roster import rank_teams, score_team_feasibility
 from ..serializers import team_summary
-from ..team_guide import load_team_building_guide
+from ..team_guide import load_reference, load_team_building_guide
 from .app import get_retrieval, mcp, resolve_pool
 
 
@@ -51,6 +51,8 @@ def plan_team_for_boss(
     Many characters lack curated roles: fill role/effect needs (Def down, Damage
     Limit, taunt, BP) with search_skill_effects over the same pool.
     Do not invent characters to fill empty weakness or role slots.
+    enemy_realm says if the boss is a Hell, Hallow or living-world enemy and which soul weapons
+    fit. When its realm is null, judge by its rules and tell the user it is an inference.
     Job towers: boss.allowed_jobs limits the whole party; required_characters must be in it.
 
     Args:
@@ -68,7 +70,8 @@ def plan_team_for_boss(
         return {"error": f"Boss '{boss_id}' not found."}
 
     skill_loadout = load_team_building_guide(get_data_dir())["skill_loadout_guidance"]
-    return plan_team(retrieval, boss, owned_ids, roster, skill_loadout)
+    soul_weapons = load_reference(get_data_dir(), "soul_weapons")
+    return plan_team(retrieval, boss, owned_ids, roster, skill_loadout, soul_weapons)
 
 
 @mcp.tool()
@@ -77,7 +80,7 @@ def get_proven_teams(boss_id: str) -> dict | str:
     Get human-curated proven team compositions for a specific boss.
 
     Returns short summaries for choosing a team: members, strategy, requirements, verified.
-    Call get_team for the chosen team's roles, skills, accessories, keepers, turn plan,
+    Call get_team for the chosen team's roles, skills, gear, keepers, turn plan,
     substitutes and risks. Prefer these over inferred comps when present.
     Includes universal teams (scope "universal") whose applies_to matches the boss's
     content type, besides boss-specific ones (scope "boss").
@@ -161,10 +164,11 @@ def get_database_stats() -> dict:
     Get statistics about the COTC database.
 
     Returns:
-        Dictionary with counts of characters, bosses, teams, accessories and keepers.
+        Dictionary with counts of characters, bosses, teams, accessories, keepers and weapons.
     """
     retrieval = get_retrieval()
     stats = retrieval.vector_store.get_collection_stats()
     stats["accessories"] = retrieval.accessory_count()
     stats["keepers"] = retrieval.keeper_count()
+    stats["weapons"] = retrieval.weapon_count()
     return stats

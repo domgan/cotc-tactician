@@ -422,6 +422,21 @@ keeper_guidance:
     - "A keeper with effect_note has no effect in the source. Do not guess it."
 
 # =============================================================================
+# WEAPON GUIDANCE
+# =============================================================================
+
+weapon_guidance:
+  summary: |
+    Use search_weapons to find weapons by type, attack and enemy kind, and get_weapon for the
+    upgrade tiers. A character equips the weapon type of their job.
+  rules:
+    - "Grade matters more than weapon attack: an old weapon with high attack but low grade loses damage. The Arena ignores grade."
+    - "Pick by the stat the unit attacks with: e_atk for elemental attackers, p_atk for physical ones."
+    - "Soul weapons only give their bonus against their own kind of enemy. Take the kind from enemy_realm in plan_team_for_boss; if it is null, judge by its rules and say it is an inference."
+    - "Ownership is not tracked. Name the weapon at its highest tier, say what a lower tier loses, and give an alternative."
+    - "Grade correction has no published formula here. Compare weapons, never quote a damage number."
+
+# =============================================================================
 # METADATA
 # =============================================================================
 data_confidence: verified

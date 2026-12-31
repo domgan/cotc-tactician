@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from .data_loader import DataLoader
-from .models import Accessory, Boss, Character, Keeper, Role, Team
+from .models import Accessory, Boss, Character, Keeper, Role, SoulSeries, Team, Weapon
 from .text_search import compile_terms, match_by_name, normalize_name, search_catalog
 from .vector_store import VectorStore
 
@@ -45,6 +45,13 @@ def strength_sort_key(character: Character) -> tuple[float, str]:
     """Sort key: highest JP tier score first, then name."""
     return (-tier_score(character), character.display_name)
 
+
+# How weapon effects name each kind of enemy
+ENEMY_IN_EFFECT = {
+    SoulSeries.HELL: "hellfiends",
+    SoulSeries.HALLOW: "hallowfoes",
+    SoulSeries.LIVING: "the living world",
+}
 
 _A4_OWNER_QUERY_RE = re.compile(r"^(.*?)(?:'s|’s)?\s+a4(?:\s+accessory)?$", re.IGNORECASE)
 
@@ -122,6 +129,7 @@ class RetrievalService:
         self._accessories_cache: dict[str, Accessory] = {}
         self._a4_by_owner: dict[str, list[Accessory]] = {}
         self._keepers_cache: dict[str, Keeper] = {}
+        self._weapons_cache: dict[str, Weapon] = {}
 
         self._indexed = False
         self._fingerprint: str | None = None
@@ -155,6 +163,7 @@ class RetrievalService:
                 a4_by_owner.setdefault(acc.owner_character_id, []).append(acc)
         self._a4_by_owner = a4_by_owner
         self._keepers_cache = {k.id: k for k in self.data_loader.load_keepers()}
+        self._weapons_cache = {w.id: w for w in self.data_loader.load_weapons()}
 
         if force_reindex or self.vector_store.get_data_fingerprint() != fingerprint:
             self.vector_store.clear_all()
@@ -525,6 +534,56 @@ class RetrievalService:
             ]
         found.sort(key=lambda k: (k.prep_turns_lv10 is None, k.prep_turns_lv10 or 0, k.name))
         return found
+
+    # =========================================================================
+    # WEAPON RETRIEVAL
+    # =========================================================================
+
+    def weapon_count(self) -> int:
+        """Return total number of loaded weapons."""
+        self._ensure_loaded()
+        return len(self._weapons_cache)
+
+    def find_weapons(self, query: str) -> list[Weapon]:
+        """Resolve a weapon by ID, name, alias or partial name; an upgrade tier is ignored."""
+        self._ensure_loaded()
+        without_tier = re.sub(r"\s+(I|II|III|IV)$", "", query.strip(), flags=re.IGNORECASE)
+        return match_by_name(self._weapons_cache, without_tier)
+
+    def search_weapons(
+        self,
+        terms: list[str] | None = None,
+        *,
+        weapon_type: str | None = None,
+        attack: str | None = None,
+        strong_against: SoulSeries | None = None,
+        arena: bool = False,
+    ) -> list[Weapon]:
+        """
+        Weapons matching every filter, best first, judged at their highest tier.
+
+        Ranked by grade factor and then attack, because grade correction outweighs weapon
+        attack. The Arena ignores grade, so there only attack counts. attack is "p_atk" or
+        "e_atk"; without it the higher of the two is used.
+        """
+        self._ensure_loaded()
+        found = list(self._weapons_cache.values())
+        if terms:
+            found = search_catalog(found, terms)
+        if weapon_type:
+            found = [w for w in found if w.type == weapon_type]
+        if strong_against:
+            enemy = ENEMY_IN_EFFECT[strong_against]
+            found = [w for w in found if enemy in (w.effect or "")]
+
+        def rank(weapon: Weapon) -> tuple[int, int, bool, str]:
+            best = weapon.best_tier
+            stats = [attack] if attack else ["p_atk", "e_atk"]
+            power = max(best.stats.get(stat, 0) for stat in stats)
+            made_for_other = strong_against is not None and weapon.soul_series != strong_against
+            return (0 if arena else -best.grade_factor, -power, made_for_other, weapon.name)
+
+        return sorted(found, key=rank)
 
     # =========================================================================
     # TEAM RETRIEVAL

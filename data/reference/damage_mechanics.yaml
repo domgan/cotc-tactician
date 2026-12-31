@@ -56,8 +56,25 @@ physical_damage_formula:
     equipment_p_atk: "Physical attack bonus from weapon and accessories"
     enemy_p_def: "Enemy's physical defense (reduces damage)"
     skill_potency: "The skill's power value (e.g., 260~450)"
-    grade_correction: "Weapon grade multiplier"
+    grade_correction: "Weapon grade multiplier, see weapon_grade"
     buffs_debuffs: "All active buff/debuff multipliers"
+
+# =============================================================================
+# WEAPON GRADE (COMMUNITY ESTIMATE)
+# =============================================================================
+# Sources: https://octopath.mimoza.jp/verifications/power_calc.php
+#          https://meowdb.com/db/octopath-traveler-cotc/damage-mechanics-explained
+
+weapon_grade:
+  data_confidence: community_unverified
+  description: |
+    The game compares the weapon's grade factor (0-300) with the enemy's grade and multiplies damage
+    by an estimated 1.0x to 2.5x. The exact formula is not known, and enemy grades are not in our data.
+  display: "In game, grade 4 with 2 bars is grade 4.2. Weapons in data/weapons/catalog.yaml list both values"
+  rules:
+    - "Grade has a bigger effect than the weapon's attack: prefer the higher grade"
+    - "The Arena ignores grade: prefer the higher attack there"
+    - "Healing and HP Regen are not affected by grade"
 
 # =============================================================================
 # ELEMENTAL DAMAGE

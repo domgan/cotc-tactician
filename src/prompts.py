@@ -5,7 +5,7 @@ The system prompt enforces data-only reasoning.
 The LLM is treated as ignorant of COTC game knowledge.
 """
 
-from .models import AccessoryPick, Boss, KeeperPick, Weaknesses
+from .models import AccessoryPick, Boss, KeeperPick, Weaknesses, WeaponPick
 
 SYSTEM_PROMPT = """# COTC Team Composition Analyst
 
@@ -316,8 +316,8 @@ def format_similar_bosses(bosses: list) -> str:
     return "\n".join(lines)
 
 
-def _format_pick(item_id: str, pick: AccessoryPick | KeeperPick) -> str:
-    """One accessory or keeper pick as 'id (alts: a, b) — reason'."""
+def _format_pick(item_id: str, pick: AccessoryPick | KeeperPick | WeaponPick) -> str:
+    """One accessory, keeper or weapon pick as 'id (alts: a, b) — reason'."""
     text = item_id
     if pick.alternatives:
         text += f" (alts: {', '.join(pick.alternatives)})"
@@ -355,6 +355,9 @@ def format_proven_teams(teams: list) -> str:
             if slot.keepers:
                 picks = [_format_pick(p.keeper_id, p) for p in slot.keepers]
                 lines.append(f"    Keepers: {'; '.join(picks)}")
+            if slot.weapons:
+                picks = [_format_pick(p.weapon_id, p) for p in slot.weapons]
+                lines.append(f"    Weapons: {'; '.join(picks)}")
             if slot.accessory_requirements:
                 lines.append(f"    Accessory Notes: {slot.accessory_requirements}")
             if slot.substitutes:

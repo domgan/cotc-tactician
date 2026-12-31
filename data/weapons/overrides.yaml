@@ -1,0 +1,25 @@
+# Hand-edited overrides for scripts/import_weapons_from_csv.py.
+# Never overwritten by the importer.
+
+# Weapons whose upgrade tiers have a gap in the source.
+incomplete_tiers:
+  godhand: "The dump starts at II. Its sister weapons (Masamune, Nirvana, Ultima, Jecht) have a base tier."
+
+# Team-guide names, confirmed by a player. Keyed by weapon ID.
+aliases:
+  thorned-hellrod: ["Thorned Hellstaff"]
+  staff-of-fortune: ["E.Atk Fortune Staff"]
+  brilliant-hallowblade: ["Brilliant Weapon"]
+
+# Warnings returned with the weapon.
+notes:
+  sword-of-fortune: &fortune >-
+    Listed attack is without souls. Its three stat souls supply most of the attack, so compare it
+    by what the player's copy shows in game, not by the listed stats.
+  lance-of-fortune: *fortune
+  dagger-of-fortune: *fortune
+  axe-of-fortune: *fortune
+  bow-of-fortune: *fortune
+  staff-of-fortune: *fortune
+  grimoire-of-fortune: *fortune
+  fan-of-fortune: *fortune

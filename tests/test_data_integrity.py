@@ -2,12 +2,15 @@
 
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
+import yaml
 
 from src.data_loader import DataLoader
 from src.models import Character
+from src.team_guide import load_reference
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -153,6 +156,47 @@ def test_keeper_picks_exist(data):
         if keeper_id not in ids
     ]
     assert not unknown
+
+
+def test_weapon_picks_exist_and_fit_the_character(data):
+    """Team weapons and alternatives exist and have the weapon type of the character's job."""
+    characters, _, teams = data
+    weapons = {w.id: w for w in DataLoader(DATA_DIR).load_weapons()}
+    jobs = yaml.safe_load((DATA_DIR / "reference" / "jobs.yaml").read_text(encoding="utf-8"))
+    type_of_job = {job["id"]: job["primary_weapon"] for job in jobs["jobs"]}
+
+    problems = [
+        (team.id, slot.character_id, weapon_id)
+        for team in teams.values()
+        for slot in [*team.front_line, *team.back_line]
+        for pick in slot.weapons
+        for weapon_id in [pick.weapon_id, *pick.alternatives]
+        if weapon_id not in weapons
+        or weapons[weapon_id].type.value != type_of_job[characters[slot.character_id].job.value]
+    ]
+    assert not problems
+
+
+def test_weapon_catalogue_is_complete():
+    """Loading skips invalid entries, so compare with the raw file."""
+    raw = yaml.safe_load((DATA_DIR / "weapons" / "catalog.yaml").read_text(encoding="utf-8"))
+    weapons = DataLoader(DATA_DIR).load_weapons()
+    assert [w.id for w in weapons] == sorted({w["id"] for w in raw["weapons"]})
+    # The wiki lists the same 80 soul weapons
+    assert Counter(w.soul_series.value for w in weapons if w.soul_series) == {
+        "hell": 48,
+        "hallow": 16,
+        "living": 16,
+    }
+
+
+def test_enemy_realms_name_real_bosses_once(data):
+    _, bosses, _ = data
+    realms = load_reference(DATA_DIR, "soul_weapons")["realms"]
+    listed = [i for realm in realms.values() for group in realm["bosses"] for i in group["ids"]]
+    known = set(bosses) | {b.base_boss_id for b in bosses.values()}
+    assert not [boss_id for boss_id in listed if boss_id not in known]
+    assert len(listed) == len(set(listed))
 
 
 def test_accessories_integrity(data):

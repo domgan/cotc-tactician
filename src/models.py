@@ -27,7 +27,7 @@ class Element(str, Enum):
     NONE = "none"
 
 
-class Weapon(str, Enum):
+class WeaponType(str, Enum):
     """Game weapon types (in weakness order)."""
 
     SWORD = "sword"
@@ -390,6 +390,54 @@ class KeeperPick(BaseModel):
     reason: str | None = None
 
 
+class WeaponTier(BaseModel):
+    """One upgrade step of a weapon (I to IV), complete on its own."""
+
+    tier: int = Field(ge=1, le=4)
+    level: int  # Character level needed to equip it
+    grade: float  # As shown in game: 4.2 = grade 4 plus 2 bars
+    grade_factor: int  # What the damage formula compares with the enemy's grade
+    stats: dict[str, int]
+    effect: str | None = None
+
+
+class SoulSeries(str, Enum):
+    """The kind of enemy a soul weapon is made for."""
+
+    HELL = "hell"
+    HALLOW = "hallow"
+    LIVING = "living"
+
+
+class Weapon(BaseModel):
+    """Weapon from data/weapons/catalog.yaml."""
+
+    id: str
+    name: str
+    type: WeaponType
+    soul_series: SoulSeries | None = None  # None = not a soul weapon
+    tiers: list[WeaponTier] = Field(min_length=1)  # Lowest first
+    aliases: list[str] = Field(default_factory=list)
+    note: str | None = None
+
+    @property
+    def best_tier(self) -> WeaponTier:
+        return self.tiers[-1]
+
+    @property
+    def effect(self) -> str | None:
+        """Effect at the highest tier."""
+        return self.best_tier.effect
+
+
+class WeaponPick(BaseModel):
+    """Structured weapon recommendation on a team slot (highest tier unless reason says)."""
+
+    weapon_id: str
+    alternatives: list[str] = Field(default_factory=list)
+    reason: str | None = None
+
+
 class UniqueMechanic(BaseModel):
     """Character-specific mechanic (stances, stacks, etc.)."""
 
@@ -577,7 +625,7 @@ class Weaknesses(BaseModel):
     """Boss weakness definition."""
 
     elements: list[Element] = Field(default_factory=list)
-    weapons: list[Weapon] = Field(default_factory=list)
+    weapons: list[WeaponType] = Field(default_factory=list)
 
 
 class ShieldPhase(BaseModel):
@@ -885,6 +933,7 @@ class TeamSlot(BaseModel):
     accessories: list[AccessoryPick] = Field(default_factory=list)
     accessory_requirements: list[str] = Field(default_factory=list)
     keepers: list[KeeperPick] = Field(default_factory=list)
+    weapons: list[WeaponPick] = Field(default_factory=list)
     awakening_required: int = Field(default=0, ge=0, le=4)
 
 

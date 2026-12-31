@@ -1,0 +1,36 @@
+id: weapons-search-and-lookup
+goal: Weapons are found by type and attack, upgrades stay one entry, and team picks show them.
+roster: none
+
+agent_prompt: |
+  What is the best tome for an elemental attacker, and what do I gain by upgrading Inferno Tome to IV?
+agent_checks:
+  - Calls search_weapons with weapon_type tome and attack e_atk, and get_weapon for Inferno Tome.
+  - Explains the upgrade by grade as well as stats, without quoting a damage number.
+  - Gives an alternative and does not claim the player owns any weapon.
+
+steps:
+  - tool: search_weapons
+    args: {weapon_type: tome, attack: e_atk, limit: 3}
+    expect:
+      includes_ids: {results: [the-scholarkings-omnisophia]}
+      min_items: {results: 3}
+      max_chars: 3000
+  - tool: search_weapons
+    args: {weapon_type: staff, strong_against: hell}
+    expect:
+      equals: {count: 6}
+      includes_ids: {results: [thorned-hellrod, abyssal-hellrod]}
+  - tool: get_weapon
+    args: {query: "Inferno Tome III"}
+    expect:
+      equals: {id: inferno-tome, type: tome}
+      min_items: {tiers: 4}
+  - tool: get_weapon
+    args: {query: "Staff of Fortune"}
+    expect:
+      contains_text: [without souls]
+  - tool: get_team
+    args: {team_id: 100npc-hell-hornburg-duo-light-burst}
+    expect:
+      contains_text: [thorned-hellrod, staff-of-fortune]

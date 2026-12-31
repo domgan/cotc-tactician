@@ -13,12 +13,12 @@ from typing import TypeVar
 import yaml
 from pydantic import ValidationError
 
-from .models import Accessory, Boss, Character, Keeper, Team
+from .models import Accessory, Boss, Character, Keeper, Team, Weapon
 
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T", Character, Boss, Team)
-CatalogT = TypeVar("CatalogT", Accessory, Keeper)
+CatalogT = TypeVar("CatalogT", Accessory, Keeper, Weapon)
 
 # The C parser is about ten times faster; PyYAML builds without libyaml lack it
 YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
@@ -127,3 +127,7 @@ class DataLoader:
     def load_keepers(self) -> list[Keeper]:
         """Load the keeper (pet) catalogue."""
         return self._load_catalog("keepers", Keeper)
+
+    def load_weapons(self) -> list[Weapon]:
+        """Load the weapon catalogue."""
+        return self._load_catalog("weapons", Weapon)

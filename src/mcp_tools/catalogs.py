@@ -1,7 +1,15 @@
-"""Accessory and keeper (pet) tools."""
+"""Accessory, keeper (pet) and weapon tools."""
 
-from ..models import Accessory
-from ..serializers import accessory_to_dict, keeper_to_dict, owns_a4
+from typing import Literal
+
+from ..models import Accessory, SoulSeries
+from ..serializers import (
+    accessory_to_dict,
+    keeper_to_dict,
+    owns_a4,
+    weapon_summary,
+    weapon_to_dict,
+)
 from .app import get_retrieval, mcp, resolve_pool
 
 A4_TIER_ORDER = {"SS": 0, "S": 1, "A": 2, "B": 3}
@@ -125,3 +133,66 @@ def get_keeper(query: str) -> dict | str:
     if len(matches) == 1:
         return keeper_to_dict(matches[0])
     return {"count": len(matches), "matches": [keeper_to_dict(k) for k in matches]}
+
+
+@mcp.tool()
+def search_weapons(
+    terms: list[str] | None = None,
+    weapon_type: Literal["sword", "polearm", "dagger", "axe", "bow", "staff", "tome", "fan"]
+    | None = None,
+    attack: Literal["p_atk", "e_atk"] | None = None,
+    strong_against: Literal["hell", "hallow", "living"] | None = None,
+    arena: bool = False,
+    limit: int = 10,
+) -> dict:
+    """
+    Find weapons by type, attack, effect or enemy kind, best first at their highest tier.
+
+    Weapon grade scales damage more than weapon attack, so results are ranked by grade and
+    then attack. This compares weapons only; it does not calculate damage. Ownership isn't
+    tracked: give alternatives, including one that is easier to get.
+
+    Match weapon_type to the character's job. For elemental attackers pass attack="e_atk".
+    plan_team_for_boss tells which enemy kind a boss is (enemy_realm) for strong_against.
+
+    Args:
+        terms: Case-insensitive regexes for effect, name or alias (any may match),
+            e.g. "Limit", "potency", "SP recovery", "BP".
+        weapon_type: Only this weapon type.
+        attack: Rank by physical or elemental attack. Default: the higher of the two.
+        strong_against: Soul weapons with a damage bonus against hellfiends ("hell"),
+            hallowfoes ("hallow", includes tier IV Hell weapons) or living-world enemies.
+        arena: True for Arena fights, where grade is ignored and only attack counts.
+        limit: Maximum number of results (default: 10).
+
+    Returns:
+        count and results: name, type, soul_series, tier, level, grade, stats, effect, note.
+    """
+    found = get_retrieval().search_weapons(
+        terms,
+        weapon_type=weapon_type,
+        attack=attack,
+        strong_against=SoulSeries(strong_against) if strong_against else None,
+        arena=arena,
+    )
+    return {"count": len(found), "results": [weapon_summary(w) for w in found[:limit]]}
+
+
+@mcp.tool()
+def get_weapon(query: str) -> dict | str:
+    """
+    Look up a weapon with every upgrade tier (I to IV).
+
+    Args:
+        query: Weapon ID, name or alias, with or without a tier (e.g. "Inferno Tome III").
+
+    Returns:
+        Weapon dict, {count, matches} if ambiguous, or error message if not found.
+        grade is what the game shows (4.2 = grade 4 plus 2 bars).
+    """
+    matches = get_retrieval().find_weapons(query)
+    if not matches:
+        return f"Weapon '{query}' not found."
+    if len(matches) == 1:
+        return weapon_to_dict(matches[0])
+    return {"count": len(matches), "matches": [weapon_summary(w) for w in matches[:15]]}

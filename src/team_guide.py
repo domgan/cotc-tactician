@@ -8,7 +8,7 @@ from typing import Any
 import yaml
 
 
-def _load_reference(data_dir: Path, name: str) -> dict[str, Any]:
+def load_reference(data_dir: Path, name: str) -> dict[str, Any]:
     """Read data/reference/<name>.yaml fresh, so edits show up without a server restart."""
     return yaml.safe_load((data_dir / "reference" / f"{name}.yaml").read_text(encoding="utf-8"))
 
@@ -166,7 +166,7 @@ def _build_skill_loadout_guidance(guidelines: dict[str, Any]) -> dict[str, Any]:
 
 def load_team_building_guide(data_dir: Path) -> dict[str, Any]:
     """Build MCP team-building guide dict from reference YAML."""
-    guidelines = _load_reference(data_dir, "llm_guidelines")
+    guidelines = load_reference(data_dir, "llm_guidelines")
     roles = guidelines.get("roles", {})
     skill_loadout = _build_skill_loadout_guidance(guidelines)
 
@@ -189,9 +189,11 @@ def load_team_building_guide(data_dir: Path) -> dict[str, Any]:
         "skill_loadout_guidance": skill_loadout,
         "accessory_guidance": guidelines.get("accessory_guidance", {}),
         "keeper_guidance": guidelines.get("keeper_guidance", {}),
-        "ex_scaling_patterns": _build_ex_scaling_patterns(
-            _load_reference(data_dir, "ex_mechanics")
-        ),
+        "weapon_guidance": {
+            **guidelines.get("weapon_guidance", {}),
+            "soul_series": load_reference(data_dir, "soul_weapons")["series"],
+        },
+        "ex_scaling_patterns": _build_ex_scaling_patterns(load_reference(data_dir, "ex_mechanics")),
         "role_priorities": _build_role_priorities(roles),
         "recommendation_format": _build_recommendation_format(
             guidelines.get("team_recommendation_format", {})

@@ -16,11 +16,13 @@ def plan_team(
     owned_ids: list[str] | None,
     roster: PlayerRoster | None,
     skill_loadout_guidance: dict,
+    soul_weapons: dict,
 ) -> dict:
     """
     Teams, character picks per weakness and role, and coverage gaps for one boss.
 
     owned_ids limits the picks; None means no roster, so the whole database.
+    soul_weapons is data/reference/soul_weapons.yaml.
     """
     weaknesses = retrieval.get_boss_weaknesses(boss)
     pool_ids = retrieval.eligible_character_ids(boss, owned_ids)
@@ -86,6 +88,7 @@ def plan_team(
             for rr in boss.required_roles
             if rr.priority == RolePriority.REQUIRED and not by_role[rr.role.value]
         ],
+        "enemy_realm": enemy_realm(boss, soul_weapons),
         "tactical_notes": tactical_notes(boss, has_roster=owned_ids is not None),
     }
     if owned_ids is not None:
@@ -93,6 +96,38 @@ def plan_team(
     if boss.general_strategy:
         plan["general_strategy"] = boss.general_strategy
     return plan
+
+
+def enemy_realm(boss: Boss, soul_weapons: dict) -> dict:
+    """
+    Whether the boss counts as a Hell, Hallow or living-world enemy, and what to equip.
+
+    EX versions follow their base boss. A boss without a source gets the rules for judging it.
+    """
+    boss_ids = {boss.id, boss.base_boss_id}
+    realms = soul_weapons["realms"]
+    by_boss = (
+        (realm, group["source"])
+        for realm, data in realms.items()
+        for group in data["bosses"]
+        if boss_ids & set(group["ids"])
+    )
+    by_content = (
+        (realm, data["content_types"]["source"])
+        for realm, data in realms.items()
+        if boss.content_type.value in data.get("content_types", {}).get("ids", [])
+    )
+    realm, source = next(by_boss, None) or next(by_content, (None, None))
+    if realm is None:
+        return {"realm": None, **soul_weapons["unknown_enemy"]}
+    return {
+        "realm": realm,
+        "source": source,
+        "weapons": realms[realm]["weapons"],
+        "search": f'search_weapons(strong_against="{realm}", weapon_type=...)',
+        "series": soul_weapons["series"][realm],
+        "choosing": soul_weapons["series"]["choosing"],
+    }
 
 
 def tactical_notes(boss: Boss, has_roster: bool) -> list[str]:
@@ -115,6 +150,11 @@ def tactical_notes(boss: Boss, has_roster: bool) -> list[str]:
         )
     if (boss.actions_per_turn or 0) >= 3:
         notes.append("3 actions/turn - very aggressive, prioritize survival and debuffs")
+
+    if boss.content_type == ContentType.ARENA:
+        notes.append(
+            "Arena ignores weapon grade - choose weapons by attack (search_weapons arena=true)"
+        )
 
     shields = boss.shield_count or 0
     if shields >= HIGH_SHIELD_COUNT:

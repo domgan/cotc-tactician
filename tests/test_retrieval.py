@@ -22,12 +22,15 @@ from src.models import (
     SkillCategory,
     SkillTarget,
     SkillType,
+    SoulSeries,
     StrategyType,
     Team,
     TeamRole,
     TeamSlot,
     Weaknesses,
     Weapon,
+    WeaponTier,
+    WeaponType,
 )
 from src.retrieval import (
     RetrievalService,
@@ -87,7 +90,7 @@ def test_get_boss_weaknesses_from_boss_level():
         display_name="Test Boss",
         content_type=ContentType.ARENA,
         difficulty=Difficulty.HARD,
-        weaknesses=Weaknesses(elements=[Element.LIGHT], weapons=[Weapon.BOW]),
+        weaknesses=Weaknesses(elements=[Element.LIGHT], weapons=[WeaponType.BOW]),
     )
     service = _service([])
     assert service.get_boss_weaknesses(boss) == ["light", "bow"]
@@ -105,7 +108,7 @@ def test_get_boss_weaknesses_from_main_enemy():
                 is_main_target=True,
                 weaknesses=Weaknesses(
                     elements=[Element.LIGHT],
-                    weapons=[Weapon.BOW, Weapon.FAN],
+                    weapons=[WeaponType.BOW, WeaponType.FAN],
                 ),
             )
         ],
@@ -422,3 +425,78 @@ def test_initialize_reloads_when_data_changes(tmp_path):
 
     assert service.list_character_ids() == ["beta"]
     assert store.get_collection_stats()["characters"] == 1
+
+
+def _weapon(name: str, factor: int, p_atk: int, e_atk: int, effect: str | None = None, **fields):
+    def tier(number: int, factor: int, effect: str | None) -> WeaponTier:
+        stats = {"p_atk": p_atk, "e_atk": e_atk}
+        return WeaponTier(
+            tier=number, level=1, grade=1.0, grade_factor=factor, stats=stats, effect=effect
+        )
+
+    return Weapon(
+        id=name.lower().replace(" ", "-").replace("+", "-plus"),
+        name=name,
+        type=fields.pop("type", WeaponType.TOME),
+        # The first tier is bad on purpose: only the highest one may count
+        tiers=[tier(1, 1, None), tier(2, factor, effect)],
+        **fields,
+    )
+
+
+@pytest.fixture
+def armory() -> RetrievalService:
+    both = "Raise damage dealt against hellfiends and hallowfoes by 30%."
+    hallow = "Raise damage dealt against hallowfoes by 40%."
+    service = _service([])
+    weapons = [
+        _weapon("Old Tome", 100, 900, 900),
+        _weapon("Fine Tome", 290, 700, 300),
+        _weapon("Arcane Tome", 290, 0, 711),
+        _weapon("A Hell Tome", 290, 300, 600, both, soul_series=SoulSeries.HELL),
+        _weapon("Z Hallow Tome", 290, 300, 600, hallow, soul_series=SoulSeries.HALLOW),
+        _weapon("Stamp Sword", 50, 10, 10, type=WeaponType.SWORD),
+        _weapon("Stamp Sword+", 60, 20, 20, type=WeaponType.SWORD, aliases=["Better Stamp"]),
+    ]
+    service._weapons_cache = {w.id: w for w in weapons}
+    return service
+
+
+@pytest.mark.parametrize(
+    ("filters", "expected"),
+    [
+        # Grade first, then the requested attack
+        (
+            {"weapon_type": "tome", "attack": "e_atk"},
+            ["Arcane Tome", "A Hell Tome", "Z Hallow Tome", "Fine Tome", "Old Tome"],
+        ),
+        ({"weapon_type": "tome"}, ["Arcane Tome", "Fine Tome"]),
+        # The Arena ignores grade
+        ({"weapon_type": "tome", "attack": "e_atk", "arena": True}, ["Old Tome", "Arcane Tome"]),
+        ({"strong_against": SoulSeries.HELL}, ["A Hell Tome"]),
+        # Tier IV Hell weapons also count, after the ones made for hallowfoes
+        ({"strong_against": SoulSeries.HALLOW}, ["Z Hallow Tome", "A Hell Tome"]),
+        ({"strong_against": SoulSeries.LIVING}, []),
+        ({"terms": ["40%"]}, ["Z Hallow Tome"]),
+    ],
+)
+def test_search_weapons_ranking_and_filters(armory, filters, expected):
+    found = [w.name for w in armory.search_weapons(**filters)]
+    assert found[: len(expected)] == expected
+    if not expected:
+        assert found == []
+
+
+@pytest.mark.parametrize(
+    ("query", "expected"),
+    [
+        ("Fine Tome II", ["Fine Tome"]),
+        ("stamp sword+", ["Stamp Sword+"]),
+        ("Stamp Sword", ["Stamp Sword"]),
+        ("better stamp", ["Stamp Sword+"]),
+        ("Stamp", ["Stamp Sword", "Stamp Sword+"]),
+        ("Excalibur", []),
+    ],
+)
+def test_find_weapons(armory, query, expected):
+    assert [w.name for w in armory.find_weapons(query)] == expected

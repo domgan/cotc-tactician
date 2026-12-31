@@ -268,6 +268,13 @@ fields:
       source: "[HUMAN-REQUIRED]"
       description: "Exact keepers (pets) from data/keepers/catalog.yaml, with alternatives"
 
+    weapons:
+      type: array
+      items: object  # {weapon_id, alternatives: [weapon_id], reason}
+      required: false
+      source: "[HUMAN-REQUIRED]"
+      description: "Exact weapons from data/weapons/catalog.yaml. Means the highest tier unless reason says otherwise"
+
     awakening_required:
       type: integer
       required: false

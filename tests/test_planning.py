@@ -24,8 +24,21 @@ from src.models import (
     TeamSlot,
     Weaknesses,
 )
-from src.planning import buff_coverage, plan_team, tactical_notes
+from src.planning import buff_coverage, enemy_realm, plan_team, tactical_notes
 from src.retrieval import RetrievalService
+
+SOUL_WEAPONS = {
+    "realms": {
+        "hell": {"weapons": "Hell ones", "bosses": [{"ids": ["devil"], "source": "Player"}]},
+        "living": {
+            "weapons": "Fortune",
+            "bosses": [],
+            "content_types": {"ids": ["arena"], "source": "Reddit"},
+        },
+    },
+    "unknown_enemy": {"instruction": "Say it is an inference", "rules": ["Look at the map"]},
+    "series": {"choosing": "Compare", "hell": {"thorned": "2 slots"}, "living": {}},
+}
 
 
 def _boss(**overrides) -> Boss:
@@ -70,7 +83,7 @@ def _ids(picks: dict) -> dict:
 
 
 def test_plan_without_roster_uses_the_whole_database(retrieval):
-    plan = plan_team(retrieval, BOSS, None, None, {})
+    plan = plan_team(retrieval, BOSS, None, None, {}, SOUL_WEAPONS)
     assert plan["recommendation_pool"] == "full_database"
     assert _ids(plan["recommended_characters"]) == {"light": ["cleric"], "bow": ["archer"]}
     assert _ids(plan["recommended_by_role"]) == {"healer": ["cleric"], "tank": []}
@@ -81,7 +94,7 @@ def test_plan_without_roster_uses_the_whole_database(retrieval):
 
 def test_plan_reports_gaps_in_the_owned_pool(retrieval):
     roster = PlayerRoster(characters={"archer": RosterEntry(awakening=2)})
-    plan = plan_team(retrieval, BOSS, ["archer"], roster, {})
+    plan = plan_team(retrieval, BOSS, ["archer"], roster, {}, SOUL_WEAPONS)
     assert plan["recommendation_pool"] == "roster"
     assert plan["coverage_gaps"] == ["light"]
     # Tank is only recommended, so a missing tank is not a gap
@@ -94,7 +107,7 @@ def test_plan_respects_entry_rules(retrieval):
     boss = BOSS.model_copy(
         update={"allowed_jobs": [Job.CLERIC], "required_character_ids": ["cleric"]}
     )
-    plan = plan_team(retrieval, boss, ["archer"], None, {})
+    plan = plan_team(retrieval, boss, ["archer"], None, {}, SOUL_WEAPONS)
     assert plan["coverage_gaps"] == ["light", "bow"]
     assert plan["required_characters"] == [{"id": "cleric", "owned": False}]
 
@@ -124,7 +137,7 @@ def test_plan_lists_each_team_once_with_what_the_player_is_missing(retrieval):
     retrieval._teams_cache = {team.id: team}
     roster = PlayerRoster(characters={"archer": RosterEntry(awakening=2)})
 
-    (summary,) = plan_team(retrieval, BOSS, ["archer"], roster, {})["proven_teams"]
+    (summary,) = plan_team(retrieval, BOSS, ["archer"], roster, {}, SOUL_WEAPONS)["proven_teams"]
     assert (summary["front_line"], summary["back_line"]) == (["stranger"], ["cleric"])
     assert summary["roster_feasibility"] == {
         "feasibility": "partial",
@@ -152,6 +165,7 @@ def test_plan_lists_each_team_once_with_what_the_player_is_missing(retrieval):
         ({"shield_count": 20}, ["Plan for 2+"]),
         ({"shield_count": 35}, ["High shield count (35)", "Plan for 2+"]),
         ({"allowed_jobs": [Job.THIEF, Job.DANCER]}, ["Only thief/dancer units"]),
+        ({"content_type": ContentType.ARENA}, ["Arena ignores weapon grade"]),
     ],
 )
 def test_tactical_notes(fields, expected):
@@ -181,3 +195,26 @@ def test_buff_coverage_reads_every_bucket():
     assert coverage["active_buffs"] == [{"character": "buffer", "type": "phys_atk_up", "value": 30}]
     assert coverage["uncurated_character_ids"] == ["uncurated"]
     assert "Passive damage bonuses (30% cap)" in coverage["missing_categories"]
+
+
+@pytest.mark.parametrize(
+    ("fields", "realm"),
+    [
+        ({"id": "devil"}, "hell"),
+        ({"id": "devil-ex3", "base_boss_id": "devil"}, "hell"),
+        ({"content_type": ContentType.ARENA}, "living"),
+        # A listed boss beats the rule for its content type
+        ({"id": "devil", "content_type": ContentType.ARENA}, "hell"),
+    ],
+)
+def test_known_enemy_realm_names_weapons_and_source(fields, realm):
+    advice = enemy_realm(_boss(**fields), SOUL_WEAPONS)
+    assert advice["realm"] == realm
+    assert advice["weapons"] == SOUL_WEAPONS["realms"][realm]["weapons"]
+    assert advice["source"] in ("Player", "Reddit")
+    assert f'strong_against="{realm}"' in advice["search"]
+
+
+def test_unknown_enemy_realm_returns_the_rules_instead_of_a_guess():
+    advice = enemy_realm(_boss(id="stranger"), SOUL_WEAPONS)
+    assert advice == {"realm": None, **SOUL_WEAPONS["unknown_enemy"]}

@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from .models import Accessory, Boss, Character, Keeper, PlayerRoster, Team, Weaknesses
+from .models import Accessory, Boss, Character, Keeper, PlayerRoster, Team, Weaknesses, Weapon
 from .roster import roster_entry_for_character
 
 
@@ -119,6 +119,21 @@ def keeper_to_dict(keeper: Keeper) -> dict:
     if keeper.effect is None:
         result["effect_note"] = "Effect not in source. Do not assume it has none; check in game."
     return result
+
+
+def weapon_summary(weapon: Weapon) -> dict:
+    """A weapon at its highest tier, for search results."""
+    summary = weapon.model_dump(mode="json", exclude_none=True, exclude={"tiers", "aliases"})
+    return {
+        **summary,
+        "tier_count": len(weapon.tiers),
+        **weapon.best_tier.model_dump(exclude_none=True, exclude={"grade_factor"}),
+    }
+
+
+def weapon_to_dict(weapon: Weapon) -> dict:
+    """A weapon with every upgrade tier."""
+    return weapon.model_dump(mode="json", exclude_none=True, exclude_defaults=True)
 
 
 def team_summary(team: Team, feasibility: dict | None = None) -> dict:
