@@ -394,6 +394,11 @@ class Character(BaseModel):
     display_name: str
     rarity: int = Field(ge=3, le=5)
 
+    # Release (gl_released: False = JP only at the source date, None = not listed there)
+    jp_release_date: date | None = None
+    gl_release_date: date | None = None
+    gl_released: bool | None = None
+
     # Core attributes
     job: Job
     influence: Influence | None = None
@@ -886,6 +891,9 @@ class Team(BaseModel):
     target_ex_rank: ExRank | None = None  # What EX difficulty this team targets
     survival_strategy: SurvivalStrategy | None = None  # Primary survival approach
     minimum_hp_recommended: int | None = None  # Minimum HP per character
+
+    # Investment the plan depends on, so other players can check it against their account
+    requirements: list[str] = Field(default_factory=list)
 
     # Buff/Debuff Category Coverage
     buff_category_coverage: BuffCategoryCoverage | None = None

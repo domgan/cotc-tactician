@@ -38,6 +38,7 @@ from .roster import (
     resolve_roster,
     roster_entry_for_character,
     roster_path,
+    score_team_feasibility,
     teams_for_roster,
     upsert_roster_characters,
 )
@@ -112,6 +113,8 @@ def character_to_dict(char: Any) -> dict:
         "display_name": char.display_name,
         "job": char.job.value,
         "rarity": char.rarity,
+        "gl_released": char.gl_released,
+        "gl_release_date": str(char.gl_release_date) if char.gl_release_date else None,
         "weakness_coverage": char.weakness_coverage,
         "roles": [r.value for r in char.roles],
         "role_notes": char.role_notes,
@@ -128,6 +131,7 @@ def character_to_dict(char: Any) -> dict:
             mode="json", include=kit_fields, exclude_none=True, exclude_defaults=True
         ),
         "data_confidence": char.data_confidence.value,
+        "data_notes": char.data_notes,
         "data_source": char.data_source,
     }
 
@@ -142,6 +146,7 @@ def character_summary(char: Any, roster: Any = None) -> dict:
         "roles": [r.value for r in char.roles],
         "gl_tier": char.gl_tier,
         "jp_tier": char.jp_tier,
+        "gl_released": char.gl_released,
     }
     investment = roster_entry_for_character(roster, char.id)
     if investment:
@@ -172,6 +177,7 @@ def plan_team_character_entry(char: Any, roster: Any = None) -> dict:
         "job": char.job.value,
         "roles": [r.value for r in char.roles] if char.roles else [],
         "jp_tier": char.jp_tier,
+        "gl_released": char.gl_released,
     }
     investment = roster_entry_for_character(roster, char.id)
     if investment:
@@ -206,6 +212,9 @@ def team_to_dict(team: Any) -> dict:
         "key_synergies": team.key_synergies,
         "verified": team.verified,
         "data_confidence": team.data_confidence.value,
+        "requirements": team.requirements,
+        "clear_time": team.clear_time,
+        "has_turn_plan": bool(team.turn_plan),
     }
     if team.target_ex_rank:
         result["target_ex_rank"] = team.target_ex_rank.value
@@ -694,8 +703,8 @@ def get_proven_teams(boss_id: str) -> dict | str:
     """
     Get human-curated proven team compositions for a specific boss.
 
-    Returns team YAMLs indexed in the database (front/back line, roles,
-    skill loadouts, strategy notes). Prefer these over inferred comps when present.
+    Returns team summaries (front/back line, roles, skill loadouts, requirements).
+    Call get_team for one team's turn plan, substitute notes and risks. Prefer these over inferred comps when present.
     Includes universal teams (scope "universal") whose applies_to matches the boss's
     content type, after boss-specific ones (scope "boss").
 
@@ -723,6 +732,34 @@ def get_proven_teams(boss_id: str) -> dict | str:
 
 
 @mcp.tool()
+def get_team(team_id: str) -> dict | str:
+    """
+    Get one example team in full: turn plan, buff stacking, substitutes and risks.
+
+    Team lists (get_proven_teams, plan_team_for_boss) are summaries. Call this when a team
+    is a good starting point, then adapt it: keep the reason each unit is there, and swap
+    units the player lacks. Check `requirements` against the player's account first, and
+    treat teams with verified=false as ideas, not clears.
+
+    Args:
+        team_id: Team ID from get_proven_teams (e.g., "manual-noel-absorption").
+
+    Returns:
+        Full team data with roster_feasibility when a roster is saved; or error if not found.
+    """
+    retrieval = get_retrieval()
+    team = retrieval.get_team_by_id(team_id)
+    if team is None:
+        return f"Team '{team_id}' not found."
+
+    result = team.model_dump(mode="json", exclude_none=True)
+    _, roster = resolve_roster(None, known_ids=known_character_ids(retrieval))
+    if roster is not None and roster.characters:
+        result["roster_feasibility"] = score_team_feasibility(team, roster)
+    return result
+
+
+@mcp.tool()
 def plan_team_for_boss(
     boss_id: str,
     available_characters: list[str] | None = None,
@@ -738,6 +775,7 @@ def plan_team_for_boss(
     role_coverage_gaps, recommendation_pool ("roster" or "full_database"), and
     skill_loadout_guidance. Check roster_applied before using recommendations — when
     false, recommended_* lists the entire character database, not owned units.
+    For Global players skip units with gl_released=false (JP only so far; null = unknown).
     Prioritize proven_teams when non-empty. Recommendations are ranked by JP tier.
     Many characters lack curated roles: fill role/effect needs (Def down, Damage
     Limit, taunt, BP) with search_skill_effects over the same pool.
