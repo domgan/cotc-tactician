@@ -37,6 +37,10 @@ front_line:
       - "Lantern skill: priority AoE Sword 6 hits (8 at Lv.2), for shields"
       - "Ultimate Red Drake Wave (AoE, 2 hits after absorption; Superburst at 200%)"
     substitute_notes: "The team is built on him. After absorbing he loses his Lantern passive's front-row Def and Phys. Res bonus."
+    accessories:
+      - accessory_id: gamblers-spirit
+        alternatives: [stylish-goggles]
+        reason: "Optional, when Rocbouquet's ultimate is below Lv20 (otherwise she wears it). Noel reaches 200% by turn 3 without Levina's gauge fill: at ultimate Lv10, 30% start + 100% + 3 BP on turn 1 + 1 BP on turn 2 = 210% (calculated, not tested)."
 
   - position: 2
     character_id: tiziano-ex
@@ -105,6 +109,10 @@ back_line:
     character_id: rocbouquet
     role_in_team: debuffer
     is_required: true
+    accessories:
+      - accessory_id: gamblers-spirit
+        alternatives: [stylish-goggles]
+        reason: "Optional, best wearer at ultimate Lv20: 40% start + 100% + her EX at Max Boost on turn 1 = 215%, so Passion Perfume by Backsurge on turn 2 (calculated, not tested). Below Lv20 she misses 200%: give it to Noel."
     key_skills_used:
       - "Passive from the back row: Wind follow-up and Rancor (front row +20% P.Atk)"
       - "EX (2 uses): all foes -10 shields and miss their next 2 physical and 2 elemental hits"
@@ -156,6 +164,12 @@ turn_plan:
       - "Tiziano EX -> Burla Inappropriata"
       - "Levina in -> gauge fill at Max Boost (Noel to 200%)"
       - "Rikku in -> NulAll at 1+ BP"
+    notes: |
+      Gambler's Spirit on Rocbouquet (ultimate Lv20, EX at Max Boost on turn 1): she also casts Passion Perfume by
+      Backsurge while Levina fills Noel's gauge. 3 turns of Damage Limit, half her Def added to the front row's Atk,
+      and +1 BP. It costs every ally 100 SP, so check that Tiziano EX still has 70% for his EX on turn 3.
+      Gambler's Spirit on Noel instead: boost his buff by 1+ BP and skip the gauge fill. Column 3 is then free:
+      Rocbouquet stays in for her Lantern skill (20% Atk down, -2 shields), or Levina uses her 5-hit.
   - turn_range: "3"
     phase: burst
     actions:
@@ -205,4 +219,4 @@ verified: false
 author: theorycraft
 source_url: "https://www.reddit.com/r/OctopathCotC/comments/1y52wq5/can_someone_help_me_with_sanctum_knight/"
 data_confidence: theoretical
-last_updated: "2026-12-29"
+last_updated: "2027-01-01"
