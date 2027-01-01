@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from roster_coverage import boss_weaknesses, rank_coverage  # noqa: E402
 
-from src.models import Boss, Character  # noqa: E402
+from src.models import Boss, Character, Job  # noqa: E402
 
 
 def _char(char_id: str, coverage: list[str], rarity: int = 5) -> Character:
@@ -60,3 +60,11 @@ def test_boss_weaknesses_includes_parts():
     )
 
     assert boss_weaknesses(boss) == {"sword", "ice"}
+
+
+def test_rank_coverage_respects_allowed_jobs():
+    chars = [_char("thief", ["dagger", "ice"])]
+    weak = {"dagger", "ice"}
+
+    assert rank_coverage(chars, weak, None, allowed_jobs=[Job.THIEF])
+    assert rank_coverage(chars, weak, None, allowed_jobs=[Job.CLERIC]) == []

@@ -17,7 +17,7 @@ def get_team_building_guide() -> dict:
 
     Returns critical information:
     - Party structure (8 characters: 4 front + 4 back)
-    - Skill slot limits (3-4 battle slots; ult/EX/TP separate)
+    - Skill slot limits (3-4 battle slots, Lantern skill included; ult/EX separate)
     - Skill loadout rules (one skill per slot, no upgrade-line stacking)
     - Role definitions with top characters
     - EX fight scaling patterns for extrapolation

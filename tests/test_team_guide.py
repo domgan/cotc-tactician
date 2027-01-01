@@ -30,6 +30,7 @@ def test_load_team_building_guide_includes_skill_loadout_rules():
     assert loadout["slots_by_awakening"][0] == 3
     assert loadout["slots_by_awakening"][2] == 4
     assert "ultimate" in loadout["separate_from_slots"]
+    assert "tp_skill" not in loadout["separate_from_slots"]
     assert any("upgrade line" in rule.lower() for rule in loadout["rules"])
     assert loadout["format_example"]["character_id"] == "oskha"
     assert len(loadout["format_example"]["equipped_skills"]) >= 1

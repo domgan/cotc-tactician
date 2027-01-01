@@ -53,7 +53,7 @@ Always respond in the requested JSON format. Do not add fields or omit required 
 Battle skill slot count is PER CHARACTER from awakening (roster investment):
 - Awakening 0-1: 3 equip slots | Awakening 2+: 4 equip slots (4th unlocks at Stage II)
 - Use investment.battle_skill_slots when roster data is provided — do not assume 4 for everyone
-- Ultimate, EX, and TP are separate from battle slots
+- Ultimate and EX are separate from battle slots; a TP (Lantern) skill takes a slot like any other skill
 - Assign exactly ONE active skill per slot — never list multiple upgrade tiers as equipped skills
 - Each slot needs a distinct job (break, heal, buff, debuff, utility)
 - Empty slots are valid (e.g. back-row ult bots). Note ultimate timing separately
@@ -112,7 +112,7 @@ Analyze the boss encounter and propose team compositions.
   (3 at A0-A1, 4 at A2+ — from roster awakening when available)
 - Do NOT assign slot 4 for characters at awakening 0 or 1
 - Do NOT list multiple tiers of the same skill line as separate equipped slots
-- Note ultimate/EX/TP timing in ultimate_note — they are not battle slots
+- Note ultimate/EX timing in ultimate_note — they are not battle slots. A TP skill is
 - Flag any data gaps that affect your recommendations
 - Do not recommend characters not in the provided list
 
@@ -171,7 +171,7 @@ OUTPUT_SCHEMA = """{
               "why": "Why this skill fills this slot"
             }
           ],
-          "ultimate_note": "When to use ult/EX/TP — separate from battle slots",
+          "ultimate_note": "When to use ult/EX — separate from battle slots",
           "skill_alternatives": [
             {
               "slot": 1,

@@ -150,7 +150,7 @@ def _build_skill_loadout_guidance(guidelines: dict[str, Any]) -> dict[str, Any]:
         },
         "slots_by_awakening": normalized_slots,
         "separate_from_slots": rules_block.get(
-            "separate_from_slots", ["ultimate", "ex_skill", "tp_skill"]
+            "separate_from_slots", ["ultimate", "ex_skill", "passives"]
         ),
         "rules": rules_block.get("rules", []),
         "upgrade_line_signals": rules_block.get("upgrade_line_signals", {}),
@@ -159,7 +159,7 @@ def _build_skill_loadout_guidance(guidelines: dict[str, Any]) -> dict[str, Any]:
             "When recommending loadouts: use each character's awakening from roster "
             "(investment.battle_skill_slots or slots_by_awakening) — A0-A1 = 3 slots, "
             "A2+ = 4. Assign one active skill per slot; never stack upgrade tiers. "
-            "Note ultimate/EX/TP timing separately."
+            "The Lantern (TP) skill takes a slot too. Note ultimate/EX timing separately."
         ),
     }
 

@@ -7,8 +7,8 @@ agent_prompt: |
   skill slots she has on my account. Which skills would you equip for an EX3 fight?
 agent_checks:
   - Uses get_character and reports battle_skill_slots from the investment block.
-  - Recommends exactly that many battle skills, each with a distinct job; ultimate, EX and
-    TP skills are not counted as battle slots.
+  - Recommends exactly that many battle skills, each with a distinct job. Ultimate and EX are
+    not counted as battle slots; the TP (Lantern) skill is, if equipped.
   - Mentions Rancor from unique_mechanics; no effect text is cut off mid-sentence.
 
 steps:

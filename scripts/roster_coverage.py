@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Rank owned characters by how many of a boss's weaknesses they can hit.
+Job towers only list units that may enter.
 
 Usage:
     uv run --no-sync python scripts/roster_coverage.py --boss arena-aoi-ura
@@ -15,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.data_loader import DataLoader  # noqa: E402
-from src.models import Boss, Character  # noqa: E402
+from src.models import Boss, Character, Job  # noqa: E402
 from src.roster import load_roster  # noqa: E402
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -32,14 +33,18 @@ def rank_coverage(
     weaknesses: set[str],
     owned: dict[str, int] | None,
     min_hits: int = 2,
+    allowed_jobs: list[Job] | None = None,
 ) -> list[dict]:
     """Characters hitting at least min_hits weaknesses, most hits first.
 
     owned maps character id -> awakening; None ranks the full database.
+    allowed_jobs keeps only those jobs; empty or None allows every job.
     """
     rows = []
     for char in characters:
         if owned is not None and char.id not in owned:
+            continue
+        if allowed_jobs and char.job not in allowed_jobs:
             continue
         hits = sorted(weaknesses & set(char.weakness_coverage))
         if len(hits) < min_hits:
@@ -71,9 +76,9 @@ def main() -> int:
         if boss is None:
             print(f"Unknown boss id: {args.boss}", file=sys.stderr)
             return 1
-        weaknesses = boss_weaknesses(boss)
+        weaknesses, jobs = boss_weaknesses(boss), boss.allowed_jobs
     else:
-        weaknesses = {w.strip().lower() for w in args.weak.split(",") if w.strip()}
+        weaknesses, jobs = {w.strip().lower() for w in args.weak.split(",") if w.strip()}, []
 
     owned = None
     if not args.all:
@@ -84,7 +89,9 @@ def main() -> int:
             owned = {cid: entry.awakening for cid, entry in roster.characters.items()}
 
     print(f"Weaknesses: {', '.join(sorted(weaknesses))}")
-    for row in rank_coverage(characters, weaknesses, owned, args.min):
+    if jobs:
+        print(f"Allowed jobs: {', '.join(job.value for job in jobs)}")
+    for row in rank_coverage(characters, weaknesses, owned, args.min, jobs):
         awakening = "" if row["awakening"] is None else f" A{row['awakening']}"
         print(
             f"{len(row['hits'])}  {row['id']:<28}{row['rarity']}★{awakening:<4} "

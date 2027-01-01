@@ -119,6 +119,7 @@ D="resources/Character Index <date>"
 uv run python scripts/import_character_index.py extract --xlsx <file.xlsx> --dir "$D"
 uv run python scripts/import_character_index.py releases --dir "$D"        # JP/GL release dates
 uv run python scripts/import_character_index.py new-characters --dir "$D"  # never overwrites
+uv run python scripts/import_character_index.py missing-ex --dir "$D"      # EX skills for kits without one
 ```
 
 `gl_released`: `true` on Global, `false` JP only at the export date, `null` not listed (mostly launch and 3-4★ units).
@@ -167,7 +168,7 @@ evidence ("player test, GL, date"), never assumptions. Keep one player's plans i
 Data gaps, priorities and source limits: `docs/CURATION.md` (numbers from `scripts/audit_data.py`).
 
 Boss research → boss YAML + example team (+ optional private guide in `docs/`): follow `.ai/skills/boss-strategy/SKILL.md`.
-`scripts/roster_coverage.py --boss <id>` ranks owned characters by boss weaknesses hit.
+`scripts/roster_coverage.py --boss <id>` ranks owned characters by boss weaknesses hit (job towers: allowed jobs only).
 
 **NiaDB (meowdb.com)** is allowed as a curation reference for single units (facts/excerpts
 with the exact page URL in `data_source`), and for the accessory, keeper and weapon catalogues under the repo's
@@ -404,8 +405,11 @@ No in-memory roster cache — disk is read fresh on each invocation.
 **Skill loadout recommendations (agents using MCP or compose):**
 
 Character YAML lists the **full kit** — not what to equip. Each character has **3–4 battle
-skill slots** depending on **their** roster awakening (A0–A1 = 3, A2+ = 4). Ultimate, EX, and
-TP are **separate** from battle slots.
+skill slots** depending on **their** roster awakening (A0–A1 = 3, A2+ = 4). Ultimate and EX are
+**separate** from battle slots. The Lantern (TP) **skill takes a slot** like any other; its passive does not.
+
+The roster does not track 6★ or Lantern levels, because both are cheap next to awakening. Assume they are done and
+name the ones a plan depends on in `requirements`.
 
 When recommending loadouts:
 - Assign **one skill per slot**, each with a distinct job (break, heal, buff, debuff, utility)

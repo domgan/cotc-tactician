@@ -44,6 +44,10 @@ Conflict rules: in-game data (NiaDB enemy pages) beats Game8; in-game GL text fr
 everything. Record conflicts in `data_notes`. Save raw downloads only under `resources/boss-intake/`
 (gitignored) and delete it when done.
 
+Always read the NiaDB enemy page before planning, even when the boss YAML looks complete. Job tower bosses are
+`trial-great-<job>` (also `trial-warrior-v`, `trial-older-great-merchant`, `trial-younger-great-merchant`); EX2 is the
+Lv110 row. In the ability list, look for lines where the boss removes its own protection or changes its weakness.
+
 ## 3. Boss YAML
 
 Follow `data/bosses/_schema.yaml`; closest examples: `story-shadow-of-twin-worlds.yaml`
@@ -59,8 +63,16 @@ in `general_strategy` with attribution; never in kit fields.
 - Start from the closest example team (`get_team`, e.g. `manual-noel-absorption` or `manual-saga-ffx`) and swap
   only what the fight demands.
 - Protect the front row on turns 1-2 before stacking buffs, and note which defenses act before a faster boss.
+- Does the boss have to act to end an immunity phase? A broken boss can't act, so it keeps the immunity (Dancer tower EX2:
+  every hit did 1 damage until she had one full turn unbroken).
+- Write down each unit's BP per turn before using Max Boost. A unit that spends 3 BP usually can't do it again next
+  turn. Give Max Boost to the skill that gains most, such as one that activates twice.
+- Build on what is confirmed for the content type. Towers: no support ally summons, and some halve the maximum SP.
+  Check every planned skill's SP cost against that.
+- Plan for a second break: the clears so far needed one more often than the first plan expected.
 - Check the gauge before planning a Backsurge (needs 200%). Rikku starts at 100% and can't do it on turn 3.
-- Write account assumptions into `requirements`: A0 = 3 battle slots unless the roster says A2+;
+- Write account assumptions into `requirements`: A0 = 3 battle slots (Lantern skill included) unless the roster says A2+;
+  6★ and the highest Lantern level where the plan needs them;
   Blessing of the Lantern and Overcharge on every unit (Backsurge for support ults from the back
   row, Superburst for damaging ults; see `progression_systems.yaml` → `special_skill.overcharge`).
 - Use exact kit text (`get_character` or the YAML) for every skill named; one skill per slot.

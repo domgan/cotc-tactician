@@ -35,7 +35,8 @@ core_principles:
       Use get_my_roster() / investment.battle_skill_slots per character — do not
       assume all party members have 4 slots.
       
-      Ultimate, EX, and TP skills are SEPARATE — they do NOT consume battle slots.
+      Ultimate and EX skills are SEPARATE — they do NOT consume battle slots.
+      The Lantern (TP) SKILL takes a battle slot like any other skill. Only the Lantern PASSIVE is free.
       Characters cannot equip their full kit — assign exactly one skill per slot.
       
       NEVER list multiple upgrade tiers of the same attack line as if all are equipped.
@@ -174,10 +175,12 @@ skill_loadout_rules:
   separate_from_slots:
     - ultimate
     - ex_skill
-    - tp_skill
+    - passives  # Lantern (TP) passive included; the Lantern skill takes a slot
   rules:
     - "Slot count is per-character from roster investment.awakening (or battle_skill_slots): A0-A1 = 3 slots, A2+ = 4 slots — never assign slot 4 for A0/A1"
     - "If roster missing, state assumed awakening and slot count; default to 3 slots unless user confirms A2+"
+    - "The Lantern (TP) skill is an ordinary active skill that is unlocked separately: count it as one of the 3-4 slots (confirmed on GL by a player, 2027-01-01)"
+    - "6★ (overclass) and Lantern levels are cheap next to awakening and the roster does not track them. Assume both are done, and list the ones a plan depends on so the player can check"
     - "Assign exactly one active skill per battle slot — never fill a slot with slash-separated options"
     - "Each slot must serve a distinct job: break, heal, buff, debuff, or utility"
     - "Skills in the same upgrade line (more hits / higher power, same weapon+element pattern) count as ONE slot choice"
@@ -304,9 +307,9 @@ common_mistakes:
       Pick ONE skill per upgrade line (e.g. Quad Shredder OR Purgation Thrust, not both
       plus Swift Stab). Mention lower tiers only under Alternatives if investment unknown.
 
-  - mistake: "Treating Ultimate/EX/TP as equip slots"
+  - mistake: "Treating Ultimate/EX as equip slots, or the Lantern (TP) skill as free"
     correct: |
-      Battle slots = active skills only. Note ult/EX/TP timing separately
+      Battle slots = active skills, Lantern skill included. Note ult/EX timing separately
       (e.g. 'Ult: break turn 2 — not a battle slot').
     
   - mistake: "Not accounting for provoke immunity"
