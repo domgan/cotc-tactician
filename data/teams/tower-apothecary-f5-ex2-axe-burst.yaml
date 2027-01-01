@@ -1,0 +1,261 @@
+# Apothecary Tower 5F EX2 (Trial Great Apothecary)
+# All-Axe team. Keep him above 60% HP, break on turn 4, kill him before he can act again.
+# Support allies can't be summoned in tower fights (player, GL, 2026-12-31), so Stia builds her points alone.
+# Cleared by a player on 2026-12-31. Built from kit texts, Game8's clear and Reddit clear reports.
+
+schema_version: "1.0"
+
+id: tower-apothecary-f5-ex2-axe-burst
+name: "Apothecary Tower 5F EX2 - Axe burst (Stia + Castti)"
+boss_id: tower-apothecary-f5-ex2
+
+strategy_type: burst
+investment_level: high
+target_ex_rank: ex2
+survival_strategy: speedrun
+minimum_hp_recommended: 4000
+requirements:
+  - "Gertrude in the party and Hammy recruited (entry rule)"
+  - "Works at awakening 0 (3 battle skills per unit). Lantern skills are counted as one of the three"
+  - "Blessing of the Lantern on every unit. Stia Lv.2 matters most: boosting costs no BP on turns 1-2, and Lay of the Land hits 8 times"
+  - "Stia 6★: her heal and Cheer On Points reach both rows"
+  - "Shana 6★ and level 100: enough SP Stock to keep her SP bar full through turn 4 for the double cast of Triple Windbolt Gash"
+  - "Stia ultimate Lv10: her gauge reaches 100% by turn 3 with 3 BP spent"
+
+# Columns (front ↔ back): 1 Stia ↔ Ogen, 2 Jane ↔ Castti, 3 Shana ↔ Rinyuu EX, 4 Hayes ↔ Gertrude
+front_line:
+  - position: 1
+    character_id: stia
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Lay of the Land (Lantern): 8 hits with 6+ Cheer On Points, +500k Damage Limit with 9+"
+      - "Best-Laid Plans: Axe weakness on both apprentices, boss takes 20% more Axe damage"
+      - "Clearcutting: AoE 4 hits, 15% Phys. Res. down"
+      - "EX on turn 1: all allies +50% potency, up to 5 turns"
+      - "Ultimate (priority): +3 Cheer On Points, BP recovery +1"
+    substitute_notes: |
+      Her attacks also count as Wind and Tome, so she hits a weakness on all three enemies. Every action heals
+      10% of max HP. Leave her slower than the boss: her heal then comes after his attacks.
+    weapons:
+      - weapon_id: axe-of-fortune
+        alternatives: [cosmic-axe]
+        reason: "+10% against living-world enemies. Fortune needs good P.Atk souls, Cosmic IV does not"
+    accessory_requirements:
+      - "P.Atk or Axe damage, plus HP"
+
+  - position: 2
+    character_id: jane
+    role_in_team: primary_dps
+    is_required: false
+    substitutes: [alfyn, primrose-ex]
+    key_skills_used:
+      - "Triple Searing Sweep: AoE 3 hits and Combust (-1 shield at the end of each turn)"
+      - "Dual Volatile Cleave: 2 hits, double potency on a combusted target at 6★"
+      - "Delightful Snack (Lantern): own Dead Aim and +50k Damage Limit"
+      - "EX Fivefold Frying Sweep: AoE 5 hits while an enemy burns"
+      - "Ultimate: AoE Combust, then 8 hits"
+      - "Latent Power on turn 5: attack skills activate twice that turn (4 preparation turns, 6 to reuse)"
+    substitute_notes: "Her critical hits lower Axe Res. by 15% and apply Combust, so Castti's Dead Aim switches her on."
+    weapons:
+      - weapon_id: axe-of-fortune
+        alternatives: [cosmic-axe]
+    accessories:
+      - accessory_id: cuffs-of-the-family
+        alternatives: [savage-belt-iii, heroic-apothecarys-emblem]
+        reason: "+100k Damage Limit for a unit with few, large hits"
+    keepers:
+      - keeper_id: brown-horse
+        reason: "+50k Damage Limit for 1 turn, ready on turn 2-3"
+
+  - position: 3
+    character_id: shana
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Triple Windbolt Gash: AoE 3 hits, cast twice at full SP. Hits a weakness on all three enemies"
+      - "Cura Salute: max HP +20% and HP barrier for all allies"
+      - "Rehabilitate (All): front row ailment cure"
+      - "EX Operazione Eterno: all allies Undying 2 turns, BP recovery +3 for 1 turn. Spends up to 60% max SP"
+    substitute_notes: |
+      Keep her SP bar full until the break: SP Stock pays for the first casts. Do not use Cura Salute or her EX
+      before the break. She should be the fastest unit after the setup turns, so that her hits break the boss.
+    accessories:
+      - accessory_id: bird-of-paradise-tailfeather
+        reason: "She makes the break: 10% Axe Res. down for 2 turns"
+    accessory_requirements:
+      - "Speed, 400+ if possible; HP second"
+
+  - position: 4
+    character_id: hayes
+    role_in_team: secondary_dps
+    is_required: false
+    substitutes: [primrose-ex, alfyn, lumis]
+    key_skills_used:
+      - "Admonition (Lantern): AoE 4 hits, can inflict bleeding"
+      - "Refute: Axe and Fire hit, both weaknesses; double potency on a bleeding target at 6★"
+      - "Sage Potion III: instant heal and ailment cure for one ally"
+      - "EX Reproach (after turn 4): single target, 5 hits, 3 uses"
+    substitute_notes: "If he makes the break himself: 20% P.Def down on the boss and 20% P.Atk for him."
+
+back_line:
+  - position: 5
+    character_id: ogen
+    role_in_team: healer
+    is_required: false
+    substitutes: [primrose-ex, alfyn]
+    key_skills_used:
+      - "Grapedust: instant heal for all other allies, costs him 75% of max HP"
+      - "Chilling Axe Elixir (Lantern): all foes 15% Axe Res. down, 2-5 turns"
+      - "Rehabilitate: front row ailment cure at Max Boost"
+      - "Ultimate Cure-All: full heal for both rows"
+    substitute_notes: "Insurance only. Swap him in for Stia when both rows are low after the first break."
+
+  - position: 6
+    character_id: castti
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Passive: every front-row Axe action adds an AoE Axe follow-up (potency 220)"
+      - "EX Mighty Diffusing Serum at Max Boost: all allies +15% P.Atk and Axe damage, +20k Damage Limit, 2 turns of Dead Aim"
+      - "Life's Supporter: automatic revival, 4 uses"
+      - "Relentless Cleave, Lionheart's Cleave"
+      - "Ultimate: heal and SP for both rows, P.Atk and Axe damage up"
+    substitute_notes: "Her kit text has no row condition, and Game8's Axe team keeps her in the back row, so the follow-up should work from there."
+
+  - position: 7
+    character_id: rinyuu-ex
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Passive: each swap heals both units of that column by 20% max HP (instant, so Unhealthy does not remove it)"
+      - "Lantern passive: a swap to the back row gives 1 BP. Lv.2: swaps also cure Terror and Death Sentence"
+      - "EX: automatic revival and 4 BP for all allies, acts last"
+      - "Sustained Adjuvant, Gracious Serum, Crusader's Serum"
+    substitute_notes: "Her two Serums push the other front-row units to the back. A unit with a chosen action returns to act."
+
+  - position: 8
+    character_id: gertrude
+    role_in_team: debuffer
+    is_required: true
+    key_skills_used:
+      - "Grand Axe Strike (Lantern): AoE, 15% P.Def and 15% Axe Res. down for 2 turns"
+      - "Urush Slash, Wild Bisection"
+    substitute_notes: "Entry rule. One useful turn: the debuff right before the break."
+
+speed_order: [shana, stia, jane, hayes, castti, gertrude]
+speed_tuning_notes: |
+  Player estimates: new apprentice 380-400, boss 340-380, faster in phase 2 (about 480 beats both of his
+  actions). Base Lv120: Shana 361, Stia 341, Rinyuu EX 336, Jane 321, Hayes 318, Castti 296, Ogen 291,
+  Gertrude 281. The order inside the team already fits the break turn. Put speed gear on Shana first, not on Stia.
+
+buff_stacking:
+  - buff_type: "Shields on the boss (33)"
+    sources:
+      - "turn 1: Shana 6, Jane 3, Hayes 4, follow-ups 3, Combust 1 = 17, leaves 16"
+      - "turn 2: Shana 6, follow-up 1, Combust 1 = 8, leaves 8"
+      - "turn 3: Gertrude 1, follow-up 1 = 2, leaves 6"
+      - "turn 4: Shana's 6 hits break him"
+    target_cap: "Without follow-ups from the back row he has 11 left on turn 4: Shana 6, then Stia's 8 hits break him"
+    timing: "Combust cannot make the break itself"
+  - buff_type: "P.Atk"
+    sources: ["passive: stia 15% (3+ points), castti 15% at full HP", "skill: castti EX 15%"]
+    target_cap: "30% per bracket"
+    timing: "Castti's EX on turn 3"
+  - buff_type: "Axe damage"
+    sources: ["passive: stia Lantern 30% (6 turns), castti 15% at full HP", "skill: castti EX 15%"]
+    target_cap: "Passive cap 60% once Stia has 6+ points"
+    timing: "From the start of battle"
+  - buff_type: "Potency (no stacking, highest counts)"
+    sources: ["stia EX 50%", "castti EX 30% adds nothing while Stia's is active"]
+    timing: "Turn 1 at Max Boost, lasts through turn 5"
+  - buff_type: "Axe Res. and P.Def down"
+    sources: ["gertrude 15% / 15%", "jane's critical hits 15% Axe Res.", "stia's Axe weakness: +20% damage taken"]
+    target_cap: "30% per bracket"
+    timing: "Gertrude on turn 3, Best-Laid Plans on turn 2"
+
+turn_plan:
+  - turn_range: "1"
+    phase: setup
+    actions:
+      - "Stia -> EX (priority) at the highest boost"
+      - "Shana -> Triple Windbolt Gash (full SP: 6 hits)"
+      - "Jane -> Triple Searing Sweep"
+      - "Hayes -> Admonition"
+    notes: "Boost everything: with Stia's Lantern Lv.2, turns 1 and 2 do not use up BP."
+  - turn_range: "2"
+    phase: setup
+    actions:
+      - "Stia -> Best-Laid Plans at the highest boost"
+      - "Shana -> Triple Windbolt Gash"
+      - "Jane -> Delightful Snack at the highest boost (Dead Aim and Damage Limit through the burst)"
+      - "Hayes -> Sage Potion III on whoever is poisoned or lowest. Refute instead if the boss starts this turn with about 19 shields (follow-ups not working from the back row)"
+    notes: "Holding back is deliberate: a full attack here breaks him before Stia is ready."
+  - turn_range: "3"
+    phase: break_push
+    actions:
+      - "Stia -> ultimate (priority): 6 Cheer On Points after this turn"
+      - "Col 2: swap Castti in -> EX at Max Boost (needs 6+ effect icons on her)"
+      - "Col 3: swap Rinyuu EX in -> EX: automatic revival and 4 BP for everyone, acts last"
+      - "Col 4: swap Gertrude in -> Grand Axe Strike"
+    notes: "Target: boss at about 6 shields and above 60% HP."
+  - turn_range: "4 (break)"
+    phase: burst
+    actions:
+      - "Col 3: swap Shana in -> Triple Windbolt Gash first: breaks the boss"
+      - "Stia -> Lay of the Land on the boss at Max Boost: 8 hits with 6+ points. At 5 points use Clearcutting instead"
+      - "Col 2: swap Jane in -> ultimate at 100% gauge, otherwise Dual Volatile Cleave at Max Boost"
+      - "Col 4: swap Hayes in -> Refute at Max Boost"
+  - turn_range: "5 (still broken)"
+    phase: burst
+    actions:
+      - "Stia -> Lay of the Land again"
+      - "Jane -> Latent Power, then Dual Volatile Cleave at Max Boost: 4 hits, double potency while he burns. Keep 3 BP for it"
+      - "Hayes -> Refute, or Admonition if the apprentices are still alive"
+      - "Shana -> EX: Undying for 2 turns, because the boss acts first on turn 6. Attack instead if he is about to die"
+  - turn_range: "Survived, above 60% HP"
+    phase: recovery
+    actions:
+      - "Repeat the cycle: shave with Stia Clearcutting, Shana Gash, Jane EX, Hayes Admonition"
+      - "Swap columns every turn for Rinyuu's 20% heal"
+      - "Break again only with BP, Gertrude's debuff and Castti's second EX ready"
+  - turn_range: "Survived, below 60% HP (phase 2)"
+    phase: burst
+    actions:
+      - "Turn 6 (Undying still up): Stia Clearcutting, Shana Gash, Jane EX, Hayes Admonition"
+      - "Turn 7: Stia Lay of the Land (9 points: +500k Damage Limit), Shana Gash, Jane second EX, Hayes Reproach: break and finish"
+      - "When Undying ends, automatic revival takes over. A knockout also removes the halved max HP"
+      - "Both rows low: Castti's ultimate, Rinyuu EX's second EX or Ogen's Grapedust / Cure-All"
+    notes: "A race: he gains 6 shields per turn, acts twice and heals himself. Do not play for a long fight here."
+
+why_it_works: |
+  Every dangerous mechanic starts at 60% HP or lower, and a broken boss cannot act. The plan stacks buffs while
+  he is above 60% and puts all the big hits into the two broken turns. Stia fixes the weakness problem
+  older teams had: her Axe weakness and Shana's three-weakness attacks shave all enemies at once, and
+  Castti's follow-ups add a hit to every action. The healing is instant and mostly based on max HP, so
+  Unhealthy does not stop it: Stia's 10% per action, Rinyuu EX's 20% per swap, Ogen as reserve.
+
+key_synergies:
+  - "Stia's Lantern Lv.2 (no BP cost on turns 1-2) + free Max Boost for her EX, Best-Laid Plans and Jane's Delightful Snack"
+  - "Castti's Dead Aim -> Jane's critical hits apply Combust and Axe Res. down"
+  - "Shana's SP Stock keeps her SP bar full, so Gash casts twice on turns 1, 2 and 4"
+  - "Rinyuu EX's automatic revival + knockout removing the halved max HP"
+  - "Undying first, automatic revival second: Undying prevents the knockout that would use up the revival"
+
+risks_and_recovery:
+  - "Risk: Jane's Latent Power should be ready on turn 5 (4 preparation turns, counted like pets). Not confirmed, also not whether turns in the back row count"
+  - "Risk: boss HP is unknown, so the kill on turns 4-5 is a goal, not a calculation"
+  - "Risk: it is not confirmed that Stia's ultimate also gives the usual 1 point per action. If not, she has 5 points on turn 4 and gets 8 hits only on turn 5"
+  - "Risk: Stia's ultimate not ready on turn 3 -> Clearcutting would break too early; use Best-Laid Plans or a heal and delay the break"
+  - "Risk: sources disagree on Lay of the Land's +500k (6+ points in the kit export, 9+ on NiaDB and Game8). The plan uses 9+"
+  - "Risk: severe poison ticks at the end of the turn. Cure it the same turn: Shana's Rehabilitate, Hayes's Sage Potion III, or Ogen's at Max Boost"
+  - "Risk: Shana paralyzed on turn 4 -> Stia Clearcutting and Hayes Admonition make the break"
+  - "Recovery: restart if he falls below 60% before the break with more than about 12 shields left"
+
+verified: true
+clear_time: "Cleared by a player (GL, 2026-12-31). Turn count and deviations from the plan not recorded"
+author: theorycraft
+source_url: "https://game8.jp/octopathtraveler-sp/591375"
+data_confidence: tested
+last_verified: "2026-12-31"
+last_updated: "2026-12-31"

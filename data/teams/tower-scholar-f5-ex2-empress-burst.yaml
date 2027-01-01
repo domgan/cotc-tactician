@@ -1,0 +1,207 @@
+# Scholar Tower 5F EX2 (Trial Great Scholar)
+# Shields go down without touching his limited weaknesses. Turn 3: Morena's EX breaks him, Final Empress bursts on 3-4.
+# Cleared by a player (reported 2027-01-01). Built from kit texts, NiaDB boss data and Reddit clears.
+# Support allies can't be summoned in tower fights.
+
+schema_version: "1.0"
+
+id: tower-scholar-f5-ex2-empress-burst
+name: "Scholar Tower 5F EX2 - Final Empress burst (Rikku + Morena)"
+boss_id: tower-scholar-f5-ex2
+
+strategy_type: burst
+investment_level: high
+target_ex_rank: ex2
+survival_strategy: speedrun
+minimum_hp_recommended: 3700
+requirements:
+  - "Varkyn in the party (entry rule)"
+  - "Works at awakening 0 (3 battle skills per unit). Lantern skills are counted as one of the three"
+  - "Rikku: Lantern Lv.2 (100% gauge and 9 Mix Points at the start, Quartet of 9s)"
+  - "Final Empress: Lantern skill Lv.2 (+500k Damage Limit) and 6★ (attack skills activate twice with 6+ allies alive)"
+  - "Final Empress needs at least 210 SP on turn 3 although the maximum SP is halved"
+  - "Nobody uses physical Tome attacks, and nobody uses the basic Attack with a tome"
+
+# Columns (front ↔ back): 1 Isla ↔ Final Empress, 2 Rikku ↔ Terra, 3 Morena ↔ Alaune, 4 Varkyn ↔ Pardis III
+front_line:
+  - position: 1
+    character_id: isla
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "EX on turn 1: herself and Final Empress +30% E.Atk and elemental damage, up to 5 turns"
+      - "Passive: Final Empress gets +20% E.Atk on the turn they swap"
+      - "Cait Scholar's Seminar: 20% E.Def down"
+      - "Ultimate: all allies E.Atk and elemental damage up"
+    substitute_notes: "Must share a column with Final Empress: the EX only reaches her paired ally."
+
+  - position: 2
+    character_id: rikku
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Mix: Lightning Bolt: 9 hits with 6+ Mix Points, removes shields without a weakness"
+      - "Ultimate Supreme Miracle Cure: full HP and SP, ailment immunity, automatic revival, +100% potency and +200k Damage Limit for 3 turns"
+      - "Mix: Quartet of 9s (priority): front row +999,999 Damage Limit for 2 attacks"
+      - "Mix: Blaster Mine: 30% E.Def down"
+      - "EX Ailment Master: every other ally gets 1 ultimate and 1 EX back"
+      - "Pineapple follow-up while he is broken"
+    substitute_notes: "Her attacks are Light, not physical Tome, so they do not trigger the book counter."
+
+  - position: 3
+    character_id: morena
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "EX Reductio ad Absurdum (priority): -6 to -12 shields without a weakness, by boost"
+      - "Shrewd Investigation: -4 to -7 shields without a weakness"
+      - "Casework: one foe P/E.Atk and Crit -15%"
+      - "Passive: his stats and Wind Res. drop by 10% when an ally breaks him"
+    substitute_notes: "Never use Truth Unveiled, Cross Examination or her ultimate here: they are physical Tome."
+
+  - position: 4
+    character_id: varkyn
+    role_in_team: debuffer
+    is_required: true
+    key_skills_used:
+      - "Elemental Collapse: E.Atk and E.Def -15%, up to 5 turns"
+      - "Lightprone (All) III: 20% Light Res. down"
+    substitute_notes: "Entry rule. Avoid Dual Slam (physical Tome)."
+
+back_line:
+  - position: 5
+    character_id: final-empress
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "2★ Def buff: front row +15% Def, Wind Technique for all allies"
+      - "Lantern skill: 3 strong Fire hits, activates twice, 30% Elem. Res. down, +500k Damage Limit"
+      - "4★ Fire/Wind/Light: 6 hits (9 at Max Boost), gives all three Techniques"
+      - "Ultimate Crimson Flare: 4 hits with 1-2 Techniques, 6 hits with all three"
+      - "EX: Light, ignores defense buffs; needs 2 Techniques, 3 hits with all three"
+    substitute_notes: "Techniques let her hit Fire, Wind and Light weaknesses with any attack, so she keeps a weakness when one runs out."
+
+  - position: 6
+    character_id: terra
+    role_in_team: healer
+    is_required: false
+    substitutes: [cyrus, elvis]
+    key_skills_used:
+      - "Cure (Front/All): front row heal, both rows at Max Boost"
+      - "Summon: Seraphim (Lantern): heals both rows, restores her SP, 3 uses"
+      - "Dispel: front row ailment cure and immunity"
+
+  - position: 7
+    character_id: alaune
+    role_in_team: healer
+    is_required: false
+    substitutes: [elvis]
+    key_skills_used:
+      - "Mind Ruin: all foes 15% E.Def down, 3-6 turns"
+      - "Heal More (All): front row heal"
+      - "Revive"
+
+  - position: 8
+    character_id: pardis-iii
+    role_in_team: secondary_dps
+    is_required: false
+    substitutes: [terra, cyrus]
+    key_skills_used:
+      - "Power's Brutality at Max Boost: 2 Sword hits, only 10 SP, takes 1 BP from each other front-row ally"
+      - "Despotic Megalomania: own P.Atk and Sword damage +30%"
+      - "Passives: +200% potency when he spends 3 BP; P.Atk, Sword damage and Damage Limit up at full HP"
+    substitute_notes: |
+      His Sword attacks hit the Dark, Fire and Lightning weaknesses, so he can use the Dark counts nobody else uses.
+      Godblow costs 300 SP and his maximum is about 290 here. It needs SP gear.
+
+speed_order: [rikku, isla, morena, final-empress, alaune, varkyn, terra, pardis-iii]
+speed_tuning_notes: |
+  Boss 424. Base Lv120: Rikku 428, Isla 413, Morena 363, Final Empress 343, Alaune 343, Varkyn 323, Terra 313, Pardis III 288.
+  On turn 3 everyone acts before him, because Final Empress ended turn 2 in the front row. The order of the team already fits:
+  Rikku's Quartet, Morena's break, Final Empress, then Pardis III.
+
+buff_stacking:
+  - buff_type: "Shields (24) without using weakness counts"
+    sources:
+      - "turn 1: Rikku Lightning Bolt 9, Morena Shrewd Investigation 4 = 13, leaves 11"
+      - "turn 3: Morena EX at Max Boost 12: breaks"
+    target_cap: "11-12 shields or fewer at the start of turn 3"
+    timing: "No attacks on turn 2"
+  - buff_type: "Potency (no stacking, highest counts)"
+    sources: ["rikku ultimate 100%, 3 turns", "pardis-iii passive 200% with 3 BP"]
+    timing: "Turn 2 to 4"
+  - buff_type: "E.Atk and elemental damage (skill bracket)"
+    sources: ["isla EX 30% / 30%"]
+    target_cap: "30%"
+    timing: "Turn 1 at Max Boost, lasts through turn 5"
+  - buff_type: "E.Def down (skill bracket)"
+    sources: ["varkyn Elemental Collapse 15%", "alaune Mind Ruin 15%"]
+    target_cap: "30%"
+    timing: "Turn 1 and 2, boosted"
+
+turn_plan:
+  - turn_range: "1"
+    phase: setup
+    actions:
+      - "Isla -> EX at Max Boost"
+      - "Rikku -> Lightning Bolt, no boost"
+      - "Morena -> Shrewd Investigation, no boost (keep BP for her EX)"
+      - "Varkyn -> Elemental Collapse at Max Boost"
+    notes: "Nobody hits Fire, Wind or Dark: no counters, all weakness counts stay at 6."
+  - turn_range: "2"
+    phase: setup
+    actions:
+      - "Rikku -> ultimate from the front (100% gauge)"
+      - "Col 1: swap Final Empress in -> 2★ Def buff, 1 BP (Wind Technique for all)"
+      - "Col 3: swap Alaune in -> Mind Ruin, 1+ BP"
+      - "Varkyn -> Lightprone, or Pardis III in -> Despotic Megalomania without boost"
+    notes: "Still no attacks on his weaknesses. Final Empress must end this turn in front."
+  - turn_range: "3 (break)"
+    phase: burst
+    actions:
+      - "Rikku -> Quartet of 9s"
+      - "Col 3: swap Morena in -> EX at Max Boost: breaks him"
+      - "Final Empress -> Lantern skill (Fire) at Max Boost"
+      - "Pardis III -> Power's Brutality at Max Boost"
+    notes: "All of it happens before the boss acts."
+  - turn_range: "4 (still broken)"
+    phase: burst
+    actions:
+      - "Final Empress -> Crimson Flare if the gauge is at 100%, otherwise the 4★ at the highest boost"
+      - "Pardis III -> Power's Brutality at Max Boost"
+      - "Rikku -> Blaster Mine"
+      - "Col 3: swap Alaune in -> Heal More. If he is almost dead, any elemental attack"
+  - turn_range: "Survived"
+    phase: recovery
+    actions:
+      - "At 50% HP or lower he now has 3 actions and all six weaknesses, each with one counter"
+      - "Rikku -> EX Ailment Master: Morena's EX, Isla's EX and Crimson Flare are back"
+      - "Heal with Terra or Alaune. Next turn repeat: Lightning Bolt and Shrewd Investigation, then Morena's EX and burst"
+      - "Break him before his BP are full (strong Ice attack on the front row)"
+
+why_it_works: |
+  He punishes the usual way to break: every weakness only works 6 times and answers the first hit with a counter. Rikku
+  and Morena remove all 24 shields without touching a weakness, so all counts are left for the burst. Rikku's ultimate
+  undoes the SP drain and gives ailment immunity right before it. Final Empress starts with Fire and continues with Wind
+  through her Technique, while Pardis III uses the Dark counts.
+
+key_synergies:
+  - "Isla's EX on her paired ally Final Empress, then the swap bonus on top"
+  - "Lightning Bolt + Shrewd Investigation + EX = 25 shields without a weakness"
+  - "Final Empress in front at the end of turn 2 -> the whole team acts first on turn 3"
+  - "Rikku's EX gives a complete second burst"
+
+risks_and_recovery:
+  - "Risk: a physical Tome hit locks his weaknesses and fills his BP. Never use the basic Attack when SP runs out: defend by swapping or use a cheap skill"
+  - "Risk: Can't Switch on Isla on turn 1 keeps Final Empress in the back. Delay the break by a turn and let Rikku's ultimate cure what it can"
+  - "Risk: more than 12 shields at the start of turn 3 -> Morena uses Shrewd Investigation, Rikku Lightning Bolt, break a turn later"
+  - "Risk: Final Empress below 210 SP on turn 3 -> use the 4★ skill instead"
+  - "Risk: not confirmed whether one hit that matches two weaknesses uses up both counts"
+
+verified: true
+clear_time: "Cleared by a player (GL, reported 2027-01-01). Turn count and deviations from the plan not recorded"
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1xpqlee/scholar_tower_ex2_1t_with_empress_a0_no_galaxy_no/"
+data_confidence: tested
+last_verified: "2027-01-01"
+last_updated: "2027-01-01"

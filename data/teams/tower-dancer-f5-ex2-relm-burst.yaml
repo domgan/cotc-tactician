@@ -1,0 +1,207 @@
+# Dancer Tower 5F EX2 (Trial Great Dancer)
+# Elemental burst with Relm. Kill the apprentices, let the dancer act once unbroken so she drops her protection, then burst.
+# The team cleared it on 2026-12-31. The turn plan was corrected during that fight, so turns 1-2 as written are untested.
+# Support allies can't be summoned in tower fights.
+
+schema_version: "1.0"
+
+id: tower-dancer-f5-ex2-relm-burst
+name: "Dancer Tower 5F EX2 - Relm burst (Molrusso EX + Rocbouquet)"
+boss_id: tower-dancer-f5-ex2
+
+strategy_type: burst
+investment_level: high
+target_ex_rank: ex2
+survival_strategy: speedrun
+minimum_hp_recommended: 3500
+requirements:
+  - "Glossom in the party (entry rule)"
+  - "Works at awakening 0 (3 battle skills per unit). Lantern skills are counted as one of the three"
+  - "Molrusso EX: Lantern passive Lv.2 (starts with 3 Jests). The whole first turn depends on it"
+  - "Overcharge (200% gauge) on Relm, Rocbouquet and Signa"
+  - "3 BP on Molrusso EX on turn 1 (Sweet Talk at Max Boost)"
+
+# Columns (front ↔ back): 1 Relm ↔ Hasumi, 2 Rocbouquet ↔ H'aanit EX, 3 Signa ↔ Primrose, 4 Molrusso EX ↔ Glossom
+front_line:
+  - position: 1
+    character_id: relm
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Sketch: Dream Brothers: 3 hits and Red, Blue, Yellow Paint. Her passive then adds the other three colours"
+      - "Ultimate Star Prism: AoE, 7 hits with 6 Paint colours. Superburst at 200%"
+      - "Sketch: Ultros at Max Boost: 8 random hits with 6 colours, exploits Fan"
+      - "Sketch: Dragon: AoE, +400k Damage Limit with 6 colours"
+      - "EX Lakshmi (turn 3 onwards): heals everyone, next 3 attack skills activate twice"
+    substitute_notes: "With 6 colours, 70% of her P.Atk is added to her E.Atk, so gear with both stats is good on her."
+    weapons:
+      - weapon_id: lady-of-graces-chaos
+        alternatives: [fan-of-fortune, cosmic-fan, fan-of-ordeal]
+        reason: "850 P.Atk and E.Atk, +30% potency, +50k Damage Limit. Fortune needs good E.Atk souls, Cosmic IV does not"
+    accessories:
+      - accessory_id: cuffs-of-the-family
+        alternatives: [savage-belt-iii]
+        reason: "+100k Damage Limit, and its P.Atk counts for her too"
+
+  - position: 2
+    character_id: rocbouquet
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "EX: all foes -10 shields, miss their next 2 physical and 2 elemental hits, -30% Def with Rancor. 2 uses"
+      - "Passive from either row: 2 AoE Wind hits after each front-row action that hits a weakness (3 while a foe is broken)"
+      - "Ultimate by Backsurge: all allies +100% potency for 1 turn, Damage Limit, Rancor"
+      - "5★ single 5-hit Wind: triple potency with Rancor"
+      - "4★ priority heal and ailment cure"
+      - "Lantern skill: -2 shields, 20% P/E.Atk down"
+    substitute_notes: "Her follow-up hits a weakness on all three enemies (Fan, Dark, Wind)."
+
+  - position: 3
+    character_id: signa
+    role_in_team: debuffer
+    is_required: true
+    key_skills_used:
+      - "Sacred Blaze Ode: Round: AoE 4-6 hits, Light and Fire"
+      - "Sacred Blaze Ode: Penance: single target, up to double potency with 12+ effect icons"
+      - "Maiden's Favor: front row Def up and regeneration"
+      - "Ultimate by Backsurge: all foes P/E.Atk and P/E.Def down"
+
+  - position: 4
+    character_id: molrusso-ex
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Sweet Talk (Lantern) at Max Boost: front row ultimate gauge +200%"
+      - "Harvest Moon: AoE Axe, 4 hits as a Jest"
+      - "Whistle: Green Dragon: AoE Fire, 3 hits (5 at Max Boost)"
+      - "Ultimate Egg On (priority): one ally +100% potency and Damage Limit for 1 turn"
+      - "EX Whistle: Slimes (turn 3 onwards): AoE Fan, 8 hits, 2 uses"
+    substitute_notes: |
+      Equip exactly these three skills: Jests repeat skills from slots 1-3. Using up 3 Jests gives the front row
+      Enlightened for 2 turns, so every attack skill hits every weakness. With 2+ Jests he acts first.
+
+back_line:
+  - position: 5
+    character_id: hasumi
+    role_in_team: healer
+    is_required: false
+    substitutes: [meena, neha, tatloch]
+    key_skills_used:
+      - "Miraculous Dance: front row heal"
+      - "Guardian Bolero: front row Def up"
+      - "Passive from the back row: HP and SP regeneration for Relm"
+      - "EX (turn 3 onwards): heals all allies, E.Atk and elemental damage up"
+    substitute_notes: "Use her on the waiting turn if the team is low."
+
+  - position: 6
+    character_id: h-aanit-ex
+    role_in_team: tank
+    is_required: false
+    substitutes: [neha, alaune-ex]
+    key_skills_used:
+      - "Phoenix Prance: AoE Fan, all stats of all foes -15%"
+      - "Enticing Elegy: provokes all foes, P/E.Atk -15%"
+      - "Foggy Frolic: AoE Fan, 4 hits"
+      - "Passive: acts first when she spends at least 1 BP"
+    substitute_notes: "On turn 2 her quick action also brings out Rocbouquet's Backsurge before Relm."
+
+  - position: 7
+    character_id: primrose
+    role_in_team: buffer
+    is_required: false
+    substitutes: [lynette, alaune-ex]
+    key_skills_used:
+      - "Verse of Valor III: front row +20% P/E.Atk and Speed"
+      - "Spell Song: AoE Dark, 15% P/E.Def down"
+      - "War-Torn Elegy (Lantern): all foes P/E.Atk -15%"
+    substitute_notes: "Give her more speed than Relm, so that the buff and Signa's Backsurge come first (base 457 against 467)."
+
+  - position: 8
+    character_id: glossom
+    role_in_team: utility
+    is_required: true
+    key_skills_used:
+      - "Baleful Ballet II: AoE Fan, 15% P.Def down"
+      - "Warrior's Waltz III: front row P.Atk and P.Def +20%"
+    substitute_notes: "Entry rule. She stays in the back row."
+
+speed_order: [molrusso-ex, relm, signa, primrose, h-aanit-ex, glossom, hasumi, rocbouquet]
+speed_tuning_notes: |
+  Enemies: upper apprentice 405, dancer 378, lower apprentice 360. Base Lv120: Relm 467, Signa 462, Primrose 457, Molrusso EX 427 (+999 with 2+ Jests),
+  H'aanit EX 415, Glossom 402, Hasumi 382, Rocbouquet 377. Primrose needs 11+ extra speed to act before Relm.
+
+buff_stacking:
+  - buff_type: "Shields: dancer 33, lower apprentice 18, upper apprentice 19 (cautious count)"
+    sources:
+      - "Molrusso EX: Jest Harvest Moon and Green Dragon, plus follow-up: 28 / 12 / 14 left"
+      - "Relm: 3 hits on the upper one, plus follow-ups: 25 / 10 / 8 left"
+      - "Rocbouquet EX, -10 each: 15 / broken / broken (about 11 for the dancer if more hits count)"
+      - "turn 2: Relm's 7-hit ultimate leaves the dancer about 4-8"
+    target_cap: "Both apprentices broken on turn 1, dancer NOT broken until her protection is gone"
+    timing: "Turn 1 and 2"
+  - buff_type: "Potency (no stacking, highest counts)"
+    sources: ["turn 2: rocbouquet ultimate 100%", "turn 4: molrusso-ex ultimate 100% on Relm"]
+    timing: "One per burst turn"
+  - buff_type: "E.Atk"
+    sources: ["skill: primrose 20%", "passive: relm 30%, rocbouquet Rancor 20%"]
+    target_cap: "Passive cap 50% for Relm with 3+ colours"
+    timing: "Turn 2 and 3"
+
+turn_plan:
+  - turn_range: "1"
+    phase: break_push
+    actions:
+      - "Molrusso EX -> Sweet Talk at Max Boost (acts first): gauges at 200%, Jests attack, front row Enlightened"
+      - "Relm -> Sketch: Dream Brothers on the upper apprentice, 1 BP: 6 Paint colours"
+      - "Signa -> Maiden's Favor (no attack: the dancer must keep shields)"
+      - "Rocbouquet -> EX"
+    notes: "Both apprentices should be broken at the end, the dancer at about 11-15 shields."
+  - turn_range: "2"
+    phase: burst
+    actions:
+      - "Relm -> Star Prism at 200%: kills the apprentices, 7 shields off the dancer"
+      - "Col 2: swap H'aanit EX in -> Enticing Elegy with 1+ BP. Rocbouquet (back) -> ultimate by Backsurge"
+      - "Col 3: swap Primrose in -> Verse of Valor III. Signa (back) -> ultimate by Backsurge"
+      - "Col 4: swap Glossom in -> Warrior's Waltz III"
+    notes: "Do NOT break the dancer. Only Relm attacks this turn."
+  - turn_range: "3 (wait)"
+    phase: setup
+    actions:
+      - "Give the dancer one full turn unbroken: she then removes her protection (confirmed by a player, 2026-12-31)"
+      - "Removing some shields is fine, breaking her is not. Watch the follow-ups when she is low on shields"
+      - "Relm -> EX: heals everyone, next 3 attack skills activate twice"
+      - "Heal, provoke with H'aanit EX, refresh buffs. Still 1 damage or icons present: wait another turn"
+  - turn_range: "4 (after the protection is gone)"
+    phase: burst
+    actions:
+      - "Molrusso EX in -> Egg On on Relm"
+      - "Col 2: Rocbouquet in -> second EX for the shields"
+      - "Relm -> Sketch: Ultros at Max Boost: 16 hits"
+      - "Next turn, still broken: Ultros again, Rocbouquet 5★ single 5-hit, Signa Penance"
+
+why_it_works: |
+  The dancer takes 1 damage per hit until she removes her protection with her own action, after the apprentices
+  fall. A broken dancer cannot act, so she must stay unbroken from the apprentices' death until then. After that
+  Relm's doubled Ultros and Rocbouquet's EX break and burst her (3.2M HP).
+
+key_synergies:
+  - "Molrusso EX's Sweet Talk on turn 1 -> three ultimates on turn 2"
+  - "Dream Brothers -> 6 Paint colours -> 7-hit Star Prism"
+  - "Rocbouquet's follow-up marks Rancor before her EX, which adds the 30% Def down"
+  - "Potency +100% twice: Rocbouquet on turn 2, Molrusso EX on turn 4"
+
+risks_and_recovery:
+  - "Risk: some fan, wind and ice attacks remove buffs, probably also Paint. If Relm has fewer than 6 colours on turn 2: Dream Brothers again, hold both Backsurge ultimates and Star Prism for one turn"
+  - "Risk: the first version of this plan broke the dancer on turn 2. She kept her protection and took 1 damage per hit (player, 2026-12-31)"
+  - "Risk: if the apprentices survive turn 2, kill the lower one first: it blocks elemental damage"
+  - "Risk: Molrusso EX without Lantern Lv.2 has no Jests on turn 1. Expect the apprentices to break a turn later"
+  - "Option: a dancer with one living apprentice has 2 actions per turn, with none 3. Leaving the upper one alive is fine for this team"
+  - "Recovery: she is slow to kill you. Keep Atk down, provoke and heals up and prepare the next break"
+
+verified: true
+clear_time: "Cleared by a player (GL, 2026-12-31) after about 2 more breaks (roughly 4 turns) once the protection was gone. The first break on turn 2 was wasted"
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1uwma7c/dancer_tower_5f_ex2_in_1t1_action_with_relm/"
+data_confidence: tested
+last_verified: "2026-12-31"
+last_updated: "2026-12-31"

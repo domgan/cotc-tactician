@@ -1,0 +1,203 @@
+# Thief Tower 5F EX2 (Trial Great Thief)
+# Turn 1: Noel absorbs Ri Tu while the others break the thief. Turn 2: extend the break and set up. Turn 3: kill.
+# Cleared by a player on 2026-12-31. Same idea as a Reddit clear with Noel (Ri Tu as the sacrifice, Levina's EX to extend the break).
+# Support allies can't be summoned in tower fights.
+
+schema_version: "1.0"
+
+id: tower-thief-f5-ex2-noel-burst
+name: "Thief Tower 5F EX2 - Noel burst (Levina EX2 break extension)"
+boss_id: tower-thief-f5-ex2
+
+strategy_type: burst
+investment_level: high
+target_ex_rank: ex2
+survival_strategy: speedrun
+minimum_hp_recommended: 3700
+requirements:
+  - "Ri Tu in the party (entry rule). She is the sacrifice, so her level and gear do not matter"
+  - "Noel 6★ with both Lantern skills Lv.2: Salamander Claw and his ultimate hit twice, +150% Dagger potency, +750k Damage Limit"
+  - "Works at awakening 0 (3 battle skills per unit). Lantern skills are counted as one of the three"
+  - "3 BP on Noel and Levina EX2 on turn 1"
+  - "Levina EX2: 300 SP left on turn 3 for her 4★ skill"
+
+# Columns (front ↔ back): 1 Noel ↔ Sarisa, 2 Levina EX2 ↔ Elrica EX, 3 Bargello ↔ Ri Tu, 4 Sonia ↔ Tiziano
+front_line:
+  - position: 1
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Latent Power: Law of Absorption on Ri Tu, turn 1, Max Boost"
+      - "Initial +30% P.Atk and physical damage: doubles the potency of Claw and ultimate"
+      - "Salamander Claw at Max Boost: single target, 2 hits after absorption"
+      - "Ultimate Red Drake Wave: AoE, 2 hits after absorption"
+      - "Lantern skill (priority): AoE Sword, 8 hits at Lv.2"
+    substitute_notes: "After absorbing, he hits every weapon weakness and all allies get BP recovery +1 and SP regeneration. His Speed also rises by up to 200."
+
+  - position: 2
+    character_id: levina-ex2
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Passive: Dagger Fragility on all foes at the start, 9 times: Dagger hits remove 2 shields"
+      - "5★ single 5-hit at Max Boost: up to 10 shields, keeps the Fragility count, +1 BP for the front row"
+      - "EX Seduzione (priority, before turn 9): the break lasts 1 more turn"
+      - "4★ single Dagger nuke (300 SP): activates twice and +600k Damage Limit while the break is extended"
+      - "2★ gauge fill for a second cycle"
+      - "Lantern passive: the starting front row survives a lethal hit at 1 HP during the first 3 turns (4 at Lv.2)"
+
+  - position: 3
+    character_id: bargello
+    role_in_team: debuffer
+    is_required: false
+    substitutes: [partitio-ex, falco]
+    key_skills_used:
+      - "Raffica: AoE Dagger, 4 hits, also hits Wind"
+      - "Debilitate II: one foe 20% P/E.Def down"
+      - "Astuto: single target, 3 hits, stronger with Dagger Res. down"
+      - "Give the Signal: front row Atk, Dagger damage and Damage Limit up (4th slot, awakening 2+)"
+      - "Ultimate For the Family: gives every other ally 1 ultimate use back"
+    substitute_notes: "Passive: front row +15% Dagger damage at 6★, +15% P.Atk while a foe is broken."
+
+  - position: 4
+    character_id: sonia
+    role_in_team: breaker
+    is_required: false
+    substitutes: [viola, heathcote, therion]
+    key_skills_used:
+      - "Storm Flash (Lantern): AoE Dagger, 3 hits, also hits Wind"
+      - "Twofold Break: 2 shields without a weakness"
+      - "Blustering Break: AoE, 2-3 shields without a weakness"
+      - "EX (no broken enemy): -3 shields on all foes, 15% Dagger Res. down. Cannot break"
+
+back_line:
+  - position: 5
+    character_id: sarisa
+    role_in_team: healer
+    is_required: false
+    substitutes: [kurtz]
+    key_skills_used:
+      - "Passive from the back row: Noel +15% damage to broken foes, SP regeneration"
+      - "Quick Aid (All): front row heal"
+      - "Maid's Universal Healing (Lantern): ailment cure for her column"
+      - "Double Wide Burst: AoE, 2 shields without a weakness"
+    substitute_notes: "Her heal depends on E.Atk. Players recommend a dagger with high E.Atk for her."
+
+  - position: 6
+    character_id: elrica-ex
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Passive from the back row: after every front-row attack, 1 AoE hit that removes a shield without a weakness"
+      - "Passive from the back row: front row takes 10% less damage, SP regeneration"
+      - "Scales of Justice: all foes 15% P/E.Def down"
+    substitute_notes: "Keep her in the back row the whole fight."
+
+  - position: 7
+    character_id: ri-tu
+    role_in_team: utility
+    is_required: true
+    key_skills_used:
+      - "None: Noel absorbs her on turn 1"
+
+  - position: 8
+    character_id: tiziano
+    role_in_team: buffer
+    is_required: false
+    substitutes: [falco, partitio-ex]
+    key_skills_used:
+      - "Witty Joke: front row P.Atk, Crit and critical damage +15%, +20k Damage Limit"
+      - "Affievolire: single target, 2 hits"
+      - "Mortificare (Lantern, priority): 1 shield without a weakness, Dagger weakness"
+      - "Passives: Dagger damage, P.Atk and Crit for the front row; 15% Dagger Res. down when an ally breaks a foe"
+
+speed_order: [noel, levina-ex2, tiziano, sarisa, sonia, elrica-ex, ri-tu, bargello]
+speed_tuning_notes: |
+  Thief: 732 on NiaDB, 577-598 estimated by a player. She acts first either way. Base Lv120: Levina EX2 555, Tiziano 525,
+  Sarisa 510, Sonia 495, Elrica EX 485, Ri Tu 475, Bargello 445, Noel 425 (up to 625 after absorbing).
+  Levina must act before Sonia and Bargello on turn 1, which is already the case.
+
+buff_stacking:
+  - buff_type: "Shields on the thief (27)"
+    sources:
+      - "Levina EX2's 5-hit: 10, follow-ups of Levina and Elrica EX: 4 = 14, leaves 13"
+      - "Sonia's Storm Flash: 6, follow-ups 4 = 10, leaves 3"
+      - "Bargello's Raffica: 6, breaks her"
+    target_cap: "Strong Guard allows only 3 shields per action, so the break then takes until turn 2 or 3"
+    timing: "Turn 1"
+  - buff_type: "Dagger damage taken"
+    sources: ["fragility on a broken foe +50%", "tiziano 15% Dagger Res. down after the break"]
+    timing: "From the break"
+  - buff_type: "P.Def down"
+    sources: ["bargello Debilitate II 20%"]
+    target_cap: "30%"
+    timing: "Turn 2, boosted so that it lasts through turn 3"
+  - buff_type: "Noel's P.Atk (skill bracket)"
+    sources: ["noel 30%"]
+    target_cap: "30%, so tiziano's Witty Joke only adds critical damage and Damage Limit for him"
+    timing: "Turn 2"
+
+turn_plan:
+  - turn_range: "1"
+    phase: break_push
+    actions:
+      - "Levina EX2 -> 5★ single 5-hit on the thief at Max Boost"
+      - "Sonia -> Storm Flash"
+      - "Bargello -> Raffica: should break the thief"
+      - "Noel -> Latent Power, Law of Absorption on Ri Tu at Max Boost"
+    notes: "The thief acts before you. The starting front row survives lethal hits thanks to Levina, so do not swap."
+  - turn_range: "2 (thief broken)"
+    phase: setup
+    actions:
+      - "Levina EX2 -> EX Seduzione on the thief: she stays broken on turn 3"
+      - "Noel -> +30% P.Atk buff with at least 1 BP (his gauge should pass 100%)"
+      - "Bargello -> Debilitate II on the thief, 1+ BP"
+      - "Col 4: swap Tiziano in -> Witty Joke"
+    notes: "Not broken yet? Follow the next entry instead."
+  - turn_range: "2 (thief not broken)"
+    phase: break_push
+    actions:
+      - "Exactly 1 shield left: Levina EX2 -> EX Seduzione breaks and extends at once"
+      - "Otherwise: Levina 5-hit, Sonia EX or Twofold Break, Bargello Raffica. Noel buffs as planned"
+      - "Seduzione on the turn after the break, kill turn after that"
+  - turn_range: "3 (still broken)"
+    phase: burst
+    actions:
+      - "Noel -> Red Drake Wave if his gauge is at 100% or more, otherwise Salamander Claw at Max Boost"
+      - "Levina EX2 -> 4★ nuke on the thief at the highest boost: activates twice"
+      - "Bargello -> Astuto; Tiziano -> Affievolire"
+    notes: "The ultimate also hits the henchman. That is fine only if the thief dies this turn."
+  - turn_range: "Survived"
+    phase: recovery
+    actions:
+      - "The thief acts first, stronger and with new weakness locks. Sarisa in for Noel or a direct heal if the team is low"
+      - "Bargello -> For the Family (Noel's ultimate back); Levina EX2 -> gauge fill at Max Boost"
+      - "Break again, then Noel: Red Drake Wave or Salamander Claw at Max Boost"
+      - "Break her before her BP reach 5 (Quintuple Edge)"
+
+why_it_works: |
+  The fight gets worse with every break: more shields, stat buffs and weakness locks. So the plan uses one long break.
+  Noel needs a turn to absorb and a turn to buff, and Levina's EX keeps the thief broken for exactly that long. The
+  forced Ri Tu becomes his sacrifice. A broken thief does nothing on turns 2 and 3, so only the henchman attacks.
+
+key_synergies:
+  - "Entry rule + Law of Absorption: Ri Tu costs nothing"
+  - "Fragility + Levina's 5-hit at Max Boost: 10 shields without using up the Fragility count"
+  - "Seduzione -> Levina's own 4★ nuke activates twice"
+  - "Sarisa behind Noel: +15% damage to broken foes"
+
+risks_and_recovery:
+  - "Risk: the thief can raise P/E.Def by 50% for 3 turns before you act. Damage drops, the plan stays the same"
+  - "Risk: Strong Guard on turn 1. Breaking the henchman ends it (16 shields; Raffica, Storm Flash and follow-ups hit him too)"
+  - "Risk: henchman dead, thief alive -> 3 actions per turn and Allure. Use Salamander Claw instead of the ultimate if the kill looks unlikely"
+  - "Risk: Silence or Paralysis on turn 1 hits Levina or Noel. Restart, it is only one turn"
+  - "Recovery: below 25% HP the thief also gets 3 actions. Finish from above that in one turn"
+
+verified: true
+clear_time: "Cleared by a player (GL, 2026-12-31). Turn count and deviations from the plan not recorded"
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1xis1d5/thief_tower_ex2_1t_with_noel_and_locke/"
+data_confidence: tested
+last_verified: "2026-12-31"
+last_updated: "2026-12-31"

@@ -1,0 +1,192 @@
+# Cleric Tower 5F EX2 (Trial Great Cleric)
+# Turn 1: shave him to a few shields. Turn 2: Yan Long breaks him before he acts. Turns 2-3: Yuna and Mydia burst.
+# Cleared by a player on 2027-01-01 on turn 6-7. Built from kit texts, NiaDB boss data, Game8 and Reddit clears.
+# Support allies can't be summoned in tower fights.
+
+schema_version: "1.0"
+
+id: tower-cleric-f5-ex2-yuna-burst
+name: "Cleric Tower 5F EX2 - Yuna burst (Mydia + Yan Long break)"
+boss_id: tower-cleric-f5-ex2
+
+strategy_type: burst
+investment_level: high
+target_ex_rank: ex2
+survival_strategy: speedrun
+minimum_hp_recommended: 4500
+requirements:
+  - "Yan Long in the party (entry rule) with his Lantern skill unlocked"
+  - "Works at awakening 0 (3 battle skills per unit). Lantern skills are counted as one of the three"
+  - "Mydia 6★: her follow-up hits twice (2 shields per action instead of 1)"
+  - "Aviete: Lantern passive Lv.2 (starts with 200% gauge) and Overcharge"
+  - "3 BP on Emil on turn 1 and about 200 SP for Emil Beam"
+  - "Yuna: Lantern Lv.2 (+100% potency while a summon is active)"
+
+# Columns (front ↔ back): 1 Mydia ↔ Rinyuu, 2 Yan Long ↔ Promme, 3 Emil ↔ Yuna, 4 Osvald EX ↔ Aviete
+front_line:
+  - position: 1
+    character_id: mydia
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Radiant Smash: single target, 6 hits, Staff / Fire / Light"
+      - "Radiant Bludgeon at Max Boost: single target, 3 hits with double potency"
+      - "Shielding Mace: AoE 3 hits, front row heal and HP barrier"
+      - "Passive in the front row: every front-row action that hits a weakness adds a Staff follow-up"
+    substitute_notes: "Keep her in front: the shield count depends on her follow-up. Her attacks hit both weakness sets."
+
+  - position: 2
+    character_id: yan-long
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Dragon's Fortune Staff (Lantern, priority): 3 hits. With Mydia's follow-up 5 shields before the boss acts"
+      - "Wild Rod Bash: 4 random hits"
+      - "Greater Blossoming Ice: AoE Ice, 20% Staff Res. down (second weakness set)"
+    substitute_notes: "Entry rule."
+
+  - position: 3
+    character_id: emil
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Emil Beam at Max Boost: up to 10 Dark hits (20 SP each after the first)"
+      - "Purple Multi-Slash: AoE 3 hits, activates twice"
+      - "Shield Projection: front row +15% Def and 30% less damage from one hit"
+
+  - position: 4
+    character_id: osvald-ex
+    role_in_team: secondary_dps
+    is_required: false
+    substitutes: [stead, yukes]
+    key_skills_used:
+      - "Malevolence (All) IV: 3 Dark hits, marks Rancor"
+      - "Malignity (Single) V: 50% stronger with Rancor"
+      - "Umbral Benediction: 2 Dark hits and a front row heal"
+      - "Passive: Dark hits remove 1 extra shield while Rancor is up"
+    substitute_notes: "His Dark attacks also hit Light, so he works in both weakness sets."
+
+back_line:
+  - position: 5
+    character_id: rinyuu
+    role_in_team: healer
+    is_required: false
+    substitutes: [ophilia, madelaine]
+    key_skills_used:
+      - "Heal More (All): front row heal"
+      - "Preservation: automatic revival for one ally"
+      - "Gracious Prayer: regeneration and Def for everyone while she keeps praying"
+      - "EX: heals all allies and revives everyone who fell"
+
+  - position: 6
+    character_id: promme
+    role_in_team: utility
+    is_required: false
+    substitutes: [ophilia, brigitte]
+    key_skills_used:
+      - "Flamebringer's Mercy at Max Boost: front row takes 100% less damage from one attack at 6★ (40% before)"
+      - "Passive: acts first when she spends 3 BP"
+    substitute_notes: "Use her on the last break turn if the boss will survive: he then acts twice before you."
+
+  - position: 7
+    character_id: yuna
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "5★ Anima: 4 Dark hits, +200k Damage Limit, ignores defense; summon effect for follow-ups and +100% potency"
+      - "5★ Fire: 4 hits, all elements; activates twice at Max Boost on a broken foe (400 SP, about 280 with her passive)"
+      - "Lantern skill: heals both rows and gives automatic revival, 2 uses"
+      - "While a foe is broken her attacks hit every elemental weakness"
+
+  - position: 8
+    character_id: aviete
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "Ultimate by Backsurge on turn 1: heal, all stats +15%, +50% potency for 3 turns"
+      - "Advent of Svadilfari: 3 hits, also hits Staff; front row +15% Atk"
+      - "Advent of Simurgh: front row automatic revival, both rows at Max Boost"
+      - "Medica III: heal and regeneration"
+
+speed_order: [yan-long, aviete, mydia, emil, rinyuu, osvald-ex, yuna, promme]
+speed_tuning_notes: |
+  Boss 416. Base Lv120: Aviete 381, Yan Long 376, Mydia 346, Emil 336, Rinyuu 336, Osvald EX 326, Yuna 316, Promme 316.
+  The boss acts first on turn 1. On turn 2 only Yan Long's priority skill has to be faster, so no speed gear is needed.
+  A healer with about 400 speed acts between his two actions. That helps only in a long fight.
+
+buff_stacking:
+  - buff_type: "Shields (32), weakness set Bow / Staff / Fire / Dark"
+    sources:
+      - "turn 1, each with Mydia's follow-up (+2): Yan Long 6, Mydia 8, Emil 12, Osvald EX 5 = 31, leaves 1"
+      - "turn 2: Yan Long's priority skill 5: breaks"
+    target_cap: "5 shields or fewer at the start of turn 2"
+    timing: "Random hits all land on him, he is alone"
+  - buff_type: "Potency (no stacking, highest counts)"
+    sources: ["aviete ultimate 50%, turns 1-3", "yuna herself 100% while a summon is active"]
+    timing: "Turn 2 and 3"
+  - buff_type: "E.Atk"
+    sources: ["skill: aviete Svadilfari 15%", "ultimate: aviete 15%"]
+    timing: "Turn 2, before Yuna acts"
+
+turn_plan:
+  - turn_range: "1"
+    phase: break_push
+    actions:
+      - "Col 4: Aviete (back) -> ultimate by Backsurge. Osvald EX still acts"
+      - "Yan Long -> Wild Rod Bash"
+      - "Mydia -> Radiant Smash, no boost"
+      - "Emil -> Emil Beam at Max Boost"
+      - "Osvald EX -> Malevolence"
+    notes: "The boss acts before you. Target: 1-5 shields left."
+  - turn_range: "2 (break)"
+    phase: burst
+    actions:
+      - "Yan Long -> Dragon's Fortune Staff: breaks him before he acts"
+      - "Col 4: swap Aviete in -> Advent of Svadilfari"
+      - "Mydia -> Radiant Bludgeon at Max Boost"
+      - "Col 3: swap Yuna in -> Anima without boost: she needs her BP for turn 3"
+  - turn_range: "3 (still broken)"
+    phase: burst
+    actions:
+      - "Yuna -> 5★ Fire at Max Boost: activates twice only at Max Boost. Without enough SP: Anima again"
+      - "Mydia -> ultimate at 100%, otherwise Radiant Bludgeon"
+      - "Col 4: swap Osvald EX in -> Malignity at the highest boost"
+      - "Col 2: if he will survive, swap Promme in -> Flamebringer's Mercy at Max Boost. Otherwise Yan Long attacks"
+  - turn_range: "4+ (if he survives)"
+    phase: sustain
+    actions:
+      - "He acts twice first and changes to Ice / Lightning / Wind / Light"
+      - "First Yuna -> Lantern skill at the highest boost, or Aviete -> Simurgh at Max Boost"
+      - "Shields: Mydia Radiant Smash (Light), Osvald EX (Light), Aviete Svadilfari, Yuna with 3 BP, Yan Long's Ice"
+      - "Break again quickly: his three-hit Light and Dark attacks on the front row are the main danger"
+      - "Rinyuu -> EX when several units are down"
+
+why_it_works: |
+  He kills teams by acting twice per turn and twice in a row after a break. This plan gives him one turn of actions before
+  the burst. Mydia's follow-up makes every action worth 2 more shields, and the forced Yan Long has the only priority
+  multi-hit in the team, so the break comes at the start of turn 2 and covers two full turns. Yuna hits every
+  elemental weakness while he is broken, and her second attack counts double.
+
+key_synergies:
+  - "Mydia's follow-up + Emil Beam + Osvald EX: 31 shields in one turn"
+  - "Yan Long's priority skill + Mydia's follow-up: 5 shields before the boss acts"
+  - "Anima on turn 2 -> +100% potency for the double Fire attack on turn 3"
+  - "Mydia, Osvald EX, Aviete and Yuna hit both weakness sets"
+
+risks_and_recovery:
+  - "Player result (2027-01-01): about half his HP was gone after turn 3, then the team survived, broke him again and won on turn 6-7. Plan for a second break"
+  - "Risk: turn 1 can wipe the front row. It happened once with about 3,500 HP per unit. Aim for 4,500 or restart"
+  - "Risk: Yuna does not have the BP for Max Boost on turns 2 and 3 (player, 2027-01-01)"
+  - "Risk: more than 5 shields left on turn 2. He acts twice, then finish the break with Mydia and Yuna and burst on turn 3"
+  - "Risk: he breaks already on turn 1. Then turn 2 is the only burst turn: same actions, Yan Long attacks, Promme's Mercy comes on turn 2 if he will survive"
+  - "Risk: BP drain on turn 1 takes Emil's 3 BP. Use Purple Multi-Slash (6 hits), which leaves about 5"
+  - "Risk: a knockback on turn 1 moves Mydia or Emil to the back. Delay the break by a turn"
+  - "Risk: sources disagree on when Yuna hits all weaknesses (3 BP or broken foe, or both). On a broken foe with 3 BP both are met"
+
+verified: true
+clear_time: "Cleared by a player (GL, 2027-01-01) on about turn 6-7 with a second break, after one restart on turn 1"
+author: theorycraft
+source_url: "https://www.reddit.com/r/OctopathCotC/comments/1xnvqkj/cleric_tower_ex2_1t_with_hikari_ex_and_mydia/"
+data_confidence: tested
+last_verified: "2027-01-01"
+last_updated: "2027-01-01"
