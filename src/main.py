@@ -3,7 +3,7 @@ CLI Entry Point for COTC Tactician.
 
 Provides commands for:
 - Indexing game data
-- Querying team compositions
+- Planning boss fights with an AI agent
 - Exploring data
 """
 
@@ -11,24 +11,25 @@ import json
 import logging
 import os
 import webbrowser
+from collections.abc import Callable
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import typer
 from rich.console import Console
 from rich.logging import RichHandler
 from rich.panel import Panel
 from rich.table import Table
+from rich.text import Text
 
+from .models import PlayerRoster
 from .paths import get_data_dir, get_vector_store_dir
-from .pipeline import LLMClient, OllamaClient, OpenAIClient, ReasoningPipeline
 from .retrieval import RetrievalService
-from .roster import (
-    load_roster,
-    owned_character_ids,
-    roster_path,
-    validate_character_ids_strict,
-)
+from .roster import load_roster, roster_path
 from .vector_store import VectorStore
+
+if TYPE_CHECKING:
+    from .agent import Review
 
 # Results go to stdout; progress, warnings and logs go to stderr
 console = Console()
@@ -42,15 +43,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+PLAN_MAX_TOKENS = 16_000  # A full plan is long, and some providers stop early by default
+
 # Create Typer app
 app = typer.Typer(
     name="cotc-tactician",
     help="AI-powered team composition assistant for COTC",
     add_completion=False,
 )
-
-
-LLM_CLIENTS = {"ollama": OllamaClient, "openai": OpenAIClient}
 
 
 def _print_json(data: dict) -> None:
@@ -66,12 +66,6 @@ def create_retrieval_service(force_reindex: bool = False) -> RetrievalService:
     )
     service.initialize(force_reindex=force_reindex)
     return service
-
-
-def create_llm_client(provider: str, model: str | None = None) -> LLMClient:
-    """LLM client for a provider in LLM_CLIENTS, using its default model unless one is given."""
-    client_class = LLM_CLIENTS[provider]
-    return client_class(model=model) if model else client_class()
 
 
 # =============================================================================
@@ -114,148 +108,131 @@ def index(
 
 
 @app.command()
-def compose(
-    boss_id: str | None = typer.Option(None, "--boss", "-b", help="Boss ID"),
-    description: str | None = typer.Option(None, "--desc", "-d", help="Boss description"),
-    characters: str | None = typer.Option(
-        None, "--chars", "-c", help="Comma-separated character IDs"
+def plan(
+    boss_id: str = typer.Option(..., "--boss", "-b", help="Boss ID"),
+    model: str | None = typer.Option(
+        None, "--model", "-m", help="Model as provider:name (default: COTC_MODEL)"
     ),
-    llm: str = typer.Option("ollama", "--llm", "-l", help="LLM provider (ollama or openai)"),
-    model: str | None = typer.Option(None, "--model", "-m", help="LLM model name"),
-    output_json: bool = typer.Option(False, "--json", help="Output raw JSON"),
+    output: Path | None = typer.Option(None, "--output", "-o", help="Save the plan as JSON"),
 ):
-    """Compose a team for a boss encounter."""
-    status_console.print("[bold blue]COTC Tactician - Team Composition[/]")
-
-    if not boss_id and not description:
-        status_console.print("[red]Error: Must provide --boss or --desc[/]")
-        raise typer.Exit(1)
-    if llm not in LLM_CLIENTS:
-        status_console.print(f"[red]Error: Unknown --llm '{llm}'. Use {', '.join(LLM_CLIENTS)}[/]")
+    """Plan a boss fight with an AI agent that checks its own plan. Needs the agent extra."""
+    model_name = model or os.environ.get("COTC_MODEL")
+    if not model_name:
+        status_console.print(
+            "[red]Error: no model. Pass --model or set COTC_MODEL, as provider:name[/]"
+        )
         raise typer.Exit(1)
 
-    # Parse character list — explicit --chars overrides saved roster
-    char_list = None
-    if characters:
-        char_list = [c.strip() for c in characters.split(",") if c.strip()]
-    else:
-        saved = load_roster()
-        if saved and saved.characters:
-            char_list = owned_character_ids(saved)
-            status_console.print(
-                f"[dim]Using roster from {roster_path()} ({len(char_list)} characters)[/]"
-            )
+    with status_console.status("Loading data..."):
+        service = create_retrieval_service()
+    if service.get_boss_by_id(boss_id) is None:
+        similar = ", ".join(r["id"] for r in service.vector_store.search_bosses(boss_id, 3))
+        status_console.print(f"[red]Error: Boss '{boss_id}' not found. Similar: {similar}[/]")
+        raise typer.Exit(1)
 
+    roster = load_roster(known_ids=set(service.list_character_ids()))
+    if roster is None or not roster.characters:
+        status_console.print("[yellow]No saved roster: the plan can use units you don't own.[/]")
+
+    agent = create_agent(model_name, service, roster)
+    review = _ask_agent(lambda: agent.start(boss_id))
+    while True:
+        _print_review(review)
+        changes = typer.prompt(
+            "Press Enter to accept, or write what to change", default="", show_default=False
+        )
+        if not changes.strip():
+            break
+        review = _ask_agent(lambda: agent.answer(changes))  # noqa: B023 - called right away
+    agent.answer()
+
+    if output and review.draft:
+        text = json.dumps(review.model_dump(mode="json"), indent=2, ensure_ascii=False)
+        output.write_text(text + "\n", encoding="utf-8")
+        status_console.print(f"Saved to {output}")
+
+
+def create_agent(model_name: str, service: RetrievalService, roster: PlayerRoster | None):
+    """Planning agent for a model like "anthropic:name"; exits when a package is missing."""
     try:
-        llm_client = create_llm_client(llm, model)
+        from langchain.chat_models import init_chat_model  # Needs the agent extra
+
+        from .agent import PlanningAgent
+
+        chat_model = init_chat_model(model_name, max_tokens=PLAN_MAX_TOKENS)
     except ImportError as e:
-        status_console.print(f"[red]Error: Missing dependency for {llm}: {e}[/]")
+        status_console.print(
+            f"[red]Error: {e}[/]\nRun: uv sync --extra agent. Providers that aren't in it need "
+            "their own LangChain package, e.g. langchain-ollama."
+        )
+        raise typer.Exit(1) from e
+    except Exception as e:  # Each provider has its own error for a bad name or missing key
+        status_console.print(Panel(str(e), title="Can't use this model", style="red"))
+        raise typer.Exit(1) from e
+    return PlanningAgent(chat_model, service, roster, get_data_dir())
+
+
+def _ask_agent(step: Callable[[], "Review"]) -> "Review":
+    """Run the agent to its next pause. Model errors end the command with a message."""
+    try:
+        with status_console.status("Planning and checking..."):
+            return step()
+    except Exception as e:  # Each provider raises its own error types
+        logger.debug("Agent failed", exc_info=True)
+        status_console.print(Panel(str(e), title="The model call failed", style="red"))
         raise typer.Exit(1) from e
 
-    with status_console.status("Initializing..."):
-        service = create_retrieval_service()
 
-    if characters:
-        _, unknown = validate_character_ids_strict(char_list, set(service.list_character_ids()))
-        if unknown:
-            status_console.print("\n".join(unknown), style="red")
-            raise typer.Exit(1)
+def _print_review(review: "Review") -> None:
+    """Print a plan with everything the checker found."""
+    if review.draft:
+        _print_draft(review.draft)
+    lists = [
+        ("Mistakes the agent couldn't fix", review.check["errors"], "red"),
+        ("Warnings", review.check["warnings"], "yellow"),
+        ("Not checked", review.check["not_checked"], "dim"),
+    ]
+    for title, items, style in lists:
+        if items:
+            console.print(f"\n{title}:", style=style)
+            for item in items:
+                console.print(f"  • {item}", markup=False)
 
-    status_console.print(f"Boss: {boss_id or description[:50] + '...'}")
-    if char_list:
-        status_console.print(f"Available characters: {', '.join(char_list)}")
 
-    with status_console.status("Analyzing and composing team..."):
-        result = ReasoningPipeline(service, llm_client).compose_team(
-            boss_id=boss_id,
-            boss_description=description,
-            available_character_ids=char_list,
+def _print_draft(draft: dict) -> None:
+    battle = draft["plan"]
+    console.print(Panel(Text(draft["summary"]), title=battle["boss_id"]))
+
+    team = Table(title="Team")
+    for header in ("Column", "Row", "Unit", "Skills"):
+        team.add_column(header)
+    for member in sorted(battle["members"], key=lambda m: (m["column"], m["row"] == "back")):
+        team.add_row(
+            str(member["column"]),
+            member["row"],
+            member["character_id"],
+            Text(", ".join(member["skills"])),
         )
+    console.print(team)
 
-    if output_json:
-        _print_json(result)
-    if "error" in result:
-        status_console.print(Panel(result["error"], title="Error", style="red"))
-        raise typer.Exit(1)
-    if output_json:
-        return
-
-    _print_composition(result)
-
-
-def _print_composition(result: dict) -> None:
-    """Print a compose result as panels and tables."""
-    # Boss Analysis
-    if "boss_analysis" in result:
-        analysis = result["boss_analysis"]
-        console.print(
-            Panel(
-                f"[bold]{analysis.get('summary', 'No summary')}[/]",
-                title="Boss Analysis",
-            )
+    turns = Table(title="Turns")
+    for header in ("Turn", "Unit", "Action", "BP"):
+        turns.add_column(header)
+    for action in sorted(battle["actions"], key=lambda a: a["turn"]):
+        name = action["skill"] or action["kind"]
+        turns.add_row(
+            str(action["turn"]),
+            action["character_id"],
+            Text(f"{name} (Backsurge)" if action["backsurge"] else name),
+            str(action["boost"] or ""),
         )
+    console.print(turns)
 
-        if "key_mechanics" in analysis:
-            console.print("\n[bold]Key Mechanics:[/]")
-            for mech in analysis["key_mechanics"]:
-                console.print(
-                    f"  • {mech.get('mechanic_name', 'Unknown')}: "
-                    f"{mech.get('counter_needed', 'No counter specified')}"
-                )
-
-    # Proposed Teams
-    if "proposed_teams" in result:
-        console.print("\n[bold blue]Proposed Teams:[/]")
-        for i, team in enumerate(result["proposed_teams"], 1):
-            console.print(
-                Panel(
-                    f"[bold]{team.get('name', f'Team {i}')}[/]\n"
-                    f"Strategy: {team.get('strategy_type', 'unknown')}\n"
-                    f"Confidence: {team.get('confidence', 'unknown')}\n"
-                    f"Reason: {team.get('confidence_reason', 'N/A')}",
-                    title=f"Team {i}",
-                )
-            )
-
-            if "composition" in team:
-                table = Table(show_header=True)
-                table.add_column("Pos", style="cyan", width=4)
-                table.add_column("Character", style="green")
-                table.add_column("Role", style="yellow")
-                table.add_column("Key Skills")
-
-                for member in team["composition"]:
-                    skills = member.get("key_skills", [])
-                    if not skills and member.get("equipped_skills"):
-                        skills = [
-                            s.get("skill_name")
-                            for s in member["equipped_skills"]
-                            if s.get("skill_name")
-                        ]
-                    table.add_row(
-                        str(member.get("position", "?")),
-                        member.get("character_id", "?"),
-                        member.get("role", "?"),
-                        ", ".join(skills[:2]),
-                    )
-
-                console.print(table)
-
-            if team.get("synergies_used"):
-                console.print("\n[dim]Synergies:[/]")
-                for syn in team["synergies_used"]:
-                    console.print(f"  • {syn.get('synergy', 'Unknown')}")
-
-            console.print()
-
-    # Data Gaps
-    if result.get("data_gaps"):
-        console.print(
-            Panel(
-                "\n".join(f"• {gap}" for gap in result["data_gaps"]),
-                title="[yellow]Data Gaps[/]",
-            )
-        )
+    for title, items in (("Risks", draft["risks"]), ("Missing data", draft["data_gaps"])):
+        if items:
+            console.print(f"\n[bold]{title}:[/]")
+            for item in items:
+                console.print(f"  • {item}", markup=False)
 
 
 @app.command()
@@ -428,7 +405,7 @@ def mcp_serve():
     Start the MCP server for Cursor/Claude integration.
 
     This exposes COTC game data as MCP tools that Claude can call.
-    Use this instead of the compose command when working in Cursor.
+    Use this instead of the plan command when working in Cursor.
 
     Configure Cursor by adding to ~/.cursor/mcp.json:
 

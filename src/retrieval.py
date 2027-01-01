@@ -90,14 +90,6 @@ def _without_none(entry: dict) -> dict:
     return {k: v for k, v in entry.items() if v is not None}
 
 
-def _character_completeness(characters: list[Character]) -> str:
-    """complete / partial / minimal, by the share of verified characters."""
-    if not characters:
-        return "minimal"
-    verified = sum(c.data_confidence.value == "verified" for c in characters) / len(characters)
-    return "complete" if verified > 0.8 else "partial" if verified > 0.5 else "minimal"
-
-
 class RetrievalService:
     """
     Unified retrieval service for game data.
@@ -210,26 +202,6 @@ class RetrievalService:
         variants = [b for b in self._bosses_cache.values() if b.base_boss_id == boss_id]
         return sorted(variants, key=lambda b: b.ex_rank.value if b.ex_rank else "")
 
-    def find_similar_bosses(
-        self,
-        description: str,
-        n_results: int = 3,
-    ) -> list[Boss]:
-        """
-        Find bosses with similar mechanics based on description.
-
-        Used when user describes an unknown boss to find patterns.
-
-        Args:
-            description: Free-text description of boss mechanics.
-            n_results: Number of similar bosses to return.
-
-        Returns:
-            List of similar Boss models.
-        """
-        results = self.vector_store.search_bosses(query=description, n_results=n_results)
-        return [boss for r in results if (boss := self.get_boss_by_id(r["id"]))]
-
     # =========================================================================
     # CHARACTER RETRIEVAL
     # =========================================================================
@@ -248,47 +220,6 @@ class RetrievalService:
         """
         self._ensure_loaded()
         return self._characters_cache.get(character_id)
-
-    def find_characters_for_boss(
-        self,
-        boss: Boss,
-        available_character_ids: list[str] | None = None,
-        n_results: int = 20,
-    ) -> list[Character]:
-        """
-        Find characters suitable for a specific boss.
-
-        THIS LOGIC COMES FROM DATA (boss fields), NOT THE MODEL.
-
-        Ranks by similarity to the boss's weaknesses and required roles.
-
-        Args:
-            boss: The target boss.
-            available_character_ids: Characters the user has. None searches everyone;
-                                    an empty list matches nobody.
-            n_results: Maximum number of results.
-
-        Returns:
-            List of suitable Character models.
-        """
-        ids = self.eligible_character_ids(boss, available_character_ids)
-        if ids is not None and not ids:
-            return []
-
-        query_parts = []
-        if weaknesses := self.get_boss_weaknesses(boss):
-            query_parts.append(f"Weakness coverage: {', '.join(weaknesses)}")
-        if boss.required_roles:
-            roles = [rr.role.value for rr in boss.required_roles]
-            query_parts.append(f"Roles: {', '.join(roles)}")
-
-        # Filter inside the search: filtering afterwards drops owned units that rank low
-        results = self.vector_store.search_characters(
-            query=" ".join(query_parts) or "DPS character",
-            n_results=n_results,
-            ids=ids,
-        )
-        return self.character_pool([r["id"] for r in results])
 
     def list_boss_ids(self) -> list[str]:
         """Return sorted boss IDs from the loaded cache."""
@@ -634,59 +565,3 @@ class RetrievalService:
         self._ensure_loaded()
         specific = [t for t in self._teams_cache.values() if t.boss_id == boss.id]
         return specific + self.get_universal_teams(boss)
-
-    # =========================================================================
-    # COMPOSITE RETRIEVAL
-    # =========================================================================
-
-    def retrieve_context_for_boss(
-        self,
-        boss_id: str | None = None,
-        boss_description: str | None = None,
-        available_character_ids: list[str] | None = None,
-    ) -> dict:
-        """
-        Retrieve all relevant context for team composition.
-
-        This is the main entry point for the reasoning pipeline.
-        All returned data is human-curated.
-
-        Args:
-            boss_id: ID of a known boss.
-            boss_description: Free-text description for unknown boss.
-            available_character_ids: Characters the user has available.
-
-        Returns:
-            Dictionary with all retrieved context.
-        """
-        boss = self.get_boss_by_id(boss_id) if boss_id else None
-        similar_bosses: list[Boss] = []
-        teams: list[Team] = []
-        candidates: list[Character] = []
-
-        if boss:
-            teams = self.get_teams_for_planning(boss)
-            candidates = self.find_characters_for_boss(boss, available_character_ids)
-        elif boss_description and not boss_id:
-            similar_bosses = self.find_similar_bosses(boss_description)
-            by_id = {t.id: t for b in similar_bosses for t in self.get_teams_for_planning(b)}
-            teams = list(by_id.values())
-            if available_character_ids is None:
-                found = self.vector_store.search_characters(query=boss_description, n_results=15)
-                available_character_ids = [r["id"] for r in found]
-            candidates = self.character_pool(available_character_ids)
-
-        boss_data = "minimal"
-        if boss:
-            boss_data = "complete" if boss.data_confidence.value == "verified" else "partial"
-        return {
-            "boss": boss,
-            "similar_bosses": similar_bosses,
-            "proven_teams": teams,
-            "candidate_characters": candidates,
-            "data_completeness": {
-                "boss_data": boss_data,
-                "character_data": _character_completeness(candidates),
-                "proven_teams_available": bool(teams),
-            },
-        }
