@@ -1,0 +1,229 @@
+# Lv140 NPC Erhardt & Olberic: Final Empress + Richard EX, one extended break, 6 turns
+# Lineup, loadouts and turns copied from Felo507's GL clear (video, 2026-11-15). No Mydia EX, no gacha A4 accessories.
+# Richard EX is A4 in the video. A player with him at A0 fell short of killing Erhardt on turn 5 until adding damage gear.
+
+schema_version: "1.0"
+
+id: 140npc-twin-blades-empress-richard
+name: "Erhardt & Olberic (Empress + Richard EX, 6 turns)"
+boss_id: 140npc-twin-blades
+
+strategy_type: burst
+investment_level: high
+requirements:
+  - "Aviete: AU (second ultimate use)"
+  - "Levina EX2: no replacement (ward on turn 1, break extension on turn 5)"
+  - "3 battle skills per unit are enough"
+  - "Overcharge (200% gauge) on Aviete, Molrusso EX, Rocbouquet, Levina EX2, Noel and Richard EX"
+  - "Lantern Lv.2: Aviete (starts with 200% gauge), Noel, Richard EX (Nightmare Chimera), Final Empress"
+  - "Attack gear close to the video: Final Empress 2,173 E.Atk, Richard EX 2,207 P.Atk, Noel 1,867 P.Atk, Rocbouquet 2,222 P.Def and 1,549 E.Def"
+  - "Divine beast Lykaon for turn 4"
+survival_strategy: speedrun
+minimum_hp_recommended: 4000
+
+# Columns (front ↔ back): 1 Final Empress ↔ Shana, 2 Molrusso EX ↔ Levina EX2, 3 Rocbouquet ↔ Noel, 4 Richard EX ↔ Aviete
+front_line:
+  - position: 1
+    character_id: final-empress
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "3★ AoE Wind (Flame Blast): all allies Fire Technique"
+      - "2★ regen (Moonlight)"
+      - "4★ Fire/Wind/Light (Tri-Attack)"
+      - "EX Galactic Rift (3 uses): all foes, ignores damage reduction"
+      - "Ultimate Crimson Flare: 30% E.Def and Fire/Wind/Light Res down for 6 turns"
+    weapons:
+      - weapon_id: the-scholarkings-omnisophia
+        reason: "Used in the clear. The Hallow tome was suggested as a weaker option"
+    accessories:
+      - accessory_id: blade-of-eternal-hatred
+        reason: "+100k Damage Limit, but Fatal Sentence kills her after 3 counts: start spending 3 BP only on turn 4"
+
+  - position: 2
+    character_id: molrusso-ex
+    role_in_team: buffer
+    is_required: false
+    substitutes: [relm]
+    substitute_notes: "The video's author names Relm as the replacement, a bit short on damage."
+    key_skills_used:
+      - "Ultimate Egg On by Backsurge on turn 3: +100% potency and +100k Damage Limit for one ally"
+      - "EX Whistle: Slimes (from turn 3): 8 Fan hits on all foes, shields on Erhardt"
+      - "Whistle: Green Dragon"
+      - "Sweet Talk (Lantern)"
+      - "Final Frolic"
+    accessories:
+      - accessory_id: gamblers-spirit
+        reason: "Not in the clear. Below ultimate Lv20 it makes sure Egg On is at 200% on turn 3"
+    keepers:
+      - keeper_id: white-gray-cat
+        reason: "Used on turn 2"
+
+  - position: 3
+    character_id: rocbouquet
+    role_in_team: debuffer
+    is_required: true
+    key_skills_used:
+      - "EX at Max Boost on turn 1: -10 shields, enemies miss 2 physical and 2 elemental hits"
+      - "Ultimate Passion Perfume by Backsurge on turn 4"
+      - "4★ priority heal, 3★ AoE Wind, 2★ Dark"
+    accessories:
+      - accessory_id: ediths-brilliant-wings
+        reason: "+200 P.Def and E.Def. Her defense becomes the front row's attack"
+
+  - position: 4
+    character_id: richard-ex
+    role_in_team: primary_dps
+    is_required: true
+    key_skills_used:
+      - "Art of the Polearm's Thunder: at Max Boost it hits twice and ignores damage reduction"
+      - "Nightmare Chimera (Lantern, 300 SP): at Max Boost twice, all weapon weaknesses"
+      - "Aelfric's Liondog: AoE"
+      - "Ultimate at 200%"
+    weapons:
+      - weapon_id: the-traders-disavowal
+        reason: "Used in the clear"
+    accessories:
+      - accessory_id: orb-of-king-dulin
+        alternatives: [cuffs-of-the-family]
+        reason: "+100k Damage Limit. A player with Richard at A0 fixed the missing damage with Bargello's and Hikari's A4"
+
+back_line:
+  - position: 5
+    character_id: shana
+    role_in_team: healer
+    is_required: true
+    key_skills_used:
+      - "EX on turn 2: Undying for 2 turns, +3 BP next turn, +20k Damage Limit"
+      - "Turn 2: sacrificed to Noel right after her EX"
+    accessories:
+      - accessory_id: seamonster-tusk
+        reason: "All enemies -10% Speed for 3 turns"
+    keepers:
+      - keeper_id: chomper
+        reason: "+30% damage for one ally on turn 5"
+
+  - position: 6
+    character_id: levina-ex2
+    role_in_team: breaker
+    is_required: true
+    key_skills_used:
+      - "Lantern passive: the starting front row survives one lethal hit"
+      - "2★ Dagger Fragility and 10% Def down (Vulnerabile)"
+      - "5★ Atk, Dagger and Crit damage buff for all allies at Max Boost (Blade Mastery)"
+      - "Ultimate Dolce Vita by Backsurge on turn 4"
+      - "EX Seduzione on turn 5: both knights are broken; extends Olberic's break"
+
+  - position: 7
+    character_id: noel
+    role_in_team: primary_dps
+    is_required: true
+    substitutes: [auron]
+    substitute_notes: "The video's author accepts Auron instead."
+    key_skills_used:
+      - "Latent Power: Law of Absorption on Shana, turn 2, Max Boost"
+      - "+30% P.Atk and physical damage (Heat Hand)"
+      - "Salamander Claw on Erhardt"
+      - "Ultimate Red Drake Wave on turn 6 (8.16M, the biggest hit of the clear)"
+    accessories:
+      - accessory_id: remnants-of-a-dark-desire
+        reason: "Used in the clear"
+
+  - position: 8
+    character_id: aviete
+    role_in_team: buffer
+    is_required: true
+    key_skills_used:
+      - "Ultimate by Backsurge on turns 1 and 3"
+      - "EX on turn 2: all allies +100% ultimate gauge and +15% stats"
+    accessories:
+      - accessory_id: tangleweb
+        reason: "All enemies -20% Speed for 3 turns"
+      - accessory_id: brilliant-tacticians-medal
+        reason: "All enemies -15% E.Def for 6 turns"
+      - accessory_id: stamp-of-compassion
+
+buff_stacking:
+  - buff_type: "Potency (no stacking, highest counts)"
+    sources: ["aviete Overcharge 50% (turns 1 and 3)", "molrusso-ex Egg On 100%", "rocbouquet ultimate 100%", "richard-ex 100% at full HP"]
+    timing: "Egg On for Crimson Flare on turn 3, Passion Perfume on turn 4"
+  - buff_type: "Damage Limit"
+    sources: ["rocbouquet passive +100k", "rocbouquet ultimate +100k (3T)", "aviete +50k (3T) and +50k at 9 Reverence", "shana EX +20k", "noel Lantern +750k (self)"]
+    timing: "All active for turns 4-6"
+
+turn_plan:
+  - turn_range: "1"
+    phase: setup
+    actions:
+      - "Final Empress -> Flame Blast, boosted"
+      - "Molrusso EX -> Attack"
+      - "Rocbouquet -> EX at Max Boost"
+      - "Richard EX -> Aelfric's Liondog"
+      - "Aviete (back) -> Ultimate by Backsurge"
+    notes: "Levina's ward keeps the front row alive. Restart if anyone is paralyzed or dead."
+  - turn_range: "2"
+    phase: setup
+    actions:
+      - "Col 1: swap Shana in -> EX at Max Boost (Undying for 2 turns)"
+      - "Col 2: swap Levina in -> Vulnerabile; Molrusso's keeper"
+      - "Col 3: swap Noel in -> Latent Power, Law of Absorption on Shana at Max Boost"
+      - "Col 4: swap Aviete in -> EX at Max Boost (+100% gauge for everyone)"
+    notes: "Shana has to act before Noel. Both knights were at 28 shields at the start of turn 3."
+  - turn_range: "3"
+    phase: break_push
+    actions:
+      - "Col 1: Final Empress -> Crimson Flare on Olberic"
+      - "Col 2: Levina -> Blade Mastery at Max Boost; Molrusso (back) -> Egg On by Backsurge on Final Empress"
+      - "Col 3: Noel -> +30% Atk buff, boosted"
+      - "Col 4: swap Richard in -> Art of the Polearm's Thunder at Max Boost; Aviete (back) -> second Ultimate by Backsurge"
+  - turn_range: "4"
+    phase: burst
+    actions:
+      - "Divine beast Lykaon first"
+      - "Col 1: Final Empress -> EX at Max Boost"
+      - "Col 2: swap Molrusso in -> EX at Max Boost; Levina (back) -> Ultimate by Backsurge"
+      - "Col 3: Noel -> Salamander Claw at Max Boost on Erhardt; Rocbouquet (back) -> Ultimate by Backsurge"
+      - "Col 4: Richard -> Nightmare Chimera at Max Boost on Erhardt"
+    notes: "Both knights break this turn."
+  - turn_range: "5"
+    phase: burst
+    actions:
+      - "Col 2: swap Levina in -> EX Seduzione on Olberic"
+      - "Col 1: Final Empress -> EX at Max Boost, with Chomper's +30% damage"
+      - "Col 3: Noel -> Salamander Claw on Erhardt"
+      - "Col 4: Richard -> Nightmare Chimera at Max Boost on Erhardt"
+    notes: "Erhardt has to die here. If he survives, Olberic keeps his damage reduction: go to the fallback."
+  - turn_range: "6"
+    phase: burst
+    actions:
+      - "Col 2: swap Molrusso in -> Whistle: Green Dragon"
+      - "Col 3: Noel -> Red Drake Wave at 200%"
+      - "Col 4: Richard -> Ultimate at 200%"
+      - "Col 1: Final Empress -> third EX at Max Boost"
+  - turn_range: "7+ (fallback)"
+    phase: recovery
+    actions:
+      - "Erhardt dead: only Olberic is left, without damage reduction. Heal, rebuild gauges, break him again (Dagger, Bow, Wind)"
+      - "Erhardt alive with little HP: finish him first, before attacking Olberic"
+    notes: "Not part of the source clear. Other clears won with two or more breaks in 8 to 11 turns."
+
+why_it_works: |
+  Levina's ward covers turn 1 and Shana's Undying turns 2-3, so the team can spend three turns on buffs and shields.
+  Empress's EX hits both knights and ignores Olberic's damage reduction, while Noel and Richard kill Erhardt. Once he is
+  dead, everyone can hit Olberic during the extra break turn.
+
+key_synergies:
+  - "Shana's EX, then Noel absorbs her: Undying, +3 BP and Law of Absorption in one turn"
+  - "Aviete's EX fills every gauge by 100%: Egg On, Passion Perfume and Dolce Vita all reach Backsurge"
+  - "Empress's follow-ups trigger on every weakness hit by the front row"
+
+risks_and_recovery:
+  - "Risk: thin damage margin. A player without the Dreadwrought weapons left Erhardt at about 20% at first"
+  - "Risk: Final Empress dies to Fatal Sentence if the fight goes past turn 6 with Blade of Eternal Hatred"
+  - "Recovery: with Erhardt dead, play for a second break"
+
+verified: false
+author: community
+source_url: "https://www.youtube.com/watch?v=O1xsWnrenxI"
+data_confidence: theoretical
+last_updated: "2027-01-01"

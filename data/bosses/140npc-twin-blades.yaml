@@ -1,0 +1,171 @@
+# Lv140 NPC: Erhardt & Olberic (双璧の騎士), side story "Twin Blades"
+# Also in the Adversary Log as "Erhardt" Rank 1. This file covers that Lv140 fight, not the EX ranks.
+
+id: 140npc-twin-blades
+display_name: "Erhardt & Olberic (Lv140 NPC: Twin Blades)"
+display_name_jp: "双璧の騎士（エアハルト＆オルベリク）"
+content_type: npc_battle
+difficulty: extreme
+level: 140
+location: "Side story Twin Blades, available after The Unchosen One Chapter 1. Refight: Adversary Log, Erhardt Rank 1"
+
+actions_per_turn: 3  # Erhardt; Olberic starts with 1
+
+# Top-level stats = Olberic (dies last in most clears). Per-knight data is under enemies.
+hp: 88000000
+shield_count: 50
+speed: 555
+p_def: 2526
+e_def: 2526
+
+enemies:
+  - name: "Erhardt"
+    name_jp: "エアハルト"
+    is_main_target: false
+    hp: 66000000
+    shield_count: 38
+    speed: 687
+    p_def: 2487
+    e_def: 2487
+    weaknesses:
+      weapons: [polearm, fan]
+      elements: [lightning]
+    notes: |
+      KILL FIRST. 3 actions per turn, many of them multi-hit. His full-BP attack is 10 random hits.
+      P.Atk and E.Atk 2,514. Olberic covers him while standing.
+  - name: "Olberic"
+    name_jp: "オルベリク"
+    is_main_target: true
+    hp: 88000000
+    shield_count: 50
+    speed: 555
+    p_def: 2526
+    e_def: 2526
+    weaknesses:
+      weapons: [dagger, bow]
+      elements: [wind]
+    notes: |
+      BREAK FIRST. Covers Erhardt and reduces nearly all damage to 1 while Erhardt lives, except from skills that
+      ignore damage reduction. His full-BP attack kills one front-row unit (turn 5). P.Atk and E.Atk 3,100.
+
+mechanics:
+  - name: "Damage reduction (Olberic)"
+    mechanic_type: passive
+    trigger: "Always, until Erhardt dies"
+    target: self
+    effects:
+      - "Most hits on Olberic do 1 damage"
+      - "Skills that ignore damage reduction work normally"
+    threat_level: critical
+    counter_strategy: |
+      Either kill Erhardt first, or hit Olberic with skills whose text says "ignores damage reductions": Final Empress
+      EX, Yuna's Anima, Richard EX's Art of the Polearm's Thunder at Max Boost, most of Auron's attacks, Final
+      Emperor's glimmered Bonecrusher, Noel's two basic Dagger skills and his EX. Noel's Salamander Claw and Red Drake
+      Wave do NOT ignore it: use them on Erhardt, or on Olberic after Erhardt is dead.
+
+  - name: "Cover"
+    mechanic_type: other
+    trigger: "While Olberic is standing"
+    target: single
+    effects: ["Olberic takes hits aimed at Erhardt"]
+    threat_level: high
+    counter_strategy: "Break Olberic first. Then Erhardt can be hit."
+
+  - name: "Turn 3 nuke"
+    mechanic_type: attack
+    trigger: "Turn 3 (player report)"
+    target: front_row
+    effects: ["Very heavy damage"]
+    threat_level: critical
+    counter_strategy: "Undying on turns 2-3 (Shana's EX on turn 2)."
+
+  - name: "Full-BP attacks"
+    mechanic_type: ultimate
+    trigger: "Olberic: turn 5 if he isn't broken. Erhardt: at full BP"
+    target: single
+    effects:
+      - "Olberic: lethal damage to one front-row unit"
+      - "Erhardt: 10 random hits"
+    threat_level: critical
+    counter_strategy: "Break both by turn 4. The divine beast Lykaon helps with the last shields (Game8)."
+
+  - name: "Forced swap"
+    mechanic_type: attack
+    trigger: "Sometimes, one random unit"
+    target: single
+    effects: ["Swaps the target with its back-row partner"]
+    threat_level: medium
+    counter_strategy: "Check the rows before every command. One clear uses a provoke and dodge accessory on Aviete to avoid it."
+
+  - name: "Lightning AoE with paralysis"
+    mechanic_type: debuff_party
+    trigger: "Olberic, turn 1 seen"
+    target: front_row
+    effects: ["Lightning damage, can paralyze"]
+    threat_level: medium
+    counter_strategy: "Rocbouquet's EX on turn 1 makes him miss it (player report). Paralyzed on turn 1 anyway: restart."
+
+critical_turns:
+  - turn: 1
+    event: "Erhardt acts three times before most of the party"
+    required_action: "Levina EX2's Misfortune Ward (survives one lethal hit), or barriers and Undying"
+  - turn: 3
+    event: "Heavy nuke"
+    required_action: "Undying still active from turn 2"
+  - turn: 5
+    event: "Olberic's lethal attack"
+    required_action: "Have him broken"
+
+required_roles:
+  - role: dps
+    priority: required
+    reason: "154M HP in total, and each knight needs different weaknesses"
+  - role: breaker
+    priority: required
+    reason: "88 shields in total, best removed by turn 4"
+  - role: healer
+    priority: required
+    reason: "Undying or a lethal-hit ward on turns 1-3"
+
+required_capabilities:
+  - "Damage that ignores damage reduction, for Olberic"
+  - "Single-target Polearm, Fan or Lightning damage for Erhardt, or a unit that hits all weapon weaknesses"
+  - "Break extension (Levina EX2) for a one-break clear"
+
+recommended_weakness_coverage: [polearm, fan, lightning, dagger, bow, wind]
+
+general_strategy: |
+  Order in most clears: break both, kill Erhardt, then kill Olberic. Once Erhardt dies, Olberic loses his damage
+  reduction (Game8, r/OctopathCotC). Nothing in the watched clears healed the knights, so damage from one break counts
+  toward the next.
+
+  ONE BREAK (5-6 turns): break on turn 4, extend it with Levina EX2, win on turn 6. Needs about 50M damage per turn for
+  three turns. Felo507's GL clear without Mydia EX or gacha A4 accessories did 53.5M in its best turn.
+  SEVERAL BREAKS (7-11 turns): kill Erhardt in the first break, survive Olberic alone, break him again. One JP clear did
+  this in 11 turns at A0 with free accessories and unmodified gear.
+
+  Hard by any standard: in JP, 1,296 of 50,228 attempts were wins (2.58%, official figures, October 2026).
+
+  EXAMPLE TEAM: 140npc-twin-blades-empress-richard.
+
+common_mistakes:
+  - "Salamander Claw or Red Drake Wave on Olberic while Erhardt lives: 1 damage"
+  - "Attacking Erhardt while Olberic is standing and covering him"
+  - "No Undying or ward on turns 1-3"
+  - "Olberic still unbroken on turn 5"
+  - "Not killing Erhardt inside the first break"
+
+data_confidence: verified
+data_source: |
+  HP, shields, attack, defense, speed, weaknesses: community sheet screenshot, https://www.reddit.com/r/OctopathCotC/comments/1y1gk71/need_help_with_lvl_140_npc/
+  Mechanics, shields, weaknesses: https://game8.jp/octopathtraveler-sp/784282
+  GL clear without Mydia EX (6 turns): https://www.youtube.com/watch?v=O1xsWnrenxI
+  JP clear with several breaks (11 turns): https://www.youtube.com/watch?v=vPx8ZzB6k-0
+  GL physical clear (8 turns): https://www.youtube.com/watch?v=BDsCVydqYiM
+  Free-accessory clears with Mydia EX: https://forum.gamer.com.tw/C.php?bsn=36225&snA=3930
+  JP win rate: https://game8.jp/octopathtraveler-sp/833724
+data_notes: |
+  Some posts read "88 million" as the total. The stat sheet lists 66M for Erhardt and 88M for Olberic.
+  One JP turn chart (octopath.mimoza.jp) lists 60 shields for Olberic; the sheet, Game8 and a JP screenshot show 50.
+  No NiaDB enemy page was found (2027-01-01).
+last_updated: "2027-01-01"
