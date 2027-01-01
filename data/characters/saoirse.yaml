@@ -51,7 +51,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "A | 9.7"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   unlock_tier: Initial
@@ -153,6 +153,14 @@ skills:
   - 'Act faster during turn and force a Single Foe to always receive critical damage (turns: 1/2/4/6 /Shorter turn counts overwritten/Elemental attacks need to have critical damage enabled to hit critically).'
   upgrades:
   - 'Lv.2: Act faster during turn, force a Single Foe to always receive critical damage (turns: 1/2/4/6 /Shorter turn counts overwritten/Elemental attacks need to have critical damage enabled to hit critically) and lower their Phys. Atk and Elem. Atk. by 15% (turns: 2/3/5/7).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: heal
+  target: self
+  effects:
+  - "Grant self a buff to perform the following action 1-6 times at the start at the start of the turn: \nFront Row HP Heal (130 Heal Strength) and SP Heal (25% of target's Max SP).\nIf self has \"Succor\" also heal 1 BP, fill Special gauge by 25%, and grant the Front Row an HP Barrier equal to 25% of own max HP."
+  ex_trigger: Turn 2 Onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Refreshing Reed
   skill_type: buff
@@ -217,5 +225,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

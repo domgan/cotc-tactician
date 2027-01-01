@@ -70,7 +70,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "B | 9.6-9.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Blizzard (Single)
@@ -182,6 +182,16 @@ skills:
   effects:
   - 'After 2 turns this skill is used, and every 3 turns afterward, trigger a continued effect at the end of the turn (times: 1/2/3/4).'
   - 'Continued effect: Restore HP of Entire Front Row by 100%, SP by 50% and 3 BP.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - light
+  target: aoe
+  effects:
+  - 3x AoE Light + Frontrow 100% One-time damage reduction (3x 80 Power)
+  ex_trigger: Turn 6 onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Holy Mist
   skill_type: buff
@@ -226,6 +236,6 @@ a4_accessory:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis from YouTube tutorial noting underwhelming cleric role and future replacement"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

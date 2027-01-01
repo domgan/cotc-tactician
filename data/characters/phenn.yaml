@@ -148,7 +148,7 @@ buff_categories:
       value: 100
       source_skill: "Ultimate (Warriors/Apothecaries/Hunters/Clerics potency up)"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Sweeping Sturdy Shot
@@ -267,6 +267,16 @@ skills:
   power: 5x65
   effects:
   - 'Deal Phys. Bow damage to All Foes 5 time(s) (potency: 5x65), lower their Bow Res. by 15% (turns: 2) and gain 3 “Heart of Resilience” Points.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - bow
+  target: single_enemy
+  effects:
+  - 4x Single-Target Bow. With an HP Barrier active, doublecast this skill (4~8x65-110 Power)
+  ex_trigger: Turn 2 Onward
+  notes: 'Uses: 2'
 - skill_category: special
   skill_type: utility
   damage_types:
@@ -307,5 +317,5 @@ passives:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Kit: Notion Character Index export (pre-release text, no names/SP). A4 name, auto-battle priorities: NiaDB https://meowdb.com/db/octopath-traveler-cotc/characters/phenn. Strategy: Reddit (June 2026)"
-last_updated: '2026-10-31'
+data_source: "Kit: Notion Character Index export (pre-release text, no names/SP). A4 name, auto-battle priorities: NiaDB https://meowdb.com/db/octopath-traveler-cotc/characters/phenn. Strategy: Reddit (June 2026); EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

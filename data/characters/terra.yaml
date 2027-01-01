@@ -63,7 +63,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "A | 9.7"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Cure (Front/All)
@@ -207,6 +207,19 @@ skills:
   effects:
   - 'Restore HP of All Allies (potency: 65-155 based on Boost Lv.).'
   - 'Restore own SP (amount: 25%-100% of max SP based on Boost Lv.), increase the uses of Self’s Ultimate Technique and EX skill by 1 and fill the Ultimate Technique gauge by 25%-100% based on Boost Lv. *Can be used 3 times per battle.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - fire
+  - wind
+  target: self
+  effects:
+  - 'Self 20% Elem. Atk. Up, +100,000 Damage Limit for 3-6 turns, and 1-4 "Magitek Points" based off Boost Lv.
+
+    Then perform a 4x AoE Fire (4x 60-90 Power) that also hits Wind Weakness, inflicts 15% Fire Resistance Down and raises the debuff limit for Active Fire Resistance Down Debuffs to 50% for 2-5 turns.'
+  ex_trigger: When in "Magitek Knight"
+  notes: 'Uses: 3'
 - skill_category: special
   name: Ultima
   skill_type: utility
@@ -274,5 +287,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

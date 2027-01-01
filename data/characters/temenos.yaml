@@ -75,7 +75,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "B (6.99 - 6.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Heaven’s Light
@@ -193,6 +193,16 @@ skills:
   - '*Can be used 2 times per battle.'
   upgrades:
   - 'Lv.2: Grant Entire Front Row automatic revival (recovery amount: 25%-100% of max HP based on Boost Lv.). Triggers immediately if incapacitated (count does not increase when stacked) and grant a HP barrier (amount: 20% of user’s max HP/Does not stack). *Can be used 2 times per battle.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - light
+  target: aoe
+  effects:
+  - 1x AoE Light (1x 630 Power), this skill gains an additional 50,000 Damage Limit Up
+  ex_trigger: Turn 3 onwards
+  notes: 'Uses: 3'
 - skill_category: special
   name: The Flamebringer’s Power
   skill_type: buff
@@ -250,6 +260,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis from YouTube tutorial noting disappointing kit and low tier status"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

@@ -56,7 +56,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 gl_tier: "S (9.49 - 8.50)"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Double Burst
@@ -191,6 +191,21 @@ skills:
   effects:
   - 'Cast a countdown on Self (count: 6/5/4/3).'
   - 'Once the countdown ends, raise Phys. Atk., Phys. Def., Elem. Atk., Elem. Def., Critical and Speed of All Allies by 30% (turns: 2) and restore their BP by 1.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - fire
+  - ice
+  - lightning
+  - wind
+  - light
+  - dark
+  target: aoe
+  effects:
+  - AoE Fire/Ice/Lightning/Wind/Light/Dark Weakness Implant and 1x AoE Fire/Ice/Lightning/Wind/Light/Dark (1x 40~65 Power)
+  ex_trigger: Usable until Turn 6
+  notes: 'Uses: 2'
 - skill_category: special
   name: Prismatic Pirouette
   skill_type: debuff
@@ -263,5 +278,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

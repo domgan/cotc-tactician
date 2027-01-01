@@ -53,7 +53,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "B | 9.6-9.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Wild Celestial Slash
@@ -180,6 +180,20 @@ skills:
   power: '180, turns: 2-5 based on Boost Lv.'
   effects:
   - 'From the turn after this skill is used, deal Phys. Sword damage to All Foes once per turn before some allies act (potency: 180, turns: 2-5 based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - sword
+  target: aoe
+  effects:
+  - '6x AoE Sword (6x 35-55 Power), inflicts "Half Effect of Stat Up Buffs" for 2 turns.
+
+    If self doesn''t have "Shintou Seisou", grant self "Shiyou Stance" for 2 turns.
+
+    When in Shiyou Stance: This attack ignores Phys. Def./Elem. Def. Buffs, Damage Reduction effects, and gains +100,000 Damage Limit.'
+  ex_trigger: After using Special
+  notes: 'Uses: 2'
 - skill_category: special
   name: Momentary Moonlight
   skill_type: heal
@@ -241,5 +255,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

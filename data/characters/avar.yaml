@@ -54,7 +54,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "A | 9.7"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   unlock_tier: Initial
@@ -171,6 +171,18 @@ skills:
   - Damage Limit this skill is increased by 100,000.
   upgrades:
   - 'Lv.2: Deal Phys. Axe damage to Single Foe (potency: 530). Damage Limit of this skill is increased by 200,000.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - axe
+  target: self
+  effects:
+  - 'Grant self +1 Shield Damage when hitting Axe Weakness for 3-6 turns and +100,000 Damage Limit for 3-6 turns based off Boost Lv.
+
+    Then do a 1x AoE Axe (1x 260-450 Power)'
+  ex_trigger: Turn 2 Onwards
+  notes: 'Uses: 1'
 - skill_category: special
   name: Overflowing Rebellious Intentions
   skill_type: buff
@@ -228,5 +240,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

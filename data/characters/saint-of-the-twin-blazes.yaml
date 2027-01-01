@@ -53,7 +53,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S+ | 9.9"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   unlock_tier: Initial
@@ -180,6 +180,20 @@ skills:
   - 'At Max Boost: Also restore 1 BP of Entire Front Row except Self.'
   upgrades:
   - 'Lv.2: Deal Phys. Sword damage to Single Foe (potency: 260). Exploits Fire, Light and Dark weaknesses (damage calculation based on Phys. Sword damage). When consuming 2 BP or more: Also lower their Sword Res. by 20% (turns: 2) and raise the limit of Sword Res. reductions from battle skills on them to 50%. At Max Boost: Also restore 1 BP of Entire Front Row except Self.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - 'Self 100-200% Potency Up for 2 turns (doesn''t stack with similar sources) + Consume 20% of own Max SP (up to 3 times) to grant the following effects to all allies:
+
+    20% SP consumed: +100,000 Damage Limit
+
+    40% SP consumed: Sacred Flame''s Blessing for 1 turn
+
+    60% SP consumed: Undying for 2 turns.'
+  ex_trigger: None
+  notes: 'Uses: 2'
 - skill_category: special
   name: Demon Blade Fisteralda
   skill_type: utility
@@ -243,5 +257,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

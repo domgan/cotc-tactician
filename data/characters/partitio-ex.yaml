@@ -84,7 +84,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "B | 9.6-9.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Jackal Punch
@@ -219,6 +219,14 @@ skills:
   - 'Raise Dagger damage of Self by 30% and Damage Limit by 30,000 (turns: 3/4/5/6).'
   upgrades:
   - 'Lv.2: Raise Dagger damage of Self by 30%, Damage Limit by 100,000 and gain Fighting Spirit (turns: 3/4/5/6).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: heal
+  target: self
+  effects:
+  - Self Heal 5 BP then grant self 150% Potency Up and +100,000 Damage Limit for 3-6 turns based off Boost Lv.
+  ex_trigger: Self has "Legend"
+  notes: 'Uses: 2'
 - skill_category: special
   name: Martial Aura
   skill_type: buff
@@ -287,5 +295,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

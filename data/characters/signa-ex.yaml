@@ -70,7 +70,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "A | 9.7"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Mercurial Thrust
@@ -192,6 +192,14 @@ skills:
   - 'Deal Phys. Axe damage to Single Foe (potency: 230/260/300/400).'
   upgrades:
   - 'Lv.2: Deal Phys. Axe damage to Single Foe (potency: 230/260/300/400).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: utility
+  target: self
+  effects:
+  - 1x Single Target Axe (1x 630-1000 Power), this attack has +300,000 Damage Limit. Also uses 300 SP to reuse this skill.
+  ex_trigger: Self has "Determination"
+  notes: 'Uses: 2'
 - skill_category: special
   name: Resolve to Vanquish Evil
   skill_type: buff
@@ -261,5 +269,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

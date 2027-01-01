@@ -53,7 +53,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "S (9.49 - 8.50)"
 jp_tier: "B | 9.6-9.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Double Break
@@ -173,6 +173,16 @@ skills:
   - Lower Shield Points even when not striking weak points.
   upgrades:
   - 'Lv.2: Act faster during turn and deal Phys. Dagger damage to Single Foe (potency: 260/290/340/450), grant a Dagger weakness (times: 3/4/5/6) and lower their Dagger Res. by 15% (turns: 2-5 based on Boost Lv.). Lower Shield Points even when not striking weak points.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: all_allies
+  effects:
+  - "All Allies 20% Phys. Atk. Up and 20% Critical Damage Up for 2-5 turns, based on Boost Lv.\n     If target is a Thief, also grant Guaranteed Crit for 2 turns\n     Also inflict AoE Dagger Weakness Implant for 3-6 hits, based on Boost Lv."
+  ex_trigger: After using Special
+  notes: 'Uses: 1'
 - skill_category: special
   name: Ritorsione di Orfano
   skill_type: debuff
@@ -225,8 +235,8 @@ unique_mechanics:
 
 # Metadata
 data_confidence: complete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 
 # Usage Strategy Notes (from YouTube tutorial)
 usage_strategy: |

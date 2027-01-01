@@ -70,7 +70,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "S (9.49 - 8.50)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Sacred Blaze Multi-slash
@@ -198,6 +198,18 @@ skills:
   - '*Can be used once per battle.'
   upgrades:
   - 'Upgraded: Lv. 2 (Enhancement is applied on an adjusted skill with respect to JP).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - sword
+  - fire
+  - light
+  target: single_enemy
+  effects:
+  - 6~11x single-target Sword, also hit Fire and Light weaknesses, hits based on Boost Lv. (6~11x 100 Power)
+  ex_trigger: Turn 3 Onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Sacred Blaze Legacy
   skill_type: utility
@@ -259,6 +271,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis from YouTube tutorial noting best fire warrior status and BP management capabilities"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

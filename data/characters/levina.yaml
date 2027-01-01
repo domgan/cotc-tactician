@@ -54,7 +54,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "C (5.99 - 5.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Maelstrom (Single)
@@ -175,6 +175,14 @@ skills:
   - 'Impart All Allies with Elem. Atk. Up 15% (turns: 2-5 based on Boost Lv.) and lower Elem. Def. of All Foes by 15% (turns: 2-5 based on Boost Lv.).'
   upgrades:
   - 'Lv.2: Raise Elem. Atk. and Wind damage of All Allies by 15% (turns: 2-5 based on Boost Lv.) and lower Elem. Def. of All Foes by 15% (turns: 2-5 based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - Self Guaranteed Crit and 100000 Damage Limit Up for 3-6 turns, based on Boost Lv.
+  ex_trigger: Turn 6 onwards
+  notes: 'Uses: 1'
 - skill_category: special
   name: Electric Tornado
   skill_type: utility
@@ -233,5 +241,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

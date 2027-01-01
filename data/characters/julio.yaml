@@ -61,7 +61,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "H | <7.0"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Icewind (Single)
@@ -123,6 +123,16 @@ skills:
   target: self
   effects:
   - 'Impart Self with Elem. Atk. Up 30% and raise Ice damage by 30% (turns: 3-6 based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - ice
+  target: random
+  effects:
+  - 4x random-target Ice (4x 85 Power)
+  ex_trigger: Turn 5 onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Red Valley Ice Blast
   skill_type: debuff
@@ -176,5 +186,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

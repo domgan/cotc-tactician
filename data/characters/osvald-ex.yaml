@@ -52,7 +52,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "A | 9.7"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Resentment (Single)
@@ -180,6 +180,17 @@ skills:
   effects:
   - 'Deal Elem. Dark damage to All Foes 3 time(s) (potency: 3x80) and lower their Elem. Def. by 15% (turns: 2).'
   - Exploits Light weakness (damage calculation based on Elem. Dark attack).
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - dark
+  - light
+  target: aoe
+  effects:
+  - 5x AoE Dark (5x 40-65 Power) also hits Light Weakness and reduces cooldown on Latent Power by 2 turns.
+  ex_trigger: An enemy has "Rancor"
+  notes: 'Uses: 2'
 - skill_category: special
   name: Consumating Rancor
   skill_type: debuff
@@ -244,6 +255,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 gl_tier: A (8.49 - 7.00)

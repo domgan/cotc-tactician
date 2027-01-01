@@ -60,7 +60,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "B | 9.6-9.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Thunder Slash
@@ -194,6 +194,18 @@ skills:
   - 'Deal Phys. Sword damage to Random Foe 4 time(s) (potency: 4x45) and grant Lion’s Pride to Entire Front Row.'
   - Exploits Lightning and Light weaknesses (damage calculation based on Phys. Sword attack).
   - With 6 allies with Lion’s Pride, attack count becomes 6.
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - sword
+  - lightning
+  - light
+  target: aoe
+  effects:
+  - 10x AoE Sword (10x 5-20 Power) also hits Lightning and Light Weaknesses. Power x2 if 8 allies have "Lion".
+  ex_trigger: Self has "Lion"
+  notes: 'Uses: 1'
 - skill_category: special
   name: 'Secret Sword: Thunderclap Skyfang'
   skill_type: utility
@@ -269,5 +281,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

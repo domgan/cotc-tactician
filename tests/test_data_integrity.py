@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 from src.data_loader import DataLoader
-from src.models import Character
+from src.models import Character, SkillCategory
 from src.team_guide import load_reference
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -48,6 +48,16 @@ def test_team_bosses_exist(data):
     _, bosses, teams = data
     missing = {t.id: t.boss_id for t in teams.values() if t.boss_id and t.boss_id not in bosses}
     assert not missing
+
+
+def test_every_kit_has_an_ex_skill(data):
+    characters, _, _ = data
+    missing = [
+        c.id
+        for c in characters.values()
+        if c.skills and not any(s.skill_category == SkillCategory.EX for s in c.skills)
+    ]
+    assert missing == [], "run: scripts/import_character_index.py missing-ex"
 
 
 def test_boss_entry_rules_are_possible(data):

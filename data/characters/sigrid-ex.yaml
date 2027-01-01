@@ -65,7 +65,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "F+ | 8.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Repeated Thrust
@@ -197,6 +197,18 @@ skills:
   power: 4x45
   effects:
   - 'Deal Phys. Polearm damage to Random Foe 4 time(s) (potency: 4x45).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - polearm
+  - sword
+  - fire
+  target: single_enemy
+  effects:
+  - "3x Single-Target Polearm, also hits Sword and Fire Weaknesses (3x 150-260 Power), power x1.2 if target is combusted. \nThis skill has +50,000 Damage Limit"
+  ex_trigger: Turn 3 Onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Fourfold Tranquility
   skill_type: utility
@@ -249,6 +261,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 gl_tier: C (5.99 - 5.00)

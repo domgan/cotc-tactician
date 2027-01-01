@@ -41,6 +41,9 @@ def audit_character(data: dict) -> Counter:
         counts["truncated_effects"] += sum(
             1 for t in texts if t and TRUNCATED_ENDING.search(t.strip().rstrip("."))
         )
+    counts["no_ex_skill"] += bool(skills) and not any(
+        s.get("skill_category") == "ex" for s in skills
+    )
     counts["empty_roles"] += not data.get("roles")
     counts["no_buff_categories"] += not (
         data.get("buff_categories") or data.get("debuff_categories")
@@ -138,6 +141,7 @@ def main() -> int:
     for key in (
         "junk_name_skills",
         "truncated_effects",
+        "no_ex_skill",
         "empty_roles",
         "no_buff_categories",
         "no_tank_type",

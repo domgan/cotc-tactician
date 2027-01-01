@@ -57,7 +57,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "E | 9.0"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Peerless Strike
@@ -169,6 +169,18 @@ skills:
   target: front_row
   effects:
   - 'Raise Polearm, Axe and Tome damage of Entire Front Row by 15% (turns: 2-5 based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - polearm
+  - axe
+  - tome
+  target: aoe
+  effects:
+  - 4x AoE Polearm, also hits Axe/Tome weakness, inflict 15% Polearm/Axe/Tome Res Down for 2 turns (4x 45 Power)
+  ex_trigger: After using Special
+  notes: 'Uses: 2'
 - skill_category: special
   name: Sharpened Focus
   skill_type: utility
@@ -217,5 +229,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

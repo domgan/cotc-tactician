@@ -53,7 +53,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 
 # Tier ratings (from community)
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Alluring Dance
@@ -179,6 +179,16 @@ skills:
   effects:
   - 'Deal Phys. Fan damage to All Foes 4 time(s) (potency: 4x45/4x55/4x65/4x90).'
   - 'With 9 Seduction Points: Consume 3 points to attack 6 times instead.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - fan
+  target: single_enemy
+  effects:
+  - 5x Single-target Fan with 50,000 Damage Limit Up (5x140 Power), Inflicts Enchant for 2 turns
+  ex_trigger: Self has 6+ Seduction Stacks
+  notes: 'Uses: 2'
 - skill_category: special
   name: Ventaglio Letale
   skill_type: debuff
@@ -233,5 +243,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

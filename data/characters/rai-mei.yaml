@@ -56,7 +56,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "B | 9.6-9.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Trifold Spear
@@ -186,6 +186,17 @@ skills:
   - 'Also raise Lightning damage of Entire Front Row by 20% (turns: 2).'
   upgrades:
   - 'Lv.2: Deal Elem. Lightning damage to All Foes 3 time(s) (potency: 3x65/3x75/3x90/3x115). Exploits Sword weaknesses (damage calculation based on Elem. Lightning attack). Also raise Lightning damage of All Allies by 20% (turns: 2).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - lightning
+  target: aoe
+  effects:
+  - "[Priority] 4x AoE Lightning (4x 45-80 Power)\n When spending 1+ BP: Grant all allies 50% Potency Up for 5 turns (Cannot be extended or stacked)\n When spending 2+ BP: Grant all allies +30,000 Damage Limit Up for 5 turns\n When Spending 3 BP: Grant all allies Guaranteed Critical Hits for 2 turns."
+  priority: true
+  ex_trigger: Turn 2 Onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: White Lightning
   skill_type: debuff
@@ -252,8 +263,8 @@ unique_mechanics:
 
 # Metadata
 data_confidence: complete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 
 # Usage Strategy Notes (from YouTube tutorial)
 usage_strategy: |

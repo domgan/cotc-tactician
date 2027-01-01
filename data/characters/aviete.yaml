@@ -112,7 +112,7 @@ skill_overrides:
     name: "Advent of the Divine"
     sp_cost: 97
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Heal More (Single)
@@ -254,6 +254,16 @@ skills:
   - Exploits Ice, Lightning, Wind, Light and Dark weaknesses (damage calculation based on Elem. Fire attack).
   upgrades:
   - 'Lv.2: Deal Elem. Fire damage to Single Foe 3 time(s) (potency: 3x110/3x120/3x140/3x180). Exploits Ice, Lightning, Wind, Light and Dark weakness (damage calculation based on Elem. Fire attack) and is enhanced with Reverence Points: ·6+: Also raise Phys. Atk., Phys. Def., Elem. Atk. and Elem. Def. of Entire Front Row by 10% (turns: 2).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: heal
+  target: all_allies
+  effects:
+  - 'Grant all allies 15% Phys. Atk./Elem. Atk./Phys. Def./Elem. Def. Up for 2-5 turns based off Boost Lv and heal their Ultimate Technique gauge by 100%.
+
+    Also restores 1 usage of Divine Beasts.'
+  ex_trigger: Self has 3+ "Reverence Points"
+  notes: 'Uses: 1'
 - skill_category: special
   name: Sacred Tree’s Grace
   skill_type: heal
@@ -316,5 +326,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: complete
-data_source: "Community spreadsheet CSV export + Urshiko YouTube review"
-last_updated: '2026-06-12'
+data_source: "Community spreadsheet CSV export + Urshiko YouTube review; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

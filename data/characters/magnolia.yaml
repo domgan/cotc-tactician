@@ -69,7 +69,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Moon Edge
@@ -200,6 +200,18 @@ skills:
   effects:
   - 'Deal Elem. Lightning damage to All Foes 3 time(s) (potency: 3x80).'
   - 'If the target has Speed Down, have a moderate chance to inflict paralysis (turns: 2).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - '2x single-target Polearm, restore SP equal to 1% of damage dealt, power x2 if target has not acted this turn (2x 115-200 Power)
+
+    Set Latent Power Cooldown to 0, and this skill gains an addition 100,000 Damage Limit Up'
+  ex_trigger: Enemy has Spd Down debuff
+  notes: 'Uses: 2'
 - skill_category: special
   name: Starlight Moon
   skill_type: debuff
@@ -254,6 +266,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis from YouTube tutorial including polearm meta start and 100% potency up mechanics"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

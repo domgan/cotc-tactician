@@ -71,7 +71,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "C (5.99 - 5.00)"
 jp_tier: "F+ | 8.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Fourfold Slash
@@ -188,6 +188,16 @@ skills:
   effects:
   - 'Deal Phys. Sword damage to Random Foe 4 time(s) (potency: 4x65) and intimidate the target with every attack (turns: 2).'
   - Attack count becomes 8 at Max Boost.
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - sword
+  target: single_enemy
+  effects:
+  - "1x single-target Sword, This skill has a bonus 100,000 Damage Limit Up (1x 140~300 Power)\n     If Boost MAX, remove 1 BP from each ally excluding self to increase this ability's damage by up to 4.5x"
+  ex_trigger: Enemy has "Intimidate"
+  notes: 'Uses: 1'
 - skill_category: special
   name: The Thunderblade’s Brutality
   skill_type: utility
@@ -242,6 +252,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis focusing on his role as standard lightning warrior with auto-revive and high hit count attacks"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

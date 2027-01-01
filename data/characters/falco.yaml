@@ -70,7 +70,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "C (5.99 - 5.00)"
 jp_tier: "E | 9.0"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Shield Burst
@@ -192,6 +192,16 @@ skills:
   effects:
   - 'Grant Self the ability to trigger attack abilities 2 times (turns: 2/Turns cannot be extended/Follow-up attack will not consume SP).'
   - 'Also gain Dead Aim (guaranteed critical hits) (turns: 3/4/5/6).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - dagger
+  target: single_enemy
+  effects:
+  - 6x single-target Dagger, always reduces Shield Points (6x 45~70 Power)
+  ex_trigger: Enemy has 10+ Shield
+  notes: 'Uses: 2'
 - skill_category: special
   name: Bandit’s Blade
   skill_type: utility
@@ -242,6 +252,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis focusing on his role as dagger damage amplifier and support character"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

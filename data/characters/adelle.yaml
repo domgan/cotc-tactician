@@ -57,7 +57,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "D (4.99 - 4.00)"
 jp_tier: "F+ | 8.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Double Edge
@@ -173,6 +173,14 @@ skills:
   power: 5x35/5x45/5x55/5x80
   effects:
   - 'Deal Phys. Dagger damage to Single Foe 5 time(s) (potency: 5x35/5x45/5x55/5x80).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - Self 30% Dagger Damage Up for 3-6 turns, based on Boost Lv., damaging abilities within 3 turns are used a second time in a row
+  ex_trigger: After using Special
+  notes: 'Uses: 2'
 - skill_category: special
   name: Phantasmic Dance
   skill_type: utility
@@ -224,5 +232,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

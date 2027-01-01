@@ -4,6 +4,7 @@
     extract         write every tab of the xlsx as a small CSV (the xlsx itself is ~600 MB of art)
     releases        set jp_release_date / gl_release_date / gl_released on existing characters
     new-characters  create YAML for units that have no file yet (never overwrites)
+    missing-ex      add the EX skill to existing kits that have none
 
 The sheet has no skill names, so new kits keep `unlock_tier` instead. Its shorthand (Mag, MDef,
 Damage Cap) is rewritten to the wording of the other kits, so search_skill_effects finds it.
@@ -21,6 +22,9 @@ from xml.etree import ElementTree
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+COMMANDS = ["extract", "releases", "new-characters", "missing-ex"]
+# Marks kits that import_skills_from_markdown.py may rewrite
+SKILLS_MARKER = "# Skills - parsed from markdown"
 CHARACTERS_DIR = ROOT / "data" / "characters"
 SHEET_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 REL_ID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
@@ -96,7 +100,7 @@ DAMAGE_TYPES = {
 # Shorthand -> wording used by the other kits (order matters)
 WORDING = [
     (r"\bMDef\b", "Elem. Def."),
-    (r"\bMag\b", "Elem. Atk."),
+    (r"\bM(?:ag|Atk)\b", "Elem. Atk."),
     (r"(?<!Phys\. )(?<!Elem\. )\bAtk\b", "Phys. Atk."),
     (r"(?<!Phys\. )(?<!Elem\. )\bDef\b", "Phys. Def."),
     (r"\bDamage Cap\b", "Damage Limit"),
@@ -104,6 +108,8 @@ WORDING = [
     (r"\bPhysical Res\b", "Phys. Res."),
     (r"\bSpecial Gauge\b", "Ultimate Technique gauge"),
     (r"\bSpear\b", "Polearm"),
+    (r"\bRevered Beast\b", "Reverence Points"),
+    (r"\bDeep Grudge\b", "Rancor"),
 ]
 STATS_120 = ["hp", "sp", "p_atk", "p_def", "e_atk", "e_def", "crit", "speed"]
 _TYPE = "(?:" + "|".join(DAMAGE_TYPES) + r")\b"
@@ -462,6 +468,41 @@ def build_character(
 
 
 # ---------------------------------------------------------------------------
+# Missing EX skills
+# ---------------------------------------------------------------------------
+
+
+def has_ex(character: dict) -> bool:
+    return any(s.get("skill_category") == "ex" for s in character.get("skills") or [])
+
+
+def sheet_ex_skills(folder: Path, by_slug: dict[str, str]) -> dict[str, dict]:
+    """EX skill per character. The Global tab is read last, so the GL version wins."""
+    paths = [*sorted(folder.glob("* 5.csv")), *sorted(folder.glob("* 3 & 4.csv"))]
+    found = {}
+    for path in [*paths, folder / "Global Unique Kits.csv"]:
+        for name, rows in unit_blocks(path).items():
+            for skill in parse_kit(rows)[0]:
+                if skill["skill_category"] == "ex":
+                    found[character_id(name, by_slug)] = reword(skill)
+    return found
+
+
+def insert_ex(text: str, skill: dict, source: str, today: date) -> str:
+    """Add the EX skill in front of the ultimate, leaving every other line as it is."""
+    anchor = re.search(r"^( *)- skill_category: special\n", text, re.M)
+    if not anchor:
+        raise ValueError("no ultimate to insert the EX skill before")
+    body = yaml.safe_dump([skill], sort_keys=False, allow_unicode=True, width=1000)
+    entry = "".join(f"{anchor[1]}{line}\n" for line in body.splitlines())
+    text = text[: anchor.start()] + entry + text[anchor.start() :]
+    marker = f"# Skills: imported from markdown, EX added {today}. Importer skips this file."
+    text = text.replace(SKILLS_MARKER, marker)
+    text = re.sub(r'^(data_source: ".*)"$', rf'\1; EX: {source}"', text, count=1, flags=re.M)
+    return re.sub(r"^last_updated: .*$", f"last_updated: '{today}'", text, count=1, flags=re.M)
+
+
+# ---------------------------------------------------------------------------
 # Commands
 # ---------------------------------------------------------------------------
 
@@ -472,7 +513,7 @@ def slug_index(known: dict[str, dict]) -> dict[str, str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("command", choices=["extract", "releases", "new-characters"])
+    parser.add_argument("command", choices=COMMANDS)
     parser.add_argument("--dir", type=Path, required=True, help="Folder with the tab CSVs")
     parser.add_argument("--xlsx", type=Path, help="Spreadsheet to read (extract only)")
     parser.add_argument("--dry-run", action="store_true")
@@ -505,6 +546,21 @@ def main() -> None:
         return
 
     source = f"Community Character Index spreadsheet ({args.dir.name})"
+    if args.command == "missing-ex":
+        found = sheet_ex_skills(args.dir, by_slug)
+        for char_id, character in known.items():
+            if not character.get("skills") or has_ex(character):
+                continue
+            if char_id not in found:
+                print(f"none {char_id}: no EX in the sheet")
+                continue
+            print(f"ex   {char_id}: {found[char_id]['effects'][0][:80]!r}")
+            if not args.dry_run:
+                path = CHARACTERS_DIR / f"{char_id}.yaml"
+                old = path.read_text(encoding="utf-8")
+                path.write_text(insert_ex(old, found[char_id], source, date.today()), "utf-8")
+        return
+
     for path in sorted(args.dir.glob("* 5.csv")):
         for name, rows in unit_blocks(path).items():
             char_id = character_id(name, by_slug)

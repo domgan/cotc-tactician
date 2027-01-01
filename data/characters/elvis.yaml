@@ -68,7 +68,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "E (3.99 - 0.00)"
 jp_tier: "F+ | 8.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Thunder (Single)
@@ -175,6 +175,16 @@ skills:
   power: 230/260/300/400
   effects:
   - 'Deal Elem. Lightning damage to Single Foe (potency: 230/260/300/400), lower their Elem. Def. and Lightning Res. by 15% (turns: 2) and have a moderate chance to inflict paralysis (turns: 2).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - lightning
+  target: self
+  effects:
+  - "Self Magic Critical Hit and 30000 Damage Limit Up for 3 turns, then 1x single-target Lightning (1x 230 Power)\n     If Boost MAX, Guaranteed Critical"
+  ex_trigger: Turn 5 onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Thunderstrike
   skill_type: utility
@@ -223,5 +233,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

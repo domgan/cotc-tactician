@@ -5,7 +5,7 @@ Every game fact lives in `data/`; the MCP only reasons over what is written ther
 
 Live numbers: `uv run python scripts/audit_data.py --list` (also ranks your own roster).
 
-## Snapshot (2026-12-31)
+## Snapshot (2027-01-01)
 
 | Area | Gap | Count | Fillable from |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Live numbers: `uv run python scripts/audit_data.py --list` (also ranks your own 
 | Characters | No `buff_categories` / `debuff_categories` | 170 | Kit text |
 | Characters | No `tank_type` | 126 | Kit text (taunt, Sidestep, cover, HP barrier) |
 | Characters | No `gl_tier` | 127 | Community spreadsheet CSV re-export |
+| Characters | EX skill names | 51 | In-game text. The EX text itself came from the Character Index (`import_character_index.py missing-ex`) |
 | Characters | Not in repo at all | Aedelgard EX, Hasumi EX (empty in the 2026-12-30 sheet) | Next Character Index export |
 | Bosses | No mechanics | 26 of 336 | No source found for Streibough, Siva & Zash, Simurgh, Mysterious Assassin, Yuetu, Kainé, Black Airy, Knave of Hearts. Base Aoi and Kagemune only have the hidden version documented |
 | Bosses | No weaknesses | 2 | Black Airy EX3, Knave of Hearts EX3 (in-game) |

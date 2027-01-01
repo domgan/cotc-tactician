@@ -57,7 +57,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 gl_tier: "S+ (10.00 - 9.50)"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Abstract
@@ -159,6 +159,19 @@ skills:
   effects:
   - 'Cast countdown on Self (count: 3).'
   - 'Once the countdown ends, deal Elem. Fire, Ice, Lightning, Wind, Light and Dark damage to All Foes 1 time each (potency: 6x95-6x150 based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - '[Priority] Grant self every Soulstone Resonance for 3-6 turns based on boost lvl. Then 50% chance of a Failure or Huge Success:
+
+    Failure - Self 80% Potency Up + 50,000 Dmg Cap Up for 3-6 turns based on boost lvl, then 50% Max HP Damage to frontrow
+
+    Huge Success - Self 120% Potency Up + 100,000 Damage Limit Up for 3-6 turns'
+  priority: true
+  ex_trigger: 3+ Scholars are in the party
+  notes: 'Uses: 1'
 - skill_category: special
   name: Soulstones Might
   skill_type: utility
@@ -210,5 +223,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

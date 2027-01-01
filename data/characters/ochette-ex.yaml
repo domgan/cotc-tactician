@@ -61,7 +61,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S | 9.8"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Throw Wrench
@@ -178,6 +178,20 @@ skills:
   - Afterwards, restore 25%-100% of their max SP and 1-4 BP based on Boost Lv. *Can be used 3 times per battle.
   upgrades:
   - 'Lv.2: Restore HP of Single Ally (amount: 40%-100% of max HP based on Boost Lv./Back row allies can be selected) or revive the target if incapacitated (amount: 40%-100% of max HP based on Boost Lv.). Afterwards, restore 25%-100% of their max SP and 1-4 BP based on Boost Lv and raise their Damage Limit by 100,000 (turns: 3). *Can be used 3 times per battle.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - sword
+  - polearm
+  - axe
+  target: aoe
+  effects:
+  - '3x AoE Sword (3x 80-130 Power) also hits Polearm and Axe Weaknesses and adds 3 "Inventor Points" to self.
+
+    If Boost Lv Max: 6x AoE instead and add 6 "Inventor Points" instead.'
+  ex_trigger: Self has less than 6 "Inventor Points"
+  notes: 'Uses: 3'
 - skill_category: special
   name: Super-Tasty Jerky
   skill_type: heal
@@ -244,6 +258,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 gl_tier: A (8.49 - 7.00)

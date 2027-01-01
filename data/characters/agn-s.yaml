@@ -54,8 +54,18 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "C (5.99 - 5.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - light
+  target: single_enemy
+  effects:
+  - 5x single-target Light, Frontrow 15% Elem. Atk. Up and 15% Light Damage Up for 2 turns (5x 75 Power)
+  ex_trigger: Turn 5 onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Prayer of Winds
   skill_type: buff
@@ -152,5 +162,5 @@ a4_accessory:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

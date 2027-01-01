@@ -54,7 +54,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "A | 9.7"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Frizzle
@@ -182,6 +182,14 @@ skills:
   - 'When consuming 3+ BP: Activate the skill twice (the follow-up attack will not consume SP).'
   upgrades:
   - 'Lv.2: Deal Elem. Fire damage to Single Foe 2 time(s) (potency: 2x135). Damage Limit of this skill is increased by 50,000. When consuming 3+ BP: Activate the skill twice (the follow-up attack will not consume SP). When consuming 5 BP: Activate the skill 3 times instead.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: self
+  effects:
+  - "Raise the cap for Active Elem. Atk. buffs on self to 50% for 2-7 turns and grant self 30% Elem. Atk. Up for 2-7 turns. \nAlso grants self 5 BP Regen for 2 turns and 200% Potency Up for 2 turns (cannot be extended)"
+  ex_trigger: Turn 3 Onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Puff!
   skill_type: utility
@@ -261,6 +269,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 gl_tier: A (8.49 - 7.00)

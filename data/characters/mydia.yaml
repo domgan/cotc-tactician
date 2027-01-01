@@ -88,7 +88,7 @@ skill_overrides:
     name: "Raging Flaring Bash"
     sp_cost: 72
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Flaring Smash
@@ -222,6 +222,18 @@ skills:
   - 'Grant Staff weakness with every attack (times: 2).'
   upgrades:
   - 'Lv.2: Deal Phys. Staff damage to Random Foe 5 time(s) (potency: 5x45). Exploits Fire and Light weakness (damage calculation based on Phys. Staff attack). Grant Staff weakness (times: 2) and lower Staff Res. by 15% (turns: 2) with every attack.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - staff
+  - fire
+  - light
+  target: aoe
+  effects:
+  - '4x AoE Staff, also hits Fire and Light Weakness (4x 60-90 Power). If Boost MAX: Power 2x (2x 90 ->180 Power)'
+  ex_trigger: An enemy weak to Staff is present.
+  notes: 'Uses: 1'
 - skill_category: special
   name: Clavam de Iudicium
   skill_type: utility
@@ -287,6 +299,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: complete
-data_source: "Community spreadsheet CSV export"
-last_updated: "2026-05-31"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 gl_tier: S (9.49 - 8.50)

@@ -64,7 +64,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "E (3.99 - 0.00)"
 jp_tier: "E | 9.0"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Medica (All) II
@@ -163,6 +163,16 @@ skills:
   power: 3x80
   effects:
   - 'Deal Elem. Fire damage to All Foes 3 time(s) (potency: 3x80) and cause them to combust (turns: 2).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - fire
+  target: single_enemy
+  effects:
+  - Inflict Burning for 2 turns, then, 1x single-target Fire (1x 530 Power)
+  ex_trigger: Turn 5 onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Cleansing by Fire
   skill_type: utility
@@ -215,5 +225,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

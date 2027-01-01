@@ -69,7 +69,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Blossom Slash
@@ -209,6 +209,17 @@ skills:
   effects:
   - 'Gain Undying (turns: 3/4/5/6) and raise BP recovery by 3 (turns: 3/4/5/6).'
   - '*Can only be used once per battle.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - sword
+  - dark
+  target: single_enemy
+  effects:
+  - "1x single-target Sword, also hits Dark weakness (1~10x 45~90 Power)\n     Self take 10% max HP damage until less than 10% HP, for every 10% HP reduced, repeat this attack once (up to 9 times)"
+  ex_trigger: Turn 2 onwards
+  notes: 'Uses: 2'
 - skill_category: special
   name: Dark Nebula
   skill_type: utility
@@ -265,6 +276,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis from YouTube tutorial including Odile comparison and Undying status introduction"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

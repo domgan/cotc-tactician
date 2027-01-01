@@ -56,7 +56,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "B | 9.6-9.5"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Conjure Resplendence (Single) II
@@ -168,6 +168,16 @@ skills:
   - 'Restore own SP (amount: 50-125 based on Boost Lv.) and gain 1-4 Conjuration Points based on Boost Lv..'
   upgrades:
   - 'Lv.2: Restore own SP (amount: 100-250 based on Boost Lv.) and gain 2-5 Conjuration Points based on Boost Lv..'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - light
+  target: single_enemy
+  effects:
+  - 4x Single-Target Light (4x 85-130 Power), self heal 100% of max SP.
+  ex_trigger: Self has 6+ "Conjurer Points"
+  notes: 'Uses: 2'
 - skill_category: special
   name: Hinoeuma’s Legacy
   skill_type: utility
@@ -234,8 +244,8 @@ unique_mechanics:
 
 # Metadata
 data_confidence: complete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
 
 # Usage Strategy Notes (from YouTube tutorial)
 usage_strategy: |

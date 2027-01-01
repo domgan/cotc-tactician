@@ -62,7 +62,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S | 9.8"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Crossing Daggers
@@ -206,6 +206,18 @@ skills:
   - Exploits Fire weakness (damage calculation based on Phys. Dagger attack).
   - 'Also raise Phys. Atk. and Elem. Atk. of Entire Front Row by 15% and gran Damage Limit Up (effect: 20,000) (turns: 2).'
   - Raise Damage Limit of this skill by 20,000.
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - dagger
+  target: self
+  effects:
+  - 'Damage self for 10% of own Max HP (up to 9 times or until HP drops below 10%), then perform a 5x AoE Dagger attack (5x 45-80 Power) that grants self 4 stacks of a buff that avoids the next attack. This attack has +20,000 Damage Limit.
+
+    When there is a broken enemy: 6x AoE instead.'
+  ex_trigger: An enemy has less than 2 shields or an enemy is broken.
+  notes: 'Uses: 3'
 - skill_category: special
   name: 'Summon: Phoenix'
   skill_type: utility
@@ -263,5 +275,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

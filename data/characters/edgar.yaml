@@ -63,7 +63,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S | 9.8"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Double Thrust
@@ -195,6 +195,18 @@ skills:
   effects:
   - 'Reduce Shield Points of Random Foe by 1 regardless of weaknesses and lower Polearm and Light Res. (turns: 1) twice.'
   - 'From the turn after this skill is used, reactivate this effect once per turn before some allies act (turns: 2-5 based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - polearm
+  - light
+  target: aoe
+  effects:
+  - '[Priority] 6x AoE Polearm (6x 30-50 Power), also hits Light Weakness and inflicts 20% Phys. Def./Elem. Def. Down and 20% Polearm and Light Resistance Down for 3 turns.'
+  priority: true
+  ex_trigger: Turn 3 Onwards
+  notes: 'Uses: 3'
 - skill_category: special
   name: Coin of Destiny
   skill_type: debuff
@@ -249,5 +261,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

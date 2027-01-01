@@ -53,7 +53,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S | 9.8"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   unlock_tier: Initial
@@ -160,6 +160,17 @@ skills:
   - 'At Max Boost: Reaches All Foes.'
   upgrades:
   - 'Lv.2: Lower 1-4 Shield Point(s) of Single Foe regardless of the weak points and lower their Phys. Def., Elem. Def. and Speed by 30% (turns: 3). At Max Boost: Reaches All Foes.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: buff
+  target: all_allies
+  effects:
+  - '[Priority] Grant all allies +2 BP Regen, 2 BP Stock and +100,000 Damage Limit for 1-4 turns.
+
+    If Boost Lv MAX, also grant all allies 100% Potency Up (doesn''t stack with similar sources) (2 turns for self, 1 turn for all other allies)'
+  priority: true
+  ex_trigger: Turn 3 Onwards
+  notes: 'Uses: 1'
 - skill_category: special
   name: Steorra’s Prophecy
   skill_type: utility
@@ -224,5 +235,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

@@ -61,7 +61,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "D (4.99 - 4.00)"
 jp_tier: "F | 8.0"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Torch
@@ -174,6 +174,16 @@ skills:
   target: aoe
   effects:
   - 'Cause All Foes to combust (turns: 2-5 based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - bow
+  target: single_enemy
+  effects:
+  - 5x single-target Bow, when in "Camouflage" state, gain 5 Arrows (5x 65 Power)
+  ex_trigger: Self has "Camouflage"
+  notes: 'Uses: 2'
 - skill_category: special
   name: Shower of Arrows Trap
   skill_type: utility
@@ -229,5 +239,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

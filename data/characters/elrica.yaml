@@ -66,7 +66,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "C | 9.4-9.3"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Trifold Slash
@@ -194,6 +194,20 @@ skills:
   - 'Raise potency of Self by 100% (turns: 2) (Turns cannot be extended/Does not stack with effects of the same type), grant Self automatic SP recovery (amount: 10% of user’s max SP, turns: 3/4/5/6 based on Boost Lv.) and gain 1/2/3/4 Tenacity points (based on Boost Lv.).'
   upgrades:
   - 'Lv.2: Raise potency of Self by 100% (turns: 2) (Turns cannot be extended/Does not stack with effects of the same type), grant Self automatic SP recovery (amount: 10% of user’s max SP, turns: 3/4/5/6 based on Boost Lv.) and gain 2/3/4/5 Tenacity points (based on Boost Lv.).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - sword
+  - light
+  - fire
+  - lightning
+  - dark
+  target: aoe
+  effects:
+  - "10x AoE Sword, also hits Light weakness, +50,000 Damage Limit, power x2 if Self has 9 \"Tenacity\" (10x 35 Power)\n     \"Warrior Style\": Also hits Fire, Lightning and Dark weakness"
+  ex_trigger: Self has 6+ "Tenacity"
+  notes: 'Uses: 1'
 - skill_category: special
   name: Warlord’s Sword
   skill_type: utility
@@ -255,5 +269,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

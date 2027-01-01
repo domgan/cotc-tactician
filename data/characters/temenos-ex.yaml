@@ -56,7 +56,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S | 9.8"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   unlock_tier: Initial
@@ -166,6 +166,26 @@ skills:
   - 'Grant Entire Front Row the ability to exploit Wind, Light and Dark weaknesses with some elemental attacks (turns: 2-5 based on Boost Lv.).'
   upgrades:
   - 'Lv.2: Grant Entire Front Row the ability to exploit Wind, Light and Dark weaknesses with some elemental attacks (turns: 2-5 based on Boost Lv.). At Max Boost: Reaches All Allies.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - fire
+  - ice
+  - lightning
+  target: aoe
+  effects:
+  - 'AoE "Fire Fragility" for 9 hits, then perform a 1x AoE Fire (1x 150 Power), hit count and power change based off boost Lv.
+
+    Boost Lv2, 3x 55 Power. Boost Lv3, 5x 55 Power. Boost Lv MAX, 9x 20 Power
+
+    Afterwards grant self SP Regen equal to 25% of own max SP and 3 BP Regen for 3 turns.
+
+    The type of Fragility and the element of the attack change based off current style.
+
+    When in Ice Style, inflict Ice Fragility and 1-9x AoE Ice instead. When in Lightning Style, inflict Lightning Fragility and 1-9x AoE Lightning instead.'
+  ex_trigger: Turn 3 Onwards
+  notes: 'Uses: 1'
 - skill_category: special
   name: Dreisang’s Spell
   skill_type: mixed
@@ -233,5 +253,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

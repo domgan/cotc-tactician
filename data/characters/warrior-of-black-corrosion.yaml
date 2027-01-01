@@ -52,7 +52,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 # Tier ratings (from community)
 jp_tier: "S | 9.8"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   unlock_tier: Initial
@@ -162,6 +162,18 @@ skills:
   - Damage Limit increases by 50,000 with each ally, up to 350,000.
   upgrades:
   - 'Lv.2: Deal Elem. Dark damage to Single Foe (potency: 530-900 based on Boost Lv.). Damage Limit of this skill is increased by 150,000. At Max Boost: Consume 100 SP each from All Allies except Self. Damage Limit increases by 150,000 with each ally, up to 1,050,000.'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: heal
+  target: self
+  effects:
+  - 'Grant a selected ally "Revival Cancel" (can target Back Row allies) for 7 turns. Then grant self a 4 turn countdown and a buff to use the following action 1-4 times based off Boost Lv.
+
+    Heal all allies HP (50% of selected target''s Max HP), heal their SP (50% of selected target''s Max SP) and heal 3 BP.
+
+    When the countdown reaches zero, deal overkill damage to any ally that has "Revival Cancel".'
+  ex_trigger: Turn 7 or earlier
+  notes: 'Uses: 1'
 - skill_category: special
   name: Black Solution
   skill_type: buff
@@ -216,5 +228,5 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'

@@ -71,7 +71,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "D (4.99 - 4.00)"
 jp_tier: "F | 8.0"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Repeated Thrust
@@ -193,6 +193,16 @@ skills:
   power: 6x25
   effects:
   - 'Deal Phys. Polearm damage to Random Foe 6 time(s) (potency: 6x25).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: attack
+  damage_types:
+  - polearm
+  target: single_enemy
+  effects:
+  - 1x single-target Polearm, restore 1 BP (1x 290 Power)
+  ex_trigger: After using Special
+  notes: 'Uses: 2'
 - skill_category: special
   name: Hydra Pierce
   skill_type: utility
@@ -243,6 +253,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
 data_notes: "Updated with strategic analysis highlighting her as top-tier merchant with rare dark attacks and exceptional speed"
-last_updated: '2026-05-31'
+last_updated: '2027-01-01'

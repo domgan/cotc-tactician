@@ -1,10 +1,12 @@
 """Unit tests for scripts/import_character_index.py."""
 
+import csv
 import sys
 from datetime import date
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
@@ -13,10 +15,13 @@ from import_character_index import (  # noqa: E402
     character_id,
     damage_types,
     gl_status,
+    has_ex,
+    insert_ex,
     parse_date,
     release_dates,
     reword,
     set_release_fields,
+    sheet_ex_skills,
 )
 
 BY_SLUG = {"bargello": "bargello", "levina": "levina", "rikku": "rikku"}
@@ -112,3 +117,37 @@ def test_build_character_reads_kit_and_skips_empty_units():
     assert built["skills"][0]["upgrades"] == ["Lv.88: SP"]
     assert built["passives"][0]["upgrades"] == ["Lv.2: 40% instead"]
     assert build_character("New", "new", "merchant", rows[:1], "x", date.today()) is None
+
+
+def write_tab(path: Path, ex_text: str) -> None:
+    rows = [
+        sheet_row(c0="Levina", c6="SP", c7="Active"),
+        sheet_row(c5="EX", c7=ex_text, c9="2.0", c11="Turn 3 onwards"),
+    ]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        csv.writer(handle).writerows(rows)
+
+
+def test_sheet_ex_skills_prefer_the_global_tab(tmp_path):
+    write_tab(tmp_path / "Scholars 5.csv", "Self 30% Mag Up")
+    write_tab(tmp_path / "Global Unique Kits.csv", "Self 50% Mag Up")
+    skill = sheet_ex_skills(tmp_path, BY_SLUG)["levina"]
+    assert skill["effects"] == ["Self 50% Elem. Atk. Up"]
+    assert (skill["ex_trigger"], skill["notes"]) == ("Turn 3 onwards", "Uses: 2")
+
+
+@pytest.mark.parametrize("indent", ["", "  "])
+def test_insert_ex_only_touches_the_kit_and_its_source(indent):
+    text = (
+        "id: x\n\n# Skills - parsed from markdown\nskills:\n"
+        f"{indent}- skill_category: active\n{indent}  sp_cost: 5\n"
+        f"{indent}- skill_category: special\n{indent}  name: Ult\n"
+        "data_source: \"CSV\"\nlast_updated: '2026-05-31'\n"
+    )
+    assert not has_ex(yaml.safe_load(text))
+    new = insert_ex(text, {"skill_category": "ex", "effects": ["a: b"]}, "sheet", date(2027, 1, 1))
+    data = yaml.safe_load(new)
+    assert [s["skill_category"] for s in data["skills"]] == ["active", "ex", "special"]
+    assert data["skills"][1]["effects"] == ["a: b"]
+    assert data["data_source"] == "CSV; EX: sheet"
+    assert "parsed from markdown" not in new

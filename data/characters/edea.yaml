@@ -62,7 +62,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "E (3.99 - 0.00)"
 jp_tier: "D | 9.2-9.1"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, EX added 2027-01-01. Importer skips this file.
 skills:
 - skill_category: active
   name: Twofold Slash
@@ -177,6 +177,16 @@ skills:
   power: 260/290/340/450
   effects:
   - 'Deal Phys. Sword damage to Single Foe (potency: 260/290/340/450) and raise max HP of Self by 30% (turns: 2).'
+- skill_category: ex
+  unlock_tier: EX
+  skill_type: mixed
+  damage_types:
+  - sword
+  target: single_enemy
+  effects:
+  - 4x single-target Sword, inflict 15% Phys. Def. Down for 2 turns (4x 100~145 Power)
+  ex_trigger: After being hit 5 times
+  notes: 'Uses: 4'
 - skill_category: special
   name: Evanescence
   skill_type: buff
@@ -218,5 +228,5 @@ a4_accessory:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: Community Character Index spreadsheet (Character Index 2026-12-30)"
+last_updated: '2027-01-01'
