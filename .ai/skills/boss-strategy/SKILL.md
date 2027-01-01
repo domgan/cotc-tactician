@@ -18,7 +18,7 @@ Produces `data/bosses/<boss-id>.yaml`, `data/teams/<boss-id>-<strategy>.yaml` an
 - [ ] 3. Write or correct the boss YAML
 - [ ] 4. Build the team from the roster
 - [ ] 5. Write the team YAML and the guide
-- [ ] 6. Validate
+- [ ] 6. Check the plan (`check_team_plan`) and validate
 ```
 
 ## 1. Identify the fight and check the repo
@@ -65,8 +65,7 @@ in `general_strategy` with attribution; never in kit fields.
 - Protect the front row on turns 1-2 before stacking buffs, and note which defenses act before a faster boss.
 - Does the boss have to act to end an immunity phase? A broken boss can't act, so it keeps the immunity (Dancer tower EX2:
   every hit did 1 damage until she had one full turn unbroken).
-- Write down each unit's BP per turn before using Max Boost. A unit that spends 3 BP usually can't do it again next
-  turn. Give Max Boost to the skill that gains most, such as one that activates twice.
+- A unit that spends 3 BP usually can't do it again next turn (`check_team_plan` counts this). Give Max Boost to the skill that gains most, such as one that activates twice.
 - Build on what is confirmed for the content type. Towers: no support ally summons, and some halve the maximum SP.
   Check every planned skill's SP cost against that.
 - Plan for a second break: the clears so far needed one more often than the first plan expected.
@@ -104,7 +103,11 @@ Choose gear after the skills, to fill what the kits leave open (survival, SP, Da
 - Guide: follow [guide-template.md](guide-template.md). Tables for turns and loadouts; bold the
   action; plain language; a "To verify in game" checklist for every unconfirmed assumption.
 
-## 6. Validate
+## 6. Check the plan and validate
+
+Call `check_team_plan` with the lineup, loadouts and every planned turn before showing the plan. Fix each error and check
+again. Add gauge and BP from passives, accessories and allies under `starting_gauge` and `gains`, or the tool will report
+mistakes that aren't there. It doesn't check damage, survival, turn order or SP.
 
 ```bash
 uv run --no-sync python -c "from src.data_loader import DataLoader; DataLoader('./data').load_all()"

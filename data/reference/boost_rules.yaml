@@ -1,0 +1,42 @@
+# Battle rules that src/plan_checker.py applies to a turn plan: BP, ultimate gauge, support allies.
+
+bp:
+  max: 5
+  max_boost: 3  # BP spent on one action at Max Boost
+  per_turn: 1  # At the start of a turn, in both rows
+  after_boosting: 0  # A unit that boosted doesn't get the normal BP at the start of the next turn
+  # BP on turn 1, including that turn's +1. Each class board "BP+1" panel adds 1: 5-star units
+  # have two (the second needs Lv90), 4-star (Lv70) and 3-star (Lv50) units have one.
+  on_turn_1_by_rarity:
+    5: 3
+    4: 2
+    3: 2
+  notes: |
+    "BP recovery up" buffs and skills that restore BP also work on the turn after boosting.
+    Some fights start with more BP: one 120 NPC fight gives 5 BP on turn 1 at night (player, GL).
+    Terror blocks boosting and the normal BP.
+  sources:
+    - https://game8.jp/octopathtraveler-sp/264113
+
+ultimate_gauge:
+  max: 200
+  normal_use: 100
+  overcharge_use: 200  # Backsurge and Superburst
+  # Which of the three values in a kit's "Initial Gauge" and "Gauge Increase" applies
+  value_by_ultimate_level:
+    1: 0
+    10: 1
+    20: 2
+  awakening_multiplier: 2  # Ultimate Awakening (AU) doubles the charge per BP
+  notes: |
+    The gauge charges when BP is spent, so it counts from the next turn.
+    Passives, accessories and allies can add gauge. See progression_systems.yaml, overcharge.
+  sources:
+    - https://www.reddit.com/r/OctopathCotC/comments/1h26xeu/explaining_level_20_ult_upgrades/
+    - "Kit text, e.g. Dark Knight: 20%/BP->25%/BP->40%/BP, awakened 40%/BP->50%/BP->80%/BP"
+
+support_allies:
+  not_allowed_in: [tower]
+  source: "Player, GL, 2026-12: support allies can't be summoned in job towers"
+
+last_updated: "2027-01-01"

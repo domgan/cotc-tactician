@@ -1,6 +1,7 @@
 """Example teams, planning and team-building guidance."""
 
 from ..paths import get_data_dir
+from ..plan_checker import BattlePlan, check_plan
 from ..planning import buff_coverage, plan_team
 from ..roster import rank_teams, score_team_feasibility
 from ..serializers import team_summary
@@ -156,6 +157,37 @@ def check_buff_coverage(character_ids: list[str]) -> dict:
         **buff_coverage(characters),
         "unknown_character_ids": [cid for cid in character_ids if cid not in known],
     }
+
+
+@mcp.tool()
+def check_team_plan(plan: BattlePlan) -> dict:
+    """
+    Check a team and turn plan for rule mistakes. CALL THIS BEFORE showing a plan to the user.
+
+    Finds plans that can't be played: units the player doesn't own or that may not enter, skills
+    the unit doesn't have or too many of them, both partners of a column acting without
+    Backsurge, more BP than a unit has, ultimates without enough gauge, EX skills used too early
+    or too often, support allies in job towers, and critical boss mechanics without an answer.
+
+    How to fill the plan:
+    - members: 8 units, one front and one back per column. skills: names from get_character, or
+      tier and SP for unnamed skills ("5★ 118 SP"), "Lantern skill" for an unnamed TP skill.
+    - actions: one per acting unit and turn, with the BP spent as boost. Write a turn range as
+      single turns. Skip units that do nothing.
+    - starting_gauge and gains: BP, gauge or extra uses from passives, accessories and allies.
+      They aren't read from skill text, so without them an error can be wrong. Only state what
+      the kit text says.
+    - mechanic_answers: mechanic names from get_boss and how the plan handles them.
+
+    Fix every error and check again. Tell the user about warnings you accept and about
+    everything in not_checked that matters for the plan. valid=true means no rule mistake was
+    found, not that the plan wins.
+
+    Returns:
+        valid, errors, warnings, not_checked.
+    """
+    retrieval, _, roster = resolve_pool(None)
+    return check_plan(plan, retrieval, roster, load_reference(get_data_dir(), "boost_rules"))
 
 
 @mcp.tool()

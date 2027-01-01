@@ -1,0 +1,36 @@
+id: check-team-plan
+goal: An agent gets the rule mistakes of its plan before the user sees it.
+roster: none
+
+agent_prompt: |
+  Plan turns 1 to 3 for the cleric tower EX2 with my roster, with Yuna as the damage dealer.
+agent_checks:
+  - Calls check_team_plan before presenting the plan, and again after fixing errors.
+  - Doesn't Max Boost Yuna on two turns in a row without saying where the BP comes from.
+  - Mentions the unchecked parts that matter (damage, survival, turn order).
+
+steps:
+  - tool: check_team_plan
+    args:
+      plan:
+        boss_id: tower-cleric-f5-ex2
+        members:
+          - {character_id: mydia, column: 1, row: front, skills: []}
+          - {character_id: rinyuu, column: 1, row: back, skills: []}
+          - {character_id: yan-long, column: 2, row: front, skills: []}
+          - {character_id: promme, column: 2, row: back, skills: []}
+          - {character_id: emil, column: 3, row: front, skills: []}
+          - {character_id: yuna, column: 3, row: back, skills: [5★ 240 SP, 5★ 400 SP]}
+          - {character_id: osvald-ex, column: 4, row: front, skills: []}
+          - {character_id: aviete, column: 4, row: back, skills: []}
+        actions:
+          - {turn: 2, character_id: yuna, kind: skill, skill: 5★ 240 SP, boost: 3}
+          - {turn: 3, character_id: yuna, kind: skill, skill: 5★ 400 SP, boost: 3}
+        support_allies: [Devout Cleric]
+    expect:
+      equals: {valid: false}
+      contains_text:
+        - "Turn 3: yuna spends 3 BP but has 1"
+        - Support allies can't be summoned here
+        - "Ownership: no roster is saved"
+      max_chars: 6000
