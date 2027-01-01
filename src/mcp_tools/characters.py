@@ -5,7 +5,7 @@ from ..community_notes import search_community_notes as search_community_notes_i
 from ..paths import get_data_dir
 from ..retrieval import _normalize_weakness, strength_sort_key
 from ..roster import pool_meta, roster_entry_for_character
-from ..serializers import character_summary, character_to_dict
+from ..serializers import character_summary, character_to_dict, shorten
 from .app import get_retrieval, mcp, resolve_pool
 
 
@@ -16,11 +16,12 @@ def search_characters(
     limit: int = 8,
 ) -> dict:
     """
-    Semantic search over character names, roles, role notes and weakness coverage.
+    Search characters by description: names, roles, notes, and what skills and passives do.
 
-    Good for fuzzy discovery ("wind fan support"). Embeddings do NOT include skill
-    text — to find a specific effect (Def down, Damage Limit up, taunt) use
-    search_skill_effects instead.
+    Good when you don't know the game's wording ("kills an ally to become stronger").
+    matched_text is the piece of the kit that matched best: read it, because a close match can
+    still be wrong. For a complete list of who has an effect (Def down, Damage Limit up,
+    taunt) use search_skill_effects instead.
 
     Args:
         query: Natural language description of what you're looking for.
@@ -28,7 +29,7 @@ def search_characters(
         limit: Maximum number of results (default: 8).
 
     Returns:
-        roster_applied, recommendation_pool, characters (summaries + investment).
+        roster_applied, recommendation_pool, characters (summaries + investment + matched_text).
     """
     retrieval, filter_ids, roster = resolve_pool(available_characters)
     meta = pool_meta(filter_ids)
@@ -38,10 +39,10 @@ def search_characters(
     results = retrieval.vector_store.search_characters(
         query=query,
         n_results=limit,
-        where={"id": {"$in": filter_ids}} if filter_ids is not None else None,
+        ids=filter_ids,
     )
     characters = [
-        character_summary(char, roster)
+        {**character_summary(char, roster), "matched_text": shorten(result["document"])}
         for result in results
         if (char := retrieval.get_character_by_id(result["id"]))
     ]

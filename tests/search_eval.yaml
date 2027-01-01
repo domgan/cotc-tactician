@@ -1,0 +1,39 @@
+# Questions for scripts/eval_search.py, worded like a player and not like the data.
+# expect: correct answers; an EX version of a listed boss also counts.
+# need: how many of them should be in the top 10 (default 1).
+
+bosses:
+  - {q: "Erhardt and Olberic", expect: [140npc-twin-blades]}
+  - {q: "boss takes 1 damage until his partner dies", expect: [140npc-twin-blades]}
+  - {q: "two knights that must not be broken at the same time", expect: [adversary-120npc-flamechurch-ex3]}
+  - {q: "boss heals to full every turn and absorbs summoned monsters", expect: [adversary-120npc-unfinished-tunnel-ex3]}
+  - {q: "dancer tower boss with apprentices that is immune until she acts", expect: [tower-dancer-f5-ex2]}
+  - {q: "boss gets stronger when it has too many debuffs", expect: [120npc-dignified-tutor]}
+  - {q: "summons two crows that have to be killed first", expect: [arena-yan-long]}
+  - {q: "inventor with machines that protect him", expect: [arena-largo]}
+  - {q: "dodges physical on one turn and elemental on the next, then counters", expect: [arena-aoi-ura, arena-aoi]}
+  - {q: "axe and bow weakness only while broken", expect: [120npc-well-trained-beastling]}
+  - {q: "silences my front row for four turns", expect: [100npc-taciturn-housewife, adversary-auguste-the-prince-of-thieves]}
+  - {q: "two enemies that revive each other unless both die on the same turn", expect: [adversary-foreign-emmisary-circle-blade]}
+  - {q: "boss heals when you hit something it is not weak to", expect: [adversary-airy]}
+  - {q: "switches between single target attacks and attacks on everyone after each break", expect: [adversary-ring-sealed-beast]}
+  - {q: "light damage countdown, all three have to be broken together", expect: [story-shadow-of-twin-worlds]}
+  - {q: "sets the whole front row to 1 HP", expect: [adversary-master-of-all, story-master-of-all]}
+
+characters:
+  - {q: "grants Undying to all allies", expect: [shana]}
+  - {q: "extends the break by one turn", expect: [levina-ex2]}
+  - {q: "ignores damage reduction", expect: [final-empress, richard-ex, yuna, auron, noel, relm, edgar, erhardt, aoi, amaranthia, auguste-ex, barbara, bargello-ex2, crimson-condemner, delitia, primrose-ex2], need: 5}
+  - {q: "fills the ultimate gauge of the front row", expect: [levina-ex2, molrusso-ex, ochette-ex], need: 3}
+  - {q: "tank that covers allies from the back row", expect: [auron]}
+  - {q: "kills an ally to become stronger", expect: [noel, dark-knight], need: 2}
+  - {q: "removes shields from every enemy without hitting a weakness", expect: [rocbouquet, nada, erhardt, yomi, viola-ex2, rondo-ex2, primrose-ex2, rikku]}
+  - {q: "gives ultimate and EX uses back to the team", expect: [rikku]}
+  - {q: "shares SP with the whole party at the start of battle", expect: [shana, saint-of-the-twin-blazes]}
+  - {q: "gives BP to the front row", expect: [alfyn, castti, penny, levina-ex2, alaune-ex2, tithi, ochette-ex], need: 2}
+  - {q: "adds a dagger weakness to the enemy", expect: [tiziano-ex]}
+  - {q: "summons aeons", expect: [yuna]}
+  - {q: "makes pets usable sooner", expect: [aviete]}
+  - {q: "takes damage in place of an ally", expect: [cecil, crick, fiore-ex, olberic, phenn, signa-ex, tiziano-ex, auron], need: 3}
+  - {q: "sword attacker who revives the whole team at the end of the turn", expect: [dark-knight]}
+  - {q: "thief with dagger damage", expect: [therion, levina-ex2, noel, viola, falco, heathcote, nicola, canary, esmeralda, tiziano, kurtz, ri-tu, thron, sarisa, sonia, billy, wingate, diego, aslyte, cless], need: 3}

@@ -165,10 +165,15 @@ class RetrievalService:
         self._keepers_cache = {k.id: k for k in self.data_loader.load_keepers()}
         self._weapons_cache = {w.id: w for w in self.data_loader.load_weapons()}
 
-        if force_reindex or self.vector_store.get_data_fingerprint() != fingerprint:
-            self.vector_store.clear_all()
+        indexed_fingerprint = self.vector_store.get_data_fingerprint()
+        if force_reindex or indexed_fingerprint != fingerprint:
+            # Without a fingerprint the stored vectors can come from another model or version
+            if force_reindex or indexed_fingerprint is None:
+                self.vector_store.clear_all()
             self.vector_store.index_all(characters, bosses, teams)
             self.vector_store.set_data_fingerprint(fingerprint)
+
+        self.vector_store.set_synonyms(self.data_loader.load_search_synonyms())
 
         self._fingerprint = fingerprint
         self._indexed = True
@@ -281,7 +286,7 @@ class RetrievalService:
         results = self.vector_store.search_characters(
             query=" ".join(query_parts) or "DPS character",
             n_results=n_results,
-            where={"id": {"$in": ids}} if ids is not None else None,
+            ids=ids,
         )
         return self.character_pool([r["id"] for r in results])
 

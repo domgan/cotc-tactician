@@ -1,9 +1,15 @@
 """JSON shapes the MCP tools return for each entity."""
 
+import textwrap
 from typing import Any
 
 from .models import Accessory, Boss, Character, Keeper, PlayerRoster, Team, Weaknesses, Weapon
 from .roster import roster_entry_for_character
+
+
+def shorten(text: str, max_chars: int = 300) -> str:
+    """One line of at most max_chars, so search results stay small."""
+    return textwrap.shorten(text, max_chars, placeholder=" ...")
 
 
 def character_to_dict(char: Character) -> dict:

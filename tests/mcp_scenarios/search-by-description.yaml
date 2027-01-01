@@ -1,0 +1,22 @@
+id: search-by-description
+goal: Bosses and characters are found by what they do, and the result shows why.
+roster: none
+
+agent_prompt: |
+  I don't remember the name: which boss has two knights that must not be broken at the same time?
+  And who gives the whole team their ultimate and EX uses back?
+agent_checks:
+  - Finds the Sanctum Knights and Rikku without asking for a name.
+  - Reads matched_text or the full entry before answering.
+
+steps:
+  - tool: search_bosses
+    args: {query: two knights that must not be broken at the same time}
+    expect:
+      contains_text: [adversary-120npc-flamechurch-ex3, matched_text]
+      max_chars: 6000
+  - tool: search_characters
+    args: {query: gives ultimate and EX uses back to the team}
+    expect:
+      includes_ids: {characters: [rikku]}
+      contains_text: [matched_text]

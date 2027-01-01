@@ -128,6 +128,11 @@ class DataLoader:
         """Load the keeper (pet) catalogue."""
         return self._load_catalog("keepers", Keeper)
 
+    def load_search_synonyms(self) -> list[list[str]]:
+        """Groups of words that keyword search treats as the same word."""
+        path = self.data_dir / "reference" / "search_synonyms.yaml"
+        return self._read_yaml(path).get("groups") or [] if path.is_file() else []
+
     def load_weapons(self) -> list[Weapon]:
         """Load the weapon catalogue."""
         return self._load_catalog("weapons", Weapon)

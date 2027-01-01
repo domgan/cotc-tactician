@@ -1,6 +1,6 @@
 """Boss tools."""
 
-from ..serializers import boss_summary, boss_to_dict
+from ..serializers import boss_summary, boss_to_dict, shorten
 from .app import get_retrieval, mcp
 
 
@@ -10,8 +10,8 @@ def search_bosses(query: str, limit: int = 5) -> list[dict]:
     Search for bosses by description or mechanics.
 
     Use this to find bosses matching a description like:
-    - "fire weakness"
-    - "high shield count"
+    - "two knights that must not be broken at the same time"
+    - "heals when you hit something it is not weak to"
     - "120 NPC"
 
     Args:
@@ -19,7 +19,8 @@ def search_bosses(query: str, limit: int = 5) -> list[dict]:
         limit: Maximum number of results (default: 5).
 
     Returns:
-        List of matching bosses with basic info.
+        List of matching bosses with basic info. matched_text is the mechanic or strategy note
+        that matched best; check it before treating the boss as the right one.
     """
     retrieval = get_retrieval()
 
@@ -29,7 +30,9 @@ def search_bosses(query: str, limit: int = 5) -> list[dict]:
     )
 
     return [
-        boss_summary(boss) for result in results if (boss := retrieval.get_boss_by_id(result["id"]))
+        {**boss_summary(boss), "matched_text": shorten(result["document"])}
+        for result in results
+        if (boss := retrieval.get_boss_by_id(result["id"]))
     ]
 
 

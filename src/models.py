@@ -10,6 +10,8 @@ from enum import Enum
 
 from pydantic import BaseModel, Field, model_validator
 
+from .text_pieces import split_text
+
 # =============================================================================
 # ENUMS
 # =============================================================================
@@ -300,6 +302,10 @@ class SurvivalStrategy(str, Enum):
 # =============================================================================
 # CHARACTER MODELS
 # =============================================================================
+
+
+def _joined(texts: list[str | None]) -> str:
+    return " ".join(text for text in texts if text)
 
 
 class Skill(BaseModel):
@@ -601,6 +607,24 @@ class Character(BaseModel):
 
         return " ".join(parts)
 
+    def get_search_pieces(self) -> list[str]:
+        """Texts to index: a summary, then one per skill, passive and the A4 accessory."""
+        label = f"{self.display_name} ({self.job.value})"
+        pieces = [self.get_embedding_text()]
+        for skill in self.skills:
+            texts = [*skill.effects, *skill.upgrades, skill.limit_break_upgrade]
+            pieces.append(
+                f"{label}, {skill.skill_category.value} skill {skill.name or ''}: {_joined(texts)}"
+            )
+        for passive in self.passives:
+            texts = [passive.effect, *passive.upgrades, passive.limit_break_upgrade]
+            pieces.append(f"{label}, passive {passive.name or ''}: {_joined(texts)}")
+        if self.a4_accessory:
+            pieces.append(
+                f"{label}, A4 accessory {self.a4_accessory.name}: {self.a4_accessory.passive_effect}"
+            )
+        return pieces
+
     def get_metadata(self) -> dict:
         """Generate metadata for vector store."""
         return {
@@ -893,6 +917,31 @@ class Boss(BaseModel):
 
         return " ".join(p for p in parts if p)
 
+    def get_search_pieces(self) -> list[str]:
+        """Texts to index: identity, strategy, then one per mechanic, enemy, aura and threshold."""
+        weaknesses = self.main_weaknesses or Weaknesses()
+        weak_to = [w.value for w in [*weaknesses.elements, *weaknesses.weapons]]
+        pieces = [
+            f"{self.display_name}. {self.content_type.value}. Location: {self.location or 'unknown'}. "
+            f"Weak to: {', '.join(weak_to) or 'unknown'}"
+        ]
+        details = [self.general_strategy or ""]
+        for m in self.mechanics:
+            details.append(
+                f"{m.name}. {m.trigger or ''}. {_joined(m.effects)} {m.counter_strategy}"
+            )
+        for enemy in self.enemies:
+            details.append(f"Enemy {enemy.name}. {enemy.notes or ''}")
+        for aura in self.auras:
+            details.append(
+                f"{aura.name}. {aura.trigger}. {aura.counter_trigger or ''} {aura.counter_effect or ''}"
+            )
+        for threshold in self.hp_thresholds:
+            details.append(f"{threshold.event}. {threshold.behavior_changes}")
+        for detail in details:
+            pieces.extend(f"{self.display_name}. {part}" for part in split_text(detail))
+        return pieces
+
     def get_metadata(self) -> dict:
         """Generate metadata for vector store."""
         # Handle optional weaknesses
@@ -1060,6 +1109,10 @@ class Team(BaseModel):
             parts.append(f"Synergies: {'; '.join(self.key_synergies)}")
 
         return " ".join(parts)
+
+    def get_search_pieces(self) -> list[str]:
+        """Texts to index: the summary, split where it is too long for the embedding model."""
+        return [f"{self.name}. {part}" for part in split_text(self.get_embedding_text())]
 
     def get_metadata(self) -> dict:
         """Generate metadata for vector store."""
