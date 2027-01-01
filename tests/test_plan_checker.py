@@ -1,15 +1,12 @@
 """Tests for the plan checker, including three mistakes that were made in real plans."""
 
-from pathlib import Path
-
 import pytest
 
 from src.models import PlayerRoster
 from src.plan_checker import BattlePlan, check_plan, find_skills, read_gauge
-from src.retrieval import RetrievalService
 from src.team_guide import load_reference
+from tests.conftest import DATA_DIR
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 RULES = load_reference(DATA_DIR, "boost_rules")
 
 # Column: (front, back)
@@ -25,17 +22,6 @@ CLERICS = {
     3: ("emil", "yuna"),
     4: ("osvald-ex", "aviete"),
 }
-
-
-@pytest.fixture(scope="module")
-def retrieval() -> RetrievalService:
-    """The real data without a search index, which the checker doesn't use."""
-    service = RetrievalService(DATA_DIR, vector_store=object())
-    characters, bosses, _ = service.data_loader.load_all()
-    service._characters_cache = {c.id: c for c in characters}
-    service._bosses_cache = {b.id: b for b in bosses}
-    service._indexed = True
-    return service
 
 
 def _plan(
@@ -85,9 +71,9 @@ def _roster(team: dict, **investment) -> PlayerRoster:
 
 
 @pytest.fixture
-def check(retrieval):
+def check(service):
     def run(plan: BattlePlan, roster: PlayerRoster | None = None) -> dict:
-        return check_plan(plan, retrieval, roster, RULES)
+        return check_plan(plan, service, roster, RULES)
 
     return run
 
@@ -281,6 +267,10 @@ def test_read_gauge(increase, level, expected):
     assert read_gauge(notes, level, RULES["ultimate_gauge"]) == expected
 
 
-def test_exact_skill_names_win_over_similar_ones(retrieval):
-    skills = retrieval.get_character_by_id("largo").skills
+def test_exact_skill_names_win_over_similar_ones(service):
+    skills = service.get_character_by_id("largo").skills
     assert [s.name for s in find_skills(skills, "Fire Soulstone (XL)")] == ["Fire Soulstone (XL)"]
+
+
+def test_an_empty_skill_name_matches_nothing(service):
+    assert find_skills(service.get_character_by_id("yuna").skills, "") == []

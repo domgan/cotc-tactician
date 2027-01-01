@@ -117,6 +117,21 @@ def test_only_changed_pieces_are_embedded_again(store):
     assert [r["id"] for r in store.search_characters("heal")] == ["ada"]
 
 
+def test_interrupted_indexing_is_not_taken_as_complete(store):
+    store.index_all([_char("ada", "Heal")], [], [])
+    store.set_data_fingerprint("abc")
+
+    store._embedding_fn = None  # Embedding fails halfway
+    with pytest.raises(TypeError):
+        store.index_all([_char("ada", "Revive")], [], [])
+    assert store.get_data_fingerprint() is None
+
+
+def test_an_empty_filter_finds_nobody(store):
+    store.index_all([_char("ada", "Heal")], [], [])
+    assert store.search_characters("heal", ids=[]) == []
+
+
 def test_an_index_from_an_older_version_is_outdated(store, tmp_path):
     store.set_data_fingerprint("abc")
     assert store.get_data_fingerprint() == "abc"

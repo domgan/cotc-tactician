@@ -1,22 +1,16 @@
-"""Tests for the LangGraph agent with a scripted model. Needs the agent extra."""
+"""Tests for the LangGraph agent and the plan command, with a scripted model."""
 
 import json
-from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
 
 from src import main
+from src.agent import command
+from src.agent.graph import Draft, ModelCallError, PlanningAgent
 from src.models import PlayerRoster
-from src.retrieval import RetrievalService
-from src.vector_store import VectorStore
+from tests.conftest import DATA_DIR
 
-pytest.importorskip("langgraph", reason="needs: uv sync --extra agent")
-
-from src.agent import MAX_TRIES, PlanningAgent  # noqa: E402
-from src.agent.graph import Draft  # noqa: E402
-
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 BOSS = "arena-tikilen"
 TEAM = {
     1: ("final-empress", "rocbouquet"),
@@ -65,16 +59,10 @@ class _ScriptedModel:
     def invoke(self, messages):
         self.requests.append(messages[1][1])
         draft = self.drafts.pop(0)
+        if isinstance(draft, Exception):
+            raise draft
         error = None if draft else ValueError("not a plan")
         return {"parsed": draft, "parsing_error": error, "raw": None}
-
-
-@pytest.fixture(scope="module")
-def service() -> RetrievalService:
-    store = VectorStore(embedding_function=lambda texts: [[1.0, 0.0] for _ in texts])
-    service = RetrievalService(DATA_DIR, store)
-    service.initialize(force_reindex=True)
-    return service
 
 
 @pytest.fixture(scope="module")
@@ -101,13 +89,13 @@ def test_a_plan_with_mistakes_goes_back_to_the_model(agent):
     assert review.draft["plan"]["boss_id"] == BOSS
     assert NOEL_ERROR not in model.requests[0]
     assert NOEL_ERROR in model.requests[1]
-    assert planner.answer() is None
+    assert planner.answer("") is None
 
 
 def test_it_stops_after_three_tries_and_shows_the_mistakes(agent):
     planner, model = agent(BAD, BAD, BAD, GOOD)
     review = planner.start(BOSS)
-    assert review.tries == MAX_TRIES == len(model.requests)
+    assert review.tries == len(model.requests) == 3
     assert review.check["errors"] == [NOEL_ERROR]
 
 
@@ -142,18 +130,24 @@ def test_the_model_only_gets_owned_units(agent):
     assert set(headings) <= {cid for pair in TEAM.values() for cid in pair}
 
 
+def test_a_failing_provider_is_told_apart_from_our_own_bugs(agent):
+    planner, _ = agent(ConnectionError("no network"))
+    with pytest.raises(ModelCallError, match="no network"):
+        planner.start(BOSS)
+
+
 # The command around it
 
 
 @pytest.fixture
-def cli(agent, service, monkeypatch, tmp_path):
+def cli(service, monkeypatch, tmp_path):
+    """The real command; only the model and the slow index are replaced."""
     monkeypatch.setenv("COTC_ROSTER_FILE", str(tmp_path / "roster.yaml"))
     monkeypatch.delenv("COTC_MODEL", raising=False)
     monkeypatch.setattr(main, "create_retrieval_service", lambda: service)
 
     def run(*args: str, answers: str = "\n", drafts: tuple = (GOOD,)):
-        planner, _ = agent(*drafts)
-        monkeypatch.setattr(main, "create_agent", lambda *_: planner)
+        monkeypatch.setattr(command, "init_chat_model", lambda *_, **__: _ScriptedModel(*drafts))
         return CliRunner().invoke(main.app, ["plan", *args], input=answers)
 
     return run
@@ -167,24 +161,29 @@ def test_plan_command_prints_mistakes_and_saves(cli, tmp_path):
     assert json.loads(output.read_text())["check"]["errors"] == [NOEL_ERROR]
 
 
-def test_plan_command_asks_again_after_changes(cli):
+def test_plan_command_asks_again_after_changes(cli, tmp_path):
+    output = tmp_path / "plan.json"
     drafts = (GOOD, _draft((0, 3), "Changed"))
-    result = cli("-b", BOSS, "-m", "x:y", answers="Boost later\n\n", drafts=drafts)
+    args = ("-b", BOSS, "-m", "x:y", "-o", str(output))
+    result = cli(*args, answers="Boost later\n\n", drafts=drafts)
     assert result.exit_code == 0
-    assert "Changed" in result.stdout
+    assert json.loads(output.read_text())["draft"]["summary"] == "Changed"
 
 
 @pytest.mark.parametrize(
-    ("args", "message"),
-    [(["-b", BOSS], "no model"), (["-b", "nope", "-m", "x:y"], "Boss 'nope' not found")],
+    ("args", "drafts", "message"),
+    [
+        (["-b", BOSS], (), "no model"),
+        (["-b", "nope", "-m", "x:y"], (), "Boss 'nope' not found"),
+        (["-b", BOSS, "-m", "x:y"], (ConnectionError("no network"),), "no network"),
+    ],
 )
-def test_plan_command_explains_bad_input(cli, args, message):
-    result = cli(*args)
+def test_plan_command_explains_failures(cli, args, drafts, message):
+    result = cli(*args, drafts=drafts)
     assert result.exit_code == 1
     assert message in result.stderr
 
 
-def test_a_model_that_cannot_be_used_is_explained(service):
-    with pytest.raises(main.typer.Exit) as result:
-        main.create_agent("not-a-provider:model", service, None)
-    assert result.value.exit_code == 1
+def test_an_unknown_provider_is_explained():
+    with pytest.raises(ModelCallError, match="not-a-provider"):
+        command.create_model("not-a-provider:model")

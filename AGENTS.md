@@ -76,7 +76,6 @@ Pydantic models for all game entities:
 - `PlayerRoster` / `RosterEntry`: Saved player ownership + investment (awakening, AU, ult)
 
 Each model has:
-- `get_embedding_text()`: One summary text
 - `get_search_pieces()`: Texts to index, one per skill, passive or mechanic (the embedding model reads only 256 tokens)
 - `get_metadata()`: Returns metadata for vector store filtering
 
@@ -253,23 +252,22 @@ store.search_bosses(query, n_results=5)
 
 ### 4. Retrieval Service (`src/retrieval.py`)
 
-High-level retrieval combining exact matches and semantic search:
+All access to game data: exact lookups, regex search and the search index.
 
 ```python
 service = RetrievalService(data_dir, vector_store)
 service.initialize()
 
-# Get context for team composition
-context = service.retrieve_context_for_boss(
-    boss_id="example-boss",
-    available_character_ids=["char1", "char2"]
-)
+boss = service.get_boss_by_id("example-boss")
+teams = service.get_teams_for_planning(boss)
+found = service.search_kit_effects(["Undying"], character_ids=owned_ids)
 ```
 
 ### 5. Planning Agent (`src/agent/`)
 
 LangGraph agent behind `cotc-tactician plan`. Explained for beginners in `docs/agent.md`.
 
+- `command.py`: the command itself, questions and printing.
 - `graph.py`: `research -> draft -> check -> review`. Errors from the plan checker go back to `draft`, at most 3 tries. `review`
   pauses for the player. State holds plain data only, because the checkpointer saves it.
 - `research.py`: boss, example teams and up to 20 kits as one text. No model involved.
@@ -432,6 +430,8 @@ Each scenario has two halves:
 When adding a tool or changing a contract, add or update a scenario. Put tools in the matching `src/mcp_tools/`
 module and logic outside it. Lists return summaries and a `get_*` tool returns the details: replies fill the agent's
 context, so check their size.
+
+MCP tools run in worker threads, so calls can overlap. Guard shared state with a lock, as `app.py` and `roster.py` do.
 
 **How it works:**
 1. Claude in Cursor calls these tools to retrieve game data

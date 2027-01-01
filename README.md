@@ -45,13 +45,13 @@ uv sync
 
 Optional dependency sets ("extras") are defined in `pyproject.toml` under `[project.optional-dependencies]`:
 
-- **Dev tools** (Ruff + pytest):
+- **Dev tools** (Ruff and pytest, plus the planning agent and roster UI they test):
 
 ```bash
 uv sync --extra dev
 ```
 
-- **Everything** (planning agent, roster UI and dev tools):
+- **Everything**:
 
 ```bash
 uv sync --all-extras

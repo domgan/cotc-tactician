@@ -47,6 +47,10 @@ class Review(BaseModel):
     tries: int
 
 
+class ModelCallError(RuntimeError):
+    """The model provider failed: no credit, no network, a wrong model name."""
+
+
 class AgentState(TypedDict, total=False):
     """Shared by all nodes. Plain data only, because the checkpointer saves it."""
 
@@ -78,7 +82,7 @@ class PlanningAgent:
         self._data_dir = data_dir
         self._rules = load_reference(data_dir, "boost_rules")
         self._config: dict[str, Any] = {}
-        self.graph = self._build()
+        self._graph = self._build()
 
     def _build(self):
         graph = StateGraph(AgentState)
@@ -95,17 +99,17 @@ class PlanningAgent:
 
     # Running it
 
-    def start(self, boss_id: str) -> Review:
+    def start(self, boss_id: str) -> Review | None:
         """Plan a boss until the player's answer is needed."""
         self._config = {"configurable": {"thread_id": str(uuid.uuid4())}}
         return self._run({"boss_id": boss_id})
 
-    def answer(self, changes: str | None = None) -> Review | None:
-        """Continue after a pause: accept the plan (None) or ask for changes."""
-        return self._run(Command(resume=changes or ""))
+    def answer(self, changes: str) -> Review | None:
+        """Continue after a pause. Empty changes accept the plan, and then there is no review."""
+        return self._run(Command(resume=changes))
 
     def _run(self, graph_input: dict | Command) -> Review | None:
-        result = self.graph.invoke(graph_input, self._config)
+        result = self._graph.invoke(graph_input, self._config)
         paused = result.get("__interrupt__")
         return Review(**paused[0].value) if paused else None
 
@@ -120,7 +124,10 @@ class PlanningAgent:
 
     def _draft(self, state: AgentState) -> AgentState:
         request = format_request(state["context"], state["draft"], state["problems"])
-        answer = self._drafter.invoke([("system", SYSTEM_PROMPT), ("human", request)])
+        try:
+            answer = self._drafter.invoke([("system", SYSTEM_PROMPT), ("human", request)])
+        except Exception as e:  # Every provider raises its own error types
+            raise ModelCallError(str(e)) from e
         draft = answer["parsed"]
         update: AgentState = {"tries": state["tries"] + 1, "problems": []}
         if draft is None:

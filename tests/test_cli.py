@@ -1,33 +1,39 @@
 """Tests for the CLI commands that need no model."""
 
 import json
-from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
 
 from src import main
-from src.retrieval import RetrievalService
-from src.vector_store import VectorStore
-
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
-@pytest.fixture(scope="module")
-def service() -> RetrievalService:
-    store = VectorStore(embedding_function=lambda texts: [[1.0, 0.0] for _ in texts])
-    service = RetrievalService(DATA_DIR, store)
-    service.initialize(force_reindex=True)
-    return service
-
-
-def test_info_prints_valid_json(service, monkeypatch):
+@pytest.fixture
+def cli(service, monkeypatch):
     monkeypatch.setattr(main, "create_retrieval_service", lambda: service)
-    result = CliRunner().invoke(main.app, ["info", "character", "white-gray-cat"])
-    assert result.exit_code == 1
+    return lambda *args: CliRunner().invoke(main.app, list(args))
 
+
+def test_info_prints_valid_json(cli, service):
     team_id = "120npc-devout-priest-lad-guide"
-    result = CliRunner().invoke(main.app, ["info", "team", team_id])
+    result = cli("info", "team", team_id)
     assert json.loads(result.stdout) == json.loads(
         service.get_team_by_id(team_id).model_dump_json()
     )
+
+
+def test_info_fails_for_an_unknown_id(cli):
+    assert cli("info", "character", "white-gray-cat").exit_code == 1
+
+
+def test_search_shows_every_type(cli):
+    result = cli("search", "Noel absorption", "--limit", "2")
+    assert result.exit_code == 0
+    for kind in ("characters", "bosses", "teams"):
+        assert result.stdout.count(f"│ {kind} ") == 2
+
+
+def test_search_rejects_an_unknown_type(cli):
+    result = cli("search", "Noel", "--type", "pets")
+    assert result.exit_code == 1
+    assert "Unknown --type 'pets'" in result.stderr

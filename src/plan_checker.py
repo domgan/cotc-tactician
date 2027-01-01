@@ -8,12 +8,21 @@ reported as not checked, never as correct.
 
 import re
 from collections import Counter, defaultdict
-from enum import Enum
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, Field
 
-from .models import Boss, Character, ContentType, PlayerRoster, Skill, SkillCategory, ThreatLevel
+from .models import (
+    Boss,
+    Character,
+    ContentType,
+    PlayerRoster,
+    RosterEntry,
+    Skill,
+    SkillCategory,
+    ThreatLevel,
+)
 from .retrieval import RetrievalService
 from .roster import battle_skill_slot_count, validate_character_ids_strict
 from .text_search import normalize_name
@@ -24,12 +33,12 @@ NEVER_CHECKED = (
 )
 
 
-class Row(str, Enum):
+class Row(StrEnum):
     FRONT = "front"
     BACK = "back"
 
 
-class ActionKind(str, Enum):
+class ActionKind(StrEnum):
     SKILL = "skill"
     EX = "ex"
     ULTIMATE = "ultimate"
@@ -51,9 +60,9 @@ class PlanMember(BaseModel):
     starting_gauge: int = Field(
         0, description="Extra gauge % at the start, from a passive or accessory"
     )
-    awakening: int | None = Field(None, description="Only without a saved roster")
+    awakening: int | None = Field(None, ge=0, le=4, description="Only without a saved roster")
     au: bool | None = Field(None, description="Only without a saved roster")
-    ult_level: int | None = Field(None, description="Only without a saved roster")
+    ult_level: int | None = Field(None, ge=0, le=20, description="Only without a saved roster")
 
 
 class PlanAction(BaseModel):
@@ -92,12 +101,6 @@ class BattlePlan(BaseModel):
     mechanic_answers: dict[str, str] = Field(
         default_factory=dict, description="Boss mechanic name: how the plan deals with it"
     )
-
-
-class _Investment(BaseModel):
-    awakening: int
-    au: bool
-    ult_level: int
 
 
 class _Report:
@@ -139,13 +142,13 @@ def check_plan(
     return report.as_dict()
 
 
-def _investment(member: PlanMember, roster: PlayerRoster | None) -> _Investment | None:
+def _investment(member: PlanMember, roster: PlayerRoster | None) -> RosterEntry | None:
     """The roster entry, or what the plan states for a player without a roster."""
     if roster and (entry := roster.characters.get(member.character_id)):
-        return _Investment(**entry.model_dump())
+        return entry
     if member.ult_level is None and member.awakening is None:
         return None
-    return _Investment(
+    return RosterEntry(
         awakening=member.awakening or 0, au=bool(member.au), ult_level=member.ult_level or 0
     )
 
@@ -251,7 +254,7 @@ class _UnitCheck:
         plan: BattlePlan,
         member: PlanMember,
         kit: Character,
-        investment: _Investment | None,
+        investment: RosterEntry | None,
         rules: dict,
         report: _Report,
     ):
@@ -488,7 +491,7 @@ def skill_label(skill: Skill) -> str:
 def find_skills(skills: list[Skill], reference: str) -> list[Skill]:
     """Skills a reference can mean: by name, else by tier, by tier and SP, or "Lantern skill"."""
     # Strictest first: some kits have both "Fire Soulstone" and "Fire Soulstone (XL)"
-    if literal := [s for s in skills if (s.name or "").lower() == reference.strip().lower()]:
+    if literal := [s for s in skills if s.name and s.name.lower() == reference.strip().lower()]:
         return literal
     for wanted in (reference, re.sub(r"\(.*?\)", "", reference)):
         key = normalize_name(wanted)

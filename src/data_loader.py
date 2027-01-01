@@ -131,7 +131,9 @@ class DataLoader:
     def load_search_synonyms(self) -> list[list[str]]:
         """Groups of words that keyword search treats as the same word."""
         path = self.data_dir / "reference" / "search_synonyms.yaml"
-        return self._read_yaml(path).get("groups") or [] if path.is_file() else []
+        if not path.is_file():
+            return []
+        return self._read_yaml(path).get("groups") or []
 
     def load_weapons(self) -> list[Weapon]:
         """Load the weapon catalogue."""

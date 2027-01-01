@@ -11,25 +11,19 @@ import json
 import logging
 import os
 import webbrowser
-from collections.abc import Callable
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 import typer
 from rich.console import Console
 from rich.logging import RichHandler
-from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from .models import PlayerRoster
 from .paths import get_data_dir, get_vector_store_dir
 from .retrieval import RetrievalService
-from .roster import load_roster, roster_path
+from .roster import roster_path
+from .serializers import shorten
 from .vector_store import VectorStore
-
-if TYPE_CHECKING:
-    from .agent import Review
 
 # Results go to stdout; progress, warnings and logs go to stderr
 console = Console()
@@ -42,8 +36,6 @@ logging.basicConfig(
     handlers=[RichHandler(console=status_console, rich_tracebacks=True)],
 )
 logger = logging.getLogger(__name__)
-
-PLAN_MAX_TOKENS = 16_000  # A full plan is long, and some providers stop early by default
 
 # Create Typer app
 app = typer.Typer(
@@ -116,6 +108,14 @@ def plan(
     output: Path | None = typer.Option(None, "--output", "-o", help="Save the plan as JSON"),
 ):
     """Plan a boss fight with an AI agent that checks its own plan. Needs the agent extra."""
+    try:
+        from .agent.command import run_plan  # Needs the agent extra
+    except ImportError as e:
+        status_console.print(
+            "[red]Error: plan needs the agent extra. Run: uv sync --extra agent[/]"
+        )
+        raise typer.Exit(1) from e
+
     model_name = model or os.environ.get("COTC_MODEL")
     if not model_name:
         status_console.print(
@@ -130,109 +130,7 @@ def plan(
         status_console.print(f"[red]Error: Boss '{boss_id}' not found. Similar: {similar}[/]")
         raise typer.Exit(1)
 
-    roster = load_roster(known_ids=set(service.list_character_ids()))
-    if roster is None or not roster.characters:
-        status_console.print("[yellow]No saved roster: the plan can use units you don't own.[/]")
-
-    agent = create_agent(model_name, service, roster)
-    review = _ask_agent(lambda: agent.start(boss_id))
-    while True:
-        _print_review(review)
-        changes = typer.prompt(
-            "Press Enter to accept, or write what to change", default="", show_default=False
-        )
-        if not changes.strip():
-            break
-        review = _ask_agent(lambda: agent.answer(changes))  # noqa: B023 - called right away
-    agent.answer()
-
-    if output and review.draft:
-        text = json.dumps(review.model_dump(mode="json"), indent=2, ensure_ascii=False)
-        output.write_text(text + "\n", encoding="utf-8")
-        status_console.print(f"Saved to {output}")
-
-
-def create_agent(model_name: str, service: RetrievalService, roster: PlayerRoster | None):
-    """Planning agent for a model like "anthropic:name"; exits when a package is missing."""
-    try:
-        from langchain.chat_models import init_chat_model  # Needs the agent extra
-
-        from .agent import PlanningAgent
-
-        chat_model = init_chat_model(model_name, max_tokens=PLAN_MAX_TOKENS)
-    except ImportError as e:
-        status_console.print(
-            f"[red]Error: {e}[/]\nRun: uv sync --extra agent. Providers that aren't in it need "
-            "their own LangChain package, e.g. langchain-ollama."
-        )
-        raise typer.Exit(1) from e
-    except Exception as e:  # Each provider has its own error for a bad name or missing key
-        status_console.print(Panel(str(e), title="Can't use this model", style="red"))
-        raise typer.Exit(1) from e
-    return PlanningAgent(chat_model, service, roster, get_data_dir())
-
-
-def _ask_agent(step: Callable[[], "Review"]) -> "Review":
-    """Run the agent to its next pause. Model errors end the command with a message."""
-    try:
-        with status_console.status("Planning and checking..."):
-            return step()
-    except Exception as e:  # Each provider raises its own error types
-        logger.debug("Agent failed", exc_info=True)
-        status_console.print(Panel(str(e), title="The model call failed", style="red"))
-        raise typer.Exit(1) from e
-
-
-def _print_review(review: "Review") -> None:
-    """Print a plan with everything the checker found."""
-    if review.draft:
-        _print_draft(review.draft)
-    lists = [
-        ("Mistakes the agent couldn't fix", review.check["errors"], "red"),
-        ("Warnings", review.check["warnings"], "yellow"),
-        ("Not checked", review.check["not_checked"], "dim"),
-    ]
-    for title, items, style in lists:
-        if items:
-            console.print(f"\n{title}:", style=style)
-            for item in items:
-                console.print(f"  • {item}", markup=False)
-
-
-def _print_draft(draft: dict) -> None:
-    battle = draft["plan"]
-    console.print(Panel(Text(draft["summary"]), title=battle["boss_id"]))
-
-    team = Table(title="Team")
-    for header in ("Column", "Row", "Unit", "Skills"):
-        team.add_column(header)
-    for member in sorted(battle["members"], key=lambda m: (m["column"], m["row"] == "back")):
-        team.add_row(
-            str(member["column"]),
-            member["row"],
-            member["character_id"],
-            Text(", ".join(member["skills"])),
-        )
-    console.print(team)
-
-    turns = Table(title="Turns")
-    for header in ("Turn", "Unit", "Action", "BP"):
-        turns.add_column(header)
-    for action in sorted(battle["actions"], key=lambda a: a["turn"]):
-        name = action["skill"] or action["kind"]
-        turns.add_row(
-            str(action["turn"]),
-            action["character_id"],
-            Text(f"{name} (Backsurge)" if action["backsurge"] else name),
-            str(action["boost"] or ""),
-        )
-    console.print(turns)
-
-    for title, items in (("Risks", draft["risks"]), ("Missing data", draft["data_gaps"])):
-        if items:
-            console.print(f"\n[bold]{title}:[/]")
-            for item in items:
-                console.print(f"  • {item}", markup=False)
+    run_plan(boss_id, model_name, output, service, console, status_console)
 
 
 @app.command()
@@ -304,53 +202,34 @@ def search(
     entity_type: str = typer.Option(
         "all", "--type", "-t", help="Entity type: characters, bosses, teams, or all"
     ),
-    limit: int = typer.Option(5, "--limit", "-n", help="Max results"),
+    limit: int = typer.Option(5, "--limit", "-n", help="Max results per type"),
 ):
     """Semantic search across game data."""
     with status_console.status("Loading data..."):
         service = create_retrieval_service()
 
-    vs = service.vector_store
-
-    results = []
-
-    if entity_type in ("characters", "all"):
-        chars = vs.search_characters(query, n_results=limit)
-        for r in chars:
-            r["type"] = "character"
-            results.append(r)
-
-    if entity_type in ("bosses", "all"):
-        bosses = vs.search_bosses(query, n_results=limit)
-        for r in bosses:
-            r["type"] = "boss"
-            results.append(r)
-
-    if entity_type in ("teams", "all"):
-        teams = vs.search_teams(query, n_results=limit)
-        for r in teams:
-            r["type"] = "team"
-            results.append(r)
-
-    if not results:
-        console.print("[yellow]No results found.[/]")
-        return
+    store = service.vector_store
+    searches = {
+        "characters": store.search_characters,
+        "bosses": store.search_bosses,
+        "teams": store.search_teams,
+    }
+    wanted = list(searches) if entity_type == "all" else [entity_type]
+    if unknown := [kind for kind in wanted if kind not in searches]:
+        status_console.print(f"[red]Error: Unknown --type '{unknown[0]}'[/]")
+        raise typer.Exit(1)
 
     table = Table(title=f"Search Results: '{query}'")
     table.add_column("Type", style="cyan")
     table.add_column("ID", style="green")
-    table.add_column("Distance", justify="right")
-    table.add_column("Preview")
+    table.add_column("Best match")
+    for kind in wanted:
+        for result in searches[kind](query, n_results=limit):
+            table.add_row(kind, result["id"], Text(shorten(result["document"], 120)))
 
-    for r in sorted(results, key=lambda x: x.get("distance", 999))[:limit]:
-        preview = r.get("document", "")[:50] + "..." if r.get("document") else ""
-        table.add_row(
-            r["type"],
-            r["id"],
-            f"{r.get('distance', 0):.3f}",
-            preview,
-        )
-
+    if not table.row_count:
+        console.print("[yellow]No results found.[/]")
+        return
     console.print(table)
 
 

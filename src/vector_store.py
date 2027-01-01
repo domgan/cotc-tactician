@@ -115,6 +115,7 @@ class VectorStore:
         teams: list[Team],
     ) -> None:
         """Make the index match this data. Only new and changed pieces are embedded again."""
+        self._forget_data_fingerprint()
         self._sync("characters", characters)
         self._sync("bosses", bosses)
         self._sync("teams", teams)
@@ -184,6 +185,8 @@ class VectorStore:
     def _search(
         self, collection: str, query: str, n_results: int, ids: list[str] | None = None
     ) -> list[dict]:
+        if ids is not None and not ids:
+            return []
         rankings = [
             # Keywords first: on equal ranks their piece explains the match better
             self._pieces_by_keywords(collection, query, ids),
@@ -223,14 +226,16 @@ class VectorStore:
         self, collection: str, query: str, ids: list[str] | None
     ) -> list[tuple[str, str]]:
         """(entity ID, piece) pairs that share a word with the query, best BM25 score first."""
-        if collection not in self._keyword_indexes:
+        indexed = self._keyword_indexes.get(collection)
+        if indexed is None:
             stored = self._collections[collection].get(include=["documents", "metadatas"])
-            self._keyword_indexes[collection] = (
+            indexed = (
                 KeywordIndex(stored["documents"], self._synonym_groups),
                 [metadata["id"] for metadata in stored["metadatas"]],
                 stored["documents"],
             )
-        index, owners, documents = self._keyword_indexes[collection]
+            self._keyword_indexes[collection] = indexed
+        index, owners, documents = indexed
         wanted = None if ids is None else set(ids)
         found = [
             (score, owner, document)
@@ -258,6 +263,12 @@ class VectorStore:
         version, _, fingerprint = saved.partition(":")
         return fingerprint if version == str(self.INDEX_VERSION) else None
 
+    def _forget_data_fingerprint(self) -> None:
+        """Mark the index as outdated, so an interrupted change is never taken as complete."""
+        self._data_fingerprint = None
+        if self.persist_directory is not None:
+            (self.persist_directory / self.FINGERPRINT_FILE).unlink(missing_ok=True)
+
     def set_data_fingerprint(self, fingerprint: str) -> None:
         self._data_fingerprint = fingerprint
         if self.persist_directory is not None:
@@ -276,6 +287,7 @@ class VectorStore:
 
     def clear_all(self) -> None:
         """Delete every indexed entity."""
+        self._forget_data_fingerprint()
         for name in self.COLLECTIONS:
             self.client.delete_collection(name)
         self._keyword_indexes.clear()
