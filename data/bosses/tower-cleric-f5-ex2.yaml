@@ -11,6 +11,10 @@ allowed_jobs:
 required_character_ids:
   - yan-long
 actions_per_turn: 2
+hp: 4625134
+speed: 416
+p_def: 386
+e_def: 386
 shield_count: 32
 weaknesses:
   weapons:
@@ -78,17 +82,32 @@ mechanics:
       - BP -1 or -2 per hit, SP damage, severe poison
     threat_level: high
     counter_strategy: Keep several healers and barrier users
+hp_thresholds:
+  - hp_percent: 70
+    event: Stronger attacks
+    behavior_changes: Adds BP drain, front row hits, Stillness and a forced row swap
+  - hp_percent: 65
+    event: Stronger Light and Dark attacks
+    behavior_changes: Adds SP damage, E.Def down and Silence
+  - hp_percent: 55
+    event: Maximum HP down 15%
+    behavior_changes: 20% from 40% HP
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Yan Long must be in the party. Relisha is a good partner to make use of him.
   Prepare for both weakness sets, ideally one per row, so you can swap rows after each break.
   He hits very hard twice per turn. Buffs, debuffs and barriers are not enough: heal instantly between his two actions.
   After recovering from a break he acts twice before you. During the break, cast damage reduction
   (Ophilia, Gloria or Promme), set up auto-revive, or keep a reviver in the back row.
+  Reddit: the three-hit Light attack on the front row is the main killer, the physical phase is safer. 4500-5000 HP per unit,
+  Atk down (Brigitte, Lianna) and a healer with about 400 speed help in long clears (25-60 turns). Mydia teams clear it
+  in 1-3 turns.
   S-Odio cuts shields well and can revive everyone. Temenos heals and cuts shields.
 common_mistakes:
   - Ending a break without damage reduction or a reviver ready
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known. The page calls Yan Long 
+data_notes: Names are translations from Japanese, not the GL names. HP, Speed, defenses and HP thresholds
+  (Lv110) come from https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-great-cleric. Game8 calls Yan Long 
   mandatory without quoting the entry rule.
 data_source: https://game8.jp/octopathtraveler-sp/639421
-last_updated: 2026-12-31
+last_updated: 2027-01-01

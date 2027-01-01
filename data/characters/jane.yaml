@@ -67,7 +67,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "A (8.49 - 7.00)"
 jp_tier: "D | 9.2-9.1"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then hand-edited (EX added from NiaDB, 2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Amputation
@@ -184,6 +184,19 @@ skills:
   target: self
   effects:
   - 'Grant Self Dead Aim (guaranteed critical hits) and Damage Limit Up (effect: 50,000) (turns: 3/4/5/6).'
+- skill_category: ex
+  name: Fivefold Frying Sweep
+  unlock_tier: EX
+  skill_type: utility
+  damage_types:
+  - axe
+  target: aoe
+  hit_count: 5x
+  power: 5x40/5x45/5x55/5x65
+  effects:
+  - 'Deal Phys. Axe damage to All Foes 5 time(s) (potency: 5x40/5x45/5x55/5x65).'
+  notes: 'Usage Condition: When a combusted enemy is present; Uses: 2'
+  ex_trigger: When a combusted enemy is present
 - skill_category: special
   name: Eight-Treasure Explosive Sweep
   skill_type: utility
@@ -237,6 +250,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: https://meowdb.com/db/octopath-traveler-cotc/characters/jane"
 data_notes: "Updated with strategic analysis from YouTube tutorial - noted as general pool unit with limited viability"
-last_updated: '2026-05-31'
+last_updated: '2026-12-31'

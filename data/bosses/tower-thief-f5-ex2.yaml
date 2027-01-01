@@ -11,6 +11,8 @@ allowed_jobs:
 required_character_ids:
   - ri-tu
 actions_per_turn: 2
+hp: 4147126
+speed: 732
 shield_count: 27
 shield_scaling: 27 → 29 → 31 → 33 → 35 → 37
 weaknesses:
@@ -26,6 +28,8 @@ enemies:
   - name: Trial Great Thief
     name_jp: 試煉の大盗賊（EX2）
     is_main_target: true
+    hp: 4147126
+    speed: 732
     shield_count: 27
     weaknesses:
       weapons:
@@ -51,6 +55,13 @@ enemies:
         - light
     notes: Dagger starts locked.
 mechanics:
+  - name: True Larcener's Footwork
+    mechanic_type: buff_self
+    target: all
+    effects:
+      - P.Def and E.Def of all enemies +50%, Speed +20%, for 3 turns
+    threat_level: medium
+    counter_strategy: Break him before he uses it if you can outspeed him, otherwise burst inside a break
   - name: More actions
     mechanic_type: enrage
     trigger: After the henchman falls, or when the thief's HP gauge turns red
@@ -102,17 +113,22 @@ hp_thresholds:
     behavior_changes: 3 actions per turn (the page says red gauge, not an exact number)
     actions_per_turn: 3
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Ri Tu must be in the party.
   Defeat the thief first. If the henchman falls first, the thief acts 3 times per turn with nasty new effects.
   He also gets 3 actions when his HP gauge turns red, so save your damage to skip that part.
   He may lock his dagger weakness after each break. Bring skills that cut shields without a weakness,
   or daggers that also hit wind or dark.
   Bring Sarisa or Kurtz for healing, with a high Elem. Atk dagger.
+  Reddit: Canary with provoke gear and dodges is the usual tank. Fast clears break on turn 1 while Noel absorbs Ri Tu,
+  then use Levina EX's or Levina EX2's break extension and kill on turn 2 or 3.
   A2 (provoke) or Adelle (evasion plus a provoke accessory) can handle Quintuple Edge.
 common_mistakes:
   - Defeating the henchman first without the damage to finish quickly
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_notes: Names are translations from Japanese, not the GL names. HP, Speed and the Footwork numbers (Lv110) come from
+  https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-great-thief. That page does not list Lightning as a weakness,
+  Game8 does. A player estimated 577-598 Speed (https://www.reddit.com/r/OctopathCotC/comments/1ki6pcp/).
   Ri Tu is an entry requirement per a player report (GL, 2026-12-31).
 data_source: https://game8.jp/octopathtraveler-sp/604250
 last_updated: 2026-12-31

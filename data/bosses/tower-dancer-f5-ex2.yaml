@@ -11,6 +11,8 @@ allowed_jobs:
 required_character_ids:
   - glossom
 shield_count: 33
+hp: 3210778
+speed: 378
 weaknesses:
   weapons:
     - sword
@@ -24,6 +26,8 @@ enemies:
   - name: Trial Great Dancer
     name_jp: 試煉の大踊子（EX2）
     is_main_target: true
+    hp: 3210778
+    speed: 378
     shield_count: 33
     weaknesses:
       weapons:
@@ -36,6 +40,8 @@ enemies:
         - dark
   - name: Apprentice (lower)
     name_jp: 試煉の大踊子の弟子（下）
+    hp: 688688
+    speed: 360
     shield_count: 18
     weaknesses:
       weapons:
@@ -43,9 +49,11 @@ enemies:
         - axe
         - fan
       elements: []
-    notes: Blocks elemental damage to the dancer. Ice attacks.
+    notes: Blocks elemental damage to the dancer. Ice attacks, one of them removes buffs from the front row.
   - name: Apprentice (upper)
     name_jp: 試煉の大踊子の弟子（上）
+    hp: 728688
+    speed: 405
     shield_count: 19
     weaknesses:
       weapons: []
@@ -60,13 +68,15 @@ enemies:
 mechanics:
   - name: Protective blessings
     mechanic_type: passive
-    trigger: Battle start, until the apprentices fall
+    trigger: Battle start. After an apprentice falls, the dancer removes the protection herself. She needs a full turn unbroken
     target: self
     effects:
       - 'Lower apprentice: elemental damage to the dancer becomes 1'
       - 'Upper apprentice: physical damage to the dancer becomes 1'
     threat_level: critical
-    counter_strategy: Defeat both apprentices first
+    counter_strategy: Defeat the apprentices first and do not break the dancer until the message 'Protection fades' appears.
+      While broken she cannot act, so the protection stays and she keeps taking 1 damage. Removing some of her shields
+      in the meantime is fine
   - name: Rising tempo
     mechanic_type: enrage
     trigger: The dancer's next action after an apprentice falls
@@ -108,16 +118,26 @@ mechanics:
     threat_level: medium
     counter_strategy: Do not depend on one unit staying in front
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Glossom must be in the party.
   Defeat the apprentices first. Until they fall, the dancer takes only 1 damage per hit.
   They have no weakness in common: sword, axe and fan for the lower one, elements for the upper one.
   After that the dancer acts 3 times per turn, but the hits are not very strong.
   Keep attack debuffs and healing up and break steadily. It is slow but safe.
   The page's team cleared it on full auto in about 60 turns.
+  Reddit: H'aanit EX (provoke, attack down), Signa and Tatloch make a slow clear safe. Relm teams clear it on turn 2.
+  Option: leave one apprentice alive until the end, so the dancer has 2 actions instead of 3. Elemental teams only need
+  the lower one dead, physical teams only the upper one.
 common_mistakes:
   - Attacking the dancer while an apprentice is up
+  - Breaking the dancer before she has removed her protection
 data_confidence: verified
 data_notes: Names are translations from Japanese, not the GL names. HP is not known.
   Glossom is an entry requirement per a player report (GL, 2026-12-31).
+  HP and Speed (Lv110) from https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-great-dancer and
+  /trial-great-dancers-appr. That page lists 'Protection fades' as the dancer's own ability. A GL player who broke her on
+  the turn the apprentices fell still did 1 damage on turns 3 and 4. After one full turn unbroken the protection was
+  gone (2026-12-31). Reddit threads
+  /1uwma7c/, /1xiv6yk/, /1p60w03/ and /1lu6ts5/ in r/OctopathCotC.
 data_source: https://game8.jp/octopathtraveler-sp/614022
 last_updated: 2026-12-31

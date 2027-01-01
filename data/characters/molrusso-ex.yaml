@@ -97,7 +97,7 @@ skill_overrides:
     name: "Sweet Talk"
     sp_cost: 90
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then hand-edited (EX added from NiaDB, 2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Stone's Throw
@@ -220,6 +220,19 @@ skills:
   - 'Lv.2: Fill the Ultimate Technique gauge of Entire Front Row by 25%/50%/100%/200% based on Boost Lv.) and restore their SP (amount: 5% of target’s max SP).'
   - 'Lv.2: If performed as a Jest, also raise their Damage Limit by 50,000 (turns: 2).'
   notes: 'If performed as a Jest, also raise their Damage Limit by 50,000 (turns: 2).'
+- skill_category: ex
+  name: 'Whistle: Slimes'
+  unlock_tier: EX
+  skill_type: utility
+  damage_types:
+  - fan
+  target: aoe
+  hit_count: 8x
+  power: 8x30/8x35/8x40/8x50
+  effects:
+  - 'Deal Phys. Fan damage to All Foes 8 time(s) (potency: 8x30/8x35/8x40/8x50).'
+  notes: 'Usage Condition: Turn 3 onwards; Uses: 2'
+  ex_trigger: Turn 3 onwards
 - skill_category: special
   name: Egg On
   skill_type: buff
@@ -291,6 +304,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: incomplete
-data_source: "Community spreadsheet CSV export"
-last_updated: '2026-05-31'
+data_source: "Community spreadsheet CSV export; EX: https://meowdb.com/db/octopath-traveler-cotc/characters/molrusso-ex"
+last_updated: '2026-12-31'
 gl_tier: S+ (10.00 - 9.50)

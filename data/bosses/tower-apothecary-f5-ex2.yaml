@@ -30,7 +30,7 @@ enemies:
         - fire
         - wind
         - dark
-    notes: Also casts Unhealthy himself.
+    notes: Also casts Unhealthy himself. Speed about 340-380 (player estimate), faster after 50% HP.
   - name: New apprentice
     name_jp: 試煉の大薬師の新弟子
     shield_count: 17
@@ -42,7 +42,7 @@ enemies:
         - wind
         - light
         - dark
-    notes: Lowers Phys. Def and Elem. Def of the front row.
+    notes: Lowers Phys. Def and Elem. Def of the front row. Fastest enemy, speed about 380-400 (player estimate).
   - name: Apprentice
     name_jp: 試煉の大薬師の弟子
     shield_count: 16
@@ -71,7 +71,8 @@ mechanics:
     effects:
       - Maximum HP of the whole party halved, permanently
     threat_level: critical
-    counter_strategy: 'A knockout removes it: let units fall and revive them with Castti or Alfyn'
+    counter_strategy: 'A knockout removes it: let units fall and revive them with Castti or Alfyn. Shana''s Cura Salute raises
+      the lowered maximum HP again'
   - name: Concentration medicine
     mechanic_type: buff_self
     trigger: First action after HP falls to 60% or lower
@@ -91,11 +92,20 @@ mechanics:
     counter_strategy: Break him before his BP fills
   - name: Swift medicine
     mechanic_type: buff_self
+    trigger: Around 50% HP, shortly before the Vitality reducer (player report)
     target: self
     effects:
       - 2 actions per turn, permanently
     threat_level: high
     counter_strategy: Keep instant healing for both rows ready
+  - name: Secret medicine (大薬師の秘蔵薬)
+    mechanic_type: buff_self
+    trigger: Phase 2, from about 50% HP (player report)
+    target: self
+    effects:
+      - Restores his HP and grants HP regeneration for 3 turns, about 70,000 per turn in one report
+    threat_level: high
+    counter_strategy: Finish quickly after the 60% mark
   - name: Death sentence
     mechanic_type: debuff_party
     target: single
@@ -109,6 +119,7 @@ mechanics:
     damage_type: elemental
     effects:
       - 2 elemental hits, each with severe poison, Terror, Paralysis, weakening or Sleep for 2 turns
+      - Severe poison ticks at the end of the turn, after HP regeneration. Sleep appears only in phase 2
     threat_level: high
     counter_strategy: Bring ailment cures and protection
 hp_thresholds:
@@ -119,14 +130,20 @@ hp_thresholds:
     event: Vitality reducer
     behavior_changes: Halves the party's maximum HP (after the yellow gauge)
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Gertrude must be in the party, and Hammy must be recruited. Gertrude starts with 30% Phys. Atk, Elem. Atk and Crit.
   Regeneration skills do not work here. Bring Ogen or Zenia, who heal both rows instantly. Ogen is the better pick.
   With Castti, whose follow-ups hit all enemies, focus on the boss and let the apprentices fall to area damage.
   When he halves your maximum HP, let units fall and revive them: that removes the effect.
+  Reddit clears: phase 1 is manageable with a heal every turn. Phase 2 is a race, so have buffs and BP ready before
+  he reaches 60%, then break and burst. Aim for about 4000 HP. Units that helped: Jane, Nephti, Hayes, Shana (Undying).
 common_mistakes:
   - Relying on regeneration skills
   - Entering without Gertrude
+  - Pushing him below 60% without buffs and BP for the burst
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_notes: Names are translations from Japanese, not the GL names. HP is not known. Speeds and phase 2 order come from
+  Reddit (u/Tr4flee, https://www.reddit.com/r/OctopathCotC/comments/1kugwtz/ and /1qzhwb4/), who saw the self-buffs at
+  50%. Game8 puts Concentration medicine at 60%.
 data_source: https://game8.jp/octopathtraveler-sp/591375
 last_updated: 2026-12-31

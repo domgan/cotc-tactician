@@ -11,6 +11,10 @@ allowed_jobs:
 required_character_ids:
   - varkyn
 actions_per_turn: 2
+hp: 4687108
+speed: 424
+e_def: 356
+p_def: 317
 shield_count: 24
 weaknesses:
   weapons: []
@@ -84,7 +88,7 @@ mechanics:
     mechanic_type: debuff_party
     target: random
     effects:
-      - Maximum SP down at the start, weakening (doubles SP costs), SP damage, and a swap ban for 2 turns
+      - Maximum SP halved at the start (skills above half of a unit's SP cannot be used), weakening (doubles SP costs), SP damage, and a swap ban for 2 turns
     threat_level: high
     counter_strategy: Keep your main attackers in the back row until the break
 hp_thresholds:
@@ -93,18 +97,23 @@ hp_thresholds:
     behavior_changes: 3 actions per turn and all six elements as weaknesses
     actions_per_turn: 3
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Varkyn must be in the party. He also lowers light resistance.
   Never use physical tome attacks except for the breaking hit. This is the opposite of the EX version.
   Each weak element only works a few times. Break while some uses are left, then hit them with strong single-hit skills.
   Cut shields with Shock or skills that ignore weaknesses: Levina, Nivelle and Osvald.
   Lightning multi-hits from Cyrus or Isla speed up a Shock team.
   Bring party healing from Alaune or Ophilia EX. Solon's 100% potency goes well with big single hits.
+  Fixed shield removal works too: Morena's EX (up to 12) and Shrewd Investigation, Rikku's Lightning Bolt.
+  Reddit: the basic Attack with a tome also counts as a Tome hit, so keep a cheap skill for turns without SP.
   Keep main attackers in the back row so weakening does not make their skills too expensive.
 common_mistakes:
   - Using physical tome attacks
   - Using up all weakness uses before the break
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known. Tome is also listed as a 
+data_notes: Names are translations from Japanese, not the GL names. HP, Speed and defenses (Lv110) come from
+  https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-great-scholar. The halved maximum SP is from Reddit
+  (https://www.reddit.com/r/OctopathCotC/comments/149idtm/). Tome is also listed as a 
   weakness icon, but is left out here because hitting it triggers the lock. The page calls Varkyn mandatory 
   without quoting the entry rule.
 data_source: https://game8.jp/octopathtraveler-sp/639422

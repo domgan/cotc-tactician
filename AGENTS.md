@@ -728,7 +728,8 @@ general_strategy: |
 
 **Job towers** (`content_type: tower`, ids `tower-<job>-f5-ex` / `-ex2`): set `allowed_jobs`, and
 `required_character_ids` when a character must be in the party to enter. The planner then limits every
-recommendation and universal team to those jobs.
+recommendation and universal team to those jobs. Support allies can't be summoned in towers (player, GL), so never
+plan around Stia's summon passive there.
 
 **Aura Mechanics:**
 ```yaml

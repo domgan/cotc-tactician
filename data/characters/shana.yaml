@@ -71,7 +71,7 @@ awakening_stage: 4  # Assume max for team comp purposes
 gl_tier: "S+ (10.00 - 9.50)"
 jp_tier: "S+ | 9.9"
 
-# Skills - parsed from markdown
+# Skills: imported from markdown, then hand-edited (EX added from NiaDB, 2026-12-31). Importer skips this file.
 skills:
 - skill_category: active
   name: Emergency First Aid (All)
@@ -190,6 +190,18 @@ skills:
   - 'Impart Entire Front Row excluding Self with SP Stock (amount: 50-150 based on Boost Lv./does not stack).'
   upgrades:
   - 'Lv.2: Impart Entire Front Row excluding Self with SP Stock (amount: 50-150 based on Boost Lv./does not stack). [100 SP]'
+- skill_category: ex
+  name: Operazione Eterno
+  unlock_tier: EX
+  skill_type: buff
+  target: all_allies
+  effects:
+  - Restore 25% of own max HP, then consume 20% max SP of Self (up to 3 times) and grant effects to All Allies based on the number of times SP is consumed.
+  - '·1+ time(s): Damage Limit Up (effect: 20,000, turns: 2-5 based on Boost Lv.).'
+  - '·2+ time(s): Also raise BP recovery by 3 (turns: 1).'
+  - '·3 time(s): Also grant Undying (turns: 2).'
+  notes: 'Usage Condition: At 20% SP or more; Uses: 2'
+  ex_trigger: At 20% SP or more
 - skill_category: special
   name: Tritale Arcobaleno
   skill_type: debuff
@@ -249,6 +261,6 @@ unique_mechanics:
 
 # Metadata
 data_confidence: verified
-data_source: "Community spreadsheet CSV export"
+data_source: "Community spreadsheet CSV export; EX: https://meowdb.com/db/octopath-traveler-cotc/characters/shana"
 data_notes: "Updated with strategic analysis from YouTube tutorial including SP stock mechanics and support replacement capabilities"
-last_updated: '2026-05-31'
+last_updated: '2026-12-31'
