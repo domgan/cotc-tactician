@@ -10,6 +10,10 @@ allowed_jobs:
   - merchant
 required_character_ids:
   - largo
+hp: 3490894
+speed: 280
+p_def: 243
+e_def: 243
 shield_count: 33
 weaknesses:
   weapons:
@@ -23,6 +27,8 @@ enemies:
   - name: Elder brother
     name_jp: 試煉の大商人(兄)
     is_main_target: true
+    hp: 3490894
+    speed: 280
     shield_count: 33
     weaknesses:
       weapons:
@@ -34,6 +40,8 @@ enemies:
         - wind
   - name: Younger brother
     name_jp: 試煉の大商人(弟)
+    hp: 1890894
+    speed: 325
     shield_count: 26
     weaknesses:
       weapons:
@@ -112,6 +120,7 @@ hp_thresholds:
     event: Shield lock
     behavior_changes: The younger limits shield loss on the elder to 4 per action
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Largo must be in the party.
   Cut both shield bars together, break both on the same turn and damage both evenly.
   There is no time to alternate as in the EX version, because both brothers have BP gauges.
@@ -122,7 +131,8 @@ general_strategy: |
 common_mistakes:
   - Defeating the brothers on different turns
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_notes: Names are translations from Japanese, not the GL names. HP, Speed and defenses (Lv110) come from https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-older-great-merchant
+  and /trial-younger-great-merchant.
   Largo is an entry requirement per a player report (GL, 2026-12-31).
 data_source: https://game8.jp/octopathtraveler-sp/614021
-last_updated: 2026-12-31
+last_updated: 2027-01-01

@@ -11,6 +11,10 @@ allowed_jobs:
 required_character_ids:
   - tikilen
 actions_per_turn: 2
+hp: 3389784
+speed: 304
+p_def: 178
+e_def: 127
 shield_count: 23
 weaknesses:
   weapons:
@@ -21,6 +25,8 @@ enemies:
   - name: Trial Warrior V
     name_jp: 試煉の剣士Ⅴ（EX2）
     is_main_target: true
+    hp: 3389784
+    speed: 304
     shield_count: 23
     weaknesses:
       weapons:
@@ -93,6 +99,7 @@ mechanics:
     threat_level: high
     counter_strategy: Keep healing up and renew your buffs
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Tikilen must be in the party.
   Weaknesses have many random patterns. Once revealed they stay revealed in later attempts unless you retire,
   so spend 1 or 2 fights only on revealing them.
@@ -103,8 +110,8 @@ common_mistakes:
   - Retiring after you revealed the weaknesses
   - Breaking the warrior while the upper machine is still up
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known. Only sword is a fixed 
+data_notes: Names are translations from Japanese, not the GL names. HP, Speed and defenses (Lv110) come from https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-warrior-v. Only sword is a fixed 
   weakness; the other three are random.
   Tikilen is an entry requirement per a player report (GL, 2026-12-31).
 data_source: https://game8.jp/octopathtraveler-sp/604249
-last_updated: 2026-12-31
+last_updated: 2027-01-01

@@ -10,6 +10,10 @@ allowed_jobs:
   - hunter
 required_character_ids:
   - yunnie
+hp: 4397250
+speed: 421
+p_def: 308
+e_def: 346
 shield_count: 26
 weaknesses:
   weapons:
@@ -23,6 +27,8 @@ enemies:
   - name: Trial Great Hunter
     name_jp: 試煉の大狩人（EX2）
     is_main_target: true
+    hp: 4397250
+    speed: 421
     shield_count: 26
     weaknesses:
       weapons:
@@ -104,6 +110,7 @@ hp_thresholds:
     behavior_changes: All stats and resistances up, 2 actions per turn
     actions_per_turn: 2
 general_strategy: |
+  Support allies can't be summoned in tower fights (player, GL).
   Yunnie must be in the party, and Hammy must be recruited. Yunnie starts with 30% Phys. Atk, Elem. Atk and Crit,
   so use her as an attacker.
   Aim to remove all 26 shields in one turn, every time. Then the apprentices do not come back.
@@ -115,6 +122,6 @@ common_mistakes:
   - Spending attacks on the apprentices
   - Entering without Yunnie
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known.
+data_notes: Names are translations from Japanese, not the GL names. HP, Speed and defenses (Lv110) come from https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-great-hunter.
 data_source: https://game8.jp/octopathtraveler-sp/591378
-last_updated: 2026-12-31
+last_updated: 2027-01-01

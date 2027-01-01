@@ -10,6 +10,10 @@ allowed_jobs:
   - apothecary
 required_character_ids:
   - gertrude
+hp: 3860010
+speed: 364
+p_def: 355
+e_def: 298
 shield_count: 33
 weaknesses:
   weapons:
@@ -22,6 +26,8 @@ enemies:
   - name: Trial Great Apothecary
     name_jp: 試煉の大薬師（EX2）
     is_main_target: true
+    hp: 3860010
+    speed: 364
     shield_count: 33
     weaknesses:
       weapons:
@@ -30,7 +36,7 @@ enemies:
         - fire
         - wind
         - dark
-    notes: Also casts Unhealthy himself. Speed about 340-380 (player estimate), faster after 50% HP.
+    notes: Also casts Unhealthy himself. Speed 364, faster in phase 2.
   - name: New apprentice
     name_jp: 試煉の大薬師の新弟子
     shield_count: 17
@@ -45,6 +51,8 @@ enemies:
     notes: Lowers Phys. Def and Elem. Def of the front row. Fastest enemy, speed about 380-400 (player estimate).
   - name: Apprentice
     name_jp: 試煉の大薬師の弟子
+    hp: 855525
+    speed: 289
     shield_count: 16
     weaknesses:
       weapons:
@@ -92,7 +100,7 @@ mechanics:
     counter_strategy: Break him before his BP fills
   - name: Swift medicine
     mechanic_type: buff_self
-    trigger: Around 50% HP, shortly before the Vitality reducer (player report)
+    trigger: Below 40% HP on NiaDB. A player saw it around 50%, shortly before the Vitality reducer
     target: self
     effects:
       - 2 actions per turn, permanently
@@ -142,8 +150,8 @@ common_mistakes:
   - Entering without Gertrude
   - Pushing him below 60% without buffs and BP for the burst
 data_confidence: verified
-data_notes: Names are translations from Japanese, not the GL names. HP is not known. Speeds and phase 2 order come from
+data_notes: Names are translations from Japanese, not the GL names. HP, Speed and defenses (Lv110) come from https://meowdb.com/db/octopath-traveler-cotc/enemies/trial-great-apothecary. Speeds and phase 2 order come from
   Reddit (u/Tr4flee, https://www.reddit.com/r/OctopathCotC/comments/1kugwtz/ and /1qzhwb4/), who saw the self-buffs at
   50%. Game8 puts Concentration medicine at 60%.
 data_source: https://game8.jp/octopathtraveler-sp/591375
-last_updated: 2026-12-31
+last_updated: 2027-01-01
