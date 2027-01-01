@@ -29,10 +29,11 @@ cotc-tactician/
 │   ├── paths.py            # Data and vector index locations (env overrides)
 │   ├── data_loader.py      # YAML loading and validation
 │   ├── text_search.py      # Regex and name matching for kits, catalogues and notes
-│   ├── vector_store.py     # ChromaDB wrapper
+│   ├── text_pieces.py      # Splits long texts for the index
+│   ├── vector_store.py     # Search index: meaning + keywords
 │   ├── retrieval.py        # Retrieval service (combines loader + vectors)
-│   ├── prompts.py          # System prompt and templates
-│   ├── pipeline.py         # Main reasoning pipeline
+│   ├── agent/              # LangGraph agent for the plan command (agent extra)
+│   ├── plan_checker.py     # Finds rule mistakes in turn plans (no MCP code)
 │   ├── roster.py           # Player roster load/save + team feasibility
 │   ├── roster_ui/          # Local web UI (cotc-tactician roster-ui)
 │   ├── team_guide.py       # Builds get_team_building_guide from data/reference YAML
@@ -75,7 +76,8 @@ Pydantic models for all game entities:
 - `PlayerRoster` / `RosterEntry`: Saved player ownership + investment (awakening, AU, ult)
 
 Each model has:
-- `get_embedding_text()`: Returns text for vector embedding
+- `get_embedding_text()`: One summary text
+- `get_search_pieces()`: Texts to index, one per skill, passive or mechanic (the embedding model reads only 256 tokens)
 - `get_metadata()`: Returns metadata for vector store filtering
 
 ### 2. Data Loader (`src/data_loader.py`)
@@ -234,17 +236,19 @@ See `data/bosses/arena-gertrude-ex1.yaml` for the canonical example.
 
 ### 3. Vector Store (`src/vector_store.py`)
 
-ChromaDB wrapper with three collections:
-- `characters`: Semantic search for characters
-- `bosses`: Semantic search for bosses
-- `teams`: Semantic search for team compositions
+Search index in ChromaDB with three collections: `characters`, `bosses`, `teams`.
 
-Key methods:
+- Every skill, passive and mechanic is its own text, because the embedding model reads only 256 tokens.
+- A search ranks texts by meaning and by keywords (BM25 in `src/text_search.py`) and merges both. Each entity appears once,
+  with its best text as `document`.
+- `data/reference/search_synonyms.yaml` maps player words to game words ("pet" = "keeper").
+- Only changed texts are embedded again. Raise `INDEX_VERSION` when the indexed texts change for the same data.
+- Run `uv run python scripts/eval_search.py` before and after any change here. Score on 2027-01-01: 26 of 32.
+
 ```python
 store.index_all(characters, bosses, teams)
-store.search_characters(query, n_results=10)
+store.search_characters(query, n_results=10, ids=owned_ids)
 store.search_bosses(query, n_results=5)
-store.search_teams(query, n_results=5)
 ```
 
 ### 4. Retrieval Service (`src/retrieval.py`)
@@ -262,34 +266,21 @@ context = service.retrieve_context_for_boss(
 )
 ```
 
-### 5. Prompts (`src/prompts.py`)
+### 5. Planning Agent (`src/agent/`)
 
-Contains:
-- `SYSTEM_PROMPT`: Enforces data-only reasoning
-- `USER_PROMPT_TEMPLATE`: Structures context for LLM
-- `OUTPUT_SCHEMA`: Expected JSON output format
-- Formatting functions for each entity type
+LangGraph agent behind `cotc-tactician plan`. Explained for beginners in `docs/agent.md`.
 
-### 6. Pipeline (`src/pipeline.py`)
+- `graph.py`: `research -> draft -> check -> review`. Errors from the plan checker go back to `draft`, at most 3 tries. `review`
+  pauses for the player. State holds plain data only, because the checkpointer saves it.
+- `research.py`: boss, example teams and up to 20 kits as one text. No model involved.
+- `prompts.py`: `SYSTEM_PROMPT` enforces data-only reasoning, so change it carefully.
 
-Main reasoning flow:
+The model is `COTC_MODEL` or `--model`, as `provider:name`. Another provider only needs its LangChain package. Import this
+package only inside the `plan` command: normal users don't have the `agent` extra. Tests use a scripted model.
 
-```python
-pipeline = ReasoningPipeline(retrieval_service, llm_client)
+Keep battle rules in `src/plan_checker.py`, not in the prompt, so MCP users get them too.
 
-result = pipeline.compose_team(
-    boss_id="example-boss",
-    available_character_ids=["char1", "char2"]
-)
-```
-
-Supports two LLM backends:
-- `OpenAIClient`: Uses OpenAI API
-- `OllamaClient`: Uses local Ollama
-
-`compose --json` and `info` print only JSON on stdout; progress and logs go to stderr. Failed commands exit with 1.
-
-CLI `compose` auto-loads `~/.cotc-tactician/roster.yaml` when `--chars` is omitted.
+`info` prints only JSON on stdout; progress and logs go to stderr. Failed commands exit with 1.
 
 ### 7b. Player Roster (`src/roster.py`)
 
@@ -324,6 +315,12 @@ Primary UX: `cotc-tactician roster-ui` (FastAPI + static HTML in `src/roster_ui/
 
 Builds the dict returned by `get_team_building_guide` from `llm_guidelines.yaml` (party structure, role
 priorities, **skill_loadout_guidance**, common mistakes) and `ex_mechanics.yaml` (EX scaling). Read on every call.
+
+### 7d. Plan Checker (`src/plan_checker.py`)
+
+`check_plan(plan, retrieval, roster, rules)` finds turn plans that can't be played. Rules come from
+`data/reference/boost_rules.yaml`, kits and the roster. Anything it can't read goes to `not_checked`, never to "valid" in
+silence. Run it before showing a turn plan. It doesn't judge damage, survival, turn order or SP.
 
 ### 8. MCP Server (`src/mcp_server.py`, `src/mcp_tools/`)
 
@@ -360,7 +357,7 @@ cotc-tactician mcp-serve
 | `search_weapons` | Weapons by type, attack, effect or enemy kind (`strong_against`), ranked by grade then attack; `arena=true` ranks by attack; no ownership |
 | `get_weapon` | One weapon with all upgrade tiers, by ID, name or alias (a tier in the name is ignored) |
 | `search_community_notes` | Regex/character search over `data/reference/community/*.yaml` (meta, stacking rules, investment priority); results are `community_unverified` |
-| `search_characters` | Semantic search over names/roles/notes/weakness coverage (no skill text); roster-default |
+| `search_characters` | Search by description over roles, notes, skills and passives; `matched_text` shows why; roster-default |
 | `get_character` | Full kit incl. `unlock_tier`, upgrades, glossary (`unique_mechanics`), buff/debuff categories; `investment.battle_skill_slots` when roster configured |
 | `find_by_weakness` | Characters covering weaknesses, strongest JP tier first; roster-default |
 | `list_by_tier` | Characters by tier rating (S+, S, A, etc.); roster-default |
@@ -370,10 +367,11 @@ cotc-tactician mcp-serve
 | `get_team` | One example team in full: turn plan, buff stacking, substitute notes, risks |
 | `list_all_character_ids` | List all available character IDs |
 | `get_database_stats` | Get indexed entity counts |
-| `search_bosses` | Search for bosses by description |
+| `search_bosses` | Search bosses by description or mechanics; `matched_text` shows why |
 | `get_boss` | Get full boss details (mechanics with triggers and effects, weakness sets, HP thresholds, entry rules, strategy) |
 | `list_all_boss_ids` | List all available boss IDs |
 | `get_soul_weapon_guide` | Souls, slots per series and tier, and how to build a Fortune weapon |
+| `check_team_plan` | **Call before showing a turn plan**: BP, gauge, skills, EX conditions, rows, entry rules (`src/plan_checker.py`) |
 | `plan_team_for_boss` | Team planning: proven_teams, weakness/role picks, `enemy_realm` (which soul weapons fit), `skill_loadout_guidance` |
 | `get_my_roster` | Get saved roster — **call before personalized planning** |
 | `set_roster_characters` | Upsert owned characters + investment (awakening/AU/ult) |
@@ -402,7 +400,7 @@ File: `~/.cotc-tactician/roster.yaml` (`COTC_ROSTER_FILE` override). MCP tools a
 the saved roster when `available_characters` is omitted; explicit param overrides per call.
 No in-memory roster cache — disk is read fresh on each invocation.
 
-**Skill loadout recommendations (agents using MCP or compose):**
+**Skill loadout recommendations:**
 
 Character YAML lists the **full kit** — not what to equip. Each character has **3–4 battle
 skill slots** depending on **their** roster awakening (A0–A1 = 3, A2+ = 4). Ultimate and EX are
@@ -417,8 +415,6 @@ When recommending loadouts:
 - Use `investment.battle_skill_slots` from roster or `get_character` — do not assume 4 for everyone
 - Prefer proven team `key_skills_used` (from `get_team`) when present (intentional loadouts, not full kits)
 - See `skill_loadout_guidance` in `get_team_building_guide` / `plan_team_for_boss` output
-
-Compose pipeline `OUTPUT_SCHEMA` uses `equipped_skills` (slot assignments), not flat skill lists.
 
 **MCP scenario tests (`tests/mcp_scenarios/*.yaml`):**
 
@@ -445,61 +441,10 @@ context, so check their size.
 
 ## Data Flow
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              DATA FLOW                                      │
-└─────────────────────────────────────────────────────────────────────────────┘
-
-1. USER INPUT
-   boss_id="tikilen" OR description="Boss with party-wide nuke..."
-
-2. RETRIEVAL
-   ┌─────────────┐     ┌─────────────┐
-   │ DataLoader  │────►│ YAML Files  │
-   └──────┬──────┘     └─────────────┘
-          │
-          ▼
-   ┌─────────────┐     ┌─────────────┐
-   │ VectorStore │────►│ ChromaDB    │
-   └──────┬──────┘     └─────────────┘
-          │
-          ▼
-   ┌─────────────────────────────────────┐
-   │ Context:                            │
-   │   - boss: Boss | None               │
-   │   - similar_bosses: list[Boss]      │
-   │   - proven_teams: list[Team]        │
-   │   - candidate_characters: list[Char]│
-   └─────────────────┬───────────────────┘
-                     │
-3. PROMPT ASSEMBLY   │
-                     ▼
-   ┌─────────────────────────────────────┐
-   │ System Prompt: "You know nothing..."│
-   │ User Prompt: formatted context      │
-   │ Output Schema: JSON structure       │
-   └─────────────────┬───────────────────┘
-                     │
-4. LLM REASONING     │
-                     ▼
-   ┌─────────────────────────────────────┐
-   │ LLM (Ollama or OpenAI)              │
-   │   - Analyzes mechanics              │
-   │   - Matches characters to roles     │
-   │   - Proposes teams                  │
-   │   - Explains reasoning              │
-   └─────────────────┬───────────────────┘
-                     │
-5. OUTPUT            │
-                     ▼
-   ┌─────────────────────────────────────┐
-   │ Structured JSON:                    │
-   │   - boss_analysis                   │
-   │   - proposed_teams                  │
-   │   - data_gaps                       │
-   │   - additional_notes                │
-   └─────────────────────────────────────┘
-```
+1. `DataLoader` reads and validates the YAML files. `RetrievalService` keeps them in memory and reloads when a file changed.
+2. Exact lookups and regex search use that memory. Search by description uses `VectorStore`.
+3. `planning.py` combines boss, roster and example teams. `plan_checker.py` checks finished turn plans.
+4. Two front ends use this: the MCP tools (Claude in Cursor reasons) and the `plan` command (the LangGraph agent reasons).
 
 ## Adding New Features
 
@@ -507,7 +452,7 @@ context, so check their size.
 
 1. Add Pydantic model in `src/models.py` with:
    - All fields with proper types
-   - `get_embedding_text()` method
+   - `get_search_pieces()` method
    - `get_metadata()` method
 
 2. Add YAML schema in `data/[entity_type]/_schema.yaml`
@@ -520,78 +465,11 @@ context, so check their size.
 
 6. Add retrieval methods in `src/retrieval.py`
 
-### Adding a New LLM Provider
-
-1. Create client class implementing the `LLMClient` protocol:
-
-```python
-class MyLLMClient:
-    def chat(self, system_prompt: str, user_prompt: str) -> str:
-        # Your implementation
-        pass
-```
-
-2. Add to `src/pipeline.py`
-
-3. Register it in `LLM_CLIENTS` in `src/main.py`
-
-### Modifying the Prompt
-
-Edit `src/prompts.py`:
-- `SYSTEM_PROMPT`: Core instructions (be careful—this enforces data-only reasoning)
-- `USER_PROMPT_TEMPLATE`: How context is formatted
-- `OUTPUT_SCHEMA`: Expected JSON structure
-- Formatting functions: How entities are serialized
-
 ## Testing Considerations
 
 - Use the `_example-*.yaml` files for testing
 - Vector store can use in-memory mode (no persist_directory)
 - Mock LLM clients for unit tests
-
-## Future Agent Evolution
-
-The current linear pipeline can evolve to agents:
-
-### Current: Linear Pipeline
-```
-Parse → Retrieve → Assemble → LLM → Output
-```
-
-### Future: Agent with Tools
-```python
-@tool
-def search_bosses(query: str) -> list[Boss]:
-    """Find bosses matching description."""
-    pass
-
-@tool
-def search_characters(requirements: dict) -> list[Character]:
-    """Find characters matching role/element/weapon requirements."""
-    pass
-
-@tool
-def get_proven_teams(boss_id: str) -> list[Team]:
-    """Get verified team compositions for a boss."""
-    pass
-```
-
-### LangGraph Integration
-
-The pipeline maps directly to LangGraph nodes:
-
-```python
-graph = StateGraph(CompositionState)
-
-graph.add_node("parse_input", parse_input)
-graph.add_node("retrieve_context", retrieve_context)
-graph.add_node("analyze", analyze_with_llm)
-graph.add_node("propose_teams", propose_teams)
-graph.add_node("validate", validate_composition)
-graph.add_node("refine", handle_feedback)
-
-# Add edges including loops for refinement
-```
 
 ## Key Data Fields
 
@@ -629,6 +507,8 @@ The `data/reference/` directory contains verified game mechanics knowledge:
 | `damage_mechanics.yaml` | Damage formulas, multipliers, crit rules |
 | `break_mechanics.yaml` | Break state, timing, shield shaving, turn order |
 | `buff_categories.yaml` | 6 buff/6 debuff brackets, 30% caps, stacking rules |
+| `boost_rules.yaml` | BP per turn, ultimate gauge and support ally rules used by the plan checker |
+| `search_synonyms.yaml` | Player words and game words that search treats as the same |
 | `turn_timing.yaml` | Buff activation timing, speed tuning, priority skills |
 | `healing_mechanics.yaml` | Healing vs Regen scaling, top healers |
 | `status_ailments.yaml` | Bleed, Poison, Burning effects |

@@ -20,12 +20,12 @@ A local-first prototype combining human-editable game knowledge, vector-based se
 ## Features
 
 - **Human-Editable Data**: All game knowledge stored in YAML files (290+ characters, 330+ bosses, example teams with turn plans)
-- **Semantic Search**: Vector database for finding relevant characters/bosses/teams
-- **MCP Server**: Use Claude in Cursor as your reasoning engine (no API costs!) - 23 tools
+- **Several Ways to Search**: exact lookups, regex over skill text, and search by meaning for bosses and characters
+- **MCP Server**: 31 tools that let Claude in Cursor do the reasoning (no API costs)
 - **EX Fight Support**: Full schema for Adversary Log mechanics (EX1/EX2/EX3 variants)
 - **Team Building**: Tank types, buff/debuff stacking categories, survival strategies
-- **LLM Reasoning**: Alternatively use Ollama or OpenAI for team composition
-- **Data-Grounded**: LLM cannot hallucinate game facts - only reasons from provided data
+- **Planning Agent**: A small LangGraph agent for the terminal that checks its own plans (optional, needs an API key)
+- **Data-Grounded**: The tools return only curated data, and the model is told to use nothing else. It can still make mistakes, so check plans before relying on them
 - **Local-First**: Runs entirely on your machine
 
 ## Quick Start
@@ -51,7 +51,7 @@ Optional dependency sets ("extras") are defined in `pyproject.toml` under `[proj
 uv sync --extra dev
 ```
 
-- **All optional integrations** (OpenAI + Ollama, plus any other extras):
+- **Everything** (planning agent, roster UI and dev tools):
 
 ```bash
 uv sync --all-extras
@@ -128,22 +128,6 @@ uv run python scripts/import_weapons_from_csv.py      # resources/Weapons/weapon
 uv run cotc-tactician index
 ```
 
-### 4. Compose Teams
-
-```bash
-# With a known boss
-uv run cotc-tactician compose --boss arena-tikilen
-
-# With a description of an unknown boss
-uv run cotc-tactician compose --desc "Boss with party-wide nuke every 5 turns, weak to fire"
-
-# With specific available characters
-uv run cotc-tactician compose --boss arena-tikilen --chars "char1,char2,char3"
-
-# With saved roster (auto-loaded when --chars omitted and ~/.cotc-tactician/roster.yaml exists)
-uv run cotc-tactician compose --boss arena-tikilen
-```
-
 ### Player Roster
 
 Manage owned characters locally for personalized team recommendations:
@@ -160,8 +144,8 @@ uv run cotc-tactician roster-ui --reload
 ```
 
 Roster is stored at `~/.cotc-tactician/roster.yaml` (override with `COTC_ROSTER_FILE`).
-See `config/roster.example.yaml` for the schema. When configured, MCP tools and `compose`
-auto-filter recommendations to your roster; omit `--chars` on compose to use the saved file.
+See `config/roster.example.yaml` for the schema. When configured, MCP tools and the `plan` command
+only recommend units you own.
 
 ## Usage Options
 
@@ -183,9 +167,7 @@ Configure Cursor by adding to `~/.cursor/mcp.json` (use the **full path** to you
 }
 ```
 
-Restart Cursor (Settings → MCP → reload). Cursor spawns the server itself — you do not need to run `mcp-serve` in a terminal.
-
-Restart Cursor, then ask Claude things like:
+Reload the server (Settings → MCP → reload). Cursor spawns it itself — you do not need to run `mcp-serve` in a terminal. Then ask Claude things like:
 - "Search for fire damage dealers in COTC"
 - "Get details on the character primrose-ex"  
 - "Find characters that hit sword and fire weaknesses"
@@ -195,28 +177,26 @@ Restart Cursor, then ask Claude things like:
 - "Plan a team for 120npc-dignified-tutor"
 - "Check buff coverage for richard, viola, solon"
 
-### Option 2: Local LLM (Ollama)
+### Option 2: Planning agent in the terminal
 
-Requires [Ollama](https://ollama.ai/) installed:
-
-```bash
-ollama pull llama3.1
-uv run cotc-tactician compose --boss arena-tikilen --llm ollama
-```
-
-### Option 3: Cloud LLM (OpenAI)
+An AI agent drafts a team and turn plan, checks it against the game's rules, fixes its mistakes, and asks for your opinion.
+It needs an API key from a model provider, billed separately from Cursor.
 
 ```bash
-export OPENAI_API_KEY="your-api-key"
-uv run cotc-tactician compose --boss arena-tikilen --llm openai
+uv sync --extra agent
+export ANTHROPIC_API_KEY="your-key"
+export COTC_MODEL="anthropic:model-name"   # or openai:..., google_genai:...
+uv run cotc-tactician plan --boss arena-tikilen
 ```
+
+How it works, and a short introduction to LangGraph: [docs/agent.md](docs/agent.md).
 
 ## CLI Commands
 
 | Command | Description |
 |---------|-------------|
 | `index` | Index game data into vector database |
-| `compose` | Compose a team for a boss encounter |
+| `plan` | Plan a boss fight with the AI agent |
 | `roster-ui` | Local web UI to manage your character roster |
 | `mcp-serve` | Start MCP server for Cursor/Claude integration |
 | `list-bosses` | List all indexed bosses |
@@ -232,7 +212,7 @@ and report `roster_applied` / `recommendation_pool`):
 |------|-------------|
 | `search_skill_effects` | Regex search over kit text (skills, EX, ultimate, passives, A4), e.g. "who in my roster lowers Elem. Def" |
 | `search_community_notes` | Community meta notes (stacking rules, A4/AU priority, slotting), flagged unverified |
-| `search_characters` | Semantic search over names, roles, notes, weakness coverage |
+| `search_characters` | Search by description: roles, notes, and what skills and passives do |
 | `get_character` | Full kit: every skill, passive, EX, ultimate, A4, glossary, buff/debuff categories |
 | `find_by_weakness` | Characters covering specific weaknesses (strongest JP tier first) |
 | `list_by_tier` | Characters by tier rating (S+, S, A, etc.) |
@@ -243,7 +223,7 @@ and report `roster_applied` / `recommendation_pool`):
 **Boss Tools:**
 | Tool | Description |
 |------|-------------|
-| `search_bosses` | Semantic search for bosses by description/mechanics |
+| `search_bosses` | Search bosses by description or mechanics; shows the text that matched |
 | `get_boss` | Get full boss details (mechanics, weaknesses, strategy) |
 | `list_all_boss_ids` | List all available boss IDs |
 | `get_ex_variants` | Get EX1/EX2/EX3 variants of an arena boss |
@@ -255,7 +235,19 @@ and report `roster_applied` / `recommendation_pool`):
 | `get_proven_teams` | Example team summaries for a boss, with requirements; roster feasibility when configured |
 | `get_team` | One example team in full: turn plan, buff stacking, substitutes, risks |
 | `plan_team_for_boss` | Team planning with roster filtering, proven_teams, weakness/role gaps |
+| `check_team_plan` | Checks a team and turn plan for rule mistakes: BP, ultimate gauge, skills, EX conditions, entry rules |
 | `check_buff_coverage` | Analyze buff/debuff stacking categories for a team |
+
+**Gear Tools:**
+| Tool | Description |
+|------|-------------|
+| `search_accessories` | Regex search over accessory effects, names and aliases; A4 ownership from your roster |
+| `get_accessory` | One accessory by ID, name or owner, e.g. "Bargello's A4" |
+| `search_keepers` | Keepers (pets) by effect, soonest usable first |
+| `get_keeper` | One keeper by ID, name or nickname |
+| `search_weapons` | Weapons by type, attack, effect or enemy kind, strongest first |
+| `get_weapon` | One weapon with every upgrade tier |
+| `get_soul_weapon_guide` | Which soul weapons fit which enemies, slots, and Fortune weapon builds |
 
 **Roster Tools:**
 | Tool | Description |
@@ -304,67 +296,67 @@ You don't need to document everything. Focus on:
 
 ```mermaid
 flowchart TB
-    subgraph data ["📁 Data Layer"]
-        yaml[(YAML Files<br/>290+ characters<br/>bosses, teams)]
-        chromadb[(ChromaDB<br/>Vector Store)]
+    subgraph data [Data]
+        yaml["YAML files: characters, bosses, teams, gear, reference"]
+        roster["Your roster (local file)"]
     end
 
-    subgraph core ["⚙️ Core Services"]
-        loader[Data Loader]
-        models[Pydantic Models]
+    subgraph core [Core]
+        loader["Data Loader (validates with Pydantic)"]
+        vectors["Vector Store (ChromaDB)"]
         retrieval[Retrieval Service]
-        vectors[Vector Store]
+        planning["Team Planning and Plan Checker"]
     end
 
-    subgraph interfaces ["🔌 Interfaces"]
-        cli[CLI Commands<br/>compose, search, index]
-        mcp[MCP Server<br/>23 tools for Claude]
-    end
-
-    subgraph llm ["🤖 LLM Options"]
-        cursor[Cursor/Claude<br/>via MCP]
-        ollama[Ollama<br/>Local LLM]
-        openai[OpenAI<br/>Cloud API]
+    subgraph interfaces [Interfaces]
+        mcp[MCP Server]
+        cli[CLI]
+        ui[Roster UI]
     end
 
     yaml --> loader
-    loader --> models
-    models --> vectors
-    vectors --> chromadb
-    models --> retrieval
+    loader --> retrieval
+    loader --> vectors
     vectors --> retrieval
-    
-    retrieval --> cli
+    retrieval --> planning
+    roster --> planning
     retrieval --> mcp
-    
-    cli --> ollama
-    cli --> openai
-    mcp <--> cursor
+    planning --> mcp
+    retrieval --> cli
+    ui --> roster
+    mcp <--> claude["Claude in Cursor"]
+    cli --> agent[LangGraph Agent]
+    agent --> planning
+    agent <--> llm["Model provider (API key)"]
 ```
 
 ### Data Flow
 
+Most questions are answered by exact lookups or regex. Search by meaning is used when the exact name or wording isn't known.
+
 ```mermaid
 sequenceDiagram
     participant User
-    participant Interface as CLI / MCP
-    participant Retrieval
-    participant VectorDB as ChromaDB
-    participant LLM
+    participant Claude as Claude in Cursor
+    participant Tools as MCP tools
+    participant Data as Loaded YAML data
+    participant Vectors as ChromaDB
 
-    User->>Interface: Query (boss description)
-    Interface->>Retrieval: Find relevant context
-    Retrieval->>VectorDB: Semantic search
-    VectorDB-->>Retrieval: Characters, Bosses, Teams
-    Retrieval-->>Interface: Structured context
-    
-    alt MCP Mode
-        Interface-->>User: Claude reasons directly
-    else CLI Mode
-        Interface->>LLM: Context + System Prompt
-        LLM-->>Interface: Team composition
-        Interface-->>User: Formatted results
+    User->>Claude: "Plan a team for this boss"
+    alt Name or ID is known
+        Claude->>Tools: get_boss, plan_team_for_boss
+        Tools->>Data: Exact lookup, roster filter
+    else Looking for an effect
+        Claude->>Tools: search_skill_effects
+        Tools->>Data: Regex over skill text
+    else Only a description
+        Claude->>Tools: search_bosses, search_characters
+        Tools->>Vectors: Search by meaning and keywords
     end
+    Tools-->>Claude: Structured JSON
+    Claude->>Tools: check_team_plan
+    Tools-->>Claude: Errors and warnings to fix
+    Claude-->>User: Team, loadouts and turn plan
 ```
 
 ### Component Responsibilities
@@ -372,9 +364,11 @@ sequenceDiagram
 | Component | Purpose |
 |-----------|---------|
 | **Data Loader** | Load YAML files, validate against Pydantic models |
-| **Vector Store** | Index entities, semantic search via ChromaDB |
-| **Retrieval Service** | Combine exact lookups + semantic search |
-| **Pipeline** | Assemble prompts, call LLM, parse results |
+| **Vector Store** | Index every skill and mechanic as its own text, search by meaning (ChromaDB) and by keywords, merge both |
+| **Retrieval Service** | Exact lookups, regex search and semantic search in one place |
+| **Team Planning** | Picks per weakness and role, example teams, coverage gaps |
+| **Plan Checker** | Finds plans that can't be played. It doesn't judge damage or survival |
+| **Planning Agent** | Drafts a plan, runs the checker, sends mistakes back to the model, asks you |
 | **MCP Server** | Expose tools for Claude in Cursor |
 
 ## Environment Variables
@@ -383,7 +377,9 @@ sequenceDiagram
 |----------|---------|-------------|
 | `COTC_DATA_DIR` | `./data` | Path to data directory |
 | `COTC_VECTOR_DIR` | `./.vectordb` | Path to vector database |
-| `OPENAI_API_KEY` | — | OpenAI API key (for cloud LLM) |
+| `COTC_ROSTER_FILE` | `~/.cotc-tactician/roster.yaml` | Path to your saved roster |
+| `COTC_MODEL` | — | Model for the `plan` command, as `provider:name` |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GOOGLE_API_KEY` | — | Key for that provider (only for `plan`) |
 
 ## Development
 
@@ -391,30 +387,37 @@ sequenceDiagram
 # Sync dev dependencies
 uv sync --extra dev
 
-# Run tests (includes MCP scenarios over a real stdio server, ~1 min)
+# Run tests (includes MCP scenarios over a real stdio server, ~3 min)
 uv run pytest
 
 # Only the MCP scenarios (tests/mcp_scenarios/*.yaml)
 uv run pytest tests/test_mcp_scenarios.py
+
+# Score the search after changing what is indexed or how results are ranked
+uv run python scripts/eval_search.py
 
 # Lint (with autofix) + format
 uv run ruff check --fix
 uv run ruff format
 ```
 
-## Future Roadmap
+## Roadmap
 
-- [x] MCP Server for Cursor/Claude integration (17 tools)
-- [x] Import 290+ characters from community spreadsheet
-- [x] Skill/passive data from Notion exports
-- [x] EX fight schema (Adversary Log mechanics)
-- [x] Arena boss data (8 bosses + EX variants = 32 files)
-- [x] 120 NPC boss data (Dignified Tutor, Devout Priest, Well-Trained Beastling)
-- [x] Tank types and buff/debuff category tracking
-- [x] Team compositions with survival strategies
-- [ ] More boss data population (100 NPCs, story bosses)
-- [ ] Agent-based multi-step reasoning (LangGraph)
-- [ ] User feedback loops for team ratings
+Done:
+
+- [x] MCP server with roster-aware tools
+- [x] Characters with full kits, bosses with EX ranks, and example teams
+- [x] Accessory, keeper and weapon catalogues, including soul weapons
+- [x] Roster manager and team feasibility scoring
+- [x] 120 and 140 NPC fights, job towers
+- [x] Search that finds bosses and skills by what they do
+- [x] A checker that finds rule mistakes in battle plans
+- [x] A small LangGraph agent for the terminal
+
+Next:
+
+- [ ] More boss mechanics, see [docs/CURATION.md](docs/CURATION.md)
+- [ ] Feedback on which teams worked
 
 ## License
 
