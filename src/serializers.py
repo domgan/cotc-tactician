@@ -12,6 +12,28 @@ def shorten(text: str, max_chars: int = 300) -> str:
     return textwrap.shorten(text, max_chars, placeholder=" ...")
 
 
+# Returned only when a boss has them
+OPTIONAL_BOSS_FIELDS = {
+    "auras",
+    "base_boss_id",
+    "critical_turns",
+    "e_def",
+    "enrage_description",
+    "enrage_turn",
+    "ex_rank",
+    "immunities",
+    "level",
+    "location",
+    "p_def",
+    "phases",
+    "provoke_immunity",
+    "recommended_weakness_coverage",
+    "resistances",
+    "shield_phases",
+    "status_immunity",
+}
+
+
 def character_to_dict(char: Character) -> dict:
     """Full character kit for JSON output (every skill, passive and stacking category)."""
     kit_fields = {
@@ -41,6 +63,13 @@ def character_to_dict(char: Character) -> dict:
             "e_atk": char.e_atk,
             "speed": char.speed,
         },
+        "stats_lv120": {
+            stat: value
+            for stat in ("hp", "sp", "p_atk", "p_def", "e_atk", "e_def", "crit", "speed")
+            if (value := getattr(char, f"{stat}_120")) is not None
+        },
+        "best_use_cases": char.best_use_cases,
+        "limitations": char.weaknesses,
         **char.model_dump(
             mode="json", include=kit_fields, exclude_none=True, exclude_defaults=True
         ),
@@ -222,6 +251,9 @@ def boss_to_dict(boss: Boss) -> dict:
         "general_strategy": boss.general_strategy,
         "data_confidence": boss.data_confidence.value,
         "data_notes": boss.data_notes,
+        **boss.model_dump(
+            mode="json", include=OPTIONAL_BOSS_FIELDS, exclude_none=True, exclude_defaults=True
+        ),
     }
 
     result["weaknesses"] = weaknesses_to_dict(boss.weaknesses)
@@ -240,6 +272,12 @@ def boss_to_dict(boss: Boss) -> dict:
                 "shield_count": e.shield_count,
                 "weaknesses": weaknesses_to_dict(e.weaknesses),
                 "notes": e.notes,
+                **e.model_dump(
+                    mode="json",
+                    include={"hp", "speed", "p_def", "e_def", "actions"},
+                    exclude_none=True,
+                    exclude_defaults=True,
+                ),
             }
             for e in boss.enemies
         ]
