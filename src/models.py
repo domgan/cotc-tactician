@@ -6,7 +6,7 @@ Fields are designed to be flexible for partial/incomplete data.
 """
 
 from datetime import date
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -17,7 +17,7 @@ from .text_pieces import split_text
 # =============================================================================
 
 
-class Element(str, Enum):
+class Element(StrEnum):
     """Game elements (in weakness order)."""
 
     FIRE = "fire"
@@ -29,7 +29,7 @@ class Element(str, Enum):
     NONE = "none"
 
 
-class WeaponType(str, Enum):
+class WeaponType(StrEnum):
     """Game weapon types (in weakness order)."""
 
     SWORD = "sword"
@@ -42,7 +42,7 @@ class WeaponType(str, Enum):
     FAN = "fan"
 
 
-class Job(str, Enum):
+class Job(StrEnum):
     """Character job classes."""
 
     WARRIOR = "warrior"  # Primary weapon: Sword
@@ -55,7 +55,7 @@ class Job(str, Enum):
     DANCER = "dancer"  # Primary weapon: Fan (elemental attacks)
 
 
-class Influence(str, Enum):
+class Influence(StrEnum):
     """Character influence types (from game data)."""
 
     WEALTH = "wealth"
@@ -66,7 +66,7 @@ class Influence(str, Enum):
     APPROVAL = "approval"
 
 
-class SkillCategory(str, Enum):
+class SkillCategory(StrEnum):
     """Skill category for team composition purposes."""
 
     ACTIVE = "active"  # Regular active skills (all available at max level)
@@ -75,7 +75,7 @@ class SkillCategory(str, Enum):
     SPECIAL = "special"  # Special/Ultimate ability (separate gauge)
 
 
-class PassiveCategory(str, Enum):
+class PassiveCategory(StrEnum):
     """Passive category."""
 
     INNATE = "innate"  # Regular passives (all available at max level)
@@ -83,7 +83,7 @@ class PassiveCategory(str, Enum):
     BASIC = "basic"  # Basic/core passive (special innate passives)
 
 
-class Role(str, Enum):
+class Role(StrEnum):
     """Abstract team roles."""
 
     TANK = "tank"
@@ -94,7 +94,7 @@ class Role(str, Enum):
     DPS = "dps"
 
 
-class TeamRole(str, Enum):
+class TeamRole(StrEnum):
     """Specific roles within a team composition."""
 
     TANK = "tank"
@@ -107,7 +107,7 @@ class TeamRole(str, Enum):
     UTILITY = "utility"
 
 
-class SkillType(str, Enum):
+class SkillType(StrEnum):
     """Skill function types."""
 
     ATTACK = "attack"
@@ -118,7 +118,7 @@ class SkillType(str, Enum):
     MIXED = "mixed"  # Attack + buff/debuff in one skill
 
 
-class SkillTarget(str, Enum):
+class SkillTarget(StrEnum):
     """Skill targeting options."""
 
     SELF = "self"
@@ -132,7 +132,7 @@ class SkillTarget(str, Enum):
     RANDOM = "random"  # Random enemy targets
 
 
-class MechanicType(str, Enum):
+class MechanicType(StrEnum):
     """Boss mechanic types."""
 
     ATTACK = "attack"
@@ -146,7 +146,7 @@ class MechanicType(str, Enum):
     OTHER = "other"
 
 
-class MechanicTarget(str, Enum):
+class MechanicTarget(StrEnum):
     """Boss mechanic targeting."""
 
     SELF = "self"  # Boss targets itself (buffs)
@@ -160,7 +160,7 @@ class MechanicTarget(str, Enum):
     PROVOKER = "provoker"
 
 
-class ThreatLevel(str, Enum):
+class ThreatLevel(StrEnum):
     """Mechanic threat assessment."""
 
     LOW = "low"
@@ -169,7 +169,7 @@ class ThreatLevel(str, Enum):
     CRITICAL = "critical"
 
 
-class Difficulty(str, Enum):
+class Difficulty(StrEnum):
     """Boss difficulty rating."""
 
     EASY = "easy"
@@ -180,7 +180,7 @@ class Difficulty(str, Enum):
     EXTREME = "extreme"  # ★★★★★+
 
 
-class ContentType(str, Enum):
+class ContentType(StrEnum):
     """Content category."""
 
     STORY = "story"
@@ -195,7 +195,7 @@ class ContentType(str, Enum):
     OTHER = "other"
 
 
-class StrategyType(str, Enum):
+class StrategyType(StrEnum):
     """Team strategy approach."""
 
     BURST = "burst"
@@ -206,7 +206,7 @@ class StrategyType(str, Enum):
     CHEESE = "cheese"
 
 
-class InvestmentLevel(str, Enum):
+class InvestmentLevel(StrEnum):
     """Resource requirements."""
 
     LOW = "low"
@@ -215,7 +215,7 @@ class InvestmentLevel(str, Enum):
     WHALE = "whale"
 
 
-class DataConfidence(str, Enum):
+class DataConfidence(StrEnum):
     """Data reliability indicator."""
 
     VERIFIED = "verified"
@@ -226,7 +226,7 @@ class DataConfidence(str, Enum):
     COMMUNITY_UNVERIFIED = "community_unverified"
 
 
-class SynergyType(str, Enum):
+class SynergyType(StrEnum):
     """Types of character synergies."""
 
     BUFF_STACKING = "buff_stacking"
@@ -237,7 +237,7 @@ class SynergyType(str, Enum):
     OTHER = "other"
 
 
-class SpeedCategory(str, Enum):
+class SpeedCategory(StrEnum):
     """Relative speed tiers."""
 
     VERY_FAST = "very_fast"
@@ -247,7 +247,7 @@ class SpeedCategory(str, Enum):
     VERY_SLOW = "very_slow"
 
 
-class RolePriority(str, Enum):
+class RolePriority(StrEnum):
     """How important a role is for a boss."""
 
     REQUIRED = "required"
@@ -256,7 +256,7 @@ class RolePriority(str, Enum):
     OPTIONAL = "optional"
 
 
-class BattlePhase(str, Enum):
+class BattlePhase(StrEnum):
     """Phases of a battle for turn planning."""
 
     SETUP = "setup"
@@ -267,7 +267,7 @@ class BattlePhase(str, Enum):
     RECOVERY = "recovery"
 
 
-class ExRank(str, Enum):
+class ExRank(StrEnum):
     """EX difficulty rank for Adversary Log bosses."""
 
     BASE = "base"  # Standard arena/story version
@@ -277,7 +277,7 @@ class ExRank(str, Enum):
     EX4 = "ex4"  # Fourth EX rank (live in GL since Oct 2026)
 
 
-class TankType(str, Enum):
+class TankType(StrEnum):
     """Tank archetype for character classification."""
 
     PROVOKE = "provoke"  # Draw attacks via Provoke (Gilderoy, Serenoa)
@@ -287,7 +287,7 @@ class TankType(str, Enum):
     NONE = "none"  # Not a tank
 
 
-class SurvivalStrategy(str, Enum):
+class SurvivalStrategy(StrEnum):
     """Team survival strategy for EX fights."""
 
     DODGE_TANK = "dodge_tank"  # Evade attacks (H'aanit EX, Canary)
@@ -407,7 +407,7 @@ class WeaponTier(BaseModel):
     effect: str | None = None
 
 
-class SoulSeries(str, Enum):
+class SoulSeries(StrEnum):
     """The kind of enemy a soul weapon is made for."""
 
     HELL = "hell"
@@ -893,29 +893,6 @@ class Boss(BaseModel):
             return self.weaknesses
         main = next((e for e in self.enemies if e.is_main_target), self.enemies[0])
         return main.weaknesses
-
-    def get_embedding_text(self) -> str:
-        """Generate text for vector embedding."""
-        parts = [self.display_name]
-
-        if self.general_strategy:
-            parts.append(self.general_strategy)
-
-        if self.location:
-            parts.append(f"Location: {self.location}")
-
-        # Add weakness info
-        if self.weaknesses:
-            if self.weaknesses.elements:
-                parts.append(f"Weak to: {', '.join(e.value for e in self.weaknesses.elements)}")
-            if self.weaknesses.weapons:
-                parts.append(f"Weak to: {', '.join(w.value for w in self.weaknesses.weapons)}")
-
-        # Add mechanic summaries
-        for mech in self.mechanics:
-            parts.append(f"{mech.name}: {mech.counter_strategy}")
-
-        return " ".join(p for p in parts if p)
 
     def get_search_pieces(self) -> list[str]:
         """Texts to index: identity, strategy, then one per mechanic, enemy, aura and threshold."""

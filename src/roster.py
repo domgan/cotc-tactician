@@ -9,6 +9,7 @@ from __future__ import annotations
 import difflib
 import logging
 import os
+import threading
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,9 @@ from pydantic import ValidationError
 from .models import InvestmentLevel, PlayerRoster, RosterEntry, Team
 
 logger = logging.getLogger(__name__)
+
+# Held from reading to saving, so parallel edits don't overwrite each other
+_edit_lock = threading.Lock()
 
 
 class RosterFileError(ValueError):
@@ -358,19 +362,20 @@ def upsert_roster_characters(
 ) -> PlayerRoster:
     """Merge character entries into saved roster."""
     file_path = path or roster_path()
-    roster = _read_roster_file(file_path) or PlayerRoster()
+    with _edit_lock:
+        roster = _read_roster_file(file_path) or PlayerRoster()
 
-    if known_ids is not None:
-        ids = list(updates.keys())
-        _, errors = validate_character_ids_strict(ids, known_ids)
-        if errors:
-            raise ValueError("; ".join(errors))
+        if known_ids is not None:
+            ids = list(updates.keys())
+            _, errors = validate_character_ids_strict(ids, known_ids)
+            if errors:
+                raise ValueError("; ".join(errors))
 
-    for char_id, raw in updates.items():
-        entry = raw if isinstance(raw, RosterEntry) else RosterEntry.model_validate(raw)
-        roster.characters[char_id] = entry
+        for char_id, raw in updates.items():
+            entry = raw if isinstance(raw, RosterEntry) else RosterEntry.model_validate(raw)
+            roster.characters[char_id] = entry
 
-    save_roster(roster, file_path, known_ids=known_ids)
+        save_roster(roster, file_path, known_ids=known_ids)
     return roster
 
 
@@ -380,10 +385,11 @@ def remove_roster_characters(
 ) -> PlayerRoster:
     """Remove characters from saved roster."""
     file_path = path or roster_path()
-    roster = _read_roster_file(file_path) or PlayerRoster()
-    for char_id in character_ids:
-        roster.characters.pop(char_id, None)
-    save_roster(roster, file_path)
+    with _edit_lock:
+        roster = _read_roster_file(file_path) or PlayerRoster()
+        for char_id in character_ids:
+            roster.characters.pop(char_id, None)
+        save_roster(roster, file_path)
     return roster
 
 
@@ -403,14 +409,15 @@ def import_roster_yaml(
         raise ValueError("Empty YAML content.")
 
     file_path = path or roster_path()
-    if merge:
-        existing = _read_roster_file(file_path) or PlayerRoster()
-        existing.characters.update(incoming.characters)
-        if incoming.last_updated:
-            existing.last_updated = incoming.last_updated
-        roster = existing
-    else:
-        roster = incoming
+    with _edit_lock:
+        if merge:
+            existing = _read_roster_file(file_path) or PlayerRoster()
+            existing.characters.update(incoming.characters)
+            if incoming.last_updated:
+                existing.last_updated = incoming.last_updated
+            roster = existing
+        else:
+            roster = incoming
 
-    save_roster(roster, file_path, known_ids=known_ids)
+        save_roster(roster, file_path, known_ids=known_ids)
     return roster

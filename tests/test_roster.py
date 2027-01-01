@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
@@ -357,3 +358,11 @@ def test_rank_teams_puts_playable_teams_first(crickari_team: Team) -> None:
         (crickari_team.id, "partial"),
     ]
     assert rank_teams([crickari_team, solo], None) == [(crickari_team, None), (solo, None)]
+
+
+def test_parallel_edits_keep_every_change(tmp_path):
+    path = tmp_path / "roster.yaml"
+    ids = [f"unit-{number}" for number in range(20)]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(lambda cid: upsert_roster_characters({cid: {"awakening": 1}}, path), ids))
+    assert set(load_roster(path).characters) == set(ids)

@@ -94,8 +94,8 @@ def check_expectations(data: Any, expect: dict) -> list[str]:
 
 def tool_payload(result: Any) -> Any:
     """Decode a call_tool result into the JSON value the tool returned."""
-    if result.structuredContent is not None:
-        payload = result.structuredContent
+    if result.structured_content is not None:
+        payload = result.structured_content
         return payload["result"] if set(payload) == {"result"} else payload
     return json.loads(result.content[0].text)
 
@@ -122,7 +122,7 @@ async def test_mcp_scenario(scenario_path: Path, tmp_path: Path):
             await session.initialize()
             for index, step in enumerate(scenario["steps"]):
                 result = await session.call_tool(step["tool"], step.get("args") or {})
-                assert not result.isError, f"step {index} {step['tool']} errored: {result.content}"
+                assert not result.is_error, f"step {index} {step['tool']} errored: {result.content}"
                 for failure in check_expectations(tool_payload(result), step.get("expect") or {}):
                     failures.append(f"step {index} {step['tool']}: {failure}")
 
