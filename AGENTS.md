@@ -77,7 +77,6 @@ Pydantic models for all game entities:
 
 Each model has:
 - `get_search_pieces()`: Texts to index, one per skill, passive or mechanic (the embedding model reads only 256 tokens)
-- `get_metadata()`: Returns metadata for vector store filtering
 
 ### 2. Data Loader (`src/data_loader.py`)
 
@@ -453,7 +452,6 @@ MCP tools run in worker threads, so calls can overlap. Guard shared state with a
 1. Add Pydantic model in `src/models.py` with:
    - All fields with proper types
    - `get_search_pieces()` method
-   - `get_metadata()` method
 
 2. Add YAML schema in `data/[entity_type]/_schema.yaml`
 

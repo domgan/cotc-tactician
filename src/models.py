@@ -625,20 +625,6 @@ class Character(BaseModel):
             )
         return pieces
 
-    def get_metadata(self) -> dict:
-        """Generate metadata for vector store."""
-        return {
-            "id": self.id,
-            "job": self.job.value,
-            "weakness_coverage": self.weakness_coverage,
-            "roles": [r.value for r in self.roles],
-            "rarity": self.rarity,
-            "origin": self.origin,
-            "gl_tier": self.gl_tier,
-            "jp_tier": self.jp_tier,
-            "data_confidence": self.data_confidence.value,
-        }
-
 
 # =============================================================================
 # BOSS MODELS
@@ -919,27 +905,6 @@ class Boss(BaseModel):
             pieces.extend(f"{self.display_name}. {part}" for part in split_text(detail))
         return pieces
 
-    def get_metadata(self) -> dict:
-        """Generate metadata for vector store."""
-        # Handle optional weaknesses
-        elements = []
-        weapons = []
-        if self.weaknesses:
-            elements = (
-                [e.value for e in self.weaknesses.elements] if self.weaknesses.elements else []
-            )
-            weapons = [w.value for w in self.weaknesses.weapons] if self.weaknesses.weapons else []
-
-        return {
-            "id": self.id,
-            "difficulty": self.difficulty.value,
-            "content_type": self.content_type.value,
-            "weaknesses_elements": elements,
-            "weaknesses_weapons": weapons,
-            "required_roles": [rr.role.value for rr in self.required_roles],
-            "data_confidence": self.data_confidence.value,
-        }
-
 
 # =============================================================================
 # TEAM MODELS
@@ -1090,22 +1055,6 @@ class Team(BaseModel):
     def get_search_pieces(self) -> list[str]:
         """Texts to index: the summary, split where it is too long for the embedding model."""
         return [f"{self.name}. {part}" for part in split_text(self.get_embedding_text())]
-
-    def get_metadata(self) -> dict:
-        """Generate metadata for vector store."""
-        all_character_ids = [slot.character_id for slot in self.front_line]
-        all_character_ids.extend(slot.character_id for slot in self.back_line)
-
-        return {
-            "id": self.id,
-            "boss_id": self.boss_id,
-            "applies_to": [c.value for c in self.applies_to],
-            "character_ids": all_character_ids,
-            "strategy_type": self.strategy_type.value,
-            "investment_level": self.investment_level.value,
-            "verified": self.verified,
-            "data_confidence": self.data_confidence.value,
-        }
 
 
 # =============================================================================

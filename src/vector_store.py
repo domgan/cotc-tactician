@@ -6,7 +6,6 @@ embedding model only reads the first 256 tokens of a text. A search ranks pieces
 and by keywords, merges both rankings, and returns each entity once with its best piece.
 """
 
-import json
 import logging
 from collections.abc import Sequence
 from pathlib import Path
@@ -41,14 +40,6 @@ class SentenceTransformerEmbedding:
     def __call__(self, texts: list[str]) -> list[list[float]]:
         """Generate embeddings for texts."""
         return self.model.encode(texts, convert_to_numpy=True).tolist()
-
-
-def _to_chroma_metadata(metadata: dict) -> dict:
-    """ChromaDB stores only scalars: lists become JSON text and None an empty string."""
-    return {
-        key: json.dumps(value) if isinstance(value, list) else "" if value is None else value
-        for key, value in metadata.items()
-    }
 
 
 class VectorStore:
@@ -124,31 +115,29 @@ class VectorStore:
     def _sync(self, name: str, entities: Sequence[Character | Boss | Team]) -> None:
         collection = self._collections[name]
         wanted = {
-            f"{entity.id}#{number}": (piece, metadata)
+            f"{entity.id}#{number}": (entity.id, piece)
             for entity in entities
-            for metadata in [_to_chroma_metadata(entity.get_metadata())]
             for number, piece in enumerate(entity.get_search_pieces())
         }
-        stored = collection.get(include=["documents", "metadatas"])
-        current = {
-            id_: (piece, metadata)
-            for id_, piece, metadata in zip(
-                stored["ids"], stored["documents"], stored["metadatas"], strict=True
-            )
-        }
+        stored = collection.get(include=["documents"])
+        current = dict(zip(stored["ids"], stored["documents"], strict=True))
 
         batch = self.client.get_max_batch_size()
         outdated = [id_ for id_ in current if id_ not in wanted]
         for start in range(0, len(outdated), batch):
             collection.delete(ids=outdated[start : start + batch])
 
-        changed = [(id_, *row) for id_, row in wanted.items() if current.get(id_) != row]
+        changed = [
+            (id_, entity_id, piece)
+            for id_, (entity_id, piece) in wanted.items()
+            if current.get(id_) != piece
+        ]
         for start in range(0, len(changed), batch):
-            ids, pieces, metadatas = zip(*changed[start : start + batch], strict=True)
+            ids, entity_ids, pieces = zip(*changed[start : start + batch], strict=True)
             collection.upsert(
                 ids=list(ids),
                 embeddings=self._embedding_fn(list(pieces)),
-                metadatas=list(metadatas),
+                metadatas=[{"id": entity_id} for entity_id in entity_ids],
                 documents=list(pieces),
             )
         self._keyword_indexes.pop(name, None)
